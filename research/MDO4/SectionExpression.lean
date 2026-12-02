@@ -1,5 +1,6 @@
 import MDO4.SectionFactorization
 import MDO4.KroneckerSlices
+import MDO4.PackedSignCertificate
 
 /-! Exact equalities between arithmetic expressions in signed matching factors. -/
 namespace OMA.MDO4.SectionExpression
@@ -118,5 +119,40 @@ theorem value_eq_of_checkSlices {R : Type*} [CommRing R] (d : ℕ) (a b : Expr (
     · exact fun _ _ h => Fin.ext (Int.ofNat_inj.mp h)
     · simpa only [Expr.eval_poly] using hv
   rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, he]
+
+/-- A bounded integer mask checks that an expression has nonnegative coefficients. -/
+def checkNonnegative (w : ℕ) (e : Expr s) : Bool :=
+  decide (e.bound < 2^w) && PackedSignCertificate.checkBox (fun i => e.deg i) w e.value
+
+private theorem coeff_nonneg_of_check (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+    (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by
+  simp only [checkNonnegative,Bool.and_eq_true,decide_eq_true_eq] at h
+  have hc (m : Fin s →₀ ℕ) : |e.poly.coeff m| < (2:ℤ)^w :=
+    (abs_coeff_le e.size m).trans_lt (by exact_mod_cast h.1)
+  exact PackedSignCertificate.nonneg_coeff_of_box (fun i => e.deg i) w e.poly e.degree hc
+    (by simpa only [Expr.eval_poly] using h.2) m
+
+/-- A checked expression is nonnegative on the nonnegative orthant. -/
+theorem nonneg_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+    (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
+  rw [← Expr.eval₂_poly,e.poly.as_sum,map_sum]
+  apply Finset.sum_nonneg
+  intro m _
+  simp only [MvPolynomial.eval₂Hom_monomial,Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
+    Int.coe_castRingHom]
+  exact mul_nonneg (by exact_mod_cast coeff_nonneg_of_check w e h m)
+    (Finset.prod_nonneg fun i _ => pow_nonneg (hx i) _)
+
+/-- A checked expression is monotone in every coordinate on the nonnegative orthant. -/
+theorem monotone_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+    (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
+  rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, e.poly.as_sum, map_sum, map_sum]
+  apply Finset.sum_le_sum
+  intro m _
+  simp only [MvPolynomial.eval₂Hom_monomial,Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
+    Int.coe_castRingHom]
+  apply mul_le_mul_of_nonneg_left _ (by exact_mod_cast coeff_nonneg_of_check w e h m)
+  exact Finset.prod_le_prod (fun i _ => pow_nonneg (hx i) _)
+    (fun i _ => pow_le_pow_left₀ (hx i) (hxy i) _)
 
 end OMA.MDO4.SectionExpression
