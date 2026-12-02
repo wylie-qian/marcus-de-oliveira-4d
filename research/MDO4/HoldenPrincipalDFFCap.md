@@ -37,6 +37,8 @@ the three-principal section. Multiplication by positive factors
 preserves each of these signs.
 [Three-principal mixed factor](ThreeAxisPositivity.lean)
 
+The small chart uses 496 nonzero monomial multiples of 42 generators. All weights have common denominator 64 and the largest numerator at that denominator has 11 bits. Subtracting the strict anchor and the weighted generators leaves an integer polynomial with nonnegative coefficients after clearing this denominator. Its sign check uses 27 bits per coefficient. The earlier certificate used 631 weights and a 471-bit bound. The generated small-chart Lean source fell from 93,402 to 7,256 UTF-8 bytes. [Small-chart certificate](SixPrincipalDFFCapSmall.lean)
+
 The checker starts from the signed row 4 table, verifies the exact
 quotient and the lower divisor, and replays the two cone comparisons
 in rational arithmetic. The strict anchors cover all zero ordinary
