@@ -8,7 +8,7 @@ import MDO4.TwoPrincipalCycles
 import MDO4.PrincipalTriangle
 import MDO4.TwoPrincipalTriangle
 import MDO4.SixChamberTriangle
-import MDO4.SixRow96
+import MDO4.CompactTail96
 import MDO4.SixSharedSingleton
 import MDO4.SixPrincipalSingleton
 import MDO4.SixHarmonicRow1
@@ -63,7 +63,7 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
   · have he : activeSet (axes 87) = ({0,7,8,9,10,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ MixedPrincipal.budgetOn
   · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ SixRow96.budgetOn
+    exact he ▸ CompactTail96.budgetOn
   · have he : activeSet (axes 101) = MixedSingleton.support := by decide +kernel
     exact he ▸ MixedSingleton.budgetOn
   · have he : activeSet (axes 102) = PureSixCycles.support := by decide +kernel

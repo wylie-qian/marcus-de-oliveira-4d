@@ -1,4 +1,4 @@
-import MDO4.BlockConeGeneration
+import MDO4.CompactContactCone
 
 /-! Joint row and column relabeling carries a strict rank-two support failure into the
 canonical exceptional branch while preserving its contacts. -/
@@ -138,18 +138,18 @@ theorem exists_canonical_failure (U : Unitary4) (A : Mat) (M : ℝ) (hA : A.rank
       B.rank ≤ 2 ∧ (∀ p, 0 ≤ g p) ∧ expectation (weight V) g < 0 ∧
         expectation (weight V) exceptional < 0 ∧
         (zeroPermutations g).card = (zeroPermutations (rankTwoGap A M)).card := by
-  obtain ⟨center, plus, he, _⟩ := BlockConeGeneration.exists_negative_exceptional U (rankTwoGap A M)
+  obtain ⟨center, plus, he, _⟩ := CompactContactCone.exists_negative_exceptional U (rankTwoGap A M)
     (BlockGapCoordinates.rankTwo_gap_mem_K A hA M) hn hf
-  obtain ⟨left, right, hlabels⟩ := BlockConeGeneration.movedExceptional_canonical_labels center plus
+  obtain ⟨left, right, hlabels⟩ := CompactContactCone.movedExceptional_canonical_labels center plus
   let e := relabelIndex right left⁻¹
-  have hray : exceptional = (fun p => (BlockConeGeneration.movedExceptionalInt center plus p : ℝ)) ∘ e := by
+  have hray : exceptional = (fun p => (CompactContactCone.movedExceptionalInt center plus p : ℝ)) ∘ e := by
     funext p
     have hp : permutation p = left * permutation (e p) * right := by
       rw [show e = relabelIndex right left⁻¹ from rfl, permutation_relabelIndex]
       change permutation p = left * (left⁻¹ * permutation p * right⁻¹) * right
       group
     change (BlockGapCoordinates.exceptionalInt p : ℝ) =
-      (BlockConeGeneration.movedExceptionalInt center plus (e p) : ℝ)
+      (CompactContactCone.movedExceptionalInt center plus (e p) : ℝ)
     exact_mod_cast (hlabels (e p) p hp).symm
   refine ⟨right, left⁻¹, ?_⟩
   dsimp only
