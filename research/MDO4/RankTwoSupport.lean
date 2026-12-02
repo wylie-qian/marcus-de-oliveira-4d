@@ -75,9 +75,11 @@ private theorem functionalMatrix_score (c : Fin 4 → ℂ) (f : (ℂ × ℂ) →
   simp [α, β, Complex.mul_re, Complex.mul_im]
   ring
 
-/-- The rank-two support inequality suffices for the original H2. The ordered
+/-- Support on the fixed lifted order on `Fin 4` suffices for H2. The ordered
 rows are chosen using only the index equivalence, before the nodes and functional. -/
-theorem remaining_H2_of_universal (h : Universal) :
+theorem remaining_H2_of_fixed_lift_support
+    (h : ∀ (U : unitary (Matrix (Fin 4) (Fin 4) ℂ)) (c : Fin 4 → ℂ)
+      (f : (ℂ × ℂ) →ₗ[ℝ] ℝ), DenseNodes.HasSupport (weight U) 0 1 2 c f) :
     R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2 := by
   classical
   intro n _ _ hn U
@@ -88,17 +90,23 @@ theorem remaining_H2_of_universal (h : Universal) :
     fin_cases q <;> simp
   · intro c f s w V _ hmax _ _
     let c₄ := c ∘ e
-    let A := functionalMatrix c₄ f
-    obtain ⟨t, ht⟩ := h (reindexUnitary e U) A (functionalMatrix_rank c₄ f)
-    have hscore (σ : Equiv.Perm (Fin 4)) : score A σ = f (V (e.permCongr σ)) := by
-      rw [functionalMatrix_score]
+    obtain ⟨t, ht⟩ := h (reindexUnitary e U) c₄ f
+    have hvertex (σ : Equiv.Perm (Fin 4)) : DenseNodes.liftedVertex 0 1 2 c₄ σ = V (e.permCongr σ) := by
       simp [V, c₄, DenseNodes.liftedVertex]
     have hsum : (∑ σ : Equiv.Perm (Fin 4), w (e.permCongr σ) * f (V (e.permCongr σ))) =
         ∑ σ, w σ * f (V σ) := Equiv.sum_comp e.permCongr (fun σ => w σ * f (V σ))
-    simp_rw [weight_reindex, hscore] at ht
+    simp_rw [weight_reindex, hvertex] at ht
     change (∑ σ : Equiv.Perm (Fin 4), w (e.permCongr σ) * f (V (e.permCongr σ))) ≤
       f (V (e.permCongr t)) at ht
     exact (hsum ▸ ht).trans (hmax (e.permCongr t))
+
+/-- The rank-two support inequality suffices for the original H2. -/
+theorem remaining_H2_of_universal (h : Universal) :
+    R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2 := by
+  apply remaining_H2_of_fixed_lift_support
+  intro U c f
+  obtain ⟨t, ht⟩ := h U (functionalMatrix c f) (functionalMatrix_rank c f)
+  exact ⟨t, by simpa only [functionalMatrix_score] using ht⟩
 
 /-- The accepted first subsection and rank-two support give the four-dimensional problem. -/
 theorem four_of_universal (h : Universal) :
@@ -213,7 +221,8 @@ private theorem support_of_two_factors
   rw [hfac]
   exact scaled_additive_support four U a b c r
 
-private theorem exists_two_factors (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2) :
+/-- A rank-at-most-two score matrix factors through two columns. -/
+theorem exists_two_factors (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2) :
     ∃ (L : Matrix (Fin 4) (Fin 2) ℂ) (R : Matrix (Fin 2) (Fin 4) ℂ), A = L * R := by
   classical
   let W := LinearMap.range A.mulVecLin
