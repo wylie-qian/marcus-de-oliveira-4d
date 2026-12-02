@@ -25,6 +25,9 @@ denominator-cleared numerators in \((a,t,C,F,G)\) are nonnegative
 combinations of the DCF/DFF generators, squares and
 \(\delta-tC\). The five-axis constant coefficient is positive.
 [Five-axis sign](FiveCompleteSigns.lean) · [Denominator-clearing identity](PrincipalNumerator.lean)
+The low-region sign also has a Lean checker with hypothesis
+\(bc\le 1-ab\), which is equivalent to \(\delta-tC\ge0\).
+[Lean theorem](SixDoubleCapLow.lean)
 
 For \(h>0\) and \(\ell=tC-\delta>0\), the second DCF bound gives
 the exact substitution
