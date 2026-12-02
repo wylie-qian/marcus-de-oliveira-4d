@@ -85,6 +85,8 @@ nonnegative. This reduces each sign calculation to the four parameters
 parameters vanish, and verifies the cross-multiplied rational formulas
 against the original amplitudes. [Quadratic expansion](QuadraticParameter.lean) · [Constant and eight signs](SharedSingletonTail.lean) · [Parameter faces](SharedParameterSupport.lean) · [Rational formulas](SharedSingletonFormulas.lean)
 
+The 27 chart proofs give `SixSharedSingleton.evaluate_pos` throughout the open unitary budget. The signed-square identity for row 5 then gives `SixSharedSingleton.budgetOn`. [Completed case](SixSharedSingleton.lean)
+
 The following command reproduces the reduced tables, checks each factorization
 against the original rational maps, and tests the 216 signs by exact integer
 arithmetic. The optional python-flint package speeds up the same integer
