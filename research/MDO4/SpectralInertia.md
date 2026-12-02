@@ -35,7 +35,12 @@ It equals \(\det(S'(t_*))\). The symmetric two-dimensional form
 
 At any root, continuity of the nonzero eigenvalues implies
 that the difference of the two nearby indices is at most the nullity.
-Thus the nullity is at least two. In an orthogonal splitting by the
+Lean proves this bound for continuous symmetric matrix families. It
+also transports the two indices from references in preconnected
+nonsingular sets to any point in the closure of both sets. Thus the
+nullity is at least two. [Lean inertia bounds](SpectralInertia.lean)
+
+In an orthogonal splitting by the
 kernel at the root, every Schur complement entry is \(O(t-t_*)\).
 A nullity greater than two would give a determinant
 vanishing to order at least three, whereas the squared simple root
