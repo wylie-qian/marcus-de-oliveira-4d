@@ -16,7 +16,7 @@ variable {s n : ℕ}
 def translated (i : Fin s) (p : Expr s) : Expr s :=
   replace i (.add (constant 1) (coordinate i)) p
 
-private theorem translated_value (i : Fin s) (p : Expr s) (x : Fin s → ℝ) :
+theorem translated_value (i : Fin s) (p : Expr s) (x : Fin s → ℝ) :
     (translated i p).value (Function.update x i (x i-1)) = p.value x := by
   rw [translated, replace_value]
   simp only [Expr.value, FiveChamberCertificate.constant_value,
@@ -127,7 +127,7 @@ private theorem exponents_le (i : Fin s) (l : List (Term s)) (t : Term s) (ht : 
     · exact le_max_left _ _
     · exact (ih h).trans (le_max_right _ _)
 
-private theorem bounded_value (i : Fin s) (l : List (Term s)) (z : Fin s → ℝ) (hz : 0 < 1+z i) :
+theorem bounded_value (i : Fin s) (l : List (Term s)) (z : Fin s → ℝ) (hz : 0 < 1+z i) :
     (bounded i l).value z =
       (1+z i)^(exponentBound i l) * value (Function.update z i (z i/(1+z i))) l :=
   boundedAt_value i _ l (exponents_le i l) z hz
