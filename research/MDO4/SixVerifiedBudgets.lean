@@ -38,12 +38,7 @@ theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
-theorem remaining_le : (Finset.univ \ cases).card ≤ 84 := by
-  have h := Finset.card_le_card verified_subset
-  have h19 : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)).card = 19 := by
-    decide +kernel
-  rw [remaining_count]
-  omega
+theorem remaining_le : (Finset.univ \ cases).card ≤ 75 := by decide +kernel
 
 private theorem remaining_iff : EightMaximizers.RemainingBudget ↔ RemainingBudget := by
   constructor

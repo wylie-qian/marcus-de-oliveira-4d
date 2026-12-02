@@ -7,6 +7,9 @@ import MDO4.SixChamberDisjoint
 import MDO4.SixChamberCrossed
 import MDO4.SixPrincipalRow0
 import MDO4.SixPrincipalRow7
+import MDO4.SixChamberCompression
+import MDO4.SixHarmonicPair
+import MDO4.SixChamberSlope
 
 /-! Genuine unitary budget signs available for the six-axis matching factors. -/
 namespace OMA.MDO4.SixSignCases
@@ -15,13 +18,13 @@ open SixSectionData (axes terms)
 open SectionFactorBudget (PositiveOnBudget)
 
 def cases : Finset (Fin 103) := SixSectionPositivity.cases ∪ SixFaceBudget.cases ∪
-  SixChamberStraight.cases ∪ SixChamberProjected.cases ∪ SixChamberExtra.cases ∪ {0,7,54,57}
+  SixChamberStraight.cases ∪ SixChamberProjected.cases ∪ SixChamberExtra.cases ∪ {0,7,26,35,54,57,72}
 
-theorem cases_card : cases.card = 77 := by decide +kernel
+theorem cases_card : cases.card = 80 := by decide +kernel
 
 theorem evaluate_pos (j : Fin 103) (hj : j ∈ cases) : PositiveOnBudget (axes j) (terms j) := by
   simp only [cases, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hj
-  rcases hj with ((((h | h) | h) | h) | h) | (rfl | rfl | rfl | rfl)
+  rcases hj with ((((h | h) | h) | h) | h) | (rfl | rfl | rfl | rfl | rfl | rfl | rfl)
   · exact SixSectionPositivity.evaluate_pos j h
   · exact SixFaceBudget.evaluate_pos j h
   · exact SixChamberStraight.evaluate_pos j h
@@ -29,7 +32,10 @@ theorem evaluate_pos (j : Fin 103) (hj : j ∈ cases) : PositiveOnBudget (axes j
   · exact SixChamberExtra.evaluate_pos j h
   · exact SixPrincipalRow0.evaluate_pos
   · exact SixPrincipalRow7.evaluate_pos
+  · exact SixChamberCompression.evaluate_pos
+  · exact SixHarmonicPair.evaluate_pos
   · exact SixChamberCrossed.evaluate_pos
   · exact SixChamberDisjoint.evaluate_pos
+  · exact SixChamberSlope.evaluate_pos
 
 end OMA.MDO4.SixSignCases
