@@ -57,3 +57,36 @@ batch references in `CompactChamberStraight` and `CompactChamberFace`.
 The three conditional straight references in `CompactFiveReuse2` use
 the corresponding new batches. The source inventories for flattening
 then come from the resulting checked proof.
+
+## Rectangle build
+
+`CompactCheckedRectangle.py` prepares an independent build from the
+rectangle entry at `66535f99f6`. It rewrites the two numbered batch
+dispatchers, the three conditional donors in `CompactFiveReuse2`, and
+the 34 chamber references in `RectangleRemainderSigns`. The donor from
+row 91 still supplies a five-axis face.
+
+```sh
+python CompactCheckedRectangle.py baseline/MDO4 overlay/MDO4 --map overlay/replacements.json
+```
+
+After checking the new module proofs, export the original entry
+inventories using `OriginalDependencies.lean` and generate
+`overlay/ordinary-footprint` using `CompactOrdinaryAudit.lean`. Run
+the command with `--export overlay/pure-source` to require all 37
+checked targets in both proof closures and to write their early and
+late declaration lists. The name map records both the assembled
+theorem names and the names used in the pure source.
+
+The checked build has 13,310 local declarations for H2 and 13,361
+for the parent. The original types and their three axiom dependencies
+were verified in Lean 4.33.1. With the same coefficient tree and packed
+tables on both sides, the source sizes are:
+
+| Rectangle entry | Prior source bytes | Source bytes with checked generators |
+| --- | ---: | ---: |
+| Remaining H2 | 2,916,355 | 2,854,804 |
+| Four-dimensional parent | 2,959,830 | 2,898,279 |
+
+Each entry saves 61,551 UTF-8 bytes. Both builds use 30,169 bytes
+of unique packed polynomial tables.
