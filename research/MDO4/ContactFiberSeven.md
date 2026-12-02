@@ -194,34 +194,36 @@ by path lifting.
 
 If no new contact occurs in this component, every remaining difference
 has strictly negative real part throughout. A first zero of their
-maximum along a path would add a contact with positive excess. Choose
-points in the component with \(L\to+\infty\) along the real axis and
-pass to a subsequence approaching a pole of \(L\). Near this pole an
-analytic coordinate \(u\) gives \(L=u^{-e}\) for some positive integer
-\(e\). The punctured neighborhood can be taken small enough that the
-only nearby points outside the affine normalization are at the pole
-itself and \(L\) avoids all deleted values. One of the sectors of
-angle \(\pi/e\) where \(\Re L>0\) lies in the chosen component, since
-one such connected sector meets the subsequence.
+maximum along a path would add a contact with positive excess. Take
+\(R>0\) larger than the real parts of the finitely many deleted values.
+Over \(L=R+z\), \(\Re z>0\), choose a sheet of this component. The
+half-plane is simply connected and the projection is locally biholomorphic,
+so this sheet gives single-valued holomorphic differences \(d_\sigma(z)\).
 
-On this sector a pole of a remaining \(d_\sigma\) of order \(m>e\)
-would give positive real part along some ray. The leading term's
-argument varies by \(m\pi/e>\pi\) across the sector. If \(m=e\), its
-leading coefficient divided by that of \(L\) is nonpositive real.
-Indeed its product with \(e^{i\theta}\) has nonpositive real part for
-every \(\theta\in(-\pi/2,\pi/2)\). Lower orders give limit zero, and the
-fixed contact differences also tend to zero after division by \(L\).
-Consequently \(v=\lim d/L\) has real nonpositive entries and
-\(v_\rho=0\), with
+For each \(F=1-d_\sigma\) the disk Schwarz lemma in half-plane
+coordinates gives, at positive real \(t,x\),
+\[
+ |F(x)-F(t)|^2xt \le (x-t)^2\Re F(x)\Re F(t).
+\]
+Set \(x=n+1\). Taking \(t=1\) bounds \(|F(x)|/x\) by \(3|F(1)|\).
+Select a common convergent subsequence for the 24 normalized functions
+and denote one coordinate limit by \(a\). For fixed \(t\), division of
+the two-point inequality by \(x^3t\) gives
+\(|a|^2\le\Re a\,\Re F(t)/t\) after taking the limit.
+Now let \(t\) run through the same subsequence. Then
+\(|a|^2\le(\Re a)^2\), so \(a\) is real and nonnegative. The corresponding
+limits \(v_\sigma=\lim d_\sigma(x)/x\) are real and nonpositive, with
+\(v_\rho=0\). The identity \(\sum w_\sigma d_\sigma=R+x\) gives
 \[
 \sum_\sigma w_\sigma v_\sigma=1.
 \]
 The limit is in \(K\), so some \(\Gamma(v)\ne0\) by the singleton bound.
 For that choice of \(q,\Gamma\), the matching product identity gives
 \[
-0=q(z/L)=q(d/L)+(z_\rho/L)\Gamma(d/L).
+0=q(Z/x)=q(d/x)+(Z_\rho/x)\Gamma(d/x).
 \]
-Thus \(z_\rho/L\to-q(v)/\Gamma(v)\in\mathbb R\), and \(z/L\) has a
+Here \(Z\) denotes the uncentered matching array. Thus
+\(Z_\rho/x\to-q(v)/\Gamma(v)\in\mathbb R\), and \(Z/x\) has a
 real limit in the closed cone \(X\). Its difference array is \(v\).
 The real rank-two support bound, together with total weight one,
 gives \(\sum_\sigma w_\sigma v_\sigma\le0\), a contradiction.
@@ -229,6 +231,10 @@ The Lean theorem `no_positive_centered_limit` proves this implication
 for every nontrivial filter and every family of complex matrices of
 rank at most two, keeping the original unitary fixed.
 [Centered-limit proof](ContactLimit.lean)
+
+Lean also proves the half-plane estimate, the simultaneous real limits
+and their contradiction with positive normalized unitary excess for
+any such holomorphic sheet. [Schwarz–Pick estimate](HalfPlanePick.lean) · [Half-plane support bound](HalfPlaneLimit.lean)
 
 An additional contact therefore occurs in the original affine fiber at
 positive excess. Its evaluation on \(K\) increases the contact rank.
@@ -238,3 +244,6 @@ array. Its difference from the value at \(\rho\) would be the same
 linear combination of the fixed differences. It would already have
 been a contact at \(p\). Iteration reaches rank at least seven, with
 the same unitary weights and the same retained rows at every step.
+For the seven-cardinality conclusion alone, fix all \(|S|-1\) old
+differences whenever \(|S|\le6\). A new contact strictly increases
+\(|S|\), so iteration terminates without computing an evaluation rank.
