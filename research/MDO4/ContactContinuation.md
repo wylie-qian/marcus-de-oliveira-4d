@@ -8,6 +8,14 @@ Krull's height theorem bounds the height of the minimal prime by the
 number of equations. The Nullstellensatz then gives another rational point
 on the same component. [Lean proof](ContactContinuation.lean)
 
+`exists_curve_prime_lt_point` chooses a prime below the evaluation ideal
+with no intermediate prime up to that ideal. In the quotient, the point
+has height one. Noether normalization and going down bound the number
+of independent parameters by one, and integral incomparability bounds
+the quotient's dimension by the dimension of its normalization ring.
+The resulting curve passes through the prescribed point and has a finite
+injective polynomial parameter. [Lean proof](ContactContinuation.lean)
+
 `exists_polynomial_image_compl_of_nonconstant` gives a nonzero polynomial
 whose roots contain every missing value of a nonconstant coordinate on a
 prime affine component over an algebraically closed field. The generic
@@ -37,15 +45,28 @@ sheet. Over an open convex subset with simple roots, the lift gives a
 single-valued holomorphic root branch through any chosen point of its fiber.
 [Lean proof](ContactContinuation.lean)
 
-To apply the polynomial covering to an affine curve with nonconstant
-excess \(t\), take a primitive element of its function field over
-\(\mathbb C(t)\). After scaling the primitive element, its monic equation
-has polynomial coefficients. Localize the base away from a common
-denominator so the primitive element lies in the localized coordinate
-ring and the original generators are polynomials in that element. Division
-by the monic equation then identifies the localized ring with the
-localized hypersurface ring. Its geometric points are related by rational
-coordinate maps. The remaining steps for the curve application are this
-coordinate-ring identification and the approximation of the initial point
-by points above the retained parameters.
+For any nonconstant parameter \(t\) on the affine curve, every nonzero
+element of the coordinate ring divides some nonzero polynomial in \(t\).
+If this failed, a prime containing the element could avoid all nonzero
+parameter polynomials. The prime would be maximal by the dimension
+bound, and its rational point would supply a linear parameter polynomial
+in the prime. Localizing in \(t\) thus gives the entire function field,
+which is finite over \(\mathbb C(t)\).
+
+`exists_primitive_presentation_of_curve` scales a primitive element into
+the coordinate ring and makes it integral over \(\mathbb C[t]\). Its
+minimal polynomial \(P(t,Z)\) is monic and separable over the rational
+function field. The kernel of evaluation at the primitive element is
+exactly \((P)\). The original generators are polynomials in that
+element after multiplication by their parameter denominators.
+
+`exists_plane_model_of_curve` makes the resulting point maps explicit.
+Away from the roots of one nonzero polynomial \(d(t)\), it identifies the
+affine curve with the roots of \(P(t,Z)\). A point maps to the value of
+its parameter and its primitive coordinate. The inverse maps \((t,z)\)
+to \(x_i=N_i(t,z)/d(t)\). The proof compares the principal localizations
+of the two rings and lifts point evaluation along their isomorphism.
+The positivity and analytic branch arguments can use these rational
+coordinate maps on the covering domain.
+[Lean proof](ContactContinuation.lean)
 [Finite-fiber argument](ContactFiberSeven.md)
