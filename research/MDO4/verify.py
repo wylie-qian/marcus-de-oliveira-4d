@@ -19,7 +19,10 @@ MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Fl
            "FourPhase", "RealEndpoints", "RealSupport", "RationalUnitary", "RealRational",
            "CayleyMinor", "CayleySupport", "SevenFacet", "PairCoherence", "ConditionalSupport",
            "Isoclinic", "RelaxedWitness", "RelaxedOrdersData", "RelaxedOrders", "OrthogonalFiber",
-           "SparseRow", "QuaternionCover", "QuaternionFacet", "WitnessSpectrum")
+           "SparseRow", "QuaternionCover", "QuaternionFacet", "WitnessSpectrum",
+           "SpectralOrbitScalar", "SpectralOrbit", "ParametricGram", "SpectralMatching",
+           "SpectralFace", "SpectralContact", "IsoclinicGlobal", "ContactFiber", "SpectralBoundary",
+           "PrincipalBudget")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -85,7 +88,11 @@ if __name__ == "__main__":
     check_pins()
     for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
                    "Neighborhood.py", "RealSigns.py", "BlockCone.py", "CayleyGap.py",
-                   "SevenFacet.py", "RelaxedWitness.py", "WitnessNeighborhood.py"):
+                   "SevenFacet.py", "RelaxedWitness.py", "WitnessNeighborhood.py",
+                   "ParametricGram.py", "IsoclinicGlobalFamily.py", "SpectralOrbitTen.py",
+                   "SpectralOrbitLimit.py", "SevenContacts.py", "HoldenAxes.py",
+                   "HoldenTriples.py", "HoldenFourAxes.py", "HoldenFourCycleLine.py",
+                   "ContactBudgets.py"):
         subprocess.run([sys.executable, "-E", "-s", "-B", "-OO", str(HERE / script)], check=True)
     with tempfile.TemporaryDirectory(prefix="mdo4-lean-") as directory:
         verify_lean(Path(directory))

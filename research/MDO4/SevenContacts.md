@@ -1,9 +1,10 @@
 # The remaining seven-contact tests
 
-It suffices to check 94 explicitly enumerable contact patterns. Each
+The first coefficient test leaves 94 explicitly enumerable contact patterns. Each
 test ranges over all four-dimensional unitaries and all complex
 rank-at-most-two score matrices. These representatives are combinatorial
-candidates for the unresolved inequality.
+candidates for the unresolved inequality. Subsequent tests use the exact number of
+maximizers and the unitary budget. [Current list](ContactBudgets.md)
 
 Let \(S\) be one representative, \(Z\) a complex matrix of rank at most
 two, and \(h_\sigma=\Re\prod_i Z_{i,\sigma(i)}\). Let \(e\) be Holden's
@@ -81,9 +82,9 @@ following minimal supports.
 
 A negative coefficient leaves the sign of \(Q\) open on that subspace.
 The two-axis support theorem uses the stronger unitary bound on
-principal masses. It covers every spectrum with at least eleven
-maximizers, so the residual tests can also require at most ten.
-[All two-axis cases](HoldenAxes.md)
+principal masses. Three- and four-axis proofs now give support for
+all spectra with at least nine maximizers.
+[All two-axis cases](HoldenAxes.md) · [All four-axis cases](HoldenFourAxes.md)
 
 Run `python -E -s -B -OO SevenContacts.py --remaining` in this directory.
 Each line lists seven one-based permutations and the size of their

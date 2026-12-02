@@ -35,6 +35,21 @@ on its matched column subset. Subsets of size three use the complementary
 singleton. The lifted scores are in \(X\), using matrix rows \(c\),
 \(1+c\), \(\alpha+\beta c\), and \(1\).
 
+The lifted chart is dense in \(X\) even with its retained rows fixed.
+Write a factorization \(A_{ij}=u_i(v_j)\) using four linear forms and
+four vectors in \(\mathbb C^2\). On a dense open set \(u_0,u_3\) are
+independent, \(u_1=a u_0+b u_3\) has \(ab\ne0\), and all
+\(u_3(v_j)\ne0\). Divide column \(j\) by \(u_3(v_j)\) and set
+\(c_j=a u_0(v_j)/(b u_3(v_j))\). The four resulting rows are
+\((b/a)c,\ b(1+c),\ \alpha+\beta c,\ 1\) for suitable
+\(\alpha,\beta\), since \(u_0,u_3\) span the forms. Every original
+permutation product is the same scalar \((b^2/a)\prod_j u_3(v_j)\)
+times the corresponding lifted score. Absorb that scalar into
+\(\alpha,\beta\). Approximating the factors by this open set shows
+that any strict failure on \(X\) also occurs in finite chart parameters.
+The chart's complex polynomial matching equations likewise hold on
+all of \(X\). [Formal chart equations](SpectralMatching.lean)
+
 The cone \(X\) is closed in the Euclidean topology. For a convergent
 sequence of its arrays with a nonzero limit, relabel the columns so that
 the identity product has nonzero limit. Divide each matrix row by its
