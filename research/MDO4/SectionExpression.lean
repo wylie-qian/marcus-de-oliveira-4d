@@ -1,6 +1,7 @@
 import MDO4.SectionFactorization
 import MDO4.KroneckerSlices
 import MDO4.PackedSignCertificate
+import MDO4.PackedSignSlicing
 import MDO4.KroneckerMixed
 
 /-! Exact equalities between arithmetic expressions in signed matching factors. -/
@@ -202,6 +203,38 @@ theorem nonneg_of_checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr
     (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
   rw [funext hf] at h
   exact nonneg_of_checkNonnegativeAt d w e h x hx
+
+/-- Separate the small degree-and-height calculation from the packed coefficients. -/
+theorem nonneg_of_sliced_signs (d : Fin (s+1) → ℕ) (v w : ℕ) (r : Equiv.Perm (Fin (s+1)))
+    (e : Expr (s+1)) (a : ℤ) (ha : 0 < a) (hw : a*(2:ℤ)^v ≤ (2:ℤ)^w)
+    (hmeta : checkNonnegativeAtWith d v e (fun _ => 0) = true)
+    (F : Fin (d (r.symm 0)+1) → (Fin s → ℤ) → ℤ)
+    (hF : ∀ j z, F j z = a*(Polynomial.map (MvPolynomial.eval z) (PackedSignSlicing.univariate r e.poly)).coeff j.val)
+    (hcheck : ∀ j, PackedSignCertificate.checkBox (d ∘ r.symm ∘ Fin.succ) w (F j) = true)
+    (x : Fin (s+1) → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
+  have h := hmeta
+  simp only [checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq] at h
+  apply nonneg_of_nonneg_coeff e _ x hx
+  exact PackedSignSlicing.nonneg_coeff_of_sliced_box d v w r e.poly a ha hw
+    (fun i => (e.degree i).trans (h.2.1 i))
+    (fun m => (abs_coeff_le e.size m).trans_lt (by exact_mod_cast h.1)) F hF hcheck
+
+/-- An inverse Vandermonde certificate turns small-point integer evaluations into the sliced sign checks. -/
+theorem nonneg_of_interpolation_signs (d : Fin (s+1) → ℕ) (v w : ℕ) (r : Equiv.Perm (Fin (s+1)))
+    (e : Expr (s+1)) (a : ℤ) (ha : 0 < a) (hw : a*(2:ℤ)^v ≤ (2:ℤ)^w)
+    (hmeta : checkNonnegativeAtWith d v e (fun _ => 0) = true)
+    (W : Fin (d (r.symm 0)+1) → Fin (d (r.symm 0)+1) → ℤ) (hW : PackedSignSlicing.Interpolates W a)
+    (f : (Fin (s+1) → ℤ) → ℤ) (hf : ∀ x, f x = e.value x)
+    (hcheck : ∀ j, PackedSignCertificate.checkBox (d ∘ r.symm ∘ Fin.succ) w
+      (fun z => PackedSignSlicing.weightedValue W j (fun t => f (PackedSignSlicing.sample r (t.val : ℤ) z))) = true)
+    (x : Fin (s+1) → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
+  have h := hmeta
+  simp only [checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq] at h
+  refine nonneg_of_sliced_signs d v w r e a ha hw hmeta _ ?_ hcheck x hx
+  intro j z
+  simp_rw [hf,← Expr.eval_poly,PackedSignSlicing.sample_evaluation]
+  exact PackedSignSlicing.weightedValue_eval W a hW _
+    ((PackedSignSlicing.sample_degree r e.poly z).trans ((e.degree _).trans (h.2.1 _))) j
 
 private theorem monotone_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.coeff m)
     (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
