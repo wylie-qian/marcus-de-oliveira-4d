@@ -86,6 +86,11 @@ eight-contact and 67 seven-contact classes left to check.
 [Positive subspace certificates](HoldenSubface.md) · [Five four-cycle axes](HoldenFiveCycles.md)
 
 The full enumeration now certifies all 81 eight-contact classes.
+Direct fraction-free determinants have also verified the signed square
+used by these tests on every canonical support of size at most six.
+Every coefficient agrees with the interpolation used here.
+[Independent section check](EliminantSections.md)
+
 In 80 the matching polynomial is strictly positive in the unitary cost
 region. The class of five four-cycles uses the Hessian-kernel argument.
 For the positive cases, exact cost projections allow another principal,
