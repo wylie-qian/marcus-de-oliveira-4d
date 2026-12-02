@@ -1,6 +1,7 @@
 import MDO4.SectionFactorization
 import MDO4.KroneckerSlices
 import MDO4.PackedSignCertificate
+import MDO4.KroneckerMixed
 
 /-! Exact equalities between arithmetic expressions in signed matching factors. -/
 namespace OMA.MDO4.SectionExpression
@@ -120,28 +121,72 @@ theorem value_eq_of_checkSlices {R : Type*} [CommRing R] (d : ℕ) (a b : Expr (
     · simpa only [Expr.eval_poly] using hv
   rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, he]
 
+/-- Check an exact identity with a separate degree bound for each coordinate. -/
+def checkMixedSlices (d : Fin (s+1) → ℕ) (w : ℕ) (a b : Expr (s+1)) : Bool :=
+  let tail := fun i : Fin s => (((1 : ℕ) <<< (w*PackedSignCertificate.place (d ∘ Fin.succ) i)) : ℤ)
+  decide (a.bound+b.bound < 2^w) &&
+  (decide (∀ i, a.deg i ≤ d i ∧ b.deg i ≤ d i) &&
+    decide (∀ k : Fin (d 0+1), a.value (Fin.cons (k.val : ℤ) tail) = b.value (Fin.cons (k.val : ℤ) tail)))
+
+/-- The mixed-radix check certifies equality over every commutative ring. -/
+theorem value_eq_of_checkMixedSlices {R : Type*} [CommRing R] (d : Fin (s+1) → ℕ) (w : ℕ)
+    (a b : Expr (s+1)) (h : checkMixedSlices d w a b = true) (x : Fin (s+1) → R) :
+    a.value x = b.value x := by
+  simp only [checkMixedSlices,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨hb,hd,hv⟩ := h
+  have he : a.poly = b.poly := by
+    apply KroneckerMixed.eq_of_slices d a.poly b.poly (b := (2:ℤ)^w) (f := fun k => (k.val : ℤ))
+    · positivity
+    · exact fun i => (a.degree i).trans (hd i).1
+    · exact fun i => (b.degree i).trans (hd i).2
+    · intro m
+      have ht := (abs_sub _ _).trans (add_le_add (abs_coeff_le a.size m) (abs_coeff_le b.size m))
+      exact ht.trans_lt (by exact_mod_cast hb)
+    · exact fun _ _ h => Fin.ext (Int.ofNat_inj.mp h)
+    · simpa only [Expr.eval_poly,Nat.shiftLeft_eq,one_mul,Nat.cast_pow,Nat.cast_ofNat,pow_mul] using hv
+  rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, he]
+
 /-- A bounded integer mask checks that an expression has nonnegative coefficients. -/
 def checkNonnegative (w : ℕ) (e : Expr s) : Bool :=
   decide (e.bound < 2^w) && PackedSignCertificate.checkBox (fun i => e.deg i) w e.value
 
+/-- An explicit box avoids recomputing syntax degrees at every integer coordinate. -/
+def checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s) : Bool :=
+  decide (e.bound < 2^w) && (decide (∀ i, e.deg i ≤ d i) && PackedSignCertificate.checkBox d w e.value)
+
+private theorem coeff_nonneg_of_box_test (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
+    (hw : e.bound < 2^w) (hd : ∀ i, e.deg i ≤ d i) (he : PackedSignCertificate.checkBox d w e.value = true)
+    (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by
+  have hc (m : Fin s →₀ ℕ) : |e.poly.coeff m| < (2:ℤ)^w :=
+    (abs_coeff_le e.size m).trans_lt (by exact_mod_cast hw)
+  exact PackedSignCertificate.nonneg_coeff_of_box d w e.poly (fun i => (e.degree i).trans (hd i)) hc
+    (by simpa only [Expr.eval_poly] using he) m
+
 private theorem coeff_nonneg_of_check (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
     (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by
   simp only [checkNonnegative,Bool.and_eq_true,decide_eq_true_eq] at h
-  have hc (m : Fin s →₀ ℕ) : |e.poly.coeff m| < (2:ℤ)^w :=
-    (abs_coeff_le e.size m).trans_lt (by exact_mod_cast h.1)
-  exact PackedSignCertificate.nonneg_coeff_of_box (fun i => e.deg i) w e.poly e.degree hc
-    (by simpa only [Expr.eval_poly] using h.2) m
+  exact coeff_nonneg_of_box_test _ w e h.1 (fun _ => le_rfl) h.2 m
 
-/-- A checked expression is nonnegative on the nonnegative orthant. -/
-theorem nonneg_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+private theorem nonneg_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.coeff m)
     (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
   rw [← Expr.eval₂_poly,e.poly.as_sum,map_sum]
   apply Finset.sum_nonneg
   intro m _
   simp only [MvPolynomial.eval₂Hom_monomial,Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
     Int.coe_castRingHom]
-  exact mul_nonneg (by exact_mod_cast coeff_nonneg_of_check w e h m)
+  exact mul_nonneg (by exact_mod_cast h m)
     (Finset.prod_nonneg fun i _ => pow_nonneg (hx i) _)
+
+/-- A checked expression is nonnegative on the nonnegative orthant. -/
+theorem nonneg_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+    (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x :=
+  nonneg_of_nonneg_coeff e (coeff_nonneg_of_check w e h) x hx
+
+/-- The explicit-box sign checker is sound on the nonnegative orthant. -/
+theorem nonneg_of_checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
+    (h : checkNonnegativeAt d w e = true) (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
+  simp only [checkNonnegativeAt,Bool.and_eq_true,decide_eq_true_eq] at h
+  exact nonneg_of_nonneg_coeff e (coeff_nonneg_of_box_test d w e h.1 h.2.1 h.2.2) x hx
 
 /-- A checked expression is monotone in every coordinate on the nonnegative orthant. -/
 theorem monotone_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
