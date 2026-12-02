@@ -167,8 +167,8 @@ support conclusion follows throughout the interval
 \]
 At the classical rotation \(a=1/7,\ b=4/7\), the obstruction and the three
 coefficient groups are \(79,368,128,144\) in units of \(1/2401\).
-The estimate (1) leaves the arbitrary-spectrum support bound at this
-rotation open.
+The degree-nine Bernstein proof covers these coefficients for arbitrary
+complex spectra. [Classical rotation](IsoclinicGlobalClassical.md)
 
 The rank-two formulation follows for the usual determinant vertices by
 taking \(Z_{ij}=a_i+b_j\). For H2, factor the real functional as
