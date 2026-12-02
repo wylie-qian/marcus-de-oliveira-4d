@@ -191,14 +191,39 @@ def chamber_generators(records, slice_factors, axes, operation, cost_orbits, pro
             second = linear_combination((1,one),(1,monomial(c)),(1,monomial(a)))
             coefficient = linear_combination((1,one),(-1,monomial(b,c)),(-1,monomial(a,b)))
             return linear_combination((1,multiply(first,second)),(1,multiply(monomial(f),coefficient))),True,True
-        if name == "CFF":
-            kind,b,f,g,a = arguments
-            require((b,f,g) in cost_orbits["CFF"] or (b,g,f) in cost_orbits["CFF"],
-                    "Incorrect symmetry of the singleton and two crossed-pair bound")
-            center,first,second = monomial(b),monomial(f),monomial(g)
-            if a is not None:
-                require((a,b,f) in cost_orbits["DCF"], "Expected a compatible principal shift")
-                second = linear_combination((1,second),(1,monomial(a)))
+        if name == "two_DCF":
+            a,left,right,f,g,n,k = arguments
+            require(f != g and left and right and left == sorted(set(left)) and
+                    right == sorted(set(right)) and set(left).isdisjoint(right) and 0 < n <= k,
+                    "Expected disjoint compatible groups and a valid fraction")
+            require(all((a,b,f) in cost_orbits["DCF"] for b in left) and
+                    all((a,c,g) in cost_orbits["DCF"] for c in right),
+                    "Expected a DCF bound for every reserved singleton")
+            s = linear_combination(*[(1,monomial(i)) for i in left])
+            t = linear_combination(*[(1,monomial(i)) for i in right])
+            p,q = monomial(f),monomial(g)
+            v = linear_combination((k,s),(n,p))
+            w = linear_combination((k,t),(n,q))
+            reserved = linear_combination((1,multiply(multiply(s,p),w)),
+                                          (1,multiply(multiply(t,q),v)))
+            return linear_combination((1,multiply(v,w)),(-n,multiply(monomial(a),reserved))),False,True
+        if name in ("CFF","shifted_DFF"):
+            if name == "CFF":
+                kind,b,f,g,a = arguments
+                require((b,f,g) in cost_orbits["CFF"] or (b,g,f) in cost_orbits["CFF"],
+                        "Incorrect symmetry of the singleton and two crossed-pair bound")
+                if a is not None:
+                    require((a,b,f) in cost_orbits["DCF"], "Expected a compatible principal shift")
+                transferred = [] if a is None else [a]
+            else:
+                kind,b,transferred,f,g = arguments
+                require((b,f,g) in cost_orbits["DFF"] or (b,g,f) in cost_orbits["DFF"],
+                        "Incorrect symmetry of the principal and two crossed-pair bound")
+                require(transferred and transferred == sorted(set(transferred)) and
+                        all((b,a,f) in cost_orbits["DCF"] for a in transferred),
+                        "Expected a compatible DCF bound for every transferred singleton")
+            center,first = monomial(b),monomial(f)
+            second = linear_combination(*[(1,monomial(i)) for i in [g,*transferred]])
             high = linear_combination((1,one),(1,center))
             if kind == "cost":
                 mid = one
