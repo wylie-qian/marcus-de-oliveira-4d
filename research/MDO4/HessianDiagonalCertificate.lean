@@ -57,4 +57,20 @@ theorem sigNeg_of_int_congruence {ι : Type*} [Fintype ι] [DecidableEq ι]
     simp
   rw [he, Set.ncard_coe_finset]
 
+/-- A positive scalar used to clear rational denominators preserves the negative index. -/
+theorem sigNeg_pos_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι ℝ) {c : ℝ} (hc : 0 < c) :
+    sigNeg (c • A).toQuadraticForm' = sigNeg A.toQuadraticForm' := by
+  let d := Real.sqrt c
+  have hd : 0 < d := Real.sqrt_pos.2 hc
+  let E := LinearEquiv.smulOfNeZero ℝ (ι → ℝ) d hd.ne'
+  have he : QuadraticMap.Equivalent (c • A).toQuadraticForm' A.toQuadraticForm' := by
+    refine ⟨{ toLinearEquiv := E, map_app' := fun v => ?_ }⟩
+    change A.toQuadraticForm' (d • v) = (c • A).toQuadraticForm' v
+    rw [form_apply, form_apply, Matrix.mulVec_smul, Matrix.smul_mulVec]
+    simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]
+    have h : d^2 = c := Real.sq_sqrt hc.le
+    nlinarith only [congrArg (fun a => a * (v ⬝ᵥ (A *ᵥ v))) h]
+  exact he.sigNeg_eq
+
 end OMA.MDO4.HessianDiagonalCertificate

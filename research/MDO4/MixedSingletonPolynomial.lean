@@ -51,6 +51,19 @@ theorem value_expansion {R : Type*} [CommRing R] (a : R) (u : Fin 5 → R) :
       coeffAt 0 u + a * coeffAt 1 u + a^2 * coeffAt 2 u + a^3 * coeffAt 3 u :=
   split_aux a u terms (terms_degree 0)
 
+/-- The five-variable table for a selected power of the first coordinate. -/
+def powerTerms (n : ℕ) (l : List (Term 6)) : List (Term 5) := selectPower n l
+
+/-- Collect the powers of the first coordinate of a sparse table of degree at most three. -/
+theorem split_value {R : Type*} [CommRing R] (a : R) (u : Fin 5 → R)
+    (l : List (Term 6)) (hd : ∀ t ∈ l, t.powers 0 ≤ 3) :
+    value (Fin.cases a u) l = value u (powerTerms 0 l) + a*value u (powerTerms 1 l) +
+      a^2*value u (powerTerms 2 l) + a^3*value u (powerTerms 3 l) :=
+  split_aux a u l hd
+
+theorem coeffAt_eq_powerTerms {R : Type*} [CommRing R] (n : ℕ) (u : Fin 5 → R) :
+    coeffAt n u = value u (powerTerms n terms) := rfl
+
 set_option maxRecDepth 50000 in
 private theorem positive_tables : ∀ j : Fin 3, ∀ t ∈ selectPower (j.val + 1) terms, 0 ≤ t.coefficient := by
   decide +kernel
