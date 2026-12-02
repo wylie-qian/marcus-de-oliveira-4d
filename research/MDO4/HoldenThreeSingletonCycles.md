@@ -77,6 +77,57 @@ more than one positive root on its crossing ray, or a nonsimple
 positive root. These conditions restrict this class while leaving
 its full strict-budget test open.
 
+## A genuine gap outside the strict budget
+
+The coefficients
+\[
+(a,b,c,d,e,f)=(1,3,3,41/5,1,1)
+\]
+give a genuine rank-two score with maximum \(369/143\) at
+\(2143,2314,3142,3412,3421,4123,4321\).
+Its gap is exactly the indicated nonnegative combination of the
+six block indicators and the normalized exceptional ray.
+The crossing ray through this point has a second matching root
+at scale \(160/87\).
+[Exact matrix reconstruction](HoldenThreeSingletonWitness.py)
+
+The real Hessian kernel has two free coordinates \((s,t)\).
+The matching quadrics for the imaginary part give
+\[
+s^2=\alpha+\beta t^2,\qquad st=\gamma+\delta t^2
+\]
+with rational constants determined by row reduction.
+Putting \(W=t^2\) gives
+\((\beta-\delta^2)W^2+(\alpha-2\gamma\delta)W-\gamma^2=0\).
+The leading coefficient is positive and the constant is negative.
+The positive root gives a real imaginary-part vector by
+\(t=\sqrt W,\ s=(\gamma+\delta W)/\sqrt W\).
+The nonsquare rational discriminant makes \(W\) quadratic.
+The nonreal number \(r=i\sqrt W\) generates a quartic field
+containing \(W=-r^2\). The checker uses its rational power basis.
+
+To recover the matrix, normalize its first row and column to ones.
+For \(i,j>1\), choose a permutation with \(1\mapsto1,\ i\mapsto j\).
+Divide its complex product by the product after exchanging the
+images of rows \(1,i\). This determines the normalized entry
+\((i,j)\). The checker verifies every division, all two-by-two
+minors of the three-by-three residual after subtracting the all-ones
+matrix, and all 24 products after rescaling the first row by the
+identity product ratio.
+
+The unitary bound on \(3241,4132,2413\) is the two-singleton and
+one-crossed-pair bound. The witness has
+\[
+(1+b)(1+c)+d(1-bc)=-248/5,\qquad
+\frac{1}{1+b}+\frac{1}{1+c}+\frac1d=\frac{51}{82}<1 .
+\]
+If \(y,z,F\) are the three associated mass roots, Cauchy–Schwarz gives
+\(by^2+cz^2+dF^2\ge(y+z+F)^2-y^2-z^2\ge2\tau\).
+The witness is therefore outside every strict failure budget.
+Its existence requires a budget condition in a proof covering this
+whole class. [Two-singleton and one-crossed-pair bound](HoldenTriples.md)
+
 ~~~sh
 python -E -s -B -OO HoldenThreeSingletonCycles.py
+python -E -s -B -OO HoldenThreeSingletonWitness.py
 ~~~
