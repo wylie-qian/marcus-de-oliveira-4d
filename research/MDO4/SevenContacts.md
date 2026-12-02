@@ -1,10 +1,9 @@
 # The remaining seven-contact tests
 
-The first coefficient test leaves 94 explicitly enumerable contact patterns. Each
-test ranges over all four-dimensional unitaries and all complex
-rank-at-most-two score matrices. These representatives are combinatorial
-candidates for the unresolved inequality. Subsequent tests use the exact number of
-maximizers and the unitary budget. [Current list](ContactBudgets.md)
+The first coefficient test excludes twelve of the 106 seven-contact patterns.
+The subsequent tests exclude the other 94 using the exact number of maximizers
+and the unitary budget. Each test ranges over all four-dimensional unitaries
+and all complex rank-at-most-two score matrices. [Complete classification](ContactBudgets.md)
 
 Let \(S\) be one representative, \(Z\) a complex matrix of rank at most
 two, and \(h_\sigma=\Re\prod_i Z_{i,\sigma(i)}\). Let \(e\) be Holden's
@@ -41,7 +40,14 @@ from full support in the closed rank-two model, equivalent by density
 to the original all-ordered-triples test and hence, with the merged
 H1, to H2. The fixed-unitary fiber argument preserves the retained row
 order when searching for a violation in the finite chart.
-[Rank-two model](ContactFiberSeven.md) · [Conditional closure](Closure.lean)
+[Rank-two model](ContactFiberSeven.md) · [Equivalences in Lean](SevenContactTarget.lean)
+
+The tables for all 24 stabilizer elements are checked in the kernel. For
+each vertex the action is conjugation by a four-label permutation, with
+inversion before conjugation for the transposed matrices. It fixes the
+exceptional block and permutes the thirteen ordinary indicators. The
+resulting budget equivalence applies to the actual score and unitary
+matrices in both directions. [Permutation tables](ContactOrbitData.lean) · [Budget equivalence](BudgetSymmetry.lean)
 
 ## Positivity of the spectral polynomial
 
