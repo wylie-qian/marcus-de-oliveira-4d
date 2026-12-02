@@ -85,11 +85,11 @@ noncomputable def coordinateFunctional (a : Fin 4 → ℝ) : (ℂ × ℂ) →ₗ
   a 2 • (Complex.reLm.comp (LinearMap.snd ℝ ℂ ℂ)) +
   a 3 • (Complex.imLm.comp (LinearMap.snd ℝ ℂ ℂ))
 
-private theorem coordinate_apply (a : Fin 4 → ℝ) (z : ℂ × ℂ) :
+theorem coordinate_apply (a : Fin 4 → ℝ) (z : ℂ × ℂ) :
     coordinateFunctional a z = a 0 * z.1.re + a 1 * z.1.im + a 2 * z.2.re + a 3 * z.2.im := by
   simp [coordinateFunctional, smul_eq_mul]
 
-private theorem coordinate_evals (f : (ℂ × ℂ) →ₗ[ℝ] ℝ) (z : ℂ × ℂ) :
+theorem coordinate_evals (f : (ℂ × ℂ) →ₗ[ℝ] ℝ) (z : ℂ × ℂ) :
     coordinateFunctional ![f (1, 0), f (Complex.I, 0), f (0, 1), f (0, Complex.I)] z = f z := by
   have hz : z = z.1.re • ((1 : ℂ), (0 : ℂ)) + z.1.im • (Complex.I, 0) +
       z.2.re • (0, 1) + z.2.im • (0, Complex.I) := by
