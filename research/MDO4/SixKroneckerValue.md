@@ -29,8 +29,10 @@ coordinate degrees at most three and coefficient mass at most
 row. Each batch module gives these checks for its displayed range.
 [Coefficient bound](SharpSectionBound.md) · [Several-base recovery](KroneckerBases.lean) · [Section square](SixKroneckerSquare.lean)
 
-`checkedRows` lists the completed rows, and `square_of_mem` supplies the
-full polynomial identity for each included row. Lean 4.33.1 checked the
-three values for row 0 in 81 seconds, with a peak working set of 5.97 GiB.
-The checks for row 11 took 92 seconds, with a peak of 6.42 GiB.
-[Completed rows](SixKroneckerValue.lean)
+`checkedRows_eq_univ` certifies coverage of all 103 rows. The theorem
+`SixKroneckerValue.square` supplies the full polynomial identity for any
+of them. The 309 integer checks use Lean 4.33.1's kernel. The three values
+for row 0 took 81 seconds, with a peak working set of 5.97 GiB. The checks
+for row 11 took 92 seconds, with a peak of 6.42 GiB. The final batch of
+rows 98–100 took 204 seconds, with a peak of 6.34 GiB.
+[Complete section square](SixKroneckerValue.lean)

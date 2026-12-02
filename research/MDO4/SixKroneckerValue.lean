@@ -21,6 +21,9 @@ import MDO4.SixKroneckerBatch69
 import MDO4.SixKroneckerBatch74
 import MDO4.SixKroneckerBatch79
 import MDO4.SixKroneckerBatch84
+import MDO4.SixKroneckerBatch88
+import MDO4.SixKroneckerBatch93
+import MDO4.SixKroneckerBatch98
 import MDO4.SixKroneckerBatch87
 import MDO4.MixedSingletonValues
 import MDO4.SixKroneckerBatch102
@@ -41,7 +44,8 @@ def checkedRows : Finset (Fin 103) := {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
   18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
   36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
   54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
-  72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 101, 102}
+  72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89,
+  90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102}
 
 /-- Every included row has the verified value at all three bases. -/
 theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Checked j i := by
@@ -54,7 +58,9 @@ theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Chec
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl
   · exact SixKroneckerBatch0.checked 0 i
   · exact SixKroneckerBatch1.checked 0 i
   · exact SixKroneckerBatch1.checked 1 i
@@ -143,6 +149,19 @@ theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Chec
   · exact SixKroneckerBatch84.checked 1 i
   · exact SixKroneckerBatch84.checked 2 i
   · exact SixKroneckerBatch87.checked i
+  · exact SixKroneckerBatch88.checked 0 i
+  · exact SixKroneckerBatch88.checked 1 i
+  · exact SixKroneckerBatch88.checked 2 i
+  · exact SixKroneckerBatch88.checked 3 i
+  · exact SixKroneckerBatch88.checked 4 i
+  · exact SixKroneckerBatch93.checked 0 i
+  · exact SixKroneckerBatch93.checked 1 i
+  · exact SixKroneckerBatch93.checked 2 i
+  · exact SixKroneckerBatch93.checked 3 i
+  · exact SixKroneckerBatch93.checked 4 i
+  · exact SixKroneckerBatch98.checked 0 i
+  · exact SixKroneckerBatch98.checked 1 i
+  · exact SixKroneckerBatch98.checked 2 i
   · exact MixedSingletonValues.checked i
   · exact SixKroneckerBatch102.checked i
 
@@ -151,5 +170,13 @@ theorem square_of_mem (j : Fin 103) (hj : j ∈ checkedRows) :
     eliminant (sectionGap (axes j)) =
       -(432 : MvPolynomial (Fin 6) ℤ)*(polynomial (terms j))^2 :=
   square_of_checked j (checked_of_mem j hj)
+
+/-- All canonical residual six-axis representatives have integer certificates. -/
+theorem checkedRows_eq_univ : checkedRows = Finset.univ := by decide +kernel
+
+/-- Every six-axis section is the certified square of its stated matching factor. -/
+theorem square (j : Fin 103) : eliminant (sectionGap (axes j)) =
+    -(432 : MvPolynomial (Fin 6) ℤ)*(polynomial (terms j))^2 :=
+  square_of_mem j (checkedRows_eq_univ.symm ▸ Finset.mem_univ j)
 
 end OMA.MDO4.SixKroneckerValue
