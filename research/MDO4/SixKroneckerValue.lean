@@ -4,6 +4,7 @@ import MDO4.SixKroneckerBatch1
 import MDO4.SixKroneckerBatch4
 import MDO4.SixKroneckerBatch7
 import MDO4.SixKroneckerBatch11
+import MDO4.SixKroneckerBatch12
 import MDO4.SixKroneckerBatch53
 
 /-! Combine the completed six-axis batches to obtain exact section squares. -/
@@ -18,12 +19,13 @@ open SpectralCoefficientBound (sectionGap)
 open SectionPolynomial (polynomial)
 
 /-- The residual six-axis rows whose three integer checks are included here. -/
-def checkedRows : Finset (Fin 103) := {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 53}
+def checkedRows : Finset (Fin 103) := {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 53}
 
 /-- Every included row has the verified value at all three bases. -/
 theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Checked j i := by
   simp only [checkedRows, Finset.mem_insert, Finset.mem_singleton] at hj
-  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact SixKroneckerBatch0.checked 0 i
   · exact SixKroneckerBatch1.checked 0 i
   · exact SixKroneckerBatch1.checked 1 i
@@ -36,6 +38,11 @@ theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Chec
   · exact SixKroneckerBatch7.checked 2 i
   · exact SixKroneckerBatch7.checked 3 i
   · exact SixKroneckerBatch11.checked 0 i
+  · exact SixKroneckerBatch12.checked 0 i
+  · exact SixKroneckerBatch12.checked 1 i
+  · exact SixKroneckerBatch12.checked 2 i
+  · exact SixKroneckerBatch12.checked 3 i
+  · exact SixKroneckerBatch12.checked 4 i
   · exact SixKroneckerBatch53.checked 0 i
 
 /-- An included row has the exact eliminant square over the integral polynomial ring. -/
