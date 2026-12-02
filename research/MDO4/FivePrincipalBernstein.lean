@@ -1,4 +1,5 @@
 import MDO4.FiveSectionProjection
+import MDO4.FiveChamberCoordinates
 
 /-! The second five-axis principal compression, checked in the Bernstein basis. -/
 
@@ -188,18 +189,20 @@ private def remainderTerms : Fin 4 → List (Term 4) := ![
   ]
 ]
 
-private def bernstein (a c d f u : R) : R :=
+/-- Twelve times a coefficient in the five-axis projected Bernstein expansion. -/
+def bernsteinRow (j : Fin 5) (a c d f : R) : R :=
   let r (j : Fin 4) := value (![a,c,d,f] : Fin 4 → R) (remainderTerms j)
-  let V := 1-u
   let Δ := delta a d f
   let J := joint a c d
   let Ψ := psi a d f
-  r 0*V^4 + (r 1+6*a*Ψ)*u*V^3 +
-    (r 2+12*a*d*Δ+(24*a+12*a*d+12*a*c)*Ψ)*u^2*V^2 +
-    (r 3+3*c*d*Δ+(3*d+3*a*d+12*a*c*d+12*a*c^2+4*a^2*c*f)*J+
+  match j.val with
+  | 0 => r 0
+  | 1 => r 1+6*a*Ψ
+  | 2 => r 2+12*a*d*Δ+(24*a+12*a*d+12*a*c)*Ψ
+  | 3 => r 3+3*c*d*Δ+(3*d+3*a*d+12*a*c*d+12*a*c^2+4*a^2*c*f)*J+
       (8*d+9*c*d+8*c^2+30*a+24*a*d+27*a*c+6*a*c*d+4*a*c^2)*Ψ+
-      4*d^2*f*(1-a)^2)*u^3*V +
-    12*a*base a c d f 1*u^4
+      4*d^2*f*(1-a)^2
+  | _ => 12*a*base a c d f 1
 
 private theorem vector_four {T : Type*} (a c d f : T) :
     let x : Fin 4 → T := ![a,c,d,f]
@@ -208,6 +211,60 @@ private theorem vector_four {T : Type*} (a c d f : T) :
 private theorem powers_four (a b c d : ℕ) :
     let p : Fin 4 → ℕ := Fin.cons a (Fin.cons b (Fin.cons c (Fin.cons d (Fin.elim0 : Fin 0 → ℕ))))
     p 0 = a ∧ p 1 = b ∧ p 2 = c ∧ p 3 = d := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Arithmetic expressions for the three coefficients reused by the six-axis certificate. -/
+def bernsteinDonor (j : Fin 3) : SectionExpression.Expr 4 :=
+  open FiveChamberCertificate FiveChamberCoordinates in
+  let a : SectionExpression.Expr 4 := coordinate 0
+  let c : SectionExpression.Expr 4 := coordinate 1
+  let d : SectionExpression.Expr 4 := coordinate 2
+  let f : SectionExpression.Expr 4 := coordinate 3
+  let one := constant 1
+  let df := SectionExpression.Expr.mul d f
+  let Δ := SectionExpression.Expr.add (.mul (.add one d) (.add one f)) (.mul a (sub one df))
+  let J := sub (.add c d) (.mul (.mul a c) d)
+  let a2 := power a 2
+  let c2 := power c 2
+  let Ψ := SectionExpression.Expr.add (.add (.mul (.add (.add a2 a) one) (.add d f)) (.add one a))
+    (.mul (sub (.add one a) (scale 2 a2)) df)
+  match j.val with
+  | 0 => .add (.add (.table (remainderTerms 2)) (scale 12 (.mul (.mul a d) Δ)))
+      (.mul (scale 12 (.mul a (.add (constant 2) (.add d c)))) Ψ)
+  | 1 =>
+    let aJ := SectionExpression.Expr.add (.add (scale 3 (.mul (.add one a) d))
+      (scale 12 (.mul (.mul a c) (.add d c)))) (scale 4 (.mul (.mul a2 c) f))
+    let aΨ : SectionExpression.Expr 4 :=
+      .table [⟨8, ![0,0,1,0]⟩, ⟨9, ![0,1,1,0]⟩, ⟨8, ![0,2,0,0]⟩,
+                ⟨30, ![1,0,0,0]⟩, ⟨24, ![1,0,1,0]⟩, ⟨27, ![1,1,0,0]⟩,
+                ⟨6, ![1,1,1,0]⟩, ⟨4, ![1,2,0,0]⟩]
+    .add (.add (.add (.add (.table (remainderTerms 3)) (scale 3 (.mul (.mul c d) Δ)))
+      (.mul aJ J)) (.mul aΨ Ψ)) (scale 4 (.mul (.mul (power d 2) f) (power (sub one a) 2)))
+  | _ =>
+    let W := SectionExpression.Expr.add (.add one c) d
+    let L₀ := SectionExpression.Expr.add (.mul (.add c2 (.mul c d)) (.add one f))
+      (.table [⟨2, ![0,1,0,1]⟩, ⟨2, ![0,1,0,0]⟩, ⟨1, ![0,0,1,1]⟩,
+                ⟨1, ![0,0,1,0]⟩, ⟨1, ![0,0,0,1]⟩, ⟨1, ![0,0,0,0]⟩])
+    let L₁ := SectionExpression.Expr.add (.mul (.mul c (.add one f)) (sub one d))
+      (.mul (.add one d) (.add one f))
+    let L₂ := SectionExpression.Expr.add (.mul c (.add (sub (.mul d df) df) (.add d f)))
+      (.mul (.add one d) (sub (.add d f) (scale 2 df)))
+    scale 12 (.mul a (.add (.add (.mul W L₀) (.mul (.mul (.mul a (.add one c)) W) L₁))
+      (.mul (.mul a2 (.add one c)) L₂)))
+
+set_option maxRecDepth 10000 in
+theorem bernsteinDonor_value (j : Fin 3) (a c d f : ℝ) :
+    (bernsteinDonor j).value ![a,c,d,f] = bernsteinRow ⟨j.val+2, by omega⟩ a c d f := by
+  fin_cases j <;>
+    simp only [bernsteinDonor, bernsteinRow, SectionExpression.Expr.value,
+      FiveChamberCertificate.constant_value, FiveChamberCertificate.coordinate_value,
+      FiveChamberCertificate.sub_value, FiveChamberCertificate.scale_value,
+      FiveChamberCoordinates.power_value, Nat.reduceAdd, delta, joint, psi, base] <;>
+    norm_num [value, Fin.prod_univ_four, vector_four, powers_four, delta, joint, psi, base] <;> ring
+
+private def bernstein (a c d f u : R) : R :=
+  let P (j : Fin 5) := bernsteinRow j a c d f
+  let V := 1-u
+  P 0*V^4 + P 1*u*V^3 + P 2*u^2*V^2 + P 3*u^3*V + P 4*u^4
 
 private theorem powers_five (a b c d f : ℕ) :
     let p : Fin 5 → ℕ :=
@@ -220,8 +277,10 @@ set_option maxRecDepth 24000 in
 private theorem bernstein_identity (a c d f u : R) :
     12*(a*base a (u*c) (u*d) (u*f) u+(1-u)*tailWeight (u*c) (u*d) (u*f) u) =
       u*bernstein a c d f u := by
-  unfold bernstein
-  dsimp only
+  unfold bernstein bernsteinRow
+  simp only [show ((0 : Fin 5).val) = 0 from rfl, show ((1 : Fin 5).val) = 1 from rfl,
+    show ((2 : Fin 5).val) = 2 from rfl, show ((3 : Fin 5).val) = 3 from rfl,
+    show ((4 : Fin 5).val) = 4 from rfl]
   conv_rhs =>
     pattern remainderTerms 0
     cbv
@@ -271,7 +330,9 @@ private theorem bernstein_pos {a c d f u : ℝ} (ha : 0 < a) (hc : 0 ≤ c) (hd 
   have hR₂ := remainder_nonneg 2 a c d f ha.le hc hd hf
   have hR₃ := remainder_nonneg 3 a c d f ha.le hc hd hf
   have hV : 0 ≤ 1-u := sub_nonneg.mpr hu1
-  dsimp only [bernstein]
+  simp only [bernstein, bernsteinRow, show ((0 : Fin 5).val) = 0 from rfl,
+    show ((1 : Fin 5).val) = 1 from rfl, show ((2 : Fin 5).val) = 2 from rfl,
+    show ((3 : Fin 5).val) = 3 from rfl, show ((4 : Fin 5).val) = 4 from rfl]
   positivity
 
 private theorem base_face (a c d f : ℝ) :
@@ -315,6 +376,45 @@ private theorem psi_pos (U : Unitary4) {a d f : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ 
   change 0 < (a*a+a+1)*(d+f)+a+1-(2*a*a-a-1)*d*f at H
   unfold psi
   nlinarith only [H]
+
+private theorem base_pos (U : Unitary4) {a c d f : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hf : 0 ≤ f) (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
+      d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
+        -expectation (weight U) exceptional) : 0 < base a c d f 1 := by
+  rw [base_face]
+  apply mul_pos (by positivity)
+  let y : Fin 4 → ℝ := ![a,c,d,f]
+  have hy (i : Fin 4) : 0 ≤ y i := by
+    fin_cases i
+    · exact ha
+    · exact hc
+    · exact hd
+    · exact hf
+  apply FourAxisFactors.signedFactor_pos U 9 y hy
+  rw [Fin.sum_univ_four]
+  exact h
+
+/-- Each projected Bernstein coefficient is nonnegative on the strict actual budget. -/
+theorem bernsteinRow_nonneg (U : Unitary4) (j : Fin 5) {a c d f : ℝ}
+    (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d) (hf : 0 ≤ f)
+    (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
+      d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
+        -expectation (weight U) exceptional) : 0 ≤ bernsteinRow j a c d f := by
+  have hDCF : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
+      d*ordinaryCost (weight U) 9 < -expectation (weight U) exceptional := by
+    linarith only [h, mul_nonneg hf (ordinaryCost_nonneg U 10)]
+  have hDFF : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+
+      f*ordinaryCost (weight U) 10 < -expectation (weight U) exceptional := by
+    linarith only [h, mul_nonneg hc (ordinaryCost_nonneg U 3)]
+  have hΔ := (delta_pos U ha hd hf hDFF).le
+  have hJ := joint_nonneg U ha hc hd hDCF
+  have hΨ := (psi_pos U ha hd hf hDFF).le
+  have hbase := (base_pos U ha hc hd hf h).le
+  have hR₀ := remainder_nonneg 0 a c d f ha hc hd hf
+  have hR₁ := remainder_nonneg 1 a c d f ha hc hd hf
+  have hR₂ := remainder_nonneg 2 a c d f ha hc hd hf
+  have hR₃ := remainder_nonneg 3 a c d f ha hc hd hf
+  fin_cases j <;> simp only [bernsteinRow] <;> positivity
 
 private theorem axes_row18 : ∀ i : Fin 5, axes 18 i = (![0, 1, 3, 9, 10] : Fin 5 → Fin 13) i := by
   decide +kernel
@@ -370,19 +470,7 @@ theorem evaluate_pos (U : Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
     linarith only [hsum', mul_nonneg hF (hm 10)]
   have hDFF : a*m 0+D*m 9+F*m 10 < -expectation (weight U) exceptional := by
     linarith only [hsum', mul_nonneg hC (hm 3)]
-  have hbase : 0 < base a C D F 1 := by
-    rw [base_face]
-    apply mul_pos (by positivity)
-    let y : Fin 4 → ℝ := ![a,C,D,F]
-    have hy (i : Fin 4) : 0 ≤ y i := by
-      fin_cases i
-      · exact ha
-      · exact hC
-      · exact hD
-      · exact hF
-    apply FourAxisFactors.signedFactor_pos U 9 y hy
-    rw [Fin.sum_univ_four]
-    exact hsum'
+  have hbase := base_pos U ha hC hD hF hsum'
   have hB := bernstein_pos ha' hC hD hF hu' hu1 (delta_pos U ha hD hF hDFF)
     (joint_nonneg U ha hC hD hDCF) (psi_pos U ha hD hF hDFF) hbase
   have hmul (z : ℝ) : u*(z/u) = z := by field_simp [hu'.ne']
