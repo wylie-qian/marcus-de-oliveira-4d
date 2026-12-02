@@ -159,6 +159,16 @@ def checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s) : Bool :=
 def checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr s) (f : (Fin s → ℤ) → ℤ) : Bool :=
   decide (e.bound < 2^w) && (decide (∀ i, e.deg i ≤ d i) && PackedSignCertificate.checkBox d w f)
 
+/-- Check just the coefficient height and individual degree limits. -/
+def checkBounds (d : Fin s → ℕ) (w : ℕ) (e : Expr s) : Bool :=
+  decide (e.bound < 2^w) && decide (∀ i, e.deg i ≤ d i)
+
+theorem checkNonnegativeAtWith_zero_of_bounds (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
+    (h : checkBounds d w e = true) : checkNonnegativeAtWith d w e (fun _ => 0) = true := by
+  have hs : PackedSignCertificate.checkBox d w (fun _ => 0) = true := by
+    simp [PackedSignCertificate.checkBox,PackedSignCertificate.checkValue]
+  simpa only [checkNonnegativeAtWith,checkBounds,hs,Bool.and_true] using h
+
 private theorem coeff_nonneg_of_box_test (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
     (hw : e.bound < 2^w) (hd : ∀ i, e.deg i ≤ d i) (he : PackedSignCertificate.checkBox d w e.value = true)
     (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by

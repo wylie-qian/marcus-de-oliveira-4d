@@ -112,7 +112,7 @@ def evaluateWithCaps (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
   let x := fun j => (c.factor j).value z
   forceList (cache x d) (fun table => accumulate c D x table l 0)
 
-private theorem value_factors (c : Chart s n m) (e : Fin m → ℕ) (z : Fin n → ℤ) :
+theorem factors_value_at {R : Type*} [CommRing R] (c : Chart s n m) (e : Fin m → ℕ) (z : Fin n → R) :
     (factors c e).value z = ∏ j, (c.factor j).value z^e j := by
   have h : (∏ j, (c.factor j).value z^e j) =
       ((List.ofFn fun j : Fin m => FiveChamberCoordinates.power (c.factor j) (e j)).map
@@ -140,7 +140,7 @@ private theorem accumulate_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (T
     rw [accumulate,forceInteger_eq,ih,termValue_eq]
     change a+t.coefficient*(∏ j, (c.factor j).value z^exponent c D t j)+(cleared c D l).value z =
       a+((constant t.coefficient : Expr n).value z*(factors c (exponent c D t)).value z+(cleared c D l).value z)
-    rw [constant_value,value_factors]
+    rw [constant_value,factors_value_at]
     simp [add_assoc]
 
 /-- The cached integer evaluator has exactly the same value as the Laurent expression. -/

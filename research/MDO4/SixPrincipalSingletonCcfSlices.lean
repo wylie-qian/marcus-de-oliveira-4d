@@ -12,10 +12,10 @@ open SixPrincipalSingletonCcfData (chart chartOf principal clearing degree numer
 open LaurentSection (scalarProduct cleared factors factors_value)
 open FiveChamberCertificate (constant scale)
 
-private def flat (p : Fin 4) (q : Fin 3) : LaurentSection.Chart 6 6 14 :=
+def flat (p : Fin 4) (q : Fin 3) : LaurentSection.Chart 6 6 14 :=
   { chart p q with factor := fun j => if j = 9 ∨ j = 10 then constant 1 else (chart p q).factor j }
 
-private def exponent (c : LaurentSection.Chart 6 6 14) (D : Fin 14 → ℕ) (t : Term 6) (j : Fin 14) : ℕ :=
+def exponent (c : LaurentSection.Chart 6 6 14) (D : Fin 14 → ℕ) (t : Term 6) (j : Fin 14) : ℕ :=
   D j+(∑ i : Fin 6, c.numerator i j*t.powers i)-(∑ i : Fin 6, c.denominator i j*t.powers i)
 
 private theorem cleared_cons (c : LaurentSection.Chart 6 6 14) (D : Fin 14 → ℕ) (t : Term 6)
@@ -73,7 +73,7 @@ private theorem split_product (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (t : T
   rw [h₁,h₂,h₃,h₄]
   ring
 
-private def group (p : Fin 4) (q : Fin 3) (l : List (Term 6)) (k : ℕ) : Expr 6 :=
+def group (p : Fin 4) (q : Fin 3) (l : List (Term 6)) (k : ℕ) : Expr 6 :=
   cleared (flat p q) (clearing q) (l.filter (fun t => decide (t.powers 5 = k)))
 
 private def powerAt (q : Fin 3) (z : Fin 6 → ℝ) (k : ℕ) : ℝ :=
@@ -125,12 +125,13 @@ private theorem groupFast_eq (p : Fin 4) (q : Fin 3) (k : ℕ) (z : Fin 6 → �
     groupFast p q k z = (group p q terms k).value z :=
   LaurentFastValue.evaluate_eq _ _ _ z
 
-private def incrementValue (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) : ℤ :=
+/-- Evaluate a crossed coefficient at integer coordinates using cached named factors. -/
+def incrementValue (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) : ℤ :=
   if q = 0 then groupFast p q (if k then 2 else 1) z
   else if k then groupFast p q 0 z+groupFast p q 1 z+groupFast p q 2 z
   else 2*groupFast p q 0 z+groupFast p q 1 z
 
-private theorem incrementValue_eq (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) :
+theorem incrementValue_eq (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) :
     incrementValue p q k z = (increment p q k).value z := by
   by_cases hq : q = 0 <;> cases k <;> simp [incrementValue,increment,hq,groupFast_eq,Expr.value]
 
@@ -166,16 +167,19 @@ private theorem group_update (p : Fin 4) (q : Fin 3) (l : List (Term 6)) (i : �
   | cons t l ih => simp only [cleared_cons,scalarProduct,flat_update,ih]
 
 /-- Two checked coefficients compare the cleared value with its strictly positive crossed face. -/
-theorem face_le (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
-    (h : ∀ k : Bool, SectionExpression.checkNonnegativeAt (sliceDegree p q) (width p q) (increment p q k) = true) :
+theorem face_le_of_increments (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
+    (h : ∀ k : Bool, 0 ≤ (increment p q k).value z) :
     (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z := by
   have he : (numerator p q).value (Function.update z 5 0) = (group p q terms 0).value z := by
     rw [numerator_expanded,Function.update_self,group_update]
     ring
-  have h₁ := SectionExpression.nonneg_of_checkNonnegativeAt _ _ _ (h false) z hz
-  have h₂ := SectionExpression.nonneg_of_checkNonnegativeAt _ _ _ (h true) z hz
   rw [he,numerator_expanded]
-  linarith only [mul_nonneg (hz 5) h₁,mul_nonneg (sq_nonneg (z 5)) h₂]
+  linarith only [mul_nonneg (hz 5) (h false),mul_nonneg (sq_nonneg (z 5)) (h true)]
+
+theorem face_le (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
+    (h : ∀ k : Bool, SectionExpression.checkNonnegativeAt (sliceDegree p q) (width p q) (increment p q k) = true) :
+    (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z :=
+  face_le_of_increments p q z hz fun k => SectionExpression.nonneg_of_checkNonnegativeAt _ _ _ (h k) z hz
 
 /-- The same comparison from cached integer check values. -/
 theorem face_le_fast (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)

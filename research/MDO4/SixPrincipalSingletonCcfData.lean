@@ -133,6 +133,9 @@ private theorem vector_six {T : Type*} (a b c d e f : T) :
 theorem crossed_degree_le_two (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
     t.powers 5 ≤ 2 := (powers_checked t ht).2.2.1
 
+theorem singleton_degree_le_three (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
+    t.powers 3 ≤ 3 := (powers_checked t ht).1
+
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 0 in
 theorem term_bound (p : Fin 4) (q : Fin 3) (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
