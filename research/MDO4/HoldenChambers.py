@@ -191,6 +191,28 @@ def chamber_generators(records, slice_factors, axes, operation, cost_orbits, pro
             second = linear_combination((1,one),(1,monomial(c)),(1,monomial(a)))
             coefficient = linear_combination((1,one),(-1,monomial(b,c)),(-1,monomial(a,b)))
             return linear_combination((1,multiply(first,second)),(1,multiply(monomial(f),coefficient))),True,True
+        if name == "CFF":
+            kind,b,f,g,a = arguments
+            require((b,f,g) in cost_orbits["CFF"] or (b,g,f) in cost_orbits["CFF"],
+                    "Incorrect symmetry of the singleton and two crossed-pair bound")
+            center,first,second = monomial(b),monomial(f),monomial(g)
+            if a is not None:
+                require((a,b,f) in cost_orbits["DCF"], "Expected a compatible principal shift")
+                second = linear_combination((1,second),(1,monomial(a)))
+            high = linear_combination((1,one),(1,center))
+            if kind == "cost":
+                mid = one
+                low = linear_combination((1,one),(-1,center))
+            else:
+                require(kind == "spectral", "Invalid crossed-pair polynomial")
+                squared = multiply(center,center)
+                mid = linear_combination((1,high),(1,squared))
+                low = linear_combination((1,high),(-2,squared))
+            pair_sum = linear_combination((1,first),(1,second))
+            pair_product = multiply(first,second)
+            result = linear_combination((1,high),(1,multiply(mid,pair_sum)),
+                                        (1,multiply(low,pair_product)))
+            return result,True,True
         raise ValueError("Unknown chamber generator")
 
     return generator
@@ -230,7 +252,8 @@ def verify_chambers(sections, known, representative=None, actions=None, *,
             return min(tuple(sorted(g[i] for i in axes)) for g in actions)
     cost_orbits = {
         name: {tuple(g[i] for i in labels) for g in actions}
-        for name,labels in (("DCF",(0,3,9)),("DFF",(0,9,10)),("CCF",(9,3,4)))
+        for name,labels in (("DCF",(0,3,9)),("DFF",(0,9,10)),
+                            ("CCF",(9,3,4)),("CFF",(3,9,11)))
     }
     if source is None:
         source = Path(__file__).with_suffix(".json")
