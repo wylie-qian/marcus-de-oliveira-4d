@@ -134,6 +134,21 @@ private theorem determinant_check (r : Fin 11) : ExactDeterminant.evaluateFast (
 noncomputable def gap (r : Fin 11) : Vec ℝ :=
   ((denominator r : ℝ)⁻¹) • ((Int.castRingHom ℝ) ∘ integerGap r)
 
+/-- The normalized gap has the recorded rational ordinary coefficients. -/
+theorem gap_apply (r : Fin 11) (i : Fin 14) :
+    gap r i = (exceptionalInt (basisIndex i) : ℝ) +
+      ∑ j, ((numerators r j : ℝ) / (denominator r : ℝ)) * (ordinaryInt (axes r j) (basisIndex i) : ℝ) := by
+  have hden : (denominator r : ℝ) ≠ 0 := by
+    exact_mod_cast (denominator_pos r).1.ne'
+  simp only [gap, integerGap, Function.comp_apply, Pi.smul_apply, smul_eq_mul,
+    Int.coe_castRingHom, Int.cast_add, Int.cast_mul, Int.cast_sum, mul_add]
+  rw [← mul_assoc, inv_mul_cancel₀ hden, one_mul, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [div_eq_mul_inv]
+  ring
+
 /-- The actual reference Hessians at their canonical cubic heights. -/
 noncomputable def matrix (r : Fin 11) : Mat ℝ := hessian (heightScore (gap r))
 
