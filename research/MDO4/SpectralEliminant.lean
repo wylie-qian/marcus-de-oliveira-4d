@@ -274,4 +274,274 @@ theorem eliminant_zero_of_rank_two {g : Vec ℝ} (M : ℝ) (A : Matrix (Fin 4) (
     linarith
   rw [eliminant_eq_scaled_det g hK, hm, hd, mul_zero]
 
+private theorem comp_vecCons {R S : Type*} {n : ℕ} (f : R → S) (a : R) (v : Fin n → R) :
+    f ∘ Matrix.vecCons a v = Matrix.vecCons (f a) (f ∘ v) := by
+  funext i
+  refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+
+private theorem comp_vecEmpty {R S : Type*} (f : R → S) :
+    f ∘ (![] : Fin 0 → R) = ![] := Subsingleton.elim _ _
+
+/-- An entrywise ring homomorphism commutes with the matching Hessian. -/
+theorem map_hessian {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (g : Vec R) : (hessian g).map f = hessian (f ∘ g) := by
+  have hm (M : Fin 14 → Fin 14 → R) :
+      (Matrix.of M).map f = Matrix.of ((fun v => f ∘ v) ∘ M) := rfl
+  simp only [hessian, hm, comp_vecCons, comp_vecEmpty, Function.comp_apply, map_zero,
+    map_ofNat, map_add, map_sub, map_neg, map_mul]
+
+private theorem map_shift {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
+    (shift : Mat R).map f = (shift : Mat S) := by
+  have h : f ∘ (ones : Vec R) = ones := by funext i; simp [ones]
+  change (hessian (ones : Vec R)).map f = hessian (ones : Vec S)
+  rw [map_hessian, h]
+
+private abbrev MV (σ R : Type*) [CommSemiring R] := MvPolynomial σ R
+
+private theorem td_add {σ R : Type*} [CommRing R] {a b : MV σ R} {d : ℕ}
+    (ha : a.totalDegree ≤ d) (hb : b.totalDegree ≤ d) : (a+b).totalDegree ≤ d :=
+  (MvPolynomial.totalDegree_add a b).trans (max_le ha hb)
+
+private theorem td_sub {σ R : Type*} [CommRing R] {a b : MV σ R} {d : ℕ}
+    (ha : a.totalDegree ≤ d) (hb : b.totalDegree ≤ d) : (a-b).totalDegree ≤ d :=
+  (MvPolynomial.totalDegree_sub a b).trans (max_le ha hb)
+
+private theorem td_mul {σ R : Type*} [CommRing R] {a b : MV σ R} {d e : ℕ}
+    (ha : a.totalDegree ≤ d) (hb : b.totalDegree ≤ e) : (a*b).totalDegree ≤ d+e :=
+  (MvPolynomial.totalDegree_mul a b).trans (Nat.add_le_add ha hb)
+
+private theorem td_pow {σ R : Type*} [CommRing R] {a : MV σ R} {d : ℕ}
+    (ha : a.totalDegree ≤ d) (n : ℕ) : (a^n).totalDegree ≤ n*d :=
+  (MvPolynomial.totalDegree_pow a n).trans (Nat.mul_le_mul_left _ ha)
+
+private theorem td_int {σ R : Type*} [CommRing R] (n : ℤ) :
+    (n : MV σ R).totalDegree ≤ 0 := by
+  rw [← map_intCast (MvPolynomial.C : R →+* MV σ R)]
+  exact (MvPolynomial.totalDegree_C (σ := σ) (n : R)).le
+
+private theorem td_det {σ R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι (MV σ R)) (d : ℕ) (h : ∀ i j, (A i j).totalDegree ≤ d) :
+    A.det.totalDegree ≤ Fintype.card ι*d := by
+  rw [Matrix.det_apply']
+  apply MvPolynomial.totalDegree_finsetSum_le
+  intro p _
+  have hp : (∏ j, A (p j) j).totalDegree ≤ Fintype.card ι*d := by
+    refine (MvPolynomial.totalDegree_finsetProd _ _).trans ?_
+    simpa using (Finset.sum_le_sum (fun j (_ : j ∈ Finset.univ) => h (p j) j) :
+      (∑ j, (A (p j) j).totalDegree) ≤ ∑ _ : ι, d)
+  simpa only [zero_add] using td_mul (td_int (Equiv.Perm.sign p : ℤ)) hp
+
+private theorem td_dot {σ R ι : Type*} [CommRing R] [Fintype ι]
+    (a b : ι → MV σ R) {d e : ℕ} (ha : ∀ i, (a i).totalDegree ≤ d) (hb : ∀ i, (b i).totalDegree ≤ e) :
+    (a ⬝ᵥ b).totalDegree ≤ d+e := by
+  apply MvPolynomial.totalDegree_finsetSum_le
+  exact fun i _ => td_mul (ha i) (hb i)
+
+private theorem td_hessian {σ R : Type*} [CommRing R] (g : Vec (MV σ R)) (d : ℕ)
+    (hg : ∀ i, (g i).totalDegree ≤ d) (i j : Fin 14) : (hessian g i j).totalDegree ≤ d := by
+  let e : Vec R := Pi.single j 1
+  let em : Vec (MV σ R) := Pi.single j 1
+  have he : (MvPolynomial.C : R →+* MV σ R) ∘ e = em := by
+    funext k
+    by_cases hk : k = j <;> simp [e, em, hk]
+  have heij (k l : Fin 14) : (hessian em k l).totalDegree ≤ 0 := by
+    have hmap := congrFun (congrFun (map_hessian (MvPolynomial.C : R →+* MV σ R) e) k) l
+    change (MvPolynomial.C : R →+* MV σ R) (hessian e k l) =
+      hessian ((MvPolynomial.C : R →+* MV σ R) ∘ e) k l at hmap
+    rw [he] at hmap
+    rw [← hmap, MvPolynomial.totalDegree_C]
+  have hcol := congrFun (hessian_mulVec_swap g em) i
+  change (hessian g *ᵥ Pi.single j 1) i = (hessian em *ᵥ g) i at hcol
+  rw [Matrix.mulVec_single_one] at hcol
+  change hessian g i j = _ at hcol
+  rw [hcol]
+  simpa only [Matrix.mulVec, zero_add] using td_dot (hessian em i) g (heij i) hg
+
+private noncomputable def extendedPencil {σ R : Type*} [CommRing R] (g : Vec (MV σ R)) :
+    Mat (MV (Option σ) R) :=
+  (MvPolynomial.X none : MV (Option σ) R) • shift - hessian (MvPolynomial.rename some ∘ g)
+
+private theorem option_rename {σ R : Type*} [CommRing R] (p : MV σ R) :
+    MvPolynomial.optionEquivLeft R σ (MvPolynomial.rename some p) = Polynomial.C p := by
+  let f := (MvPolynomial.optionEquivLeft R σ).toRingHom
+  have h : f.comp (MvPolynomial.rename some).toRingHom = Polynomial.C := by
+    apply MvPolynomial.ringHom_ext <;> intro x <;> simp [f]
+  exact RingHom.congr_fun h p
+
+private theorem extendedPencil_eq {σ R : Type*} [CommRing R] (g : Vec (MV σ R)) :
+    (extendedPencil g).map (MvPolynomial.optionEquivLeft R σ) = pencil g := by
+  let f := (MvPolynomial.optionEquivLeft R σ).toRingHom
+  have hg : f ∘ (MvPolynomial.rename some ∘ g) = (Polynomial.C : MV σ R →+* _) ∘ g :=
+    funext (fun i => option_rename (g i))
+  have hJ := (map_shift f).trans (map_shift (Polynomial.C : MV σ R →+* _)).symm
+  have hH : (hessian (MvPolynomial.rename some ∘ g)).map f = (hessian g).map C := by
+    rw [map_hessian, map_hessian, hg]
+  apply Matrix.ext
+  intro i j
+  have hJ' : f ((shift : Mat (MV (Option σ) R)) i j) = C ((shift : Mat (MV σ R)) i j) :=
+    congrFun (congrFun hJ i) j
+  have hH' := congrFun (congrFun hH i) j
+  change f ((MvPolynomial.X none : MV (Option σ) R) * (shift : Mat (MV (Option σ) R)) i j -
+    hessian (MvPolynomial.rename some ∘ g) i j) =
+    X * C ((shift : Mat (MV σ R)) i j) - C (hessian g i j)
+  change f (hessian (MvPolynomial.rename some ∘ g) i j) = C (hessian g i j) at hH'
+  rw [map_sub, map_mul, hJ', hH']
+  exact congrArg (fun t => t * C ((shift : Mat (MV σ R)) i j) - C (hessian g i j))
+    (MvPolynomial.optionEquivLeft_X_none R σ)
+
+private theorem td_shift {σ R : Type*} [CommRing R] (i j : Fin 14) :
+    ((shift : Mat (MV σ R)) i j).totalDegree ≤ 0 := by
+  have h := congrFun (congrFun (map_shift (MvPolynomial.C : R →+* MV σ R)) i) j
+  change (MvPolynomial.C : R →+* MV σ R) ((shift : Mat R) i j) = (shift : Mat (MV σ R)) i j at h
+  rw [← h, MvPolynomial.totalDegree_C]
+
+private theorem td_height_coefficient {σ R : Type*} [CommRing R] [Nontrivial R]
+    (g : Vec (MV σ R)) (hg : ∀ i, (g i).totalDegree ≤ 1) (j : ℕ) :
+    ((pencil g).det.coeff j).totalDegree ≤ 14-j := by
+  let A := extendedPencil g
+  have hA (i j : Fin 14) : (A i j).totalDegree ≤ 1 := by
+    change ((MvPolynomial.X none : MV (Option σ) R) * (shift : Mat (MV (Option σ) R)) i j -
+      hessian (MvPolynomial.rename some ∘ g) i j).totalDegree ≤ 1
+    apply td_sub
+    · exact td_mul (by rw [MvPolynomial.totalDegree_X]) (td_shift i j)
+    · exact td_hessian (MvPolynomial.rename some ∘ g) 1
+        (fun i => (MvPolynomial.totalDegree_rename_le some (g i)).trans (hg i)) i j
+  have hd : A.det.totalDegree ≤ 14 := by simpa using td_det A 1 hA
+  have he : MvPolynomial.optionEquivLeft R σ A.det = (pencil g).det := by
+    calc
+      _ = ((extendedPencil g).map (MvPolynomial.optionEquivLeft R σ)).det :=
+        RingHom.map_det (MvPolynomial.optionEquivLeft R σ).toRingHom A
+      _ = _ := by rw [extendedPencil_eq]
+  by_cases hj : j ≤ A.det.totalDegree
+  · have h := MvPolynomial.totalDegree_coeff_optionEquivLeft_add_le R σ A.det j hj
+    rw [he] at h
+    omega
+  · have h := MvPolynomial.natDegree_optionEquivLeft R A.det
+    have hlt : (MvPolynomial.optionEquivLeft R σ A.det).natDegree < j := by
+      rw [h]
+      exact (MvPolynomial.degreeOf_le_totalDegree A.det none).trans_lt (lt_of_not_ge hj)
+    have hc := Polynomial.coeff_eq_zero_of_natDegree_lt hlt
+    rw [he] at hc
+    rw [hc, MvPolynomial.totalDegree_zero]
+    exact Nat.zero_le _
+
+private theorem td_quadratic {σ R : Type*} [CommRing R] (g : Vec (MV σ R))
+    (hg : ∀ i, (g i).totalDegree ≤ 1) : (quadratic g).totalDegree ≤ 2 := by
+  unfold quadratic polar
+  apply td_dot (d := 1) (e := 1) g (hessian ones *ᵥ g) hg
+  intro i
+  simpa only [Matrix.mulVec, zero_add] using td_dot (hessian ones i) g (td_shift i) hg
+
+private theorem td_cubic {σ R : Type*} [CommRing R] (g : Vec (MV σ R))
+    (hg : ∀ i, (g i).totalDegree ≤ 1) : (cubic g).totalDegree ≤ 3 := by
+  unfold cubic polar
+  apply td_dot (d := 1) (e := 2) g (hessian g *ᵥ g) hg
+  intro i
+  simpa only [Matrix.mulVec] using td_dot (hessian g i) g (td_hessian g 1 hg i) hg
+
+private theorem td_matrix_mul {σ R ι κ τ : Type*} [CommRing R] [Fintype κ]
+    (A : Matrix ι κ (MV σ R)) (B : Matrix κ τ (MV σ R)) {d e : ℕ}
+    (hA : ∀ i j, (A i j).totalDegree ≤ d) (hB : ∀ i j, (B i j).totalDegree ≤ e) (i : ι) (j : τ) :
+    ((A * B) i j).totalDegree ≤ d+e := by
+  rw [Matrix.mul_apply]
+  exact td_dot (A i) (B.col j) (hA i) (fun k => hB k j)
+
+private theorem td_compression {σ R : Type*} [CommRing R] (g : Vec (MV σ R))
+    (hg : ∀ i, (g i).totalDegree ≤ 1) : (compression g).det.totalDegree ≤ 9 := by
+  have hE (i j : Fin 14) : ((basis : Mat (MV σ R)) i j).totalDegree ≤ 0 := by
+    simp only [basis, Matrix.map_apply, Int.coe_castRingHom]
+    exact td_int _
+  have hEt (i j : Fin 14) : ((basis : Mat (MV σ R))ᵀ i j).totalDegree ≤ 0 := hE j i
+  have h1 := td_matrix_mul (basis : Mat (MV σ R))ᵀ (hessian g) hEt (td_hessian g 1 hg)
+  have h2 := td_matrix_mul ((basis : Mat (MV σ R))ᵀ * hessian g) basis h1 hE
+  have hc (i j : Fin 9) : (compression g i j).totalDegree ≤ 1 := by
+    exact h2 (middle i) (middle j)
+  simpa only [Fintype.card_fin, Nat.mul_one] using td_det (compression g) 1 hc
+
+/-- After any affine substitution of gap coordinates the eliminant has total degree at most 18. -/
+theorem eliminant_totalDegree {σ R : Type*} [CommRing R] [Nontrivial R]
+    (g : Vec (MV σ R)) (hg : ∀ i, (g i).totalDegree ≤ 1) : (eliminant g).totalDegree ≤ 18 := by
+  have k := td_quadratic g hg
+  have c := td_cubic g hg
+  have d := td_height_coefficient g hg
+  have w := td_compression g hg
+  have a₀ : (27 : MV σ R).totalDegree ≤ 0 := by simpa using td_int (σ := σ) (R := R) 27
+  have a₁ : (9 : MV σ R).totalDegree ≤ 0 := by simpa using td_int (σ := σ) (R := R) 9
+  have a₂ : (3 : MV σ R).totalDegree ≤ 0 := by simpa using td_int (σ := σ) (R := R) 3
+  have t₀ := td_mul (td_mul a₀ (td_pow k 2)) (d 0)
+  have t₁ := td_mul (td_mul (td_mul a₁ c) k) (d 1)
+  have t₂ := td_mul (td_mul a₂ (td_pow c 2)) (d 2)
+  have t₃ := td_mul (td_pow c 3) w
+  exact td_add (d := 18) (td_add (td_add t₀ t₁) t₂) t₃
+
+/-- The universal polynomial in the fourteen gap coordinates. -/
+noncomputable def universal (R : Type*) [CommRing R] : MvPolynomial (Fin 14) R :=
+  eliminant MvPolynomial.X
+
+theorem universal_totalDegree (R : Type*) [CommRing R] [Nontrivial R] : (universal R).totalDegree ≤ 18 :=
+  eliminant_totalDegree MvPolynomial.X (fun _ => (MvPolynomial.totalDegree_X _).le)
+
+/-- A ring homomorphism transports the polarized matching form. -/
+theorem map_polar {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (a b c : Vec R) : f (polar a b c) = polar (f ∘ a) (f ∘ b) (f ∘ c) := by
+  have he : f ∘ (hessian b *ᵥ c) = hessian (f ∘ b) *ᵥ (f ∘ c) := by
+    funext i
+    rw [Function.comp_apply, f.map_mulVec, map_hessian]
+  rw [polar, RingHom.map_dotProduct, he]
+  rfl
+
+private theorem map_quadratic {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (g : Vec R) : f (quadratic g) = quadratic (f ∘ g) := by
+  have he : f ∘ (ones : Vec R) = ones := by funext i; simp [ones]
+  rw [quadratic, map_polar, he]
+  rfl
+
+private theorem map_cubic {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (g : Vec R) : f (cubic g) = cubic (f ∘ g) := map_polar f g g g
+
+private theorem map_basis {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
+    (basis : Mat R).map f = (basis : Mat S) := by
+  apply Matrix.ext
+  intro i j
+  simp only [basis, Matrix.map_apply, Int.coe_castRingHom, map_intCast]
+
+private theorem map_compression {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
+    (compression g).map f = compression (f ∘ g) := by
+  unfold compression
+  simp only [← Matrix.submatrix_map, Matrix.map_mul, Matrix.transpose_map, map_basis, map_hessian]
+
+private theorem map_pencil {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
+    (pencil g).map (Polynomial.mapRingHom f) = pencil (f ∘ g) := by
+  apply Matrix.ext
+  intro i j
+  have hJ : f ((shift : Mat R) i j) = (shift : Mat S) i j := congrFun (congrFun (map_shift f) i) j
+  have hH : f (hessian g i j) = hessian (f ∘ g) i j := congrFun (congrFun (map_hessian f g) i) j
+  change Polynomial.mapRingHom f ((X : R[X]) * C ((shift : Mat R) i j) - C (hessian g i j)) = _
+  simp only [map_sub, map_mul, Polynomial.coe_mapRingHom, Polynomial.map_X, Polynomial.map_C, hJ, hH]
+  rfl
+
+private theorem map_height_coefficient {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (g : Vec R) (j : ℕ) :
+    f ((pencil g).det.coeff j) = (pencil (f ∘ g)).det.coeff j := by
+  have h := RingHom.map_det (Polynomial.mapRingHom f) (pencil g)
+  change (pencil g).det.map f = ((pencil g).map (Polynomial.mapRingHom f)).det at h
+  rw [map_pencil] at h
+  rw [← Polynomial.coeff_map, h]
+
+/-- Every ring homomorphism transports the height eliminant. -/
+theorem map_eliminant {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
+    f (eliminant g) = eliminant (f ∘ g) := by
+  have hw := RingHom.map_det f (compression g)
+  change f (compression g).det = ((compression g).map f).det at hw
+  rw [map_compression] at hw
+  simp only [eliminant, map_add, map_mul, map_pow, map_ofNat, map_quadratic, map_cubic,
+    map_height_coefficient, hw]
+
+theorem eval_universal {R : Type*} [CommRing R] (g : Vec R) :
+    MvPolynomial.eval g (universal R) = eliminant g := by
+  rw [universal, map_eliminant]
+  congr 1
+  funext i
+  exact MvPolynomial.eval_X i
+
 end OMA.MDO4.SpectralEliminant

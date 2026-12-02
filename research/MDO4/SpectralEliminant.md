@@ -35,14 +35,22 @@ For \(K(g)\ne0\) in characteristic zero,
 \[
 \mathcal E(g)=27K(g)^2\det H\!\left(\frac{C(g)}{3K(g)}\mathbf1-g\right).
 \]
-The formula is polynomial in \(g\) also at \(K(g)=0\). Its total
-degree is at most eighteen, as \(d_i\) has degree at most \(14-i\),
-the compression determinant has degree at most nine, and \(K,C\)
-have degrees two and three. The same bound applies after affine
-substitution of ordinary block coordinates.
+Lean proves that the formula commutes with ring homomorphisms and that
+its total degree is at most eighteen after any affine substitution.
+The joint determinant in the gap variables and \(X\) has total degree
+at most fourteen. Taking its coefficient of \(X^i\) gives degree at
+most \(14-i\). The compression determinant has degree at most nine,
+and \(K,C\) have degrees two and three. On an affine slice where \(Q\)
+has degree at most nine, exact simplex interpolation can therefore
+certify \(\mathcal E(g)=-27Q(g)^2\).
+[Degree and evaluation proofs](SpectralEliminant.lean),
+[simplex interpolation](SimplexInterpolation.lean)
 
-The matching quadrics force \(\mathcal E(g)=0\) for rank-two real-score
-gaps with \(K(g)\ne0\). On any affine slice, an identity
-\(\mathcal E(g)=-27Q(g)^2\) reduces to equality of two polynomials of
-degree at most eighteen, which can be checked by exact interpolation.
-[Rank-two matching equations](SpectralCubic.lean)
+The matching quadrics force \(\mathcal E(g)=0\) for genuine rank-two
+real-score gaps on the locus \(K(g)\ne0\). For a fixed height \(M\)
+and real score vector \(x\), the identity \(J\mathbf1=0\) gives
+\(K(M\mathbf1-x)=K(x)\). The nonzero locus is dense among complex
+matrices of rank at most two. Continuity of polynomial evaluation
+therefore gives \(\mathcal E(M\mathbf1-x)=0\) for every such matrix
+and every height, including gaps at \(K(g)=0\).
+[Unconditional vanishing proof](SpectralEliminantContinuity.lean)
