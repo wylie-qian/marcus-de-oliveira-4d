@@ -57,6 +57,7 @@ def verify_monomials(normalized):
         counts.append(excluded)
     check(counts == [13, 75, 234, 414, 402, 178], "Incorrect positive orthant counts")
     print("The full degree-nine coefficient table excludes 178 of 1,716 labelled seven-contact cases.")
+    return coeffs
 
 
 if __name__ == "__main__":

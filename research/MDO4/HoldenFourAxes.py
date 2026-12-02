@@ -134,7 +134,8 @@ def principal_certificate(coeffs, star, others):
             for i,j in zip(others,degrees):
                 output[i] += j
             result[tuple(output)] += scale*value
-    anchor = tuple(DEGREE if i==star else 0 for i in range(4))
+    dimension = len(next(iter(coeffs)))
+    anchor = tuple(DEGREE if i==star else 0 for i in range(dimension))
     return min(result.values()) >= 0 and result[anchor] > 0
 
 

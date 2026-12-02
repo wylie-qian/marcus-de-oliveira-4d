@@ -251,7 +251,7 @@ private theorem obstruction_mix {w v₁ v₂ : Perm → ℝ} {a : ℝ}
   simp only [obstruction, crossMass, diagMass, h, Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
 
-private theorem principal_nonnegative (U : Unitary4) (i : Fin 4) (hi : i ≠ 0) :
+theorem principal_nonnegative (U : Unitary4) (i : Fin 4) (hi : i ≠ 0) :
     0 ≤ principal (weight U) i := by
   simpa only [principal, blockMass, Finset.image_insert, Finset.image_singleton,
     pairMarginal_eq_normSq U 0 i 0 i hi.symm hi.symm] using
