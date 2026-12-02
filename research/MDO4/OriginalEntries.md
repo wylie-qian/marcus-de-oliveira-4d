@@ -14,6 +14,7 @@ The proof commits `dd1981ceff` (the last six-axis case) and `3d8e98f3c7` (the tw
 | `tools/check.sh` after sharing the five-axis boundary proofs | `rejected` at 2,998,400 bytes | `rejected` at 3,041,875 bytes |
 | `tools/check.sh` with direct matching rectangles for fifteen sections | `rejected` at 2,985,549 bytes | `rejected` at 3,029,024 bytes |
 | `tools/check.sh` with the 216 section tables stored as shared coefficient subtrees | `rejected` at 2,916,355 bytes | `rejected` at 2,959,830 bytes |
+| `tools/check.sh` after sharing the 45 ordinary generator proofs | `rejected` at 2,854,804 bytes | `rejected` at 2,898,279 bytes |
 
 The source-matched audit at commit `3d8e98f3c75183cbab14a4ad39bc48ac1697f396` checks all 1,773 public declarations in the 514 modules selected by the research verifier. Their union has the same three axioms. Following only the final H2 proof terms reaches 16,151 local constants in 472 modules. Including the parent and its deeper merged reduction reaches 16,202 constants in 475 modules. Every referenced constant resolves in the source-matched build. The referenced source ranges total 9,727,565 and 9,771,325 UTF-8 bytes respectively, with LF line endings. These counts include private, automatically generated and non-theorem declarations. They measure the current source representation. [Audit script](verify.py) · [Declaration inventory](OriginalDependencies.lean)
 
@@ -44,6 +45,8 @@ The complete source candidates with the shared coefficient subtrees have SHA-256
 python -B research/MDO4/OriginalEntries.py --build ../mdo4-build
 python -B research/MDO4/AssembleCandidate.py ../mdo4-build ../mdo4-candidates
 ```
+
+At `756819e0d65922ad82a5744f824e48dfb16ad7f1`, H2 reaches 13,310 local constants in 454 modules and the parent reaches 13,361 in 457. The kernel resolves every dependency and accepts the two original type and axiom checks. All 216 tree expansions equal the respective original coefficient lists, with only `propext` and `Quot.sound` in the equality proofs. The candidate SHA-256 digests with the shared generator proofs are `dc9fdbb488c69f3586f281617091f7454178bbdc77f9eb9e3cb27754c63b901f` and `743cb8eb3db3d8bd928ae7b3e01ab16f4fd48a015c9f595b1238c057ed22548f` for H2 and the parent respectively. Both official verdicts give the file size as the sole pre-compilation error. [Checked generator interface](CompactCheckedGenerators.lean) · [Rectangle entry check](CompactCheckedRectangle.py)
 
 The 88 ordinary signs use shared certificates. In row 4, the small-parameter certificate uses 496 nonzero multipliers with common denominator 64, bounding packed coefficients by 27 bits. The 145 principal-factor signs check all 1,003 projective charts by exact arithmetic. [Source and kernel checks](CompactPrincipalSigns.md)
 

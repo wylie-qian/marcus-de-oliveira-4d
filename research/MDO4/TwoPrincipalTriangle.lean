@@ -2,8 +2,9 @@ import MDO4.HessianReferenceData
 import MDO4.HessianSectionBudget
 import MDO4.SixKroneckerBatch37
 import MDO4.SixKroneckerSquare
-import MDO4.TwoPrincipalTriangleDCFPositive
-import MDO4.TwoPrincipalTriangleHeight
+import MDO4.CompactTriangleDCFSigns
+import MDO4.CompactTriangleRadial
+import MDO4.CompactTriangleHeight
 import MDO4.TwoPrincipalTriangleSeed
 
 /-! The two-principal triangle support passes the canonical unitary budget. -/
@@ -13,8 +14,8 @@ namespace OMA.MDO4.TwoPrincipalTriangle
 open Matrix Set QuadraticForm SpectralCubic
 open TwoPrincipalTriangleCertificate (axes terms moving)
 open TwoPrincipalTriangleParameters (Parameters input continuous_input present)
-open TwoPrincipalTriangleRadial (shape)
-open TwoPrincipalTriangleHeight (root scaleAt root_eq_of_value_zero quadratic_root_pos)
+open CompactTriangleRadial (shape)
+open CompactTriangleHeight (root scaleAt root_eq_of_value_zero quadratic_root_pos)
 open HessianRadialFamily (gap clearedReal)
 open SpectralTangent (heightScore)
 open BlockGapCoordinates (ordinary ordinaryCost expectation exceptional)
@@ -138,7 +139,7 @@ private theorem contradiction_ordered (U : Unitary4) (A : Mat) (M μ : ℝ) (x :
   change MvPolynomial.eval₂Hom (Int.castRingHom ℝ) y (SectionPolynomial.polynomial terms) = 0 at hq
   rw [SectionPolynomial.eval₂_polynomial] at hq
   have hC := TwoPrincipalTriangleBudget.caps U y hy hc
-  have hdisc := TwoPrincipalTriangleDCFPositive.discriminant_neg y hy hOrder hC hq
+  have hdisc := CompactTriangleDCFSigns.discriminant_neg y hy hOrder hC hq
   obtain ⟨z,hz⟩ := present y hy hOrder (sub_pos.mp hC.slack_pos) hdisc
   have hR : root z = 1 := by
     apply root_eq_of_value_zero z 1 zero_lt_one
