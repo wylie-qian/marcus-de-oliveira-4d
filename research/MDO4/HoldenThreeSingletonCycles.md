@@ -11,6 +11,9 @@ simple matching root is excluded whenever
 \]
 [Exact checker](HoldenThreeSingletonCycles.py)
 
+A strict violation in this class also requires more than one of
+\(ab,ac,bc\) to exceed one.
+
 Let the ray be \((d,e,f)=t(v_1,v_2,v_3)\) with all \(v_i>0\).
 The exact interpolation identities give \(k=K(g)/2=1+d+e+f+de+df+ef\),
 which stays positive. The polynomial \(q=Q(g)/4\) has degree at most
@@ -77,11 +80,59 @@ must be definite. Contracting the matching quadrics with
 \(h'(t_*)\) then excludes a genuine score.
 [Cubic tangent and matching quadrics](HoldenTangent.md)
 
-An unresolved candidate in this support must have
-\(\max(ab,ac,bc)>1\). It must also have either \(\chi\ge0\),
-more than one positive root on its crossing ray, or a nonsimple
-positive root. These conditions restrict this class while leaving
-its full strict-budget test open.
+## One singleton product greater than one
+
+By the verified symmetries, take \(ab>1\), \(ac,bc\le1\), and \(a\ge b\).
+The two-singleton and one-crossed-pair bound for \(a,b,e\)
+gives \(e<(1+a)(1+b)/(ab-1)\) under the strict budget.
+Cover this region by
+\[
+a=1+A,\quad b=\frac{1+a^2B}{a(1+B)},\quad
+c=\frac{C}{a(1+C)},\quad e=\frac{(1+a)(1+aB)E}{aAB(1+E)} .
+\]
+Here \(A,B,C,E>0\), with \(B\) or \(C\) tending to infinity
+at \(b=a\) or \(ac=1\). The cap on \(e\) is the last quotient
+with the factor \(E/(1+E)\) omitted.
+[Three-axis bound](HoldenTriples.md) · [Exact projection](HoldenThreeSingletonCycles.py)
+
+Keep \(e\) fixed and instead vary only \(d=v_1t\), \(f=v_3t\).
+The polynomial in \(t\) has degree at most four. In the projected
+region its coefficients of degrees zero, one and two are positive.
+Its degree-four coefficient is \(v_1^2v_3^2 L\), where
+\[
+L=A_0+e\chi,\qquad
+A_0=(1+a)(1+b)(1+c^2)+c(1-a^2-b^2)>0 .
+\]
+The positivity of \(A_0\) uses \(c(a^2+b^2)\le a+b\).
+Each coefficient of the monomials \(d^2f,df^2\) exceeds
+\((1+e)L\) throughout the projection. The checker verifies these
+claims by coefficient signs after clearing denominators, including
+the two limiting boundaries. Thus there are no positive roots when
+\(L\ge0\). When \(L<0\), division by \(t^3\) gives a strictly
+decreasing function from positive to negative infinity. There is a
+unique positive simple root and necessarily \(\chi<0\).
+
+At \(t=0\), vary \(e\) down to zero within the projection.
+The constant radial term stays positive, including at \(e=0\).
+The negative index is therefore seven. At large \(t\), consider the
+larger connected parameter domain
+\[
+\chi<0,\qquad e>\max(0,A_0/(-\chi)),\qquad v_1,v_3>0.
+\]
+Its connectedness follows from the strict triangle coordinates
+and the continuous lower bound on \(e\). Its leading radial term
+is negative, so the eventual index is locally constant as before.
+At the reference \(a=b=c=1/2\), \(e=14\), \(v_1=v_3=1\)
+the first three coefficients are positive and the fourth-degree
+coefficient is negative. The checked point \(t=14\) is beyond
+the unique positive root and has negative index five.
+The index change from seven to five across the unique simple
+root excludes the corresponding spectral gap.
+
+An unresolved candidate in this support must have at least two of
+\(ab,ac,bc\) greater than one. It must also have either \(\chi\ge0\),
+more than one positive root on its three-crossing ray, or a nonsimple
+positive root.
 
 ## A genuine gap outside the strict budget
 
