@@ -72,3 +72,25 @@ denominators and checks strictness on all possible parameter supports.
 Each integer polynomial uses packed exponent vectors with an explicit
 bound guaranteeing that exponent addition cannot carry between variables.
 [Standard-library verifier](HoldenSharedSingleton.py) · [Reduced chart maps](shared-singleton-maps.json)
+
+## The eight coefficients in the Lean calculation
+
+Each crossed degree is at most two. Write each crossed variable as
+an amplitude times either \(t\) or \(t/(1+t)\), using \(s\) for the other
+variable. Multiplication by the necessary factors \((1+t)^2,(1+s)^2\)
+gives nine coefficients. The constant coefficient is the strictly positive
+four-axis section on the same unitary. The other eight need only be
+nonnegative. This reduces each sign calculation to the four parameters
+\(x,z_1,z_2,r\). Lean checks which monomials survive when some of these
+parameters vanish, and verifies the cross-multiplied rational formulas
+against the original amplitudes. [Quadratic expansion](QuadraticParameter.lean) · [Constant and eight signs](SharedSingletonTail.lean) · [Parameter faces](SharedParameterSupport.lean) · [Rational formulas](SharedSingletonFormulas.lean)
+
+The following command reproduces the reduced tables, checks each factorization
+against the original rational maps, and tests the 216 signs by exact integer
+arithmetic. The optional python-flint package speeds up the same integer
+operations. The degree box and the sum of absolute coefficients bound every
+packed digit. [Generator](SharedSingletonData.py) · [Factorizations](shared-singleton-factors.json) · [Lean check for a chart](SharedSingletonChart.lean) · [Implication for the section](SharedSingletonSection.lean)
+
+```sh
+python -E -s -B -OO research/MDO4/SharedSingletonData.py /tmp/mdo4-shared --check-signs
+```
