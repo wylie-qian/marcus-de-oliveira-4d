@@ -58,6 +58,14 @@ private theorem identity (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c 
     simp only [transformed, Expr.value, value, mul_add, term_identity c x y hc D t (hd _ List.mem_cons_self)]
     exact congrArg (_ + ·) (ih fun u hu => hd _ (List.mem_cons_of_mem _ hu))
 
+/-- The degree-`D` homogeneous numerator after a common-denominator chart substitution. -/
+def homogeneousNumerator (c : Chart n) (D : ℕ) (l : List (Term n)) : Expr n := transformed c D l
+
+theorem homogeneousNumerator_value (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
+    (D : ℕ) (l : List (Term n)) (hd : ∀ t ∈ l, ∑ i, t.powers i ≤ D) :
+    (homogeneousNumerator c D l).value y = c.denominator.value y ^ D * value x l :=
+  identity c x y hc D l hd
+
 def check (d D : ℕ) (c : Chart n) (l r : List (Term n)) : Bool :=
   l.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
     SectionExpression.check d (transformed c D l) (.table r)
