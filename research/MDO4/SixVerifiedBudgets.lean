@@ -2,6 +2,9 @@ import MDO4.EightMaximizers
 import MDO4.SixSignCases
 import MDO4.SixKroneckerValue
 import MDO4.MixedSingleton
+import MDO4.PureSixCycles
+import MDO4.SixHarmonicRow1
+import MDO4.SixHarmonicRow6
 
 /-! Apply the current six-axis sign and determinant certificates to both original declarations. -/
 namespace OMA.MDO4.SixVerifiedBudgets
@@ -18,16 +21,35 @@ theorem budgetOn_regular (j : Fin 103) (hj : j ∈ regularRows) {S : Finset (Fin
     (SixKroneckerValue.square_of_mem j (Finset.mem_inter.mp hj).2)
     (SixSignCases.evaluate_pos j (Finset.mem_inter.mp hj).1)
 
-def cases : Finset (Fin 103) := SixMixedBudget.cases ∪ regularRows ∪ {101}
+def interiorRows : Finset (Fin 103) := {1,6}
+
+theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (activeSet (axes j)) := by
+  simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
+  rcases hj with rfl | rfl
+  · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
+      (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
+  · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
+      (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
+
+def spectralRows : Finset (Fin 103) := {101,102}
+
+theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (activeSet (axes j)) := by
+  simp only [spectralRows,Finset.mem_insert,Finset.mem_singleton] at hj
+  rcases hj with rfl | rfl
+  · have he : activeSet (axes 101) = MixedSingleton.support := by decide +kernel
+    exact he ▸ MixedSingleton.budgetOn
+  · have he : activeSet (axes 102) = PureSixCycles.support := by decide +kernel
+    exact he ▸ PureSixCycles.budgetOn
+
+def cases : Finset (Fin 103) := SixMixedBudget.cases ∪ regularRows ∪ interiorRows ∪ spectralRows
 
 theorem budgetOn (j : Fin 103) (hj : j ∈ cases) : BudgetOn (activeSet (axes j)) := by
-  rcases Finset.mem_union.mp hj with hr | hs
-  · rcases Finset.mem_union.mp hr with hm | h
-    · exact SixMixedBudget.budgetOn j hm
-    · exact budgetOn_regular j h (Finset.Subset.refl _)
-  · obtain rfl : j = 101 := Finset.mem_singleton.mp hs
-    have he : activeSet (axes 101) = MixedSingleton.support := by decide +kernel
-    exact he ▸ MixedSingleton.budgetOn
+  simp only [cases,Finset.mem_union] at hj
+  rcases hj with ((h | h) | h) | h
+  · exact SixMixedBudget.budgetOn j h
+  · exact budgetOn_regular j h (Finset.Subset.refl _)
+  · exact budgetOn_interior j h
+  · exact budgetOn_spectral j h
 
 def RemainingBudget : Prop := ∀ j : Fin 103, j ∉ cases → BudgetOn (activeSet (axes j))
 
@@ -38,11 +60,11 @@ theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
-theorem remaining_le : (Finset.univ \ cases).card ≤ 75 := by decide +kernel
+theorem remaining_le : (Finset.univ \ cases).card ≤ 59 := by decide +kernel
 
 private theorem remaining_iff : EightMaximizers.RemainingBudget ↔ RemainingBudget := by
   constructor
-  · exact fun h j hj => h j (fun h₀ => hj (Finset.mem_union_left _ (Finset.mem_union_left _ h₀)))
+  · exact fun h j hj => h j (fun h₀ => hj (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ h₀))))
   · intro h j _
     by_cases hj : j ∈ cases
     · exact budgetOn j hj
