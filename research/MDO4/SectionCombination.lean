@@ -44,26 +44,33 @@ private theorem weighted_nonneg (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i)
     exact SectionPolynomial.value_nonneg x hx [t] (fun v hv =>
       (List.mem_singleton.mp hv).symm ▸ hl _ List.mem_cons_self)
 
-/-- The checked identity is strictly positive throughout the genuine budget, including its
-coordinate faces. Only the unshifted anchor needs strict positivity. -/
-theorem positive_of_check (axes : Fin s ↪ Fin 13) (d a b : ℕ) (q : List (Term s))
+/-- An anchored monomial combination is positive, including at vanishing coordinates. -/
+theorem value_pos_of_check (d a b : ℕ) (q : List (Term s))
     (g : Fin k → List (Term s)) (anchor : Fin k) (r : List (Term s)) (ls : List (Term s × Fin k))
-    (hc : check d a b q g anchor r ls = true) (hanchor : PositiveOnBudget axes (g anchor))
-    (hpieces : ∀ p ∈ ls, PositiveOnBudget axes (g p.2)) : PositiveOnBudget axes q := by
+    (hc : check d a b q g anchor r ls = true) (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hanchor : 0 < value x (g anchor)) (hpieces : ∀ p ∈ ls, 0 ≤ value x (g p.2)) :
+    0 < value x q := by
   simp only [check, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hc
   obtain ⟨⟨⟨⟨ha,hb⟩,hr⟩,hl⟩,hid⟩ := hc
-  intro U x hx hcost
-  have hpos := hanchor U x hx hcost
-  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] at hpos ⊢
-  have hw := weighted_nonneg x hx g r hr ls hl fun p hp => by
-    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using
-      (hpieces p hp U x hx hcost).le
+  have hw := weighted_nonneg x hx g r hr ls hl hpieces
   have he := SectionExpression.value_eq_of_check d _ _ hid x
   change (constant a).value x * value x q = (constant b).value x * value x (g anchor) +
     (weighted g r ls).value x at he
   rw [value_constant, value_constant] at he
   have ha' : (0:ℝ) < a := by exact_mod_cast ha
   have hb' : (0:ℝ) < b := by exact_mod_cast hb
-  exact (mul_pos_iff_of_pos_left ha').1 (he ▸ add_pos_of_pos_of_nonneg (mul_pos hb' hpos) hw)
+  exact (mul_pos_iff_of_pos_left ha').1 (he ▸ add_pos_of_pos_of_nonneg (mul_pos hb' hanchor) hw)
+
+/-- Use the positivity of the supplied unitary generators throughout their actual budget. -/
+theorem positive_of_check (axes : Fin s ↪ Fin 13) (d a b : ℕ) (q : List (Term s))
+    (g : Fin k → List (Term s)) (anchor : Fin k) (r : List (Term s)) (ls : List (Term s × Fin k))
+    (hc : check d a b q g anchor r ls = true) (hanchor : PositiveOnBudget axes (g anchor))
+    (hpieces : ∀ p ∈ ls, PositiveOnBudget axes (g p.2)) : PositiveOnBudget axes q := by
+  intro U x hx hcost
+  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
+  apply value_pos_of_check d a b q g anchor r ls hc x hx
+  · simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using hanchor U x hx hcost
+  · intro u hu
+    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using (hpieces u hu U x hx hcost).le
 
 end OMA.MDO4.SectionCombination
