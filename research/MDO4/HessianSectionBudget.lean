@@ -7,11 +7,13 @@ namespace OMA.MDO4.HessianSectionBudget
 
 open Matrix SpectralCubic
 open SectionBudget (evaluate evaluate_sectionGap)
+open BlockGapRelabel (Mat rankTwoGap)
 open SpectralCoefficientBound (sectionGap)
 open SpectralTangent (heightScore)
 open SpectralMatching (basisIndex hessian)
-open BlockGapCoordinates (ordinary)
+open BlockGapCoordinates (ordinary ordinaryCost expectation exceptional)
 open SevenContactTarget (positiveSupport)
+open SpectralOrbit (Unitary4)
 open scoped BigOperators Matrix
 
 private theorem cubic_scale (a : ℝ) (g : Fin 14 → ℝ) : cubic (a • g) = a^3 * cubic g := by
@@ -19,17 +21,21 @@ private theorem cubic_scale (a : ℝ) (g : Fin 14 → ℝ) : cubic (a • g) = a
     smul_dotProduct, dotProduct_smul, smul_eq_mul]
   ring
 
-/-- If the positive section roots with nonzero quadratic height have no complex matching lifts,
-the original budget holds on the whole listed support. -/
-theorem budgetOn_of_root_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
+/-- A strict budget failure gives a positive section root. A normalized lift exclusion can
+use any additional information about the restricted ordinary coefficients. -/
+theorem contradiction_of_root_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
     (hSquare : SpectralEliminant.eliminant (sectionGap axes) =
       -(432 : MvPolynomial (Fin s) ℤ) * q^2)
-    (hExclude : ∀ y : Fin s → ℝ, (∀ i, 0 < y i) → evaluate y q = 0 →
+    (U : Unitary4) (A : Mat) (M μ : ℝ) (x : Fin 13 → ℝ) (hr : A.rank ≤ 2) (hμ : 0 < μ)
+    (hx : ∀ i, 0 ≤ x i) (hgap : ∀ p, rankTwoGap A M p = μ * (exceptional p + ∑ i, x i * ordinary i p))
+    (hs : positiveSupport x = Finset.univ.map axes)
+    (hFailure : (∑ i, x i * ordinaryCost (weight U) i) < -expectation (weight U) exceptional)
+    (hExclude : ∀ y : Fin s → ℝ, y = x ∘ axes → (∀ i, 0 < y i) →
+      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      evaluate y q = 0 →
       let g := evaluate y ∘ sectionGap axes
       quadratic g ≠ 0 ∧ ¬ ∃ z : Fin 14 → ℂ,
-        (fun i => (z i).re) = heightScore g ∧ hessian z *ᵥ z = 0) :
-    BudgetSymmetry.BudgetOn (Finset.univ.map axes) := by
-  intro U A M μ x hr hμ hx hgap hs _
+        (fun i => (z i).re) = heightScore g ∧ hessian z *ᵥ z = 0) : False := by
   let y : Fin s → ℝ := x ∘ axes
   have hy (i : Fin s) : 0 < y i := by
     have hm : axes i ∈ positiveSupport x := by
@@ -60,7 +66,8 @@ theorem budgetOn_of_root_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPo
   have hq : evaluate y q = 0 := by
     by_contra h
     exact (mul_ne_zero (by norm_num) (pow_ne_zero _ h)) he
-  obtain ⟨hk, hno⟩ := hExclude y hy hq
+  rw [hsum] at hFailure
+  obtain ⟨hk, hno⟩ := hExclude y rfl hy hFailure hq
   have hscores : (fun i => (coordinates A i).re) = μ • ((M/μ) • ones - g) := by
     funext i
     change (coordinates A i).re = μ * ((M/μ)*1 - g i)
@@ -75,6 +82,21 @@ theorem budgetOn_of_root_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPo
     apply (eq_div_iff (mul_ne_zero (by norm_num) hk)).mpr
     nlinarith only [hc']
   rw [hheight] at hscores
-  exact (SpectralTangent.no_scaled_rank_two_of_no_matching_lift (heightScore g) hno μ hμ.ne' A hr hscores).elim
+  exact SpectralTangent.no_scaled_rank_two_of_no_matching_lift (heightScore g) hno μ hμ.ne' A hr hscores
+
+/-- Excluding complex matching lifts on all positive section roots gives the budget independently
+of the ordinary costs. -/
+theorem budgetOn_of_root_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
+    (hSquare : SpectralEliminant.eliminant (sectionGap axes) =
+      -(432 : MvPolynomial (Fin s) ℤ) * q^2)
+    (hExclude : ∀ y : Fin s → ℝ, (∀ i, 0 < y i) → evaluate y q = 0 →
+      let g := evaluate y ∘ sectionGap axes
+      quadratic g ≠ 0 ∧ ¬ ∃ z : Fin 14 → ℂ,
+        (fun i => (z i).re) = heightScore g ∧ hessian z *ᵥ z = 0) :
+    BudgetSymmetry.BudgetOn (Finset.univ.map axes) := by
+  intro U A M μ x hr hμ hx hgap hs _
+  by_contra! hFailure
+  exact contradiction_of_root_exclusion axes q hSquare U A M μ x hr hμ hx hgap hs hFailure
+    (fun y _ hy _ hz => hExclude y hy hz)
 
 end OMA.MDO4.HessianSectionBudget

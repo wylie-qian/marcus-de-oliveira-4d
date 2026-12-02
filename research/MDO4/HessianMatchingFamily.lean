@@ -68,9 +68,9 @@ variable {B : Type*} [TopologicalSpace B] [PreconnectedSpace B]
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 12000 in
-/-- An oriented jump of two at one reference gives the tangent exclusion at every simple
-matching root of the connected family. -/
-theorem no_matching_lift (g : B → Curve) (q : B → ℝ[X])
+/-- A jump of two at one reference gives the tangent exclusion at every simple matching root
+of the connected family. Either side can carry the higher index. -/
+theorem no_matching_lift_with_indices (g : B → Curve) (q : B → ℝ[X])
     (hg : Continuous (fun z : B × ℝ => evalRingHom z.2 ∘ g z.1))
     (hq : Continuous (fun z : B × ℝ => (q z.1).divX.eval z.2))
     (hd : ∀ b, (clearedHessian (g b)).det = (q b)^2 * (-(3 : ℝ[X])^14 * (quadratic (g b))^12))
@@ -78,11 +78,11 @@ theorem no_matching_lift (g : B → Curve) (q : B → ℝ[X])
     (hk : ∀ b, quadratic (evalRingHom 0 ∘ g b) ≠ 0)
     (ref : B)
     (href : (hessian (heightScore (evalRingHom 0 ∘ g ref))).charpoly.coeff 2 < 0)
-    (m : ℕ)
+    (m n : ℕ) (hjump : m+2 = n ∨ n+2 = m)
     (hm : ∃ᶠ t in 𝓝[>] (0 : ℝ),
       sigNeg ((clearedHessian (g ref)).map (evalRingHom (-t))).toQuadraticForm' = m)
     (hn : ∃ᶠ t in 𝓝[>] (0 : ℝ),
-      sigNeg ((clearedHessian (g ref)).map (evalRingHom t)).toQuadraticForm' = m + 2)
+      sigNeg ((clearedHessian (g ref)).map (evalRingHom t)).toQuadraticForm' = n)
     (b : B) :
     ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = heightScore (evalRingHom 0 ∘ g b) ∧
       hessian z *ᵥ z = 0 := by
@@ -137,21 +137,27 @@ theorem no_matching_lift (g : B → Curve) (q : B → ℝ[X])
   obtain ⟨_, hmr, hMm⟩ := (hm.and_eventually (hM ref)).exists
   obtain ⟨_, hnr, hNn⟩ := (hn.and_eventually (hN ref)).exists
   change sigNeg (A ref _).toQuadraticForm' = m at hmr
-  change sigNeg (A ref _).toQuadraticForm' = m + 2 at hnr
+  change sigNeg (A ref _).toQuadraticForm' = n at hnr
   rw [hMm.symm.trans hmr] at hM
   rw [hNn.symm.trans hnr] at hN
   have hbounded (a : B) :
       (∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A a t).toQuadraticForm' = m) ∧
-      (∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A a t).toQuadraticForm' = m + 2) := by
+      (∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A a t).toQuadraticForm' = n) := by
     refine ⟨?_, (hN a).frequently.filter_mono nhdsWithin_le_nhds⟩
     have hp : Tendsto (fun t : ℝ => -t) (𝓝[>] 0) (𝓝 0) := by
       have h := continuous_neg.continuousAt (x := (0 : ℝ)) |>.tendsto
       rw [neg_zero] at h
       exact h.mono_left nhdsWithin_le_nhds
     exact (frequently_map.mpr (hM a).frequently).filter_mono hp
+  obtain ⟨ℓ, hlo, hhi⟩ : ∃ ℓ : ℕ,
+      (∀ a : B, ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A a t).toQuadraticForm' = ℓ) ∧
+      (∀ a : B, ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A a t).toQuadraticForm' = ℓ+2) := by
+    rcases hjump with h | h
+    · exact ⟨m, fun a => (hbounded a).1, fun a => by rw [h]; exact (hbounded a).2⟩
+    · exact ⟨n, fun a => (hbounded a).2, fun a => by rw [h]; exact (hbounded a).1⟩
   have hr (a : B) : (hessian (heightScore (evalRingHom 0 ∘ g a))).rank = 12 :=
     SpectralRootOrder.rank_hessian_at_simple_matching_root (g a) (q a)
-      (hd a) (hz a) (hsimple a) (hk a) m (hbounded a).1 (hbounded a).2
+      (hd a) (hz a) (hsimple a) (hk a) ℓ (hlo a) (hhi a)
   have hsection : Continuous (fun a : B => (a, (0 : ℝ))) := continuous_id.prodMk continuous_const
   let R (a : B) : Mat := hessian (heightScore (v (a, 0)))
   have hR : Continuous R := by
@@ -163,7 +169,26 @@ theorem no_matching_lift (g : B → Curve) (q : B → ℝ[X])
     (S := univ) isPreconnected_univ (fun a _ => hessian_transpose _) (fun a _ => hr a)
     (by rw [closure_univ]; trivial : ref ∈ closure univ) (mem_univ b) href
   exact SpectralTangent.no_matching_lift_of_simple_matching_root (g b) (q b) e
-    (hd b) (hz b) (hsimple b) (hk b) m (hbounded b).1 (hbounded b).2 he
+    (hd b) (hz b) (hsimple b) (hk b) ℓ (hlo b) (hhi b) he
+
+/-- An oriented increase by two is a special case of the two-sided index criterion. -/
+theorem no_matching_lift (g : B → Curve) (q : B → ℝ[X])
+    (hg : Continuous (fun z : B × ℝ => evalRingHom z.2 ∘ g z.1))
+    (hq : Continuous (fun z : B × ℝ => (q z.1).divX.eval z.2))
+    (hd : ∀ b, (clearedHessian (g b)).det = (q b)^2 * (-(3 : ℝ[X])^14 * (quadratic (g b))^12))
+    (hz : ∀ b, (q b).coeff 0 = 0) (hsimple : ∀ b, (q b).coeff 1 ≠ 0)
+    (hk : ∀ b, quadratic (evalRingHom 0 ∘ g b) ≠ 0)
+    (ref : B)
+    (href : (hessian (heightScore (evalRingHom 0 ∘ g ref))).charpoly.coeff 2 < 0)
+    (m : ℕ)
+    (hm : ∃ᶠ t in 𝓝[>] (0 : ℝ),
+      sigNeg ((clearedHessian (g ref)).map (evalRingHom (-t))).toQuadraticForm' = m)
+    (hn : ∃ᶠ t in 𝓝[>] (0 : ℝ),
+      sigNeg ((clearedHessian (g ref)).map (evalRingHom t)).toQuadraticForm' = m+2)
+    (b : B) :
+    ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = heightScore (evalRingHom 0 ∘ g b) ∧
+      hessian z *ᵥ z = 0 :=
+  no_matching_lift_with_indices g q hg hq hd hz hsimple hk ref href m (m+2) (Or.inl rfl) hm hn b
 
 end Family
 
