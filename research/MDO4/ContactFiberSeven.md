@@ -106,7 +106,12 @@ products is \(\det(D_x+U D_y U^*)\), by expanding
 \(\det(D_x U+U D_y)\overline{\det U}\) and taking real parts.
 Fiedler's two-sided Hermitian determinant bound puts the mean in the
 permutation interval, also after multiplication by the real scalar.
-[Fiedler](https://doi.org/10.1090/S0002-9939-1971-0286814-1)
+In Lean, `exists_real_representative` proves the real-entry representation
+with the original labels. In the reducible case the representative is the
+matrix of the equivalence relation defined by the two blocks.
+`real_product_bounds` then applies the finite-dimensional Hermitian
+interval theorem to either representation.
+[Real representation](RealProducts.lean) · [Hermitian interval proof](HermitianInterval.md) · [Real product bound](ContactLimit.lean) · [Fiedler](https://doi.org/10.1090/S0002-9939-1971-0286814-1)
 
 ## Removing a common constant at the limit
 
@@ -220,6 +225,10 @@ Thus \(z_\rho/L\to-q(v)/\Gamma(v)\in\mathbb R\), and \(z/L\) has a
 real limit in the closed cone \(X\). Its difference array is \(v\).
 The real rank-two support bound, together with total weight one,
 gives \(\sum_\sigma w_\sigma v_\sigma\le0\), a contradiction.
+The Lean theorem `no_positive_centered_limit` proves this implication
+for every nontrivial filter and every family of complex matrices of
+rank at most two, keeping the original unitary fixed.
+[Centered-limit proof](ContactLimit.lean)
 
 An additional contact therefore occurs in the original affine fiber at
 positive excess. Its evaluation on \(K\) increases the contact rank.
