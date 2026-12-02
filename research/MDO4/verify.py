@@ -45,7 +45,15 @@ MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Fl
            "SectionFactorization", "SectionFactorBudget", "FiveFactorData", "FiveFactorBudget",
            "FiveBudgetTable", "SectionEmbedding", "SectionExpression", "SectionCombination",
            "FiveSubfaceFirst", "FiveSubfaceSecond", "FiveSubfaceThird", "FiveSubfaceFourth",
-           "FiveSubfaceBudget")
+           "FiveSubfaceBudget", "FiveChamberCosts", "FiveGraphPrincipal", "FiveSignCases",
+           "FiveChamberCertificate", "FiveChamberGenerators", "FiveChamberCoordinates",
+           "FiveChamberStraight", "FiveChamberOrder", "FiveChamberUnitInterval",
+           "FiveFractionalBudget", "FiveChamberFractional", "FiveCompleteSigns", "FiveKroneckerValue",
+           "FiveSectionCertificate", "SixSectionData", "SixBudgetTable", "SixSectionPositivity",
+           "SixFaceFirst", "SixFaceSecond", "SixFaceThird", "SixFaceFourth", "SixFaceFifth",
+           "SixFaceSixth", "SixFaceBudget", "MixedCycleThirdValues", "MixedCycleThirdPolynomial",
+           "MixedCycleThird", "SixMixedBudget", "EightMaximizers", "SharpSectionBoundData",
+           "SharpSectionBound", "KroneckerBases", "HessianRootTube")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
