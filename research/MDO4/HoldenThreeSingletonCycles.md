@@ -1,0 +1,82 @@
+# A radial exclusion for three singleton axes and three four-cycles
+
+Consider the seven-maximizer class with positive contact coefficients
+\(a,b,c,d,e,f\) at \(1423,3241,4132,2413,4312,2341\), respectively.
+No complex rank-at-most-two gap in this class has all three singleton
+coefficients at most one. More generally, fix \(a,b,c\) and vary the
+three crossed coefficients on a positive ray. Its unique positive
+simple matching root is excluded whenever
+\[
+\chi=a^2+b^2+c^2-2ab-2ac-2bc<0.
+\]
+[Exact checker](HoldenThreeSingletonCycles.py)
+
+Let the ray be \((d,e,f)=t(v_1,v_2,v_3)\) with all \(v_i>0\).
+The exact interpolation identities give \(k=K(g)/2=1+d+e+f+de+df+ef\),
+which stays positive. The polynomial \(q=Q(g)/4\) has degree at most
+five in \(t\). The coefficient of \(t^5\) is
+\[
+v_1v_2v_3(v_1v_2+v_1v_3+v_2v_3)\chi.
+\]
+For \(0<a,b,c\le1\), each coefficient of \(t^0,\ldots,t^4\)
+is positive. To check this, substitute \(a=A/(1+A)\) and likewise
+for the other two singleton coefficients. After clearing the cubic
+denominators, each radial coefficient has nonnegative ordinary
+coefficients and a positive term of degree three in each of
+\(A,B,C\). That term also gives strict positivity when any of the
+original singleton coefficients equals one, by the corresponding
+limit. [Exact coefficient checks](HoldenThreeSingletonCycles.py)
+
+On this box there is no positive root for \(\chi\ge0\).
+For \(\chi<0\), dividing \(q(t)\) by \(t^4\) gives a strictly
+decreasing function from positive to negative infinity. Thus there
+is one positive simple root.
+
+## Inertia at the ends of the ray
+
+Set \(h=(C(g)/(3K(g)))\mathbf1-g\). At \(t=0\), the exact constant term
+of \(q(t)\) is positive for all nonnegative \(a,b,c\).
+This restriction is \(((1+a)(1+b)(1+c))^3\).
+Consequently \(H(h)\) is nonsingular at \(t=0\) on that whole region.
+Its negative index is seven, by the reference \(a=b=c=0\).
+[Matching determinant](IsoclinicGlobalClassical.md)
+
+For \(\chi<0\), the negative index for all sufficiently large \(t\)
+is five. The \(\chi<0\) region is connected since it is equivalent
+to the strict triangle inequalities on \(\sqrt a,\sqrt b,\sqrt c\).
+Include the connected positive direction parameters \(v_1,v_2,v_3\).
+The leading coefficient of \(q(t)\) is negative and bounded away
+from zero locally in those parameters. The lower coefficients are
+locally bounded, so the nonsingular region for large \(t\) can be
+chosen locally uniformly. The eventual negative index is therefore
+constant on the whole connected region.
+At \(a=b=c=1/2\), \(v_1=v_2=v_3=1\), the sample \(t=14\) has
+\(q<0\) and follows the unique positive root by the box argument.
+Rational symmetric elimination gives negative index five there.
+[Exact reference checks](HoldenThreeSingletonCycles.py)
+
+## Excluding a unique simple root
+
+At a simple positive root \(t_*\) the cubic-tangent argument
+gives a two-dimensional kernel \(N=\ker H(h(t_*))\) and
+a nondegenerate symmetric restriction \(H(h'(t_*))|_N\).
+In the splitting by \(N\) and its orthogonal complement, the
+Schur complement on \(N\) is
+\((t-t_*)H(h'(t_*))|_N+O((t-t_*)^2)\).
+Thus crossing this root changes the negative index by two for
+a definite restriction and by zero for an indefinite one.
+If \(\chi<0\) and this is the only positive root, the negative
+indices at the two ends are seven and five. The restriction
+must be definite. Contracting the matching quadrics with
+\(h'(t_*)\) then excludes a genuine score.
+[Cubic tangent and matching quadrics](HoldenTangent.md)
+
+An unresolved candidate in this support must have
+\(\max(a,b,c)>1\). It must also have either \(\chi\ge0\),
+more than one positive root on its crossing ray, or a nonsimple
+positive root. These conditions restrict this class while leaving
+its full strict-budget test open.
+
+~~~sh
+python -E -s -B -OO HoldenThreeSingletonCycles.py
+~~~
