@@ -123,29 +123,37 @@ theorem eval_encode {s : ℕ} (d : ℕ) (b : ℤ) (p : MvPolynomial (Fin s) ℤ)
   simp only [Polynomial.eval_monomial, exponent, digitsValue, ← pow_mul,
     Finset.prod_pow_eq_pow_sum, Nat.mul_comm]
 
-/-- One integer evaluation detects zero for any number of variables with bounded degrees
-and bounded signed coefficients. -/
-theorem eq_zero_of_kronecker_eval_zero {s : ℕ} (d : ℕ) (p : MvPolynomial (Fin s) ℤ)
-    {b : ℤ} (hb : 0 < b) (hd : ∀ i, p.degreeOf i ≤ d) (hc : ∀ m, |p.coeff m| < b)
-    (he : MvPolynomial.eval (fun i => b^((d+1)^i.val)) p = 0) : p = 0 := by
-  have henc : encode d p = 0 := by
-    apply polynomial_eq_zero_of_eval_zero _ hb _ ((eval_encode d b p).trans he)
-    intro j
-    by_cases h : ∃ m ∈ p.support, exponent d m = j
-    · obtain ⟨m, hm, hj⟩ := h
-      rw [← hj, coeff_encode d p hd hm]
-      exact hc m
-    · have hz : (encode d p).coeff j = 0 := by
-        rw [encode_sum, Polynomial.finsetSum_coeff]
-        apply Finset.sum_eq_zero
-        intro m hm
-        exact Polynomial.coeff_monomial_of_ne _ (fun h' => h ⟨m, hm, h'.symm⟩)
-      simpa only [hz, abs_zero] using hb
+/-- Encoding preserves any uniform strict coefficient bound. -/
+theorem coeff_encode_bound {s : ℕ} (d : ℕ) (p : MvPolynomial (Fin s) ℤ) {b : ℤ}
+    (hb : 0 < b) (hd : ∀ i, p.degreeOf i ≤ d) (hc : ∀ m, |p.coeff m| < b) (j : ℕ) :
+    |(encode d p).coeff j| < b := by
+  by_cases h : ∃ m ∈ p.support, exponent d m = j
+  · obtain ⟨m, hm, hj⟩ := h
+    rw [← hj, coeff_encode d p hd hm]
+    exact hc m
+  · have hz : (encode d p).coeff j = 0 := by
+      rw [encode_sum, Polynomial.finsetSum_coeff]
+      apply Finset.sum_eq_zero
+      intro m hm
+      exact Polynomial.coeff_monomial_of_ne _ (fun h' => h ⟨m, hm, h'.symm⟩)
+    simpa only [hz, abs_zero] using hb
+
+/-- Zero encoding detects the original polynomial throughout the degree box. -/
+theorem eq_zero_of_encode_eq_zero {s : ℕ} (d : ℕ) (p : MvPolynomial (Fin s) ℤ)
+    (hd : ∀ i, p.degreeOf i ≤ d) (henc : encode d p = 0) : p = 0 := by
   by_contra hn
   obtain ⟨m, hm⟩ := MvPolynomial.support_nonempty.mpr hn
   have h := coeff_encode d p hd hm
   rw [henc, Polynomial.coeff_zero] at h
   exact (MvPolynomial.mem_support_iff.mp hm) h.symm
+
+/-- One integer evaluation detects zero for any number of variables with bounded degrees
+and bounded signed coefficients. -/
+theorem eq_zero_of_kronecker_eval_zero {s : ℕ} (d : ℕ) (p : MvPolynomial (Fin s) ℤ)
+    {b : ℤ} (hb : 0 < b) (hd : ∀ i, p.degreeOf i ≤ d) (hc : ∀ m, |p.coeff m| < b)
+    (he : MvPolynomial.eval (fun i => b^((d+1)^i.val)) p = 0) : p = 0 :=
+  eq_zero_of_encode_eq_zero d p hd (polynomial_eq_zero_of_eval_zero _ hb
+    (coeff_encode_bound d p hb hd hc) ((eval_encode d b p).trans he))
 
 /-- A single evaluation checks equality when the coefficient differences fit the base. -/
 theorem eq_of_kronecker_eval_eq {s : ℕ} (d : ℕ) (p q : MvPolynomial (Fin s) ℤ)
