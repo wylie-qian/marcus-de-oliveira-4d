@@ -186,7 +186,7 @@ def render_batch(k, inputs, faces):
 
 def render_cover():
     name = "CompactChamberStraight"
-    imports = ["CompactChamber76", *(f"{name}{k}" for k in range(len(BATCHES)))]
+    imports = ["CompactChamber76", *(f"CompactCheckedStraight{k}" for k in range(len(BATCHES)))]
     lines = header(name, imports, "Closed signs for the twenty-five ordinary chamber rows.", source=GENERATOR)
     lines.extend([
         "open SectionFactorBudget (PositiveOnBudget)", "open SixSectionData (axes terms)", "",
@@ -196,7 +196,7 @@ def render_cover():
         "  simp only [cases, Finset.mem_insert, Finset.mem_singleton] at hj",
         "  rcases hj with " + " | ".join("rfl" for _ in STRAIGHT),
     ])
-    where = {j: f"{name}{k}" for k, rows in enumerate(BATCHES) for j in rows}
+    where = {j: f"CompactCheckedStraight{k}" for k, rows in enumerate(BATCHES) for j in rows}
     where[76] = "CompactChamber76"
     lines.extend(f"  · exact {where[j]}.row{j}_pos" for j in STRAIGHT)
     return "\n".join([*lines, "", f"end OMA.MDO4.{name}", ""])

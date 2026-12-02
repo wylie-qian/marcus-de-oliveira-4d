@@ -21,12 +21,12 @@ PROVIDERS = {
     35: ("SixHarmonicPair", "evaluate_pos", ()),
     37: ("CompactChamberDFF37", "evaluate_pos_of_lower", (18,)),
     41: ("CompactChamberDFF41", "evaluate_pos_of_lower", (18,)),
-    43: ("CompactChamberStraight1", "row43_pos_of_lower", (23,)),
+    43: ("CompactCheckedStraight1", "row43_pos_of_lower", (23,)),
     54: ("CompactChamberCrossed54", "row54_pos", ()),
     57: ("CompactChamberDisjoint57", "row57_pos_of_lower", (31, 37)),
     62: ("CompactChamberProjected2", "row62_pos_of_lower", (33,)),
-    84: ("CompactChamberStraight2", "row84_pos_of_lower", (51,)),
-    91: ("CompactChamberStraight3", "row91_pos_of_lower", (67,)),
+    84: ("CompactCheckedStraight2", "row84_pos_of_lower", (51,)),
+    91: ("CompactCheckedStraight3", "row91_pos_of_lower", (67,)),
 }
 
 

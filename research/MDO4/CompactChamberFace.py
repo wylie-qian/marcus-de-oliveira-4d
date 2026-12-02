@@ -254,6 +254,8 @@ def generated_modules():
     yield DONORS_MODULE, donors.render(), []
 
     name = "CompactChamberFace"
+    names = [batch.replace("CompactChamberFace", "CompactCheckedFace") for batch in names]
+    index = {j: batch.replace("CompactChamberFace", "CompactCheckedFace") for j,batch in index.items()}
     lines = header(name, names, "The closed signs for all twenty-one proper-face rows.", source=SOURCE)
     labels = sorted(index)
     lines.extend([

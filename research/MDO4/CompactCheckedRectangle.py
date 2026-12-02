@@ -11,9 +11,9 @@ from CompactOrdinarySource import source_stages
 MODULES = ("CompactChamberStraight", "CompactChamberFace", "CompactFiveReuse2", "RectangleRemainderSigns")
 BATCH = re.compile(r"\bCompactChamber(Straight[0-3]|Face[0-5])\b")
 ASSEMBLY = "CompactOrdinarySigns.assembly.OMA.MDO4."
-GROUP_CASE = re.compile(rf"(?:{re.escape(ASSEMBLY)})?CompactChamber(?:Straight[0-3]|Face[0-5])"
+GROUP_CASE = re.compile(rf"(?:{re.escape(ASSEMBLY)})?Compact(?:Chamber|Checked)(?:Straight[0-3]|Face[0-5])"
                         r"\.(?:Row\d+\.)?row(\d+)_pos\b")
-DONOR_CASE = re.compile(r"CompactChamberStraight[1-3]\.row(\d+)_pos_of_lower\b")
+DONOR_CASE = re.compile(r"Compact(?:Chamber|Checked)Straight[1-3]\.row(\d+)_pos_of_lower\b")
 
 
 def use_checked_batch(text):
@@ -40,8 +40,8 @@ def overlay(source, destination):
     destination.mkdir(parents=True, exist_ok=True)
     for name, content in original.items():
         replaced = use_checked_batch(content)
-        if replaced == content:
-            raise ValueError(f"The source of {name} does not point to the earlier chamber batches")
+        if replaced == content and "CompactChecked" not in content:
+            raise ValueError(f"The source of {name} does not point to a checked chamber batch")
         path = destination / f"{name}.lean"
         if not path.is_file() or path.read_text(encoding="utf8") != replaced:
             path.write_text(replaced, encoding="utf8", newline="\n")
