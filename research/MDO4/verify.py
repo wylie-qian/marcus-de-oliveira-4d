@@ -22,7 +22,20 @@ MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Fl
            "SparseRow", "QuaternionCover", "QuaternionFacet", "WitnessSpectrum",
            "SpectralOrbitScalar", "SpectralOrbit", "ParametricGram", "SpectralMatching",
            "SpectralFace", "SpectralContact", "IsoclinicGlobal", "ContactFiber", "SpectralBoundary",
-           "PrincipalBudget")
+           "PrincipalBudget", "RankTwoSupport", "SpectralCubic", "BlockGapCoordinates", "ProductCone",
+           "HermitianInterval", "RealProducts", "ContactLimit", "SpectralHeight", "SpectralInertia",
+           "BlockConeGeneration", "BlockGapRelabel", "HalfPlanePick", "HalfPlaneLimit",
+           "ContactContinuation", "ContactGrowth", "RootDensity", "AffinePlaneImage",
+           "AffineCurveDensity", "CurveContactGrowth", "SevenContactTarget", "CanonicalMatrixBudget",
+           "CanonicalCrossedBudget", "SpectralRootOrder", "SpectralFiveCycles", "SpectralGeneric",
+           "ContactOrbitData", "BudgetSymmetry", "ContactOrbitCover", "BudgetFiveCycles",
+           "SimplexInterpolation", "SpectralEliminant", "SpectralEliminantContinuity",
+           "MatchingDetCertificate", "OrdinaryPairBudget", "MixedPairFlags", "BudgetPrincipalMixed",
+           "ContactCountBudget", "BudgetPrincipalPair", "BudgetPrincipalCross", "FiniteBudgetTarget",
+           "SpectralTangent", "KroneckerCertificate", "ThreeAxisPositivity", "PolynomialBounds",
+           "SpectralCoefficientBound", "EliminantAxisDegree", "SectionAxisDegrees", "ExactDeterminant",
+           "SectionBudget", "SectionPolynomial", "TripleSectionData", "SectionSquareCertificate",
+           "TripleKroneckerValue", "TripleSectionCertificate", "ThreeAxisBudget", "TenMaximizers")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -49,7 +62,7 @@ def public_theorems(path):
             scope = line.split()[1]
         elif line == f"end {scope}":
             scope = ""
-        elif match := re.match(r"^theorem ([A-Za-z0-9_]+)\b", line):
+        elif match := re.match(r"^(?:@\[[^\]]+\]\s+)*(?:theorem|lemma)\s+([^\s:{(]+)", line):
             names.append(f"{scope}.{match[1]}" if scope else match[1])
     return names
 
@@ -69,6 +82,7 @@ def verify_lean(build):
         names.extend(["OMA.solution"] if module == "MergedH1" else public_theorems(source))
     audit = build / "Audit.lean"
     lines = [f"import MDO4.{module}" for module in MODULES]
+    lines.append("/-! Audit the exported local proof statements. -/")
     lines.extend(f"#print axioms {name}" for name in names)
     audit.write_text("\n".join(lines) + "\n", encoding="utf-8")
     log = subprocess.check_output(["lake", "env", "lean", f"--root={build}", str(audit)],
@@ -92,7 +106,7 @@ if __name__ == "__main__":
                    "ParametricGram.py", "IsoclinicGlobalFamily.py", "SpectralOrbitTen.py",
                    "SpectralOrbitLimit.py", "SevenContacts.py", "HoldenAxes.py",
                    "HoldenTriples.py", "HoldenFourAxes.py", "HoldenFourCycleLine.py",
-                   "ContactBudgets.py"):
+                   "ContactBudgets.py", "SpectralInertia.py", "SpectralRowObstruction.py"):
         subprocess.run([sys.executable, "-E", "-s", "-B", "-OO", str(HERE / script)], check=True)
     with tempfile.TemporaryDirectory(prefix="mdo4-lean-") as directory:
         verify_lean(Path(directory))
