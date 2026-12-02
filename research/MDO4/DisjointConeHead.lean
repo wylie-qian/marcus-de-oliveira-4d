@@ -1,4 +1,5 @@
 import MDO4.DisjointProjection
+import MDO4.CompactFiveReuse1
 
 /-! The positive constant coefficient shared by both principal compressions. -/
 namespace OMA.MDO4.DisjointConeHead
@@ -16,7 +17,7 @@ private theorem checked : SectionExpression.check 5 (.table head)
 
 theorem positive (U : SpectralOrbit.Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i) (ha : 0 < x 0)
     (h : DisjointProjection.Budget U x) : 0 < value x head := by
-  have H := FiveCompleteSigns.evaluate_pos 43 U x hx h
+  have H := CompactFiveReuse1.row43_pos U x hx h
   rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] at H
   have he := SectionExpression.value_eq_of_check 5 _ _ checked x
   change 0 < (Expr.table head).value x

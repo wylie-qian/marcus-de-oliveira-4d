@@ -1,5 +1,5 @@
 import MDO4.SixPrincipalSingletonCcfRepresentation
-import MDO4.FiveCompleteSigns
+import MDO4.CompactFiveReuse0
 
 /-! Apply checked CCF chart signs to the genuine six-axis budget. -/
 
@@ -26,7 +26,7 @@ private theorem face_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x
   have heq : cut.value x = face.value x :=
     SectionExpression.value_eq_of_check 3 cut face (by decide +kernel) x
   have hp := FiveChamberGenerators.lift_pos U 0 (FiveSectionData.axes 0) axes faceMap
-    faceMap.injective (by decide +kernel) _ (FiveCompleteSigns.evaluate_pos 0) x hx h
+    faceMap.injective (by decide +kernel) _ CompactFiveReuse0.row0_pos x hx h
   change 0 < face.value x at hp
   rw [← heq] at hp
   simpa only [cut,FiveChamberCoordinates.replace_value,FiveChamberCertificate.constant_value,
