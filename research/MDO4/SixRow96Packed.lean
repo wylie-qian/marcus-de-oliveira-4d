@@ -106,18 +106,22 @@ def expression (c k : Fin 5) : Expr 6 := LaurentSection.cleared (chart c) cleari
 def fast (c k : Fin 5) (x : Fin 6 → ℤ) : ℤ :=
   LaurentFastValue.evaluateWithCaps (chart c) clearing (lower k) cacheCaps x
 
+theorem fast_eq (c k : Fin 5) (x : Fin 6 → ℤ) : fast c k x = (expression c k).value x :=
+  LaurentFastValue.evaluateWithCaps_eq _ _ _ _ _
+
 def check (c k : Fin 5) : Bool :=
   SectionExpression.checkNonnegativeAtWith (box c) (bits c) (expression c k) (fast c k)
 
-/-- The nonnegative cleared numerator gives the uniform lower bound in ordinary coordinates. -/
-theorem lower_bound (c k : Fin 5) (hCheck : check c k = true) (x z : Fin 6 → ℝ)
-    (hz : ∀ i, 0 ≤ z i) (h : Represents (chart c) x z) : x 2 ≤ value x (wTable k) := by
-  have hv : ∀ v, fast c k v = (expression c k).value v :=
-    LaurentFastValue.evaluateWithCaps_eq _ _ _ _
-  have hn := SectionExpression.nonneg_of_checkNonnegativeAtWith _ _ _ _ hv hCheck z hz
+/-- A nonnegative cleared numerator gives the uniform lower bound in ordinary coordinates. -/
+theorem lower_bound_of_sign (c k : Fin 5) (x z : Fin 6 → ℝ)
+    (hn : 0 ≤ (expression c k).value z) (h : Represents (chart c) x z) : x 2 ≤ value x (wTable k) := by
   rw [expression,LaurentSection.cleared_value _ _ _ x z h (fun t ht => bounds c t (degree_lower k ht))] at hn
   have hp := (mul_nonneg_iff_of_pos_left (clearing_pos c x z h)).mp hn
   rw [lower_value] at hp
   exact sub_nonneg.mp hp
+
+theorem lower_bound (c k : Fin 5) (hCheck : check c k = true) (x z : Fin 6 → ℝ)
+    (hz : ∀ i, 0 ≤ z i) (h : Represents (chart c) x z) : x 2 ≤ value x (wTable k) :=
+  lower_bound_of_sign c k x z (SectionExpression.nonneg_of_checkNonnegativeAtWith _ _ _ _ (fast_eq c k) hCheck z hz) h
 
 end OMA.MDO4.SixRow96Packed
