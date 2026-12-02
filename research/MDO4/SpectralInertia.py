@@ -15,6 +15,14 @@ from IsoclinicGlobal import require
 from IsoclinicGlobalClassical import SCALE, certificate_data, determinant, quadratic
 
 
+HEIGHT_ONLY_REFERENCES = {
+    (MIXED[-1], (Fraction(176, 7), 1, 1, 3, 3, 1)):
+        ((11, 13), Fraction(-1692, 7), Fraction(-1639758140055, 214939795456)),
+    (TWO_PRINCIPALS, (4, Fraction(1, 8), 10, 10, 1, 1)):
+        ((10, 13), Fraction(-67, 2), Fraction(-180758563, 17740888)),
+}
+
+
 def references():
     yield tuple(range(7, 12)), (2, 2, 2, 2, Fraction(5, 3)), tuple(range(5))
     yield tuple(range(7, 13)), (1,) * 6, tuple(range(6))
@@ -40,6 +48,23 @@ def directional_derivative(polynomial, point, direction):
                 value = prod(x ** (k - int(i == j)) for j, (x, k) in enumerate(zip(point, powers)))
                 derivative += coefficient * power * direction[i] * value
     return derivative
+
+
+def verify_height_only_reference(shift, reduced, pivots, k, expected):
+    free = tuple(i for i in range(14) if i not in pivots)
+    free_expected, k_expected, second_expected = expected
+    require(free == free_expected and k == k_expected < 0, "Incorrect height-only reference")
+    basis = []
+    for col in free:
+        vector = [Fraction(i == col) for i in range(14)]
+        for i, pivot in enumerate(pivots):
+            vector[pivot] = -reduced[i][col]
+        basis.append(vector)
+    first, second = basis
+    total = [x + y for x, y in zip(first, second)]
+    require(quadratic(shift, first) == 0 and
+            quadratic(shift, second) == quadratic(shift, total) == second_expected < 0,
+            "Expected the diagonal height form with one negative coefficient")
 
 
 def verify_inertia_references(sections=None):
@@ -76,12 +101,15 @@ def verify_inertia_references(sections=None):
         cubic = quadratic(hessian, gap)
         height = Fraction(cubic, 3 * k)
         real_hessian = [[height * s - v for s, v in zip(a, b)] for a, b in zip(shift, hessian)]
-        _, keep = row_reduce(real_hessian)
+        reduced, keep = row_reduce(real_hessian)
         require(len(keep) == 12, f"Expected rank twelve at {axes}")
         minor = [[real_hessian[i][j] for j in keep] for i in keep]
         denominator = lcm(*(v.denominator for row in minor for v in row))
         require(determinant([[int(v * denominator) for v in row] for row in minor]) < 0,
                 f"Expected a negative nonsingular principal minor at {axes}")
+        witness = HEIGHT_ONLY_REFERENCES.get((axes, point))
+        if witness is not None:
+            verify_height_only_reference(shift, reduced, keep, k, witness)
     print("Verified exact rank, minor sign, and transverse simplicity at eleven spectral references.")
 
 

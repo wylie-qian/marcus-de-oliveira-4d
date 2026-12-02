@@ -49,11 +49,58 @@ Here \(r<0\), and the discriminant identity is
 4pr-q^2=16eUL^2(AB+Ae+A+Be+B+e+1)\ge0.
 \]
 Completing the square gives \(K(y)\le0\), including \(e=0\).
-The imaginary part of a complex matching score with real part \(h\)
-would instead satisfy \(K(y)=K(h)=K(g)>0\).
+The matching quadrics give \(K(y)=K(h)=K(g)>0\) for the imaginary part
+of any complex matching score with real part \(h\), a contradiction.
 
 Lean checks the identities and the contradiction in
 `kernel_quadratic_nonpos` and `no_matching_lift`. The theorem
 `no_rank_two_of_scaled_gap` accepts the original twenty-four products
 of a complex matrix of rank at most two and any positive exceptional
 scale. [Lean proof](SpectralFiveCycles.lean)
+
+## The principal and five crossed axes
+
+For case 3 of the tangent table, let \(a,b,c,d,e,f\) be the coefficients
+at \(2143,3142,2413,4312,2341,4123\). With \(A=b+c\), \(B=e+f\),
+write \(K(g)=2N\), where
+\[
+N=(1+A)(1+d+B)+dB-ad .
+\]
+The direct argument applies for \(d>0\) and \(N>0\). The quadratic
+height cut in the tangent proof gives this sign throughout that
+case's matching-root graph. [Case 3 height cut](HoldenTangent.md)
+
+The row vector
+\[
+v=-(a+d+1)(e_0+e_1+e_6)-(a+1)e_5+d e_7
+\]
+again satisfies \(H(g)v=0\). Its quadratic value is \(2d(a+d+1)>0\),
+and \(g^T Jv=0\). Since \(J\) has positive index two, the joint
+\(J\)-orthogonal complement of \(g,v\) has nonpositive \(K\).
+The same two row pairings put every vector in \(\ker H(h)\) in that
+complement. The four pivot coordinates of \(J\) give a nonsingular
+principal block of determinant one, and the displayed four-coordinate
+form takes both signs. Thus its positive and negative indices are both two.
+[Height rank](SpectralHeight.lean)
+
+The Lean calculation uses elimination in the four coordinates of \(Jy\).
+For \(L=a+d+1\) and \(S=1+d+B\), the restricted quadratic
+\(L^2 S K(y)\) has discriminant \(4pr-q^2=16dL^3 N\) and leading
+coefficient \(p=2d[(1+B)(A-a)-N]=2d[d(a-A)-(1+B)L]<0\).
+The cubic of \(g\) is positive for the nonnegative coefficients, so
+the matching quadrics require a nonzero height. The theorem
+`no_rank_two_of_mixed_scaled_gap` excludes the real rank-two gaps
+on this slice under the stated positive quadratic condition.
+[Lean proof](SpectralFiveCycles.lean)
+
+## Two negative-height references
+
+At the case 4 large-root reference \((176/7,1,1,3,3,1)\), the height
+quadratic on the Hessian kernel in free coordinates \((11,13)\) is
+\(\operatorname{diag}(0,-1639758140055/214939795456)\), with
+\(K(g)=-1692/7\). At the two-principal and four-crossed reference
+\((4,1/8,10,10,1,1)\), the corresponding form in free coordinates
+\((10,13)\) is \(\operatorname{diag}(0,-180758563/17740888)\), with
+\(K(g)=-67/2\). Both exact forms admit real kernel vectors satisfying
+\(K(y)=K(g)\). The tangent proof uses a further quadratic form at these
+points. [Exact reference checker](SpectralInertia.py)
