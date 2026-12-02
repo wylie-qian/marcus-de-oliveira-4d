@@ -37,6 +37,16 @@ the normalized compression, the determinant of every change of
 coordinates, all five products, and the signed factor table masses.
 [Exact checker](CompactSectionBound.py) · [Integer changes](CompactSectionBoundData.json)
 
+The Lean arithmetic reuses the left and right changes for height
+\(-1\) at all four heights. This shares the kernel checks for the
+thirteen direction matrices. The five products become
+\[
+(13549163972198400,\ 94613757162946560,\ 145975511051403264,\
+ 618220816238592000,\ 12138577920),
+\]
+giving the coefficient bound \(173876990605754435371008\). The same
+two integer bases apply. [Lean bound and recovery](CompactSectionArithmetic.lean)
+
 Together with \(\|q\|_1\le2^{16}\), the coefficient bound for
 \(E+432q^2\) is strictly less than \(2^{78}\). In the degree box,
 positional substitution preserves each coefficient in a separate

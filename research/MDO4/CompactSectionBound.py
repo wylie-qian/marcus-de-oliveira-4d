@@ -57,6 +57,13 @@ def factor_masses():
     return [sum(map(abs, row)) for row in coefficients]
 
 
+def eliminant_bound(k, c, column_products):
+    d0, d1, dm, d2, comp = column_products
+    numerator = (162*k*k*d0 + 9*c*k*(6*d1+2*dm+3*d0+d2)
+                 + 9*c*c*(d1+dm+2*d0) + 6*c**3*comp)
+    return (numerator+5)//6
+
+
 def verify():
     data = json.loads((HERE/"CompactSectionBoundData.json").read_text(encoding="utf-8"))
     changes = data["transforms"]
@@ -67,9 +74,12 @@ def verify():
     check((k,c) == (56,516), "Incorrect directional invariant mass")
 
     bounds = []
+    shared = []
     for height, transform in zip((0,1,-1,2), changes[:4], strict=True):
         start = [[height*J[i][j]-pencils[0][i][j] for j in range(14)] for i in range(14)]
-        bounds.append(determinant_bound(transform, [start, *pencils[1:]]))
+        family = [start, *pencils[1:]]
+        bounds.append(determinant_bound(transform, family))
+        shared.append(determinant_bound(changes[2], family))
     K = [row[4:13] for row in height_basis()]
     Kt = list(zip(*K, strict=True))
     check(all(not any(row) for row in matrix_product(J, K)), "Incorrect compression columns")
@@ -77,15 +87,17 @@ def verify():
     bounds.append(determinant_bound(changes[4], compression))
     check(bounds == data["bounds"], "Incorrect transformed column products")
 
-    d0,d1,dm,d2,comp = bounds
-    numerator = (162*k*k*d0 + 9*c*k*(6*d1+2*dm+3*d0+d2)
-                 + 9*c*c*(d1+dm+2*d0) + 6*c**3*comp)
-    coefficient_bound = (numerator+5)//6
+    coefficient_bound = eliminant_bound(k, c, bounds)
     check(coefficient_bound == data["coeff_bound"], "Incorrect eliminant coefficient bound")
+    shared.append(bounds[-1])
+    shared_bound = eliminant_bound(k, c, shared)
+    check(shared_bound == 173876990605754435371008, "Incorrect shared-basis bound")
     table_mass = max(factor_masses())
     check(table_mass <= 2**16, "A signed factor exceeds the prescribed mass")
-    check(coefficient_bound+432*(2**16)**2 < 2**78, "The bases do not separate coefficients")
+    check(max(coefficient_bound, shared_bound)+432*(2**16)**2 < 2**78,
+          "The bases do not separate coefficients")
     print(f"Matching eliminant coefficient bound {coefficient_bound}.")
+    print(f"Matching eliminant coefficient bound with a shared basis {shared_bound}.")
     print(f"All residuals fit two bases with product {2**78}.")
 
 
