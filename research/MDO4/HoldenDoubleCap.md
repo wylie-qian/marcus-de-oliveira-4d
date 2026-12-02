@@ -49,6 +49,12 @@ the same unitary matrix. The spectral variants follow from the
 ordinary CFF and DFF inequalities.
 [CFF inequality](CanonicalCFFBudget.lean) · [Clipping identity](SixCrossedCosts.lean)
 
+The high-region parameters and their unitary inequalities are
+also verified in Lean. The Laurent chart interface proves the
+corresponding clearing identity from supplied bounded integer
+polynomial checks.
+[High-region parameters](DoubleDCFHighParameters.lean) · [Clearing interface](LaurentSection.lean)
+
 After clearing the positive denominators, the numerator is a
 nonnegative rational combination of these generators, monomial
 multiples of squares and a nonnegative coefficient remainder.
