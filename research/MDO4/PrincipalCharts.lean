@@ -184,7 +184,8 @@ private theorem covers_two (x : Fin 2 → ℝ) (hx : ∀ i, 0 ≤ x i)
   · exact ⟨2,hrep⟩
   · exact ⟨3,hrep⟩
 
-private theorem covers_three (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+/-- The seven charts cover the scalar projection under the strict principal bounds. -/
+theorem covers_three (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
     (hs : ∀ s, x s*(∑ i ∈ Finset.univ.erase s, x i) < 1) (hS : (∀ i, x i < 1) → ∑ i, x i < 2) :
     ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y := by
   by_cases h : ∀ i, x i < 1
