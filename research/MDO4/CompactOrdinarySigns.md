@@ -34,8 +34,8 @@ order for each stage and each module's original source order. Apply
 blocks. At the late import-order position of `CompactOrdinarySigns`,
 emit `PUBLIC_ENTRY` from the same script as the ordinary source
 interface. The pure source uses the original chamber theorem names.
-The selector also retains the local `vector_three_two` simplification
-lemma used by the three-axis proof scripts.
+The selector also retains the local `vector_three_two` and `sixth`
+simplification lemmas used by the three-axis and mixed-cap proof scripts.
 
 The matched source inventories contain 4,842,387 original UTF-8 bytes
 and 4,421,870 compact UTF-8 bytes before assembly formatting, a decrease

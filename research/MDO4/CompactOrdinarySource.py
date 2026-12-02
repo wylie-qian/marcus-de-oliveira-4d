@@ -13,7 +13,10 @@ RESTRICTED_SIGN = re.compile(r"\bFive(?:SignCases|ChamberOrder)\.evaluate_pos\s+
 OLD_SIGN = re.compile(r"\bFive(?:CompleteSigns|SignCases|ChamberOrder)\.evaluate_pos\b")
 ASSEMBLY_PREFIX = "OMA.MDO4.CompactOrdinarySigns.assembly."
 ENTRY_MODULE = "MDO4.CompactOrdinarySigns"
-SCRIPT_SUPPORT = {"MDO4.ThreeAxisBudget": ("vector_three_two",)}
+SCRIPT_SUPPORT = {
+    "MDO4.ThreeAxisBudget": ("vector_three_two",),
+    "MDO4.MixedCapHighGenerators": ("sixth",),
+}
 
 PUBLIC_ENTRY = """namespace OMA.MDO4.CompactOrdinarySigns
 
@@ -52,11 +55,12 @@ def script_support(rows, source_dirs):
             continue
         source = source_path(module, source_dirs).read_text(encoding="utf8")
         for label in labels:
-            match = re.search(rf"^private theorem {label}\b[^\n]*$", source, re.M)
+            match = re.search(rf"^private theorem {label}\b.*?(?:\n\n|\Z)", source, re.M | re.S)
             if match is None:
                 raise ValueError(f"Missing scripted proof support {label} in {module}")
-            line = source.count("\n", 0, match.start()) + 1
-            yield f"{module}\tOMA.{module}.{label}\t{line}-{line}"
+            first = source.count("\n", 0, match.start()) + 1
+            last = first + match[0].rstrip().count("\n")
+            yield f"{module}\tOMA.{module}.{label}\t{first}-{last}"
 
 
 def source_stages(root_inventory, reference_inventory, source_dirs=(HERE,)):
@@ -82,6 +86,7 @@ def source_stages(root_inventory, reference_inventory, source_dirs=(HERE,)):
             continue
         (early if name in early_names else late).append(line)
     early.extend(script_support(early, source_dirs))
+    late.extend(row for row in script_support(late, source_dirs) if row not in early)
     return list(dict.fromkeys(early)), list(dict.fromkeys(late))
 
 
