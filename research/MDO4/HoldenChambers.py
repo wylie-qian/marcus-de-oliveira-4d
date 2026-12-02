@@ -220,7 +220,8 @@ def verify_identity(factor, terms, axes, operation, generator):
             (remainder.get(zero,0) > 0 or strict_constant), "Invalid strict positivity identity")
 
 
-def verify_chambers(sections, known, representative=None, actions=None):
+def verify_chambers(sections, known, representative=None, actions=None, *,
+                    source=None, expected=None):
     """Return all independently checked contact classes from the exact chamber data."""
     if actions is None:
         actions = symmetry_actions()
@@ -231,7 +232,11 @@ def verify_chambers(sections, known, representative=None, actions=None):
         name: {tuple(g[i] for i in labels) for g in actions}
         for name,labels in (("DCF",(0,3,9)),("DFF",(0,9,10)),("CCF",(9,3,4)))
     }
-    data = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf8"))
+    if source is None:
+        source = Path(__file__).with_suffix(".json")
+    if expected is None:
+        expected = {5: 13,6: 34}
+    data = json.loads(Path(source).read_text(encoding="utf8"))
     records = data["generators"]
     slice_factors = verified_slice_factors(records,sections)
     # This slice excludes real spectral scores by kernel signature.
@@ -266,6 +271,7 @@ def verify_chambers(sections, known, representative=None, actions=None):
         outcome.add(axes)
         proved.add(axes)
     counts = Counter(map(len,outcome))
-    require(counts == {5: 13,6: 34}, "Incomplete chamber data")
-    print("Verified positive chamber certificates for 13 five-axis and 34 six-axis classes.")
+    require(counts == expected, "Incomplete chamber data")
+    sizes = " and ".join(f"{count} {size}-axis" for size,count in sorted(counts.items()))
+    print(f"Verified positive chamber certificates for {sizes} classes.")
     return outcome
