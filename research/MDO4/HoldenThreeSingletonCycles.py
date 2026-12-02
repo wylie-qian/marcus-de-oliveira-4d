@@ -1,6 +1,5 @@
 """Check the singleton product region and the radial inertia reference points."""
 
-from collections import Counter
 from fractions import Fraction
 from itertools import permutations
 
@@ -35,47 +34,64 @@ def height_pencil(pencils, shift, k, p, point):
     return [[m*x-y for x, y in zip(a, b)] for a, b in zip(shift, pencil)]
 
 
-def project_one_large_product(polynomial):
-    """Apply the CCF cap when ab > 1 >= ac, bc and a >= b."""
-    one = monomials("abcdef", "1")
-    avar, bvar, cvar, evar = [monomials("abcdef", x) for x in "abce"]
-    actual_a = add(one, avar)
-    b_denominator = multiply(actual_a, add(one, bvar))
-    c_denominator = multiply(actual_a, add(one, cvar))
-    e_numerator = multiply(multiply(add(one, actual_a), add(one, multiply(actual_a, bvar))), evar)
-    e_denominator = multiply(multiply(actual_a, monomials("abcdef", "ab")), add(one, evar))
-    substitutions = (
-        (0, actual_a, one),
-        (1, add(one, multiply(multiply(actual_a, actual_a), bvar)), b_denominator),
-        (2, cvar, c_denominator),
-        (4, e_numerator, e_denominator),
-    )
+def project_polynomial(polynomial, substitutions):
+    """Apply simultaneous rational substitutions and clear positive denominators."""
     factors = []
     degrees = []
+    axes = tuple(axis for axis, _, _ in substitutions)
     for axis, numerator, denominator in substitutions:
         degree = max(index[axis] for index in polynomial)
         degrees.append(degree)
         upper, lower = powers(numerator, degree), powers(denominator, degree)
         factors.append([multiply(upper[j], lower[degree-j]) for j in range(degree+1)])
 
-    result = Counter()
-    for index, value in polynomial.items():
-        transformed = {(0, 0, 0, index[3], 0, index[5]): value}
-        for (axis, _, _), family in zip(substitutions, factors):
-            transformed = multiply(transformed, family[index[axis]])
-        result.update(transformed)
-    return {index: value for index, value in result.items() if value}, degrees[1]+degrees[3], degrees[2]
+    def expand(terms, depth):
+        if depth == len(axes):
+            return terms
+        axis = axes[depth]
+        slices = [{} for _ in factors[depth]]
+        for index, value in terms.items():
+            slices[index[axis]][index[:axis] + (0,) + index[axis+1:]] = value
+        return add(*(multiply(factor, expand(piece, depth+1))
+                     for factor, piece in zip(factors[depth], slices) if piece))
+
+    return expand(polynomial, 0), degrees
 
 
-def verify_projected_region(q, triangle, endpoint):
+def product_substitutions(exceeded):
+    """Parametrize one or two exceeded singleton products and their CCF caps."""
+    one = monomials("abcdef", "1")
+    avar, bvar, cvar, evar, fvar = [monomials("abcdef", x) for x in "abcef"]
+    actual_a = add(one, avar)
+    b_num = add(one, multiply(multiply(actual_a, actual_a), bvar))
+    b_den = multiply(actual_a, add(one, bvar))
+    e_num = multiply(multiply(add(one, actual_a), add(one, multiply(actual_a, bvar))), evar)
+    e_den = multiply(multiply(actual_a, monomials("abcdef", "ab")), add(one, evar))
+    if exceeded == 1:
+        c_num = cvar
+        c_den = multiply(actual_a, add(one, cvar))
+        return ((0, actual_a, one), (1, b_num, b_den), (2, c_num, c_den), (4, e_num, e_den))
+
+    scaled_c = multiply(actual_a, cvar)
+    c_num = add(b_num, multiply(scaled_c, b_den))
+    c_den = multiply(multiply(actual_a, b_num), add(one, cvar))
+    inside = add(b_num, multiply(scaled_c, add(one, multiply(actual_a, bvar))))
+    f_num = multiply(multiply(add(one, actual_a), inside), fvar)
+    f_den = multiply(multiply(actual_a, monomials("abcdef", "ac")), add(one, fvar))
+    return ((0, actual_a, one), (1, b_num, b_den), (2, c_num, c_den), (4, e_num, e_den), (5, f_num, f_den))
+
+
+def verify_one_large_product(q, triangle, endpoint):
+    substitutions = product_substitutions(1)
     radial = [{index: value for index, value in q.items() if index[3]+index[5] == degree}
               for degree in range(5)]
     require(max(index[3]+index[5] for index in q) == 4, "Incorrect two-crossing radial degree")
-    projected, b_degree, c_degree = project_one_large_product(q)
+    projected, degrees = project_polynomial(q, substitutions)
+    boundary_degrees = (degrees[1]+degrees[3], degrees[2])
     for degree in range(3):
         piece = {index: value for index, value in projected.items() if index[3]+index[5] == degree}
         require(positive_coefficients(piece) and
-                any(index[1:3] == (b_degree, c_degree) and (degree or index[4] == 0) for index in piece),
+                any(index[1:3] == boundary_degrees and (degree or index[4] == 0) for index in piece),
                 "Expected positive lower radial coefficients throughout the CCF projection")
 
     def coefficient(d, f):
@@ -89,14 +105,73 @@ def verify_projected_region(q, triangle, endpoint):
             "Incorrect leading coefficient on the two-crossing ray")
     for d, f in ((2, 1), (1, 2)):
         difference = add(coefficient(d, f), scale(multiply(monomials("abcdef", "1 e"), leading), -1))
-        projected, b_degree, c_degree = project_one_large_product(difference)
+        projected, degrees = project_polynomial(difference, substitutions)
         require(positive_coefficients(projected) and
-                any(index[1:3] == (b_degree, c_degree) for index in projected),
+                any(index[1:3] == (degrees[1]+degrees[3], degrees[2]) for index in projected),
                 "Expected the cubic radial coefficients to dominate the leading coefficient")
 
     direction = endpoint[:3] + (1, endpoint[4], 1)
     require(all(evaluate(row, direction) > 0 for row in radial[:3]) and
             evaluate(radial[4], direction) < 0, "Expected a unique positive root at the second reference")
+
+
+def verify_two_large_products(q, triangle, endpoint):
+    require(max(index[3] for index in q) == 2, "Incorrect single-crossing degree")
+    constant, linear, leading = [
+        {index[:3]+(0,)+index[4:]: value for index, value in q.items() if index[3] == degree}
+        for degree in range(3)]
+    substitutions = product_substitutions(2)
+    projected, degrees = project_polynomial(constant, substitutions)
+    require(positive_coefficients(projected) and
+            any(index[2] == degrees[2]+degrees[4] and index[4:] == (0, 0) for index in projected),
+            "Expected positive constant even at bc = 1 and e = f = 0")
+
+    cubic = multiply(triangle, monomials("abcdef", "eef eff"))
+    quartic = multiply(triangle, monomials("abcdef", "eeff"))
+    for polynomial, top in ((leading, cubic), (linear, quartic)):
+        residual, _ = project_polynomial(add(polynomial, scale(top, -1)), substitutions)
+        require(positive_coefficients(residual), "Incorrect positive remainder below the triangle term")
+
+    # This relation suffices when the triangle term is negative and the leading
+    # coefficient of the single-crossing quadratic is nonnegative.
+    relation = add(multiply(monomials("abcdef", "e f"), linear),
+                   scale(multiply(monomials("abcdef", "ef"), leading), -1))
+    projected, _ = project_polynomial(relation, substitutions)
+    chi, _ = project_polynomial(triangle, substitutions)
+    multiplier = {
+        (10,1,1,0,2,2):11909, (10,1,1,0,2,3):18766, (10,1,1,0,3,2):16174,
+        (10,1,1,0,3,3):17319, (11,1,1,0,2,2):29811, (11,1,1,0,2,3):10955,
+        (11,1,1,0,3,2):18082, (11,1,1,0,3,3):14934, (12,2,2,0,1,1):35427,
+        (13,2,0,0,3,3):1257, (13,2,1,0,2,2):5646, (13,2,1,0,3,2):58886,
+        (13,2,1,0,3,3):50707, (13,2,2,0,1,1):10863, (14,2,1,0,2,2):9531,
+        (14,2,1,0,2,3):11725, (15,3,1,0,3,2):44195, (15,3,1,0,3,3):23035,
+        (16,3,1,0,2,2):6309, (16,3,1,0,2,3):4710, (16,3,2,0,1,1):6349,
+        (18,4,1,0,3,2):2524, (18,4,1,0,3,3):2124, (18,4,2,0,1,1):441,
+        (19,4,1,0,2,2):183, (19,4,1,0,2,3):183,
+    }
+    require(positive_coefficients(multiplier) and
+            positive_coefficients(add(scale(projected, 1000), multiply(chi, multiplier))),
+            "Incorrect positive combination under the triangle condition")
+
+    def extra_crossings(e_degree, f_degree):
+        return {index[:4]+(0,0): value for index, value in leading.items()
+                if index[4:] == (e_degree, f_degree)}
+
+    unit = monomials("abcdef", "1 a")
+    first = multiply(multiply(monomials("abcdef", "1 a b c ab ac bc abc"), unit),
+                     add(unit, scale(monomials("abcdef", "bc"), -1)))
+    linear_factor = add(multiply(monomials("abcdef", "ab"),
+                                 add(monomials("abcdef", "1 b c bc"), scale(monomials("abcdef", "a"), -1))),
+                        scale(monomials("abcdef", "1 a b c ac"), 2), monomials("abcdef", "bb"),
+                        scale(monomials("abcdef", "bbcc"), -1), scale(monomials("abcdef", "bcc"), -2))
+    expected_e = multiply(unit, linear_factor)
+    expected_f = {(i,k,j,l,m,n): value for (i,j,k,l,m,n), value in expected_e.items()}
+    require(extra_crossings(0,0) == first and extra_crossings(1,0) == expected_e and
+            extra_crossings(0,1) == expected_f and
+            {index: value for index, value in leading.items() if sum(index[4:]) >= 3} == cubic,
+            "Incorrect coefficients giving the connected large-root region")
+    require(evaluate(constant, endpoint) > 0 and evaluate(leading, endpoint) < 0,
+            "Expected a unique positive root at the single-crossing reference")
 
 
 def verify():
@@ -156,13 +231,14 @@ def verify():
                      for divisor, pencil in zip(divisors, local_pencils)]
     origin = (0,) * 6
     endpoint = (Fraction(1, 2),) * 3 + (14,) * 3
-    verify_projected_region(q, triangle, endpoint)
+    verify_one_large_product(q, triangle, endpoint)
+    verify_two_large_products(q, triangle, endpoint)
     require(evaluate(q, endpoint) < 0 and evaluate(triangle, endpoint) < 0,
             "The endpoint must be beyond the unique positive root")
     require(negative_index(height_pencil(local_pencils, shift, k, p, origin)) == 7 and
             negative_index(height_pencil(local_pencils, shift, k, p, endpoint)) == 5,
             "Incorrect reference indices for the two ends of a crossing ray")
-    print("Verified two radial exclusions, the singleton product regions, and exact endpoint indices.")
+    print("Verified three radial exclusions, the singleton product regions, and exact endpoint indices.")
 
 
 if __name__ == "__main__":

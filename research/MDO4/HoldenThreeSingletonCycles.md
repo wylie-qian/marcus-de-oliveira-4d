@@ -11,8 +11,7 @@ simple matching root is excluded whenever
 \]
 [Exact checker](HoldenThreeSingletonCycles.py)
 
-A strict violation in this class also requires more than one of
-\(ab,ac,bc\) to exceed one.
+A strict violation in this class also requires \(ab,ac,bc>1\).
 
 Let the ray be \((d,e,f)=t(v_1,v_2,v_3)\) with all \(v_i>0\).
 The exact interpolation identities give \(k=K(g)/2=1+d+e+f+de+df+ef\),
@@ -129,10 +128,75 @@ the unique positive root and has negative index five.
 The index change from seven to five across the unique simple
 root excludes the corresponding spectral gap.
 
-An unresolved candidate in this support must have at least two of
-\(ab,ac,bc\) greater than one. It must also have either \(\chi\ge0\),
-more than one positive root on its three-crossing ray, or a nonsimple
-positive root.
+## Two singleton products greater than one
+
+Take \(ab,ac>1\) and \(bc\le1\). Here \(a>1\), \(1/a<b<a\),
+and \(1/a<c\le1/b\). The two CCF caps apply to \(e,f\).
+Use the simultaneous parametrization
+\[
+\begin{gathered}
+a=1+A,\qquad b=\frac{1+a^2B}{a(1+B)},\qquad
+c=\frac{b+aC}{ab(1+C)},\\
+e=\frac{(1+a)(1+b)}{ab-1}\frac{E}{1+E},\qquad
+f=\frac{(1+a)(1+c)}{ac-1}\frac{F}{1+F}.
+\end{gathered}
+\]
+The five parameters are positive, with \(C\) tending to infinity
+when \(bc=1\). Keep these coordinates fixed and vary only \(d\).
+Write \(q=q_0+dq_1+d^2q_2\).
+
+After the substitution and clearing denominators, the checker gives
+positive coefficients for \(q_0\), including at \(bc=1\) and \(e=f=0\).
+It gives nonnegative remainders for
+\[
+q_2-\chi ef(e+f),\qquad q_1-\chi e^2f^2 .
+\]
+Thus \(\chi\ge0\) excludes a positive root. To treat \(\chi<0\),
+the checker clears the denominators in
+\(R=(e+f)q_1-efq_2\) and in \(\chi\). It verifies that
+\(R_{\mathrm{clear}}+\chi_{\mathrm{clear}}M\) has nonnegative
+coefficients, where \(M\) is the sum of 26 monomials with positive
+rational coefficients. Therefore \(R\ge0\) in this part of the
+parameter region, including \(bc=1\) by continuity. If \(q_2\ge0\),
+then \(q_1\ge0\) and the constant excludes a root. The remaining
+case \(q_2<0\) gives a unique positive simple root since \(q_0>0\).
+[Exact projection and multiplier](HoldenThreeSingletonCycles.py)
+
+At \(d=0\), scaling \(e,f\) to zero preserves the cap, and the
+constant term stays positive. The negative index is seven as before.
+For large \(d\), extend the parameter domain to all
+\(\chi<0,\ bc\le1,\ e,f>0,\ q_2<0\).
+To see that it is connected, fix the singleton coefficients and
+the positive ratio \(e:f\), and scale \(e,f\) together.
+The resulting \(q_2\) is cubic in that scale. Its constant coefficient
+is positive because it is \((1+a)^2(1+b)(1+c)(1+a-bc)\).
+Its term linear in \(e\) is \(1+a\) times
+\[
+ab(1+b+c-a+bc)+2a(c+1)+b^2-b^2c^2-2bc^2+2b+2c+2.
+\]
+The triangle inequality \(a<b+c+2\sqrt{bc}\) makes the bracket
+beside \(ab\) at least \((1-\sqrt{bc})^2\).
+Use \(b^2c^2\le1\) and \(2bc^2\le2c\) for the remaining terms.
+The coefficient of \(f\) is positive by exchanging \(b,c\).
+The cubic term is \(\chi ef(e+f)\), so the polynomial divided by
+the square of the common scale strictly decreases from positive
+to negative infinity.
+
+The base \(\chi<0,\ bc\le1\) is path connected. Scale the positive
+triangle coordinates \((\sqrt a,\sqrt b,\sqrt c)\) into the unit box
+and use convex interpolation there. Together with the positive
+ratio \(e:f\) and the continuous scale threshold, this proves
+connectedness of \(q_2<0\) in the extended domain.
+The eventual negative index is consequently constant.
+At \(a=b=c=1/2,\ e=f=14\), the polynomial in \(d\) has
+positive constant and negative leading term. The point \(d=14\)
+is beyond its unique positive root and has negative index five,
+by the same exact reference check. The index change again
+excludes any genuine score at the unique simple root.
+
+An unresolved candidate in this support must have \(ab,ac,bc>1\).
+It must also have either \(\chi\ge0\), more than one positive root
+on its three-crossing ray, or a nonsimple positive root.
 
 ## A genuine gap outside the strict budget
 
