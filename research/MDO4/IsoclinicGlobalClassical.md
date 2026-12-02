@@ -139,6 +139,9 @@ rescaling each candidate simplex to the same unit simplex, the strict
 positive bounds for \(K\) and \(Q\) persist by compactness. This extends
 both the support result and the obstruction to an open neighborhood in \(U(4)\).
 
+The same polynomial proves the support bound throughout the normalized
+family \(L(a,b,b,b)\). [Family proof](IsoclinicGlobalFamily.md)
+
 ```sh
 python -E -s -B -OO IsoclinicGlobalClassical.py
 ```

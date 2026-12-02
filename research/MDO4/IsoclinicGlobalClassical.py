@@ -128,7 +128,7 @@ def falling_factorial_coefficients():
     return rows
 
 
-def verify_bernstein(directions, pencils, shift, actions):
+def interpolate_monomials(directions, pencils, shift, actions):
     @lru_cache(maxsize=None)
     def sample(powers):
         chosen = [(0, 1)] + [(i + 1, power) for i, power in enumerate(powers) if power]
@@ -158,33 +158,48 @@ def verify_bernstein(directions, pencils, shift, actions):
     for i in range(13):
         data = apply_coefficient_transform(data, i, lambda k, j: (-1)**(k-j) * comb(k, j), True)
 
-    # Replace the Newton factors by ordinary powers of the barycentric coordinates.
-    # Uniform positive scales clear all factorials and all denominators.
+    # Convert the Newton factors to ordinary powers of the grid coordinates.
+    # The coefficients share a positive multiplier clearing their factorials.
     coeffs = falling_factorial_coefficients()
-    denom = lcm(*COSTS)
     fac = factorial(DEGREE)
-    for i, cost in enumerate(COSTS):
-        scale = SCALE * BUDGET * (denom // cost) // 2
-        table = [[coeffs[j][k] * scale**k * (fac // factorial(j)) if k <= j else 0
-                  for j in range(DEGREE + 1)] for k in range(DEGREE + 1)]
+    table = [[coeffs[j][k] * (fac // factorial(j)) if k <= j else 0
+              for j in range(DEGREE + 1)] for k in range(DEGREE + 1)]
+    for i in range(13):
         data = apply_coefficient_transform(data, i, lambda k, j: table[k][j], False)
+    return data
 
-    # Homogenize to degree nine by the sum of the fourteen barycentric coordinates.
-    # In the Bernstein basis monomials contribute scaled binomial coefficients.
-    data = {powers: value * denom**(DEGREE-sum(powers)) *
-            factorial(DEGREE-sum(powers)) * prod(factorial(p) for p in powers)
-            for powers, value in data.items()}
+
+def monomial_to_bernstein(data):
     for i in range(13):
         data = apply_coefficient_transform(data, i, comb, True)
-    minimum = Fraction(min(data.values()), SCALE**DEGREE * denom**DEGREE * fac**14)
+    return data
+
+
+def simplex_bernstein_minimum(monomials, radii):
+    """Minimum normalized coefficient on a simplex with these contact radii."""
+    require(len(radii) == 13, "Expected one radius per contact")
+    scales = [Fraction(SCALE, 2) * radius for radius in radii]
+    denom = lcm(*(r.denominator for r in scales))
+    powers_of_scales = [[int(r * denom)**k for k in range(DEGREE + 1)] for r in scales]
+    # Homogenize to degree nine by the sum of the fourteen barycentric coordinates.
+    # In the Bernstein basis monomials contribute scaled binomial coefficients.
+    data = {powers: value * denom**(DEGREE-sum(powers)) * factorial(DEGREE-sum(powers)) *
+            prod(factorial(p) * factors[p] for p, factors in zip(powers, powers_of_scales))
+            for powers, value in monomials.items()}
+    denominator = SCALE**DEGREE * denom**DEGREE * factorial(DEGREE)**14
+    return Fraction(min(monomial_to_bernstein(data).values()), denominator)
+
+
+def verify_classical_bernstein(monomials):
+    minimum = simplex_bernstein_minimum(monomials, tuple(Fraction(BUDGET, c) for c in COSTS))
     edge = Fraction(BUDGET, 128)
     edge_cubic = 3 * (2-edge)**2 / 2 * (1+edge/2)
     require(minimum == edge_cubic**3 / 54 and minimum > 0,
             "The degree-nine Bernstein coefficients must have a strict positive lower bound")
-    print(f"Verified {len(data):,} positive Bernstein coefficients. Exact minimum {minimum}.")
+    print(f"Verified {len(monomials):,} positive Bernstein coefficients. Exact minimum {minimum}.")
 
 
-def verify():
+def certificate_data():
     _, signs, linear, observations = coordinates = bracket_coordinates()
     verify_separation(*coordinates)
     verify_rotation()
@@ -203,7 +218,10 @@ def verify():
             "The constant Hessian must have rank four and annihilate the constant vector")
     verify_positive_quadratic(shift, directions)
     actions = transforms(observations, indices, directions, pencils)
+    return indices, directions, pencils, shift, actions
 
+
+def verify_classical_weights(indices):
     matrix = ((1, 4, 4, 4), (-4, 1, -4, 4), (-4, 4, 1, -4), (-4, -4, 4, 1))
     require(all(dot(a, b) == 49 * int(i == j) for i, a in enumerate(matrix)
                 for j, b in enumerate(matrix)), "The normalized rotation must be orthogonal")
@@ -215,7 +233,11 @@ def verify():
     require(dot(weights, [exceptional_value(p, 1) for p in PERMS]) == -158,
             "Incorrect common-law obstruction at the classical rotation")
 
-    verify_bernstein(directions, pencils, shift, actions)
+
+def verify():
+    indices, *data = certificate_data()
+    verify_classical_weights(indices)
+    verify_classical_bernstein(interpolate_monomials(*data))
 
 
 if __name__ == "__main__":
