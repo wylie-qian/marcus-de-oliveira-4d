@@ -123,6 +123,10 @@ For any real singleton combination, the Birkhoff decomposition of
 \((B_{ia})\) gives a probability law with the same weighted mean.
 In particular, if \(r\in K\) is real, \(\max_\sigma r_\sigma=0\), and
 \(\sum_\sigma w_\sigma r_\sigma>0\), some \(\Gamma(r)\) is nonzero.
+Lean checks the multiplicative rectangle identities and the assignment
+support bound. It also verifies that fourteen independent rectangle
+differences give the assignment kernel for arbitrary arrays on the
+twenty-four permutations. [SpectralBoundary.lean](SpectralBoundary.lean)
 
 ## Continuation in the finite spectral parameters
 
