@@ -165,6 +165,23 @@ theorem principal_harmonic_star {τ A B C Y F a b c y f : ℝ}
     (le_refl 0) bound (by linarith only [hcost])
   exact sub_pos.mp h.1
 
+/-- A single principal mass bounds the sum of the harmonic costs of two
+disjoint singleton-pair groups together with another principal cost. -/
+theorem principal_disjoint_harmonic_star {τ A B Y Z F G a b y z f g : ℝ}
+    (hτ : 0 < τ) (hA : 0 < A) (hY : 0 ≤ Y) (hZ : 0 ≤ Z) (hF : 0 ≤ F) (hG : 0 ≤ G)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hy : 0 ≤ y) (hz : 0 ≤ z) (hf : 0 ≤ f) (hg : 0 ≤ g)
+    (h₁ : 0 < y+f) (h₂ : 0 < z+g) (hAB : τ^2 ≤ A^2*B)
+    (hYF : τ ≤ A*(Y+F)) (hZG : τ ≤ A*(Z+G))
+    (hcost : a*A^2+b*B+y*Y^2+f*F^2+z*Z^2+g*G^2 < 2*τ) :
+    a*(b+y*f/(y+f)+z*g/(z+g)) < 1 := by
+  have first := harmonic_root_budget hτ.le hA.le hY hF hy hf h₁ hYF
+  have second := harmonic_root_budget hτ.le hA.le hZ hG hz hg h₂ hZG
+  have bound : (b+y*f/(y+f)+z*g/(z+g))*τ^2 ≤ A^2*(b*B+y*Y^2+f*F^2+z*Z^2+g*G^2) := by
+    nlinarith only [first,second,mul_le_mul_of_nonneg_left hAB hb]
+  have hpos : 0 ≤ b+y*f/(y+f)+z*g/(z+g) := by positivity
+  exact sub_pos.mp (compress_by_mass_bound (τ := τ) (S := 0) (sq_pos_of_pos hA)
+    ha hpos (le_refl 0) bound (by linarith only [hcost])).1
+
 /-- The mixed factor for the three principal indicators and the two
 crossed indicators 3142 and 2413. The first inputs are a+b and ab. -/
 def threePrincipalCrossedFactor (x y c d e : ℝ) : ℝ :=
