@@ -43,6 +43,15 @@ in rational arithmetic. The strict anchors cover all zero ordinary
 coordinates in both charts.
 [Checker](HoldenPrincipalDFFCap.py) · [Rational weights](principal-dff-cap.json)
 
+Lean verifies the same certificates by checking the coefficients after
+subtracting the positive anchor and the nonnegative combination. The
+quotient identity, the two anchor signs and the projected unitary costs
+are also verified in Lean.
+[Projected costs](SixPrincipalDFFCapParameters.lean) · [Chart cover](SixPrincipalDFFCapChart.lean) · [All unitary budgets](SixPrincipalDFFCap.lean)
+
 ```sh
 python -B -OO HoldenPrincipalDFFCap.py
+python -B -OO SixPrincipalDFFCapData.py SixPrincipalDFFCapData.lean
+python -B -OO SixPrincipalDFFCapData.py --part large SixPrincipalDFFCapLarge.lean
+python -B -OO SixPrincipalDFFCapData.py --part small SixPrincipalDFFCapSmall.lean
 ```
