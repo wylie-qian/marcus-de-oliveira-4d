@@ -75,6 +75,26 @@ private theorem axes_data (a : Fin 13) :
     ReducedHeightData.matrices a.succ.succ = adaptedHessian (axis a) := by
   fin_cases a <;> decide +kernel
 
+private abbrev compressionIndex (i : Fin 9) : Fin 14 := Fin.castLE (by decide : 9 ≤ 14) i
+
+private theorem compression_apply (g : Vec) (i j : Fin 9) :
+    adaptedHessian g (compressionIndex i) (compressionIndex j) = compression g i j := by
+  fin_cases i <;> fin_cases j <;> rfl
+
+/-- The exceptional compression is the leading nine-by-nine block of the integer basis table. -/
+theorem compression_reference (i j : Fin 9) :
+    compression (fun k => exceptionalInt (basisIndex k)) i j =
+      ReducedHeightData.matrices 1 (compressionIndex i) (compressionIndex j) := by
+  rw [exceptional_data]
+  exact (compression_apply e i j).symm
+
+/-- Each ordinary compression is the leading nine-by-nine block of the corresponding table. -/
+theorem compression_ordinary (a : Fin 13) (i j : Fin 9) :
+    compression (fun k => ordinaryInt a (basisIndex k)) i j =
+      ReducedHeightData.matrices a.succ.succ (compressionIndex i) (compressionIndex j) := by
+  rw [axes_data]
+  exact (compression_apply (axis a) i j).symm
+
 private def heightHessian {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) : Mat :=
   ReducedHeightData.matrices 1 +
     ∑ a, x a • ReducedHeightData.matrices (axes a).succ.succ
