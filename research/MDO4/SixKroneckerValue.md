@@ -1,7 +1,7 @@
 # Integer evaluations of the residual six-axis sections
 
 `SixSectionData` records the 103 supports and their normalized signed
-factors. It reverses the first and last coefficient coordinates in rows
+factors. It exchanges the first and last coefficient coordinates in rows
 0 and 11, along with the matching axis labels. This puts a quadratic
 coordinate last in both rows. The common coefficient table contains
 57,691 terms and can be regenerated with `python-flint==0.9.0`.
@@ -29,8 +29,8 @@ coordinate degrees at most three and coefficient mass at most
 row. Each batch module gives these checks for its displayed range.
 [Coefficient bound](SharpSectionBound.md) · [Several-base recovery](KroneckerBases.lean) · [Section square](SixKroneckerSquare.lean)
 
-The first checkpoint contains rows 0 through 3 in `checkedRows`.
-`square_of_mem` supplies the full polynomial identity for each of
-these rows. Lean 4.33.1 checked the three values for row 0 in 81 seconds,
-with a peak working set of 5.97 GiB. The checks for rows 1 through 3
-took 248 seconds. [Completed rows](SixKroneckerValue.lean)
+`checkedRows` lists the completed rows, and `square_of_mem` supplies the
+full polynomial identity for each included row. Lean 4.33.1 checked the
+three values for row 0 in 81 seconds, with a peak working set of 5.97 GiB.
+The checks for row 11 took 92 seconds, with a peak of 6.42 GiB.
+[Completed rows](SixKroneckerValue.lean)
