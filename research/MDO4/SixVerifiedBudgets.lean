@@ -72,10 +72,10 @@ theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
-theorem remaining_rows : Finset.univ \ cases = ({2,4,5,10,22,38,63,96} : Finset (Fin 103)) := by
+theorem remaining_rows : Finset.univ \ cases = ({2,4,5,10,38,63,96} : Finset (Fin 103)) := by
   decide +kernel
 
-theorem remaining_le : (Finset.univ \ cases).card ≤ 8 := by decide +kernel
+theorem remaining_le : (Finset.univ \ cases).card ≤ 7 := by decide +kernel
 
 private theorem remaining_iff : EightMaximizers.RemainingBudget ↔ RemainingBudget := by
   constructor
