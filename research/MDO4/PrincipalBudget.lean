@@ -217,6 +217,37 @@ theorem crossed_pair_cost_pos {τ A F G a d e : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ 
       (sq_nonneg _)) (mul_nonneg (mul_nonneg hd (sq_nonneg A)) (neg_nonneg.mpr h))
   exact (not_lt_of_ge nonnegative) (mul_neg_of_pos_of_neg (mul_pos hd' (sub_pos.mpr hde)) negative)
 
+/-- Move a principal cost onto the smaller of that mass root and a singleton
+root. This gives the shifted CCF bound used on the final mixed support. -/
+theorem shifted_singleton_cost_pos {τ A X Y F a x y f : ℝ}
+    (hA : 0 ≤ A) (hX : 0 ≤ X) (hY : 0 ≤ Y) (hF : 0 ≤ F)
+    (ha : 0 ≤ a) (hx : 0 ≤ x) (hy : 0 ≤ y) (hf : 0 ≤ f)
+    (hpair : 2*τ ≤ F^2+2*F*(X+Y)+2*X*Y) (hroot : τ ≤ A*(X+F))
+    (hcost : a*A^2+x*X^2+y*Y^2+f*F^2 < 2*τ) :
+    0 < (1+x)*(1+(y+a))+f*(1-x*(y+a)) := by
+  rcases le_total Y A with h | h
+  · apply crossed_pair_cost_pos hf hx (add_nonneg hy ha) hpair
+    nlinarith only [hcost,mul_le_mul_of_nonneg_left ((sq_le_sq₀ hY hA).2 h) ha]
+  · have bound : 2*τ ≤ F^2+2*F*(X+A)+2*X*A := by
+      nlinarith only [hroot,sq_nonneg F,mul_nonneg hF hX]
+    apply crossed_pair_cost_pos hf hx (add_nonneg hy ha) bound
+    nlinarith only [hcost,mul_le_mul_of_nonneg_left ((sq_le_sq₀ hA hY).2 h) hy]
+
+/-- The retained principal, a singleton and its crossed pair bound the
+principal coefficient by the sum of the two reciprocal costs. -/
+theorem reciprocal_mixed_budget {τ A X F a x f : ℝ}
+    (hτ : 0 < τ) (hA : 0 < A) (hX : 0 ≤ X) (hF : 0 ≤ F)
+    (ha : 0 ≤ a) (hx : 0 < x) (hf : 0 < f) (hroot : τ ≤ A*(X+F))
+    (hcost : a*A^2+x*X^2+f*F^2 < 2*τ) : a < 1/x+1/f := by
+  have hsum : 0 < x+f := add_pos hx hf
+  have bound := harmonic_root_budget hτ.le hA.le hX hF hx.le hf.le hsum hroot
+  have h := compress_by_mass_bound (τ := τ) (S := 0) (sq_pos_of_pos hA) ha
+    (show 0 ≤ x*f/(x+f) by positivity) (le_refl 0) bound (by linarith only [hcost])
+  have hratio : a*(x*f/(x+f)) < 1 := sub_pos.mp h.1
+  rw [← mul_div_assoc,div_lt_iff₀ hsum] at hratio
+  rw [div_add_div _ _ hx.ne' hf.ne',lt_div_iff₀ (mul_pos hx hf)]
+  linarith only [hratio]
+
 /-- Merging onto the cheaper of the first two principal blocks gives the
 four-axis premise. The last premise is the compatible three-axis cost test. -/
 theorem three_principal_crossed_pos {a b c d e : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
