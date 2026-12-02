@@ -67,12 +67,11 @@ private theorem sum_over_axes {s : ℕ} (axes : Fin s ↪ Fin 13) (x : Fin 13 �
     rw [le_antisymm (le_of_not_gt hnot) (hx i), zero_mul]
   rw [hs, Finset.sum_map]
 
-/-- An exact section square and positivity on its strict ordinary budget give the canonical
-unitary budget for every support contained in the listed axes. -/
-theorem budgetOn_of_section_square {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+/-- On the specified support, only the coordinates it contains have to be strictly positive. -/
+private theorem budgetOn_of_square_with_support {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
     (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
     (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ) * q^2)
-    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 ≤ y a) →
+    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
       (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
       0 < evaluate y q) : BudgetOn S := by
   intro U A M μ x hA hμ hx hgap hsupport _
@@ -81,7 +80,9 @@ theorem budgetOn_of_section_square {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Fins
   have hsum (f : Fin 13 → ℝ) : (∑ i, x i * f i) = ∑ a, y a * f (axes a) :=
     sum_over_axes axes x hx (hsupport.symm ▸ hS) f
   rw [hsum] at hbad
-  have hq := hpositive U y (fun a => hx (axes a)) hbad
+  have hq := hpositive U y (fun a => hx (axes a)) (fun a ha => by
+    have h : axes a ∈ positiveSupport x := hsupport.symm ▸ ha
+    exact (Finset.mem_filter.mp h).2) hbad
   let g := evaluate y ∘ sectionGap axes
   have hg (i : Fin 14) : M-(coordinates A i).re = μ*g i := by
     have ht := hgap (basisIndex i)
@@ -94,6 +95,25 @@ theorem budgetOn_of_section_square {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Fins
   change evaluate y (eliminant (sectionGap axes)) = eliminant g at hmap
   rw [hsquare, he, map_mul, map_neg, map_ofNat, map_pow] at hmap
   exact (mul_ne_zero (by norm_num : -(432 : ℝ) ≠ 0) (pow_ne_zero _ hq.ne')) hmap
+
+/-- An exact section square and positivity on its strict ordinary budget give the canonical
+unitary budget for every support contained in the listed axes. -/
+theorem budgetOn_of_section_square {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+    (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
+    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ) * q^2)
+    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 ≤ y a) →
+      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      0 < evaluate y q) : BudgetOn S :=
+  budgetOn_of_square_with_support axes hS q hsquare (fun U y hy _ => hpositive U y hy)
+
+/-- For the full listed support, strict positivity on the open orthant suffices. -/
+theorem budgetOn_of_interior_square {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
+    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ) * q^2)
+    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 < y a) →
+      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      0 < evaluate y q) : BudgetOn (Finset.univ.map axes) :=
+  budgetOn_of_square_with_support axes (Finset.Subset.refl _) q hsquare (fun U y _ hp =>
+    hpositive U y (fun a => hp a (Finset.mem_map.mpr ⟨a,Finset.mem_univ _,rfl⟩)))
 
 /-- Nonnegative integer coefficients with a positive constant give strictly positive
 evaluation at all nonnegative real assignments. -/

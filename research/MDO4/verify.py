@@ -85,6 +85,28 @@ def public_theorems(path):
     return names
 
 
+def dependency_order(roots):
+    """Include every local module imported by the selected proof entry points."""
+    ordered = []
+    seen = set()
+
+    def add(module):
+        if module in seen:
+            return
+        seen.add(module)
+        source = H1 if module == 'MergedH1' else HERE / (module + '.lean')
+        for imported in re.findall(r'^import MDO4\.(\w+)', source.read_text(encoding='utf8'), re.M):
+            add(imported)
+        ordered.append(module)
+
+    for root in roots:
+        add(root)
+    return tuple(ordered)
+
+
+MODULES = dependency_order((*MODULES, 'SixVerifiedBudgets', 'PrincipalCharts', 'HessianMatchingFamily'))
+
+
 def verify_lean(build):
     package = build / "MDO4"
     package.mkdir()
