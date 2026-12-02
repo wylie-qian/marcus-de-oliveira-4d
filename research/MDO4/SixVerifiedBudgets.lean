@@ -9,6 +9,7 @@ import MDO4.PrincipalTriangle
 import MDO4.TwoPrincipalTriangle
 import MDO4.SixChamberTriangle
 import MDO4.SixRow96
+import MDO4.SixSharedSingleton
 import MDO4.SixPrincipalSingleton
 import MDO4.SixHarmonicRow1
 import MDO4.SixHarmonicRow6
@@ -30,14 +31,15 @@ theorem budgetOn_regular (j : Fin 103) (hj : j ∈ regularRows) {S : Finset (Fin
     (SixKroneckerValue.square_of_mem j (Finset.mem_inter.mp hj).2)
     (SixSignCases.evaluate_pos j (Finset.mem_inter.mp hj).1)
 
-def interiorRows : Finset (Fin 103) := {1,2,6,24,28}
+def interiorRows : Finset (Fin 103) := {1,2,5,6,24,28}
 
 theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (activeSet (axes j)) := by
   simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
-  rcases hj with rfl | rfl | rfl | rfl | rfl
+  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl
   · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
       (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
   · exact SixPrincipalSingleton.budgetOn
+  · exact SixSharedSingleton.budgetOn
   · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
       (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
   · exact SectionBudget.budgetOn_of_interior_square (axes 24) _
@@ -86,10 +88,15 @@ theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
-theorem remaining_rows : Finset.univ \ cases = ({5} : Finset (Fin 103)) := by
+theorem remaining_rows : Finset.univ \ cases = (∅ : Finset (Fin 103)) := by
   decide +kernel
 
-theorem remaining_le : (Finset.univ \ cases).card ≤ 1 := by decide +kernel
+theorem cases_eq_univ : cases = Finset.univ := by decide +kernel
+
+theorem budgetOn_all (j : Fin 103) : BudgetOn (activeSet (axes j)) := by
+  apply budgetOn j
+  rw [cases_eq_univ]
+  exact Finset.mem_univ j
 
 private theorem remaining_iff : EightMaximizers.RemainingBudget ↔ RemainingBudget := by
   constructor

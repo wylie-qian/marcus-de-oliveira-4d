@@ -104,7 +104,7 @@ def dependency_order(roots):
     return tuple(ordered)
 
 
-MODULES = dependency_order((*MODULES, 'SixVerifiedBudgets', 'PrincipalCharts', 'HessianMatchingFamily'))
+MODULES = dependency_order((*MODULES, 'SixVerifiedBudgets', 'FourDimensional', 'PrincipalCharts', 'HessianMatchingFamily'))
 
 
 def verify_lean(build):
