@@ -5,12 +5,14 @@ from functools import lru_cache
 from itertools import combinations
 from math import comb
 
+from HoldenFiveCycles import add, divide_exact, monomials, multiply, scale
 from HoldenFourAxes import multinomial_terms
 from HoldenPrincipalProjection import large_monomial, opposite_facets, simplex_monomial
 from IsoclinicGlobal import require
 
 
 CASES = ((0,1,2,3,4,7),(0,1,2,3,7,10))
+TWO_PRINCIPAL_THREE_CROSSED = (0,1,3,7,9,12)
 
 
 @lru_cache(maxsize=None)
@@ -78,5 +80,19 @@ def verify_harmonic_cases(sections, actions):
         projected = harmonic_substitution(sections(axes),n,2,axes.index(3),axes.index(7))
         for cell in opposite_facets(n)+list(range(n)):
             verify_principal_chart(projected,n,cell)
-    print("Verified the harmonic singleton-pair projection on every principal chamber of two slices.")
-    return set(CASES)
+    axes = TWO_PRINCIPAL_THREE_CROSSED
+    terms = lambda words: monomials("abcdef",words)
+    mixed = divide_exact(sections(axes),terms("1 c d e f cf de df ef"))
+    require(all(p[3] <= 1 and p[5] <= 1 for p in mixed), "Expected two affine crossed variables")
+    both = {p:v for p,v in mixed.items() if p[3] == p[5] == 1}
+    difference = add(terms("a"),scale(terms("b c"),-1))
+    positive = add(terms("1 abb abc ac bb bc b c"),
+                   multiply(terms("a"),add(terms("1"),scale(terms("ab"),-1))),
+                   multiply(terms("e"),multiply(difference,difference)))
+    require(both == multiply(terms("df"),positive), "Incorrect jointly affine coefficient")
+    rest = {p:v for p,v in mixed.items() if p not in both}
+    projected = harmonic_substitution(rest,2,0,2,4)
+    for cell in opposite_facets(2)+list(range(2)):
+        verify_principal_chart(projected,2,cell)
+    print("Verified the harmonic singleton-pair projection on every principal chamber of three slices.")
+    return {*CASES,axes}

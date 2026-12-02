@@ -37,3 +37,18 @@ coefficients are all positive. In each case a positive monomial survives.
 This gives strict positivity, including internal boundaries and a large
 principal coefficient equal to one.
 [Principal chambers](HoldenPrincipalProjection.md) · [Integer expansion](HoldenHarmonicProjection.py)
+
+The same calculation handles the two-principal support
+\((0,1,3,7,9,12)\). Use \(a,b,c,d,e,f\) in that coordinate order.
+The mixed unitary bound now involves \(a,c,e\). Divide the matching
+polynomial by its positive factor \(1+c+d+e+f+cf+de+df+ef\).
+The quotient is affine in each of \(d,f\). The coefficient of \(df\)
+is
+\[
+ 1+a(1-ab)+ab(b+c)+ac+b^2+bc+b+c+e(a-b-c)^2.
+\]
+This is positive by the principal product bound \(ab<1\). Remove that
+term before applying the harmonic substitution to the other terms.
+On both small-principal triangles and both large-principal regions
+the resulting coefficients are nonnegative and a positive monomial
+survives on each boundary. [Quotient, square and chamber identities](HoldenHarmonicProjection.py)
