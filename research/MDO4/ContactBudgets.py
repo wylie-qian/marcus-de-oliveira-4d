@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 
 from HoldenFourAxes import principal_certificate
+from HoldenFiveCycles import divide_exact, verify as verify_five_cycles
 from HoldenSubface import verify_subface_candidates
 from HoldenTriples import transpose_action
 from IsoclinicGlobal import CONTACTS, require
@@ -35,27 +36,6 @@ def coefficient_sections(coefficients):
         return {p: v//divisor for p, v in result.items()}
 
     return section
-
-
-def divide_factor(polynomial, factor):
-    """Exact multivariate long division using lexicographic monomial order."""
-    head = max(factor)
-    leading = factor[head]
-    residual = polynomial.copy()
-    quotient = {}
-    while residual:
-        term = max(residual)
-        powers = tuple(i-j for i, j in zip(term, head))
-        require(min(powers) >= 0 and residual[term] % leading == 0,
-                "The proposed factor does not divide the interpolation polynomial")
-        value = residual[term] // leading
-        quotient[powers] = value
-        for p, v in factor.items():
-            index = tuple(i+j for i, j in zip(powers, p))
-            residual[index] = residual.get(index, 0) - value*v
-            if not residual[index]:
-                del residual[index]
-    return quotient
 
 
 def parse_factor(text, dimension):
@@ -99,7 +79,7 @@ def factor_certificate(polynomial, encoded, known_sections):
     dimension = len(next(iter(polynomial)))
     for text in encoded:
         factor = parse_factor(text, dimension)
-        residual = divide_factor(residual, factor)
+        residual = divide_exact(residual, factor)
         factors.append(factor)
     factors.append(residual)
     return all(factor.get((0,)*dimension, 0) > 0 and
@@ -160,9 +140,15 @@ def verify():
     extra = verify_subface_candidates(sections, known, canonical)
     require(extra.isdisjoint(known), "The extra certificates overlap the previous counts")
     known.update(extra)
-    remaining = sorted((I for I in statuses if I not in known), key=lambda I: (len(I), I))
-    require(Counter(map(len, remaining)) == {5:16, 6:67}, "Incorrect residual support counts")
-    print("Remaining strict support tests: 16 eight-contact and 67 seven-contact classes.")
+    verify_five_cycles()
+    # Q has zeros on this subspace. Its real-spectral exclusion is a separate
+    # result, so it cannot be used as a positive polynomial in another slice.
+    five_cycles = canonical(tuple(range(7, 12)))
+    require(five_cycles not in known, "The spectral exclusion must be counted separately")
+    remaining = sorted((I for I in statuses if I not in known and I != five_cycles),
+                       key=lambda I: (len(I), I))
+    require(Counter(map(len, remaining)) == {5:15, 6:67}, "Incorrect residual support counts")
+    print("Remaining strict support tests: 15 eight-contact and 67 seven-contact classes.")
     if sys.argv[1:] == ["--remaining"]:
         for I in remaining:
             print(13-len(I), " ".join(CONTACTS[i] for i in I))

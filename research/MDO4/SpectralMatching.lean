@@ -81,6 +81,26 @@ private theorem real_imag_quadrics (z : Fin 14 → ℂ) (hz : hessian z *ᵥ z =
         Complex.sub_re, Complex.neg_re, Complex.mul_im, Complex.add_im,
         Complex.sub_im, Complex.neg_im] at h ⊢ <;> linarith only [h]
 
+private theorem cyclic_evaluation (u v : Fin 14 → ℝ) :
+    v ⬝ᵥ (hessian u *ᵥ v) = u ⬝ᵥ (hessian v *ᵥ v) := by
+  rw [hessian_swap u v, dotProduct_mulVec, ← mulVec_transpose, hessian_symmetric]
+  exact dotProduct_comm _ _
+
+/-- The actual imaginary scores lie in the real Hessian kernel and give
+the same value as the real scores for every quadratic form of the matching pencil. -/
+theorem imaginary_score_kernel_quadrics (c : Fin 4 → ℂ) (α β : ℂ) :
+    let x := realScores c α β
+    let y : Fin 14 → ℝ := fun j => (scores c α β j).im
+    hessian x *ᵥ y = 0 ∧ hessian x *ᵥ x = hessian y *ᵥ y ∧
+    ∀ u : Fin 14 → ℝ, x ⬝ᵥ (hessian u *ᵥ x) = y ⬝ᵥ (hessian u *ᵥ y) := by
+  let x := realScores c α β
+  let y : Fin 14 → ℝ := fun j => (scores c α β j).im
+  obtain ⟨hq, hk⟩ : hessian x *ᵥ x = hessian y *ᵥ y ∧ hessian x *ᵥ y = 0 :=
+    real_imag_quadrics _ (complex_score_quadrics c α β)
+  refine ⟨hk, hq, fun u => ?_⟩
+  change x ⬝ᵥ (hessian u *ᵥ x) = y ⬝ᵥ (hessian u *ᵥ y)
+  rw [cyclic_evaluation u x, cyclic_evaluation u y, hq]
+
 /-- Real parts of complex spectral scores lie on the cubic and have singular Hessian. -/
 theorem real_score_constraints (c : Fin 4 → ℂ) (α β : ℂ) :
     let x := realScores c α β

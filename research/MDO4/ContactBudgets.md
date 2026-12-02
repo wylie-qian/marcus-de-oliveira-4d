@@ -79,8 +79,11 @@ polynomial exactly and tests its remaining quotient as well.
 Fourteen further five-axis classes and nine further six-axis classes
 pass by exact positive combinations of factors from proper subspaces.
 In total, 65 of the 81 five-axis classes and 39 of the 106 six-axis
-classes pass for every genuine unitary. This leaves **16 eight-contact
-and 67 seven-contact classes**. [Positive subspace certificates](HoldenSubface.md)
+classes have \(Q>0\) on the strict unitary cost region. In the class
+of five four-cycle axes the Hessian kernel has a negative definite
+quadratic form at every candidate with \(Q=0\), which excludes the
+imaginary part of a genuine score. This leaves **15 eight-contact
+and 67 seven-contact classes**. [Positive subspace certificates](HoldenSubface.md) · [Five four-cycle axes](HoldenFiveCycles.md)
 
 Newton interpolation fixes the full polynomial at the start of the
 calculation. All coefficient comparisons, substitutions and

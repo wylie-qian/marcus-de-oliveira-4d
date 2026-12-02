@@ -3,7 +3,7 @@
 A gap whose exceptional coefficient is positive and whose ordinary block
 coefficients are supported on five four-cycles cannot arise from the
 real parts of complex rank-at-most-two matching products. This excludes
-the pure five-four-cycle class from the seven-contact problem for every
+the class with five positive four-cycle coefficients and eight maximizers for every
 four-dimensional unitary. The argument uses the sign of a quadratic
 form on the real Hessian kernel. [Exact checker](HoldenFiveCycles.py)
 
@@ -96,21 +96,19 @@ The projective secant variety of the eight-point space has dimension
 eleven. The projective gradient map of the skew cubic sends it to a
 nine-dimensional variety. The Hessian determinant vanishes on the
 cubic precisely along that secant variety. These facts apply to the
-entire algebraic candidate domain via \(C(h)=\det H(h)=0\).
-[Corollary 3.9, Theorem 3.4, Proposition 3.19](https://doi.org/10.1112/plms/pds016)
+entire algebraic candidate domain via \(C(h)=\det H(h)=0\), since
+\(K(h)=K(g)>0\) ensures \(h\ne0\).
+[Theorem 3.4, Corollaries 3.9 and 3.12, Proposition 3.19](https://doi.org/10.1112/plms/pds016)
 
-For clarity, the contraction implies a Hessian rank bound at every
-secant point. At a generic smooth point of the secant variety, the
-differential of the projective gradient has rank at most nine along
-the secant tangent space. The projective tangent space to the cubic has
-one additional dimension, so its rank there is at most ten. On the
-affine tangent space to the cubic, restoring the line of the gradient
-adds at most one to the rank of the Hessian. An ambient direction
-transverse to the cubic adds at most one more. The ambient Hessian
-therefore has rank at most twelve at the generic secant point. All
-thirteen-minors vanish on the full secant variety by polynomial
-continuation. Scaling the Hessian to the matching normalization
-preserves this bound.
+On the affine cone over the secant variety take a generic smooth
+point whose gradient is a smooth nonzero point of the image cone.
+The differential of the gradient sends the 12-dimensional tangent
+space into the 10-dimensional tangent space of the image cone.
+The ambient space has two more directions. Thus the differential,
+which is a nonzero scalar multiple of \(H(h)\), has rank at most
+twelve. Its thirteen-by-thirteen minors vanish on a dense open
+subset of the irreducible secant cone and hence everywhere on it,
+including the singular points.
 
 At each real candidate \(h\), use an orthogonal basis starting with its
 Hessian kernel. The coefficient of \(t^2\) in the perturbed determinant
@@ -146,7 +144,10 @@ K(y)=K(h)=K(g)>0 .
 \]
 This contradicts negative definiteness on the kernel of \(H(h)\).
 Thus the pure five-four-cycle gap never occurs. The four-cycle
-symmetry gives the same conclusion for each omitted axis.
+symmetry gives the same conclusion for each omitted axis. For the
+original H2 chart Lean proves the kernel condition and equality of
+the real and imaginary quadratic values for every member of the
+Hessian pencil in `imaginary_score_kernel_quadrics`. [SpectralMatching.lean](SpectralMatching.lean)
 
 The spectral exclusion persists near each of these real candidates.
 Otherwise choose a sequence of nearby spectral real scores and
