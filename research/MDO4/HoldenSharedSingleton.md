@@ -17,7 +17,9 @@ The denominators are strictly positive. Symmetry permits \(a\ge c\).
 Then \(k\ge l\) because their difference has numerator
 \((a-c)(1-ac)\), and \(ac<1\). If \(p<k\) we have \(e<1/(k-p)\).
 If \(p<l\) we also have \(d<1/(l-p)\).
-[Lean scalar budget](PrincipalBudget.lean) · [Unitary DCF bound](HoldenTriples.md)
+The two restrictions come from relabeling and restricting the same unitary.
+Lean also checks that the exchange of the two constrained principals preserves
+both the budget and the matching polynomial. [Unitary restrictions and symmetry](SharedSingletonBudget.lean) · [Reciprocal inequalities](SharedReciprocal.lean)
 
 ## The ordered principal projection
 
@@ -40,7 +42,9 @@ They are the sections by \(A=1\) and \(A+B+C=2\), respectively.
 Coning from the origin covers the interior, including ordering ties.
 A point on the cone has coordinates
 \((xv_1+z_1v_2+z_2v_3)/(1+x+z_1+z_2)\).
-[Principal projection and its proof](HoldenPrincipalProjection.md)
+The third parameter is strictly positive in all three chambers. Lean proves
+the ordered covering and composes it with the reciprocal ranges.
+[Ordered covering](SharedPrincipal.lean) · [All 27 parameter charts](SharedSingletonCoordinates.lean) · [Principal projection](HoldenPrincipalProjection.md)
 
 ## The three reciprocal ranges
 

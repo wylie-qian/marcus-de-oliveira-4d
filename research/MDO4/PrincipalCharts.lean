@@ -214,12 +214,10 @@ theorem unitary_two (U : Unitary4) (x : Fin 2 → ℝ) (hx : ∀ i, 0 ≤ x i)
     ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (two c) x y :=
   covers_two x hx (unitary_stars U firstTwo (by decide +kernel) x hx hc)
 
-/-- The three principal axes have an additional sum bound when every coefficient is below one. -/
-theorem unitary_three (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional) :
-    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y := by
-  apply covers_three x hx (unitary_stars U firstThree (by decide +kernel) x hx hc)
-  intro hsmall
+/-- The total of three principal coefficients below one is strictly below two. -/
+theorem unitary_three_sum (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional)
+    (hsmall : ∀ i, x i < 1) : ∑ i, x i < 2 := by
   let τ := canonicalObstruction (weight U)
   let m := ordinaryCost (weight U)
   have hm (i : Fin 13) : 0 ≤ m i := ordinaryCost_nonneg U i
@@ -248,5 +246,11 @@ theorem unitary_three (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
   nlinarith only [hcost,mul_le_mul_of_nonneg_right (pair (hm 0) hab) h₀,
     mul_le_mul_of_nonneg_right (pair (hm 0) hac) h₁,mul_le_mul_of_nonneg_right (pair (hm 1) hbc) h₂,
     mul_le_mul_of_nonneg_left hsum ht.le]
+
+/-- The strict unitary principal budget admits one of seven charts. -/
+theorem unitary_three (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional) :
+    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y :=
+  covers_three x hx (unitary_stars U firstThree (by decide +kernel) x hx hc) (unitary_three_sum U x hx hc)
 
 end OMA.MDO4.PrincipalCharts
