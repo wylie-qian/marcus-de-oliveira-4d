@@ -1,0 +1,14 @@
+# Three charts for the mixed six-axis section
+
+Row 22 uses axes \((0,1,3,4,9,11)\) with coefficients \((a,b,c,d,e,f)\). For a strict unitary budget, let \(u=1-ab>0,\ t=b/u,\ \delta=1+at=1/u\) and set \((C,D,E,F)=(c,d,e,f)/u\). Principal compression preserves two budgets on the same unitary. The first keeps \(a\). The second keeps \(b=t/\delta\). The DCF inequality on axes \((1,3,11)\) gives \(\delta(C+F)-tCF\ge0\). [Principal compression](SixChamberProjection.lean) · [DCF](FiveChamberGenerators.lean)
+
+For \(tC\le\delta\), the original polynomial is quadratic in \(f\). Its constant coefficient is exactly five-axis row 7, which is strictly positive. Compress each of the other two coefficients. On \(E<1\) substitute \(E=s/(1+s)\), and on \(E\ge1\) substitute \(E=1+s\). All four resulting numerators are sums of polynomials with nonnegative coefficients times nonnegative generators. The branch \(E<1\) uses only \(C+E-aCE\) and \(\delta-tC\). The branch \(E\ge1\) also uses squares, the merged DCF inequality and the two shifted crossed inequalities. The coordinate \(F\) is set to zero in the generator budgets when verifying the slopes. This operation only removes a nonnegative cost. [Five-axis signs](FiveCompleteSigns.lean) · [Merged DCF and shifted CCF](SixChamberMergedCosts.lean) · [Shifted CFF](SixCrossedCosts.lean)
+
+For \(tC>\delta\) and \(f>0\), put \(\ell=tC-\delta>0\). The second DCF inequality gives
+\[
+C=(\delta+\ell)/t,\qquad F=\frac{\delta C}{\ell(1+\rho)},\qquad
+\rho=\frac{\delta C}{\ell F}-1\ge0 .
+\]
+Both \(t\) and \(\ell\) are positive. Every denominator is positive, including at \(\rho=0\). In this chart the numerator has 3,600 monomials. After subtracting 236 rational monomial multiples of genuine generators, its remaining coefficients are nonnegative and the coefficient of \(t^2\) is exactly one. Three generators are positive lower sections of the first projected budget. Their entire polynomials agree with three-axis rows 8 and 15 and four-axis row 14, in the original physical order. The other generators are ordinary, shifted or spectral forms of CCF, CFF and DCF. This proves strict positivity across the high chart. When \(f=0\), five-axis row 7 supplies the same positive anchor as in the low chart. [Three-axis faces](ThreeAxisBudget.lean) · [Four-axis faces](NineMaximizers.lean) · [Spectral implication](SixDisjointCosts.lean)
+
+The standard-library check reads the signed integer sections from the Lean sources, verifies the physical relabelings, reconstructs the three lower-face polynomials, and replays the rational identities in all three charts. Run `python -E -s -B -OO research/MDO4/MixedCapData.py`. The reusable cost and face results above are in Lean. The complete row-22 sign still awaits its Lean composition. [Exact checker](MixedCapData.py) · [Rational weights](mixed-cap-weights.json)
