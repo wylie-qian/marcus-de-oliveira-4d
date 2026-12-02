@@ -13,6 +13,7 @@ The proof commits `dd1981ceff` (the last six-axis case) and `3d8e98f3c7` (the tw
 | `tools/check.sh` after sharing section 5 chart factors | `rejected` at 3,171,715 bytes | `rejected` at 3,215,190 bytes |
 | `tools/check.sh` after sharing the five-axis boundary proofs | `rejected` at 2,998,400 bytes | `rejected` at 3,041,875 bytes |
 | `tools/check.sh` with direct matching rectangles for fifteen sections | `rejected` at 2,985,549 bytes | `rejected` at 3,029,024 bytes |
+| `tools/check.sh` with the 216 section tables stored as shared coefficient subtrees | `rejected` at 2,916,355 bytes | `rejected` at 2,959,830 bytes |
 
 The source-matched audit at commit `3d8e98f3c75183cbab14a4ad39bc48ac1697f396` checks all 1,773 public declarations in the 514 modules selected by the research verifier. Their union has the same three axioms. Following only the final H2 proof terms reaches 16,151 local constants in 472 modules. Including the parent and its deeper merged reduction reaches 16,202 constants in 475 modules. Every referenced constant resolves in the source-matched build. The referenced source ranges total 9,727,565 and 9,771,325 UTF-8 bytes respectively, with LF line endings. These counts include private, automatically generated and non-theorem declarations. They measure the current source representation. [Audit script](verify.py) · [Declaration inventory](OriginalDependencies.lean)
 
@@ -36,6 +37,13 @@ At `1261a0ae4c6466706d62cde904e2f73d56a54365`, both entry types and their three-
 The shared five-axis proof at `436630bc75ab36e182bc9f592b54095f620543ac` reached 13,737 local constants in 454 modules for H2 and 13,788 in 457 for the parent. Both original types and axiom checks passed. The matching rectangle at `38fde356e9ae57efd0c60cf5e870045735100446` then settled fifteen closed six-axis sections by a common rank-two argument. At `66535f99f6847212dd446db5acea2749d024c8ea` this replaces the separate positivity checks for those sections in both full proofs. The original entry check reaches 13,626 constants in 453 modules for H2 and 13,677 in 456 for the parent, with every reference resolved and the same three axioms. [Shared five-axis signs](CompactOrdinarySigns.md) · [Matching rectangle](ContactRectangleBudget.md) · [Two closed-section cases](RectangleBudgetCover.lean)
 
 The SHA-256 digests of the rectangle candidates are `118dbd8798dd4e26c6a58723e31ff0c94bdcae9acc038b14a2806ae1da26354e` for H2 and `2284f9a95f4e854f3f334d9d852fb90c4bcf93d8ffda7eb0d2c27fa588fa8c94` for the parent. The project checker identified the intended `OMA.solution`, step and first import in each file and stopped at the source-size gate. In the original local workspace, `python -B research/MDO4/OriginalEntries.py --checked-build ../MDO4RectangleEntryBuild` repeats the modular checks.
+
+The complete source candidates with the shared coefficient subtrees have SHA-256 digests `2294de8c9af13669e12099f66c38955f4559be8345996fd0f9dcabfe4f67c0a9` for H2 and `6b31c024fecafad542ef5f66f144613bd8aa33592bf423ce2a1ea49cbf95323f` for the parent. To regenerate both directly from the repository, use the two commands below with a fresh build directory and a separate candidate directory. The assembler rechecks each source file against the build, audits the original declarations, reads their kernel dependencies and emits plain Lean declarations at the expected filenames. Each resulting full file reaches the project's size gate. [Source assembler](AssembleCandidate.py) · [Coefficient checks](SectionTree.md)
+
+```sh
+python -B research/MDO4/OriginalEntries.py --build ../mdo4-build
+python -B research/MDO4/AssembleCandidate.py ../mdo4-build ../mdo4-candidates
+```
 
 The 88 ordinary signs use shared certificates. In row 4, the small-parameter certificate uses 496 nonzero multipliers with common denominator 64, bounding packed coefficients by 27 bits. The 145 principal-factor signs check all 1,003 projective charts by exact arithmetic. [Source and kernel checks](CompactPrincipalSigns.md)
 

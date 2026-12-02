@@ -72,11 +72,19 @@ def check_entries(build, existing=False):
 
 if __name__ == "__main__":
     args = ArgumentParser(description=__doc__)
-    args.add_argument("--checked-build", type=Path, help="audit an existing build with the renamed sibling")
+    mode = args.add_mutually_exclusive_group()
+    mode.add_argument("--checked-build", type=Path, help="audit an existing build with the renamed sibling")
+    mode.add_argument("--build", type=Path, help="keep a fresh build and audit both entries")
     parsed = args.parse_args()
     check_pins()
     if parsed.checked_build:
         check_entries(parsed.checked_build.resolve(), existing=True)
+    elif parsed.build:
+        build = parsed.build.resolve()
+        build.mkdir(parents=True, exist_ok=True)
+        if any(build.iterdir()):
+            args.error("--build needs an empty output directory")
+        check_entries(build)
     else:
         with tempfile.TemporaryDirectory(prefix="mdo4-original-entries-") as directory:
             check_entries(Path(directory))
