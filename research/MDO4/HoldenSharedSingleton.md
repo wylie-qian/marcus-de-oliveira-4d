@@ -1,0 +1,70 @@
+# Two principal bounds with a common singleton
+
+Consider the seven-contact support \(2143,3412,4321,1423,3142,4312\),
+with positive coefficients \(a,b,c,y,d,e\). The singleton of coefficient
+\(y\) satisfies the unitary DCF bound both with principal \(a\) and pair
+\(e\), and with principal \(c\) and pair \(d\). For the first relation,
+`principal_harmonic_star` gives
+\[
+a\left(b+c+\frac{ye}{y+e}\right)<1 .
+\]
+The second gives \(c(a+b+yd/(y+d))<1\). Define
+\[
+k=\frac a{1-a(b+c)},\qquad
+l=\frac c{1-c(a+b)},\qquad p=\frac1y .
+\]
+The denominators are strictly positive. Symmetry permits \(a\ge c\).
+Then \(k\ge l\) because their difference has numerator
+\((a-c)(1-ac)\), and \(ac<1\). If \(p<k\) we have \(e<1/(k-p)\).
+If \(p<l\) we also have \(d<1/(l-p)\).
+[Lean scalar budget](PrincipalBudget.lean) · [Unitary DCF bound](HoldenTriples.md)
+
+## The ordered principal projection
+
+Write \(A\ge B\ge C\) for the three principal coefficients in descending
+order. Since \(a\ge c\), only the orders \(abc,acb,bac\) are needed.
+When \(A\ge1\), put
+\[
+A=1+x,\qquad B=\frac{z_1+z_2}{A(1+z_1+2z_2)},\qquad
+C=\frac{z_2}{A(1+z_1+2z_2)} .
+\]
+These formulas give all \(B\ge C>0\) with \(A(B+C)<1\), including
+\(B=C\). When \(A<1\), the principal projection has \(A+B+C<2\).
+Its closure in descending order has two boundary triangles away
+from the origin. Their vertices in \((A,B,C)\) coordinates are
+\[
+\{(1,0,0),(1,1,0),(1,1/2,1/2)\},\qquad
+\{(1,1,0),(1,1/2,1/2),(2/3,2/3,2/3)\}.
+\]
+They are the sections by \(A=1\) and \(A+B+C=2\), respectively.
+Coning from the origin covers the interior, including ordering ties.
+A point on the cone has coordinates
+\((xv_1+z_1v_2+z_2v_3)/(1+x+z_1+z_2)\).
+[Principal projection and its proof](HoldenPrincipalProjection.md)
+
+## The three reciprocal ranges
+
+The remaining coordinates are parametrized by nonnegative \(r,s,t\).
+Only finite points with all six original coefficients positive are
+required.
+
+| Range | \(p\) | \(e\) | \(d\) |
+| --- | --- | --- | --- |
+| \(p\ge k\) | \(k+r\) | \(s\) | \(t\) |
+| \(l\le p<k\) | \((l+kr)/(1+r)\) | \((1+r)s/[(k-l)(1+s)]\) | \(t\) |
+| \(0<p<l\) | \(l/(1+r)\) | \((1+r)s/[(k-l+kr)(1+s)]\) | \((1+r)t/[lr(1+t)]\) |
+
+The middle interval is empty at \(k=l\). The first and middle rows
+include the finite endpoints \(p=k,p=l\) as applicable. Substituting
+\(y=1/p\) and the two crossed coefficients into the full matching
+polynomial gives nonnegative coefficients after clearing positive
+denominators on each of the 27 charts. On every allowed lower-dimensional
+face of a chart, at least one of these coefficients multiplies a positive
+monomial. Hence \(Q>0\) throughout the strict budget.
+
+The verifier checks the stored rational maps by cross-multiplication
+against the formulas above. It reconstructs their numerators and
+denominators and checks strictness on all possible parameter supports.
+Each integer polynomial uses packed exponent vectors with an explicit
+bound guaranteeing that exponent addition cannot carry between variables.
+[Standard-library verifier](HoldenSharedSingleton.py) · [Reduced chart maps](shared-singleton-maps.json)
