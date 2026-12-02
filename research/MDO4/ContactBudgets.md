@@ -1,8 +1,8 @@
-# The unresolved support tests with seven or eight maximizers
+# The support tests with seven maximizers
 
 Fix the canonical exceptional ray \(e\) and the thirteen ordinary block
 indicators \(T_s\) in the order given by `CONTACTS`. In the closed
-rank-two model the remaining implication is
+rank-two model the implication to be proved is
 
 \[
  \sum_{s\in I} x_s\,\mathbb E_U T_s < 2\tau,\quad
@@ -21,10 +21,9 @@ rank-two model. [Finite-chart reduction](ContactFiberSeven.md) · [Exceptional c
 All contacts of a violating gap lie among the thirteen zeros of \(e\).
 There \(T_s\) is the indicator of the \(s\)-coordinate. The other
 permutations have positive gaps. At least seven contacts suffice to
-test support. All cases with nine or more contacts satisfy support,
-so exactly five or six coefficients \(x_s\) are positive in the
-remaining tests. The symmetry group of order 24 gives respectively
-81 and 106 classes of these sets \(I\). Each set is a support of
+test support. The earlier nine-contact result reduces the problem
+to five or six positive coefficients. The symmetry group of order 24
+gives 81 and 106 classes respectively. Each set is a support of
 **strictly positive** coefficients. Its boundary is covered by sets
 of smaller size. [Nine or more contacts](HoldenFourAxes.md) · [Group action](SevenContacts.md)
 
@@ -82,12 +81,49 @@ In total, 65 of the 81 five-axis classes and 39 of the 106 six-axis
 classes have \(Q>0\) on the strict unitary cost region. In the class
 of five four-cycle axes the Hessian kernel has a negative definite
 quadratic form at every candidate with \(Q=0\), which excludes the
-imaginary part of a genuine score. This leaves **15 eight-contact
-and 67 seven-contact classes**. [Positive subspace certificates](HoldenSubface.md) · [Five four-cycle axes](HoldenFiveCycles.md)
+imaginary part of a genuine score. At this stage there were 15
+eight-contact and 67 seven-contact classes left to check.
+[Positive subspace certificates](HoldenSubface.md) · [Five four-cycle axes](HoldenFiveCycles.md)
+
+The full enumeration now certifies all 81 eight-contact classes.
+In 80 the matching polynomial is strictly positive in the unitary cost
+region. The class of five four-cycles uses the Hessian-kernel argument.
+For the positive cases, exact cost projections allow another principal,
+singleton or crossed block to use part of the available budget. The
+certificates are integer coefficient comparisons or rational positive
+combinations on overlapping sets of coefficients whose union covers
+the strict budget. [Three principal axes](HoldenPrincipalProjection.md) · [Two principal axes](HoldenTwoPrincipals.md) · [Two singleton axes](HoldenTwoSingletons.md) · [Coefficient chambers](HoldenChambers.md)
+
+All 106 seven-contact classes satisfy the implication. In 96 the
+matching polynomial is strictly positive on the strict unitary budget.
+The other ten use the real matching equations at roots of that polynomial.
+The checker keeps these ten out of the list of positive generators used
+in subsequent deductions.
+
+| Seven-contact cases using the real matching equations | Classes |
+| --- | ---: |
+| [Six four-cycles](HoldenSixCycles.md) and [five four-cycles plus one other axis](HoldenTangent.md) | 5 |
+| [Two principal axes with four four-cycles](HoldenTwoPrincipalCycles.md) | 1 |
+| [Three principal axes](HoldenPrincipalTriangle.md), [one principal axis](HoldenChambersTriangle.md), and [two principal axes](HoldenTwoPrincipalTriangle.md) in three triangle cases | 3 |
+| [Three singleton axes with three four-cycles](HoldenThreeSingletonCycles.md) | 1 |
+
+The last positive case has coefficients on
+\(2143,3412,1423,3241,4312,2341\). It uses two principal blocks, two
+singleton blocks and two crossed minors. Two shifted singleton inequalities
+and two harmonic cost bounds restrict the four nonprincipal coefficients.
+There are 69 charts for the first regions and 21 for the large central
+singleton. The full restriction has 431 nonzero integer coefficients and
+degree eight. The charts include the interfaces where a principal
+coefficient equals one or a crossed coefficient reaches a cutoff.
+[First 69 charts](HoldenChambersMixed.md) · [Final 21 charts](HoldenMixedTail.md)
+
+Other positive cases use two disjoint costs against one principal mass,
+two principals sharing a singleton, or a split at the pivot of a minor
+inequality. [Disjoint costs](HoldenDisjointPairProjection.md) · [Shared singleton](HoldenSharedSingleton.md) · [Shared crossed-pair budgets](HoldenDFFChambers.md) · [Three-principal singleton charts](HoldenChambersPrincipal.md)
 
 Newton interpolation fixes the full polynomial at the start of the
 calculation. All coefficient comparisons, substitutions and
 divisions use integer or rational arithmetic. In the research
 directory, run `python -E -s -B -OO ContactBudgets.py --remaining`.
-Each output row gives the number of maximizers and the one-based
-permutation labels of the positive axes. [Full interpolation](IsoclinicGlobalClassical.md)
+The final line reports zero remaining classes. These are exact arithmetic
+certificates accompanying a written deduction. [Full interpolation](IsoclinicGlobalClassical.md) · [Lean proof status](ProofStatus.md)

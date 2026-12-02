@@ -1,44 +1,25 @@
 # Four-dimensional H2 proof status
 
-The original H2 and its four-dimensional parent remain open. The
-merged sibling H1 and reduction give a checked conditional proof of
-the parent. The remaining support tests have either seven or eight
-maximizing permutations. [Original H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) · [Conditional closure](Closure.lean)
+The local written argument, with exact arithmetic certificates, gives the support inequality in dimension four for every original row order. The project checker has accepted the sibling H1. A Lean proof of the original H2 declaration is still outstanding, so the four-dimensional parent currently has a conditional Lean proof. [Original H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) · [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) · [Checked conditional composition](Closure.lean)
 
-In H2 the deleted row and the three retained rows are chosen from
-\(U\) before the nodes \(c\) and the functional \(f\). The Lean
-equivalence starts from the original relative-face and negative-weight
-hypotheses. Using the accepted H1, it identifies the universal H2
-statement with a support test for every ordered triple fixed in
-advance. [Equivalence](Closure.lean) · [Real orthogonal test](RealSupport.lean)
+## How the written argument gives H2
 
-| Statement | Verification |
+1. Fix a unitary \(U\) and any ordered triple of distinct retained rows \(i,j,l\). The deleted row is their complement. For nodes \(c\) and any real linear functional \(f\), the heights have the form \(h_\sigma=\Re[c_{\sigma(i)}(1+c_{\sigma(j)})(\alpha+\beta c_{\sigma(l)})]\). They are the real parts of permutation products of a complex matrix of rank at most two. This choice of rows precedes \(c,f\). Support in this model covers every relative facet and every negative-weight case in the original statement. [Matching equations](SpectralMatching.lean) · [Original quantifiers and equivalence](Closure.lean)
+2. If the signed mean exceeds the maximum, keep \(U\) and its rows fixed. Preserve the complex differences at the maximizing permutations and move on the resulting algebraic fiber. Through rank five one can keep the complex excess fixed. At rank six a curve escaping to infinity would give a real rank-two product array with a strictly excessive mean, contradicting the Hermitian determinant interval. Consequently a finite violating point with at least seven maximizing permutations exists. Lean checks recovery of the spectral parameters and the rectangle identities used to detect the limit. [Finite-fiber argument](ContactFiberSeven.md) · [Parameter recovery](ContactFiber.lean) · [Rectangle and assignment bounds](SpectralBoundary.lean) · [Fiedler's interval](https://doi.org/10.1090/S0002-9939-1971-0286814-1)
+3. Put \(g=\max h-h\). The real block-function space has dimension 14. Of the 82 extreme rays of its nonnegative cone, the 16 singleton and 18 ordinary pair rays have nonnegative unitary expectation. Choose a negative-expectation exceptional ray occurring in \(g\). Its thirteen zeros contain all maximizers. After a simultaneous relabeling and a positive normalization, \(g=e+\sum x_sT_s\), where \(x_s>0\) on at most six indices. With \(m_s=\mathbb E_U T_s\) and \(\tau=-\mathbb E_Ue/2\), strict failure gives \(\sum x_sm_s<2\tau\). Each \(m_s\) is the squared modulus of an actual unitary minor. [Exact cone enumeration](BlockCone.py) · [Gap normalization](SevenContacts.md) · [Minor identity](PairMarginal.lean)
+4. A genuine spectral gap satisfies the degree-nine matching equation \(Q(g)=0\). For at least nine maximizers, the proof covers every support on at most four axes. With eight maximizers, \(Q>0\) on the strict budget in 80 of 81 classes. With seven maximizers, it is positive in 96 of 106 classes. In the remaining one and ten classes, respectively, Hessian and imaginary-score equations exclude a genuine spectral gap on that budget. The last mixed polynomial is checked on 90 rational parameter charts, including their common boundaries. [Matching polynomial and HMSV input](IsoclinicGlobalClassical.md) · [Four-axis cases](HoldenFourAxes.md) · [Complete classification](ContactBudgets.md) · [Final mixed case](HoldenMixedTail.md)
+5. This contradicts the strict failure for the fixed rows. H2 follows by taking any enumeration of the four rows before testing a spectrum or a functional. Applying the merged reduction to H1 and H2 gives the four-dimensional branch. The separate higher-dimensional declaration requires its own proof. [Merged reduction](https://github.com/lefttosolve2/open-math-agents/pull/44345) · [Merged H1](https://github.com/lefttosolve2/open-math-agents/pull/48275) · [Lean composition](Closure.lean)
+
+## What the checks establish
+
+| Result | Evidence |
 | --- | --- |
-| For the unitary signed Leibniz weights, \(B_{ij}=|U_{ij}|^2\), \(w_\sigma^2\le\prod_i B_{i,\sigma(i)}\), and every square block mass is the squared modulus of its minor. | Lean, in [Weights.lean](Weights.lean) and [PairMarginal.lean](PairMarginal.lean). |
-| The abstract example of PR #44345 has maximum \(4\), signed mean \(13/3\), and \(B_{24}=0\). A further abstract law passes all 24 atom-square bounds and all 70 block inequalities strictly but violates an original relative facet for each row order. | Lean and exact arithmetic, in [Certificate.lean](Certificate.lean), [RelaxedOrders.lean](RelaxedOrders.lean), and [RelaxedWitness.py](RelaxedWitness.py). |
-| Each unitary has a convex combination of two real orthogonal block laws that works simultaneously for all spectra and row orders. This gives a support test equivalent to the original H2. | Lean, in [RealSupport.lean](RealSupport.lean) and [Closure.lean](Closure.lean). |
-| Any strict violation can be moved to contact evaluation rank at least seven for the same unitary and the same retained rows. | Written finite-fiber and limit proof in [ContactFiberSeven.md](ContactFiberSeven.md). Lean verifies parameter recovery, the rectangle kernel and its support bound in [ContactFiber.lean](ContactFiber.lean) and [SpectralBoundary.lean](SpectralBoundary.lean). |
-| For every unitary and every complex rank-at-most-two score matrix, support holds if at least nine permutations attain the maximum. | Written proof with exact integer and rational certificates for all 51 four-axis classes in [HoldenFourAxes.md](HoldenFourAxes.md). A labelled eleven-contact case on the original lifted vertices is in [SpectralContact.lean](SpectralContact.lean). |
-| For \(U=L(a,b,b,b)\), \(a^2+3b^2=1\), support holds for all complex spectra and all ordered triples, including the classical rotation with common-law obstruction \(79/2401\). | The HMSV Hessian theorem and exact Bernstein certificates in [IsoclinicGlobalFamily.md](IsoclinicGlobalFamily.md). The original score equations are in [SpectralMatching.lean](SpectralMatching.lean). |
+| \(B_{ij}=|U_{ij}|^2\), \(w_\sigma^2\le\prod_iB_{i,\sigma(i)}\), and all the square minor identities | Lean. [Weights](Weights.lean) · [Pair marginals](PairMarginal.lean) |
+| The abstract weights of PR #44345 have maximum \(4\), signed mean \(13/3\), and \(B_{24}=0\). Another abstract law satisfies all 70 block and 24 atom-square bounds strictly and violates a relative facet for every row order. Its pair mass violates the unitary phase bound. | Lean and rational arithmetic. [Original example](Certificate.lean) · [All 24 orders](RelaxedOrders.lean) · [Unitary exclusion](RelaxedWitness.lean) |
+| Two real orthogonal block laws reproduce the 70 masses of each unitary simultaneously for all spectra. The strict budget implies principal and harmonic restrictions on its coefficients. | Lean. [Real reduction](RealSupport.lean) · [Scalar budget lemmas](PrincipalBudget.lean) |
+| Support for all complex rank-at-most-two matrices is equivalent to the original H2 and to the four-dimensional parent. Their permutation products obey the matching quadrics and the cubic tangent identity. | Lean. [Both equivalences](RankTwoSupport.lean) · [Matching cubics for rank-two matrices](SpectralCubic.lean) |
+| All 81 eight-contact and 106 seven-contact classes are excluded. The three-singleton case includes a genuine complex rank-two score whose block costs exceed the strict budget. | Written proof and integer/rational computations. [Enumeration](ContactBudgets.py) · [Exact score reconstruction](HoldenThreeSingletonWitness.py) |
 
-## Remaining implication
+## First remaining Lean implication
 
-For each of the **15 eight-contact and 67 seven-contact classes**,
-exclude a genuine spectral gap from the strict unitary cost region
-\(\sum_s x_s\,\mathbb E_U T_s<2\tau\). Here \(e\) is the canonical
-exceptional ray, \(\tau=-\mathbb E_U e/2>0\), and the normalized gap
-is \(e+\sum_s x_sT_s\) with strictly positive coefficients on the
-specified set. The nine-contact result removes every higher-contact
-case. To list the remaining representatives exactly, run
-`python -E -s -B -OO research/MDO4/ContactBudgets.py --remaining`
-from the repository root. The tests use the degree-nine spectral
-equation and the matching equations for the imaginary scores.
-[Residual tests](ContactBudgets.md) · [Principal cost bound in Lean](PrincipalBudget.lean) · [Hessian kernel exclusion](HoldenFiveCycles.md)
-
-## Reproduction
-
-The fixed build contains 46 modules, including the merged H1. The
-public-theorem audit checks 212 declarations, with `propext`,
-`Classical.choice` and `Quot.sound` as the only axioms. The project
-checker accepts H1. The H2 and four-dimensional `OMA.solution`
-proofs remain outstanding. [Pins and verification commands](README.md#the-remaining-step-and-verification) · [Local verifier](verify.py)
+For a fixed \(U,i,j,l\), prove in Lean that a strict support violation at finite \((c,\alpha,\beta)\) implies a strict violation at another finite input with at least seven maximizing permutations. The rank-six escape argument is the substantive step here. Its analytic and algebraic-geometric proof currently lives in the written argument. The subsequent computational classification also needs a kernel-checked connection to the signed support target, including the matching determinant identity and Hessian rank bound used on the spectral cases. The local verifier compiles and audits the present Lean declarations and runs the exact certificates. [Rank-six proof](ContactFiberSeven.md) · [Hessian rank argument](HoldenFiveCycles.md) · [Verifier and pinned environment](README.md#the-remaining-step-and-verification)

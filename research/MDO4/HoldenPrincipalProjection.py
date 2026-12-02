@@ -108,7 +108,7 @@ def verify_projected_section(poly, n):
                 "Expected positive constant and nonnegative coefficients in every chamber")
 
 
-def verify_compressed_case(section, actions):
+def verify_compressed_case(section, actions, known, canonical):
     axes = TWO_PRINCIPAL_DISJOINT
     require(any((g[9],{g[3],g[4]}) == (7,{3,6}) for g in actions),
             "The two singletons must satisfy the CCF bound with crossed block 7")
@@ -127,6 +127,7 @@ def verify_compressed_case(section, actions):
     rows = rows[:5]
     proper = {p[:1]+p[2:]:v for p,v in mixed.items() if p[1] == 0}
     kept = axes[:1]+axes[2:]
+    require(canonical(kept) in known, "The retained five-axis slice needs a positive certificate")
     local_positive = monomials("acdef","1 f e ef d df c cd")
     require(primitive(multiply(proper,local_positive)) == primitive(section(kept)),
             "The constant row requires the five-axis positive slice")
@@ -150,6 +151,7 @@ def verify_compressed_case(section, actions):
         lower = {1:first,2:second}.get(index,{})
         residual = add(normalized,scale(lower,-1))
         require(all(v >= 0 for v in residual.values()), "Incorrect compressed coefficient bound")
+    return axes
 
 
 def verify_principal_cases(section, actions):
@@ -157,7 +159,6 @@ def verify_principal_cases(section, actions):
     for axes in PROJECTED_CASES:
         n = sum(i < 3 for i in axes)
         verify_projected_section(section(axes), n)
-    verify_compressed_case(section, actions)
     print("Verified the three-principal mixed factor on 2,002 exact points "
-          "and seven further supports by projecting the principal costs.")
-    return {THREE_PRINCIPAL_TWO_CROSSED, TWO_PRINCIPAL_DISJOINT, *PROJECTED_CASES}
+          "and all principal chambers of six further supports.")
+    return {THREE_PRINCIPAL_TWO_CROSSED, *PROJECTED_CASES}

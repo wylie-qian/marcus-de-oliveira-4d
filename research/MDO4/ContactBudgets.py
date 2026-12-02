@@ -11,8 +11,34 @@ import sys
 
 from HoldenFourAxes import principal_certificate
 from HoldenFiveCycles import divide_exact, verify as verify_five_cycles
+from HoldenChambers import verify_chambers
+from HoldenChambersCrossed import verify_crossed_chamber
+from HoldenChambersDisjoint import verify_disjoint_chamber
+from HoldenChambersExtra import verify_extra_chambers
+from HoldenChambersMixed import verify_mixed_chambers
+from HoldenChambersPrincipal import verify_principal_singletons
+from HoldenChambersSlope import verify_slope
+from HoldenChambersTriangle import verify as verify_crossed_triangle
+from HoldenCrossedBudget import verify as verify_crossed_budget
+from HoldenDFFChambers import verify_dff_cases
+from HoldenDisjointPairProjection import verify_disjoint_pairs
+from HoldenHarmonicProjection import verify_harmonic_cases
+from HoldenMixedTail import AXES as MIXED_AXES, verify_mixed_tail
+from HoldenPrincipalProjection import verify_compressed_case, verify_principal_cases
+from HoldenPrincipalTriangle import verify as verify_principal_triangle
+from HoldenSharedSingleton import verify_shared_singleton
+from HoldenSixCycles import verify as verify_six_cycles
+from HoldenSixTwoSingletons import AXES as SIX_TWO_SINGLETONS, verify as verify_six_two_singletons
 from HoldenSubface import verify_subface_candidates
+from HoldenTangent import verify as verify_tangent
+from HoldenThreePrincipalPairs import verify_three_principal_pairs
+from HoldenThreeSingletonCycles import verify as verify_three_singleton_conditions
+from HoldenThreeSingletonWitness import verify as verify_three_singleton_witness
 from HoldenTriples import transpose_action
+from HoldenTwoPrincipalCycles import verify as verify_two_principal_cycles
+from HoldenTwoPrincipalTriangle import verify_two_principal_singleton_triangle
+from HoldenTwoPrincipals import FIRST, SECOND, verify_restrictions, verify_scaled_coefficients
+from HoldenTwoSingletons import AXES as TWO_SINGLETONS, verify as verify_two_singletons
 from IsoclinicGlobal import CONTACTS, require
 from IsoclinicGlobalClassical import DEGREE, certificate_data, interpolate_monomials
 from SevenContactPolynomial import verify_monomials
@@ -140,15 +166,47 @@ def verify():
     extra = verify_subface_candidates(sections, known, canonical)
     require(extra.isdisjoint(known), "The extra certificates overlap the previous counts")
     known.update(extra)
+    verify_two_singletons()
+    verify_restrictions()
+    verify_scaled_coefficients()
+    known.update((FIRST, SECOND, TWO_SINGLETONS))
+    known.update(verify_principal_cases(sections, actions))
+    known.update(verify_harmonic_cases(sections, actions))
+    known.update(verify_chambers(sections, known, canonical, actions))
+    known.add(verify_compressed_case(sections, actions, known, canonical))
+    known.update(verify_extra_chambers(sections, known, canonical, actions))
+    known.update(verify_slope(sections, known, canonical))
+    known.update(verify_crossed_chamber(sections, known, canonical, actions))
+    known.update(verify_disjoint_chamber(sections, known, canonical, actions))
+    known.add(verify_three_principal_pairs(sections, known, canonical, actions))
+    known.add(verify_principal_singletons(sections, known, canonical, actions))
+    known.update(verify_dff_cases(sections))
+    known.add(verify_shared_singleton(sections, actions))
+    known.update(verify_disjoint_pairs(sections, actions))
+    verify_mixed_chambers(sections, known, canonical, actions)
+    verify_mixed_tail(sections, actions)
+    known.add(MIXED_AXES)
+    verify_six_two_singletons()
+    known.add(SIX_TWO_SINGLETONS)
     verify_five_cycles()
-    # Q has zeros on this subspace. Its real-spectral exclusion is a separate
-    # result, so it cannot be used as a positive polynomial in another slice.
-    five_cycles = canonical(tuple(range(7, 12)))
-    require(five_cycles not in known, "The spectral exclusion must be counted separately")
-    remaining = sorted((I for I in statuses if I not in known and I != five_cycles),
-                       key=lambda I: (len(I), I))
-    require(Counter(map(len, remaining)) == {5:15, 6:67}, "Incorrect residual support counts")
-    print("Remaining strict support tests: 15 eight-contact and 67 seven-contact classes.")
+    verify_six_cycles()
+    # The matching polynomial has zeros on these slices. Their kernel
+    # signatures exclude real spectra but do not supply positive polynomials.
+    spectral_only = {canonical(tuple(range(7, 12))), canonical(tuple(range(7, 13)))}
+    spectral_only.update(verify_tangent())
+    spectral_only.add(verify_two_principal_cycles())
+    spectral_only.add(verify_two_principal_singleton_triangle())
+    spectral_only.add(verify_principal_triangle())
+    spectral_only.add(verify_crossed_triangle())
+    verify_crossed_budget()
+    spectral_only.add(verify_three_singleton_conditions())
+    verify_three_singleton_witness()
+    require(known.isdisjoint(spectral_only), "The spectral exclusions must be counted separately")
+    remaining = sorted(statuses.keys() - known - spectral_only, key=lambda I: (len(I), I))
+    require(not remaining, f"Unresolved contact classes: {remaining}")
+    require(Counter(map(len,spectral_only)) == {5:1,6:10}, "Incorrect spectral exclusion counts")
+    print("All 81 eight-contact classes and all 106 seven-contact classes pass. "
+          "Ten seven-contact classes use the real matching equations. Remaining classes: 0.")
     if sys.argv[1:] == ["--remaining"]:
         for I in remaining:
             print(13-len(I), " ".join(CONTACTS[i] for i in I))
