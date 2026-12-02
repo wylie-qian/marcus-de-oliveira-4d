@@ -2,8 +2,8 @@
 
 Consider the seven-maximizer class with positive contact coefficients
 \(a,b,c,d,e,f\) at \(1423,3241,4132,2413,4312,2341\), respectively.
-No complex rank-at-most-two gap in this class has all three singleton
-coefficients at most one. More generally, fix \(a,b,c\) and vary the
+No complex rank-at-most-two gap in this class satisfies
+\(ab,ac,bc\le1\). More generally, fix \(a,b,c\) and vary the
 three crossed coefficients on a positive ray. Its unique positive
 simple matching root is excluded whenever
 \[
@@ -18,16 +18,22 @@ five in \(t\). The coefficient of \(t^5\) is
 \[
 v_1v_2v_3(v_1v_2+v_1v_3+v_2v_3)\chi.
 \]
-For \(0<a,b,c\le1\), each coefficient of \(t^0,\ldots,t^4\)
-is positive. To check this, substitute \(a=A/(1+A)\) and likewise
-for the other two singleton coefficients. After clearing the cubic
-denominators, each radial coefficient has nonnegative ordinary
-coefficients and a positive term of degree three in each of
-\(A,B,C\). That term also gives strict positivity when any of the
-original singleton coefficients equals one, by the corresponding
-limit. [Exact coefficient checks](HoldenThreeSingletonCycles.py)
+For \(ab,ac,bc\le1\), each coefficient of \(t^0,\ldots,t^4\)
+is positive. When \(a,b,c\le1\), substitute \(a=A/(1+A)\) and
+likewise for the other two singleton coefficients. Otherwise a
+symmetry of the slice lets us take \(a>1\). Use
+\[
+a=1+A,\qquad b=\frac{B}{a(1+B)},\qquad c=\frac{C}{a(1+C)}.
+\]
+After clearing the denominators in either case, each radial
+coefficient has nonnegative ordinary coefficients. It has a
+positive term of maximal degree simultaneously in the parameters
+that can tend to infinity at a boundary. This gives strict
+positivity when any singleton coefficient equals one in the
+first substitution, or \(ab=1\) or \(ac=1\) in the second.
+[Exact coefficient checks](HoldenThreeSingletonCycles.py)
 
-On this box there is no positive root for \(\chi\ge0\).
+In this product region there is no positive root for \(\chi\ge0\).
 For \(\chi<0\), dividing \(q(t)\) by \(t^4\) gives a strictly
 decreasing function from positive to negative infinity. Thus there
 is one positive simple root.
@@ -51,7 +57,7 @@ locally bounded, so the nonsingular region for large \(t\) can be
 chosen locally uniformly. The eventual negative index is therefore
 constant on the whole connected region.
 At \(a=b=c=1/2\), \(v_1=v_2=v_3=1\), the sample \(t=14\) has
-\(q<0\) and follows the unique positive root by the box argument.
+\(q<0\) and follows the unique positive root by the product-region argument.
 Rational symmetric elimination gives negative index five there.
 [Exact reference checks](HoldenThreeSingletonCycles.py)
 
@@ -72,7 +78,7 @@ must be definite. Contracting the matching quadrics with
 [Cubic tangent and matching quadrics](HoldenTangent.md)
 
 An unresolved candidate in this support must have
-\(\max(a,b,c)>1\). It must also have either \(\chi\ge0\),
+\(\max(ab,ac,bc)>1\). It must also have either \(\chi\ge0\),
 more than one positive root on its crossing ray, or a nonsimple
 positive root. These conditions restrict this class while leaving
 its full strict-budget test open.

@@ -1,10 +1,10 @@
-"""Check the bounded singleton box and the radial inertia reference points."""
+"""Check the singleton product region and the radial inertia reference points."""
 
 from fractions import Fraction
 
 from HoldenFiveCycles import add, combined_pencil, evaluate, monomials, multiply, scale
 from HoldenTangent import positive_coefficients, section
-from HoldenTriples import block_directions
+from HoldenTriples import block_directions, transpose_action
 from HoldenTwoPrincipalCycles import substitute
 from IsoclinicGlobal import CONTACTS, require
 from IsoclinicGlobalClassical import SCALE, certificate_data
@@ -36,7 +36,11 @@ def height_pencil(pencils, shift, k, p, point):
 def verify():
     require(tuple(CONTACTS[i] for i in AXES) == ("1423", "3241", "4132", "2413", "4312", "2341"),
             "Incorrect singleton and crossed contact labels")
-    indices, vectors, pencils, shift, _ = certificate_data()
+    indices, vectors, pencils, shift, actions = certificate_data()
+    mirror = transpose_action(indices, vectors, pencils, shift)
+    actions = actions + [tuple(mirror[i] for i in action) for action in actions]
+    require({action[3] for action in actions if tuple(sorted(action[i] for i in AXES)) == AXES}
+            == {3, 4, 5}, "Expected the three singleton axes to be equivalent")
     vectors, pencils = block_directions(indices, vectors, pencils)
     local_vectors = [vectors[0]] + [vectors[i+1] for i in AXES]
     local_pencils = [pencils[0]] + [pencils[i+1] for i in AXES]
@@ -60,10 +64,21 @@ def verify():
         require(max(index[axis] for index in bounded) == 3, "Incorrect singleton denominator degree")
         coordinate = monomials("abcdef", variable)
         bounded = substitute(bounded, axis, coordinate, add(one, coordinate))
-    for degree in range(5):
-        piece = {index: value for index, value in bounded.items() if sum(index[3:]) == degree}
-        require(positive_coefficients(piece) and any(index[:3] == (3, 3, 3) for index in piece),
-                "Expected positive radial coefficients on the closed singleton box")
+
+    # With a > 1 and ab, ac <= 1, write b and c as fractions of 1/a.
+    projected = q
+    for axis, variable in ((1, "b"), (2, "c")):
+        require(max(index[axis] for index in projected) == 3, "Incorrect projected denominator degree")
+        projected = substitute(projected, axis, monomials("abcdef", variable),
+                               monomials("abcdef", f"a a{variable}"))
+    projected = substitute(projected, 0, monomials("abcdef", "1 a"), one)
+
+    for polynomial, boundary_axes in ((bounded, (0, 1, 2)), (projected, (1, 2))):
+        for degree in range(5):
+            piece = {index: value for index, value in polynomial.items() if sum(index[3:]) == degree}
+            require(positive_coefficients(piece) and
+                    any(all(index[axis] == 3 for axis in boundary_axes) for index in piece),
+                    "Expected positive radial coefficients up to the projected boundaries")
 
     divisors = [SCALE] + [2] * 6
     require(all(value % divisor == 0 for divisor, pencil in zip(divisors, local_pencils)
@@ -77,7 +92,7 @@ def verify():
     require(negative_index(height_pencil(local_pencils, shift, k, p, origin)) == 7 and
             negative_index(height_pencil(local_pencils, shift, k, p, endpoint)) == 5,
             "Incorrect reference indices for the two ends of a crossing ray")
-    print("Verified the radial leading coefficient, closed singleton box, and exact endpoint indices.")
+    print("Verified the radial leading coefficient, singleton product region, and exact endpoint indices.")
 
 
 if __name__ == "__main__":
