@@ -61,10 +61,13 @@ private theorem shift_kernelZ : ∀ (i j : Fin 14), 4 ≤ j.val → ((shift : Ma
 private theorem shift_pivotZ : ((shift : Mat ℤ).submatrix pivot pivot).det = 1 := by
   decide +kernel
 
-private def basis {K : Type*} [CommRing K] : Mat K := basisZ.map (Int.castRingHom K)
-private def inverseBasis {K : Type*} [CommRing K] : Mat K := inverseZ.map (Int.castRingHom K)
+/-- An integral basis with four columns complementary to the height kernel and `ones` last. -/
+def basis {K : Type*} [CommRing K] : Mat K := basisZ.map (Int.castRingHom K)
 
-private theorem basis_inverse {K : Type*} [CommRing K] : (basis : Mat K) * inverseBasis = 1 := by
+/-- Recover the coordinates in `basis`. -/
+def inverseBasis {K : Type*} [CommRing K] : Mat K := inverseZ.map (Int.castRingHom K)
+
+theorem basis_inverse {K : Type*} [CommRing K] : (basis : Mat K) * inverseBasis = 1 := by
   rw [basis, inverseBasis, ← Matrix.map_mul, basis_inverseZ]
   exact ((Int.castRingHom K).mapMatrix : Mat ℤ →+* Mat K).map_one
 
@@ -73,7 +76,7 @@ private theorem shift_cast (K : Type*) [CommRing K] :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [shift, ones, hessian] <;> ring
 
-private theorem basis_last {K : Type*} [CommRing K] : (basis : Mat K).col 13 = ones := by
+theorem basis_last {K : Type*} [CommRing K] : (basis : Mat K).col 13 = ones := by
   funext i
   simp [basis, ones, Matrix.col_apply, basis_lastZ]
 
@@ -114,23 +117,24 @@ theorem shift_rank {K : Type*} [Field K] : (shift : Mat K).rank = 4 := by
 noncomputable def pencil {K : Type*} [CommRing K] (g : Vec K) : Mat K[X] :=
   (X : K[X]) • (shift : Mat K).map C - (hessian g).map C
 
-private noncomputable def inBasis {K : Type*} [CommRing K] (g : Vec K) : Mat K[X] :=
+/-- The height pencil after a congruence by the integral basis. -/
+noncomputable def inBasis {K : Type*} [CommRing K] (g : Vec K) : Mat K[X] :=
   (X : K[X]) • ((basis : Mat K)ᵀ * shift * basis).map C -
     ((basis : Mat K)ᵀ * hessian g * basis).map C
 
-private theorem inBasis_eq {K : Type*} [CommRing K] (g : Vec K) :
+theorem inBasis_eq {K : Type*} [CommRing K] (g : Vec K) :
     inBasis g = ((basis : Mat K).map C)ᵀ * pencil g * (basis : Mat K).map C := by
   simp only [inBasis, pencil, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.map_mul]
   rfl
 
-private theorem transformed_shift_kernel {K : Type*} [CommRing K]
+theorem transformed_shift_kernel {K : Type*} [CommRing K]
     (i j : Fin 14) (hj : 4 ≤ j.val) :
     ((basis : Mat K)ᵀ * (shift : Mat K) * (basis : Mat K) : Mat K) i j = 0 := by
   rw [Matrix.mul_assoc, Matrix.mul_apply]
   simp [fun k => shift_kernel (K := K) k j hj]
 
-private theorem transformed_shift_last {K : Type*} [CommRing K] (j : Fin 14) :
+theorem transformed_shift_last {K : Type*} [CommRing K] (j : Fin 14) :
     ((basis : Mat K)ᵀ * (shift : Mat K) * (basis : Mat K) : Mat K) 13 j = 0 := by
   let A : Mat K := (basis : Mat K)ᵀ * shift * basis
   have hs : A.transpose = A := by
@@ -142,7 +146,7 @@ private theorem transformed_shift_last {K : Type*} [CommRing K] (j : Fin 14) :
   rw [transformed_shift_kernel (K := K) j 13 (by decide)] at he
   exact he
 
-private theorem transformed_hessian_last {K : Type*} [CommRing K] (g : Vec K) (j : Fin 14)
+theorem transformed_hessian_last {K : Type*} [CommRing K] (g : Vec K) (j : Fin 14)
     (hj : 4 ≤ j.val) : ((basis : Mat K)ᵀ * hessian g * (basis : Mat K) : Mat K) 13 j = 0 := by
   let col := (basis : Mat K).col j
   have hcol : (shift : Mat K) *ᵥ col = 0 := by
@@ -156,6 +160,44 @@ private theorem transformed_hessian_last {K : Type*} [CommRing K] (g : Vec K) (j
     polar_exchange_last g col ones]
   change g ⬝ᵥ ((shift : Mat K) *ᵥ col) = 0
   rw [hcol, dotProduct_zero]
+
+private theorem basis_det_sqZ : basisZ.det ^ 2 = 1 := by
+  have h := congrArg Matrix.det basis_inverseZ
+  rw [Matrix.det_mul, Matrix.det_one] at h
+  obtain h₁ | h₁ := Int.isUnit_eq_one_or (IsUnit.of_mul_eq_one _ h)
+  · rw [h₁, one_pow]
+  · rw [h₁]; norm_num
+
+private theorem det_of_congruence {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
+    (A E : Matrix ι ι K) (hE : E.det ^ 2 = 1) : (Eᵀ * A * E).det = A.det := by
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+  calc
+    _ = E.det ^ 2 * A.det := by ring
+    _ = _ := by rw [hE, one_mul]
+
+/-- The integral congruence preserves the determinant polynomial. -/
+theorem determinant_inBasis {K : Type*} [CommRing K] (g : Vec K) : (inBasis g).det = (pencil g).det := by
+  have he : ((basis : Mat K).map C).det ^ 2 = 1 := by
+    change (C.mapMatrix ((Int.castRingHom K).mapMatrix basisZ)).det ^ 2 = 1
+    rw [← RingHom.map_det, ← RingHom.map_det, ← map_pow, ← map_pow, basis_det_sqZ, map_one, map_one]
+  rw [inBasis_eq]
+  exact det_of_congruence _ _ he
+
+private abbrev firstColumns : Fin 4 → Fin 14 := Fin.castLE (by decide : 4 ≤ 14)
+
+private theorem transformed_shift_firstZ :
+    ((basisZᵀ * (shift : Mat ℤ) * basisZ).submatrix firstColumns firstColumns).det = 1 := by
+  decide +kernel
+
+/-- The four-by-four height block in the integral basis has determinant one. -/
+theorem transformed_shift_first (K : Type*) [CommRing K] :
+    (((basis : Mat K)ᵀ * (shift : Mat K) * basis).submatrix
+      (Fin.castLE (by decide : 4 ≤ 14)) (Fin.castLE (by decide : 4 ≤ 14))).det = 1 := by
+  rw [basis, ← shift_cast K, ← Matrix.transpose_map, ← Matrix.map_mul, ← Matrix.map_mul,
+    Matrix.submatrix_map]
+  change ((Int.castRingHom K).mapMatrix
+    ((basisZᵀ * (shift : Mat ℤ) * basisZ).submatrix firstColumns firstColumns)).det = 1
+  rw [← RingHom.map_det, transformed_shift_firstZ, map_one]
 
 private theorem entry_degree {K : Type*} [CommRing K] (g : Vec K) (i j : Fin 14) :
     (inBasis g i j).natDegree ≤ 1 := by
