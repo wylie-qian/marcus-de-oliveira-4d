@@ -1,5 +1,5 @@
 import MDO4.EightMaximizers
-import MDO4.SixSignCases
+import MDO4.CompactChamberSigns
 import MDO4.SixKroneckerValue
 import MDO4.MixedSingleton
 import MDO4.MixedPrincipal
@@ -23,13 +23,13 @@ open BudgetSymmetry (BudgetOn)
 open SectionSupportTable (activeSet)
 open SixSectionData (axes)
 
-def regularRows : Finset (Fin 103) := SixSignCases.cases ∩ SixKroneckerValue.checkedRows
+def regularRows : Finset (Fin 103) := CompactChamberSigns.cases ∩ SixKroneckerValue.checkedRows
 
 theorem budgetOn_regular (j : Fin 103) (hj : j ∈ regularRows) {S : Finset (Fin 13)}
     (hS : S ⊆ activeSet (axes j)) : BudgetOn S :=
   SectionBudget.budgetOn_of_section_square (axes j) hS _
     (SixKroneckerValue.square_of_mem j (Finset.mem_inter.mp hj).2)
-    (SixSignCases.evaluate_pos j (Finset.mem_inter.mp hj).1)
+    (CompactChamberSigns.evaluate_pos j (Finset.mem_inter.mp hj).1)
 
 def interiorRows : Finset (Fin 103) := {1,2,5,6,24,28}
 
