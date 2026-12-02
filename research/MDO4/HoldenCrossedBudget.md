@@ -125,6 +125,28 @@ When the replacement is \(A\), its right side is at least
 same two positive polynomials. The matching DCF relation with
 the other principal axis works in the opposite direction.
 
+There is also a projection onto the principal axis compatible with
+the DFF crossed roots \(F,G\). If its root is \(A\), replace it by
+\(A'=\min(A,y+H)\). When \(A'=y+H\), the new DFF bound obeys
+\[
+(A')^2+2A'(F+G)+2FG
+\ge (y+H)^2+2F(y+H)
+\ge y^2+2y(F+H)+2FH\ge2\tau .
+\]
+When \(A'=A\), use the original DFF bound. The same clipping also
+preserves \(\tau\le A'(y+F)\) when the original DCF relation holds.
+If \(c'\) is any portion of the singleton coefficient \(c\) and
+\(g\) is the coefficient on \(H^2\), then
+\[
+c'y^2+gH^2\ge \frac{c'g}{c'+g}(y+H)^2
+\ge \frac{c'g}{c'+g}(A')^2
+\]
+for \(c'+g>0\). Thus the projected DFF budget may use the principal
+coefficient \(a+c'g/(c'+g)\). The remaining singleton cost can stay
+in a DCF budget or be moved to the compatible crossed coefficient
+by clipping \(G\) at \(y\). In the latter case, the clipped DFF bound
+follows from the preserved DCF relation.
+
 The verifier checks the spin labels, tensor moments and determinant pencil
 on the degree-four interpolation grid in the eight coordinates.
 [Exact checker](HoldenCrossedBudget.py)
