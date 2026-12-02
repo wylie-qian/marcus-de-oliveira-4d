@@ -6,6 +6,8 @@ import MDO4.MixedPrincipal
 import MDO4.PureSixCycles
 import MDO4.SixHarmonicRow1
 import MDO4.SixHarmonicRow6
+import MDO4.DisjointConeRow24
+import MDO4.DisjointConeRow28
 
 /-! Apply the current six-axis sign and determinant certificates to both original declarations. -/
 namespace OMA.MDO4.SixVerifiedBudgets
@@ -22,15 +24,19 @@ theorem budgetOn_regular (j : Fin 103) (hj : j ∈ regularRows) {S : Finset (Fin
     (SixKroneckerValue.square_of_mem j (Finset.mem_inter.mp hj).2)
     (SixSignCases.evaluate_pos j (Finset.mem_inter.mp hj).1)
 
-def interiorRows : Finset (Fin 103) := {1,6}
+def interiorRows : Finset (Fin 103) := {1,6,24,28}
 
 theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (activeSet (axes j)) := by
   simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
-  rcases hj with rfl | rfl
+  rcases hj with rfl | rfl | rfl | rfl
   · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
       (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
   · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
       (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
+  · exact SectionBudget.budgetOn_of_interior_square (axes 24) _
+      (SixKroneckerValue.square_of_mem 24 (by decide +kernel)) DisjointConeRow24.evaluate_pos
+  · exact SectionBudget.budgetOn_of_interior_square (axes 28) _
+      (SixKroneckerValue.square_of_mem 28 (by decide +kernel)) DisjointConeRow28.evaluate_pos
 
 def spectralRows : Finset (Fin 103) := {87,101,102}
 
@@ -63,7 +69,7 @@ theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
-theorem remaining_le : (Finset.univ \ cases).card ≤ 41 := by decide +kernel
+theorem remaining_le : (Finset.univ \ cases).card ≤ 39 := by decide +kernel
 
 private theorem remaining_iff : EightMaximizers.RemainingBudget ↔ RemainingBudget := by
   constructor
