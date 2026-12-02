@@ -1,11 +1,11 @@
-# Four support classes from shared DCF and DFF budgets
+# Five support classes from shared DCF and DFF budgets
 
 The seven-contact supports \((0,1,3,7,9,10)\), \((0,1,3,8,9,10)\)
 and \((0,1,3,9,10,12)\), in the zero-based contact order, differ only
 in the additional crossed coefficient \(r\). The same three charts
 and polynomial comparison prove support for every four-dimensional
-unitary. Splitting the last chart also proves support for the
-three-principal class \((0,1,2,3,7,8)\).
+unitary. Splitting the last chart also gives the high-region bound
+for \((0,1,2,3,7,8)\) and \((0,1,3,9,10,11)\).
 [Remaining setup](ContactBudgets.md) · [Exact checker](HoldenDFFChambers.py)
 
 ## Projecting both budgets onto one principal term
@@ -105,6 +105,50 @@ substitution and verifies that both resulting polynomials have
 nonnegative coefficients and a positive term of degree zero in \(v\).
 Thus \(P_0>0\) on the whole high chart. The higher coefficients in
 \(\omega\) are already nonnegative, so the full polynomial is positive.
+
+## Two DCF bounds sharing one singleton
+
+For \((0,1,3,9,10,11)\), the principal coefficients \(a,b\) belong
+to axes 0 and 1 and the singleton coefficient \(c\) belongs to axis 3.
+Relabeling by \(1\mapsto1,2\mapsto3,3\mapsto4,4\mapsto2\) preserves the
+exceptional direction and sends the DCF triple \((0,3,9)\) to
+\((1,3,11)\). Projecting out the other principal block in each bound
+gives the same slack \(u=1-ab>0\). Write \(p=u/c\), and let \(z,r\) be
+the crossed coefficients on axes 9 and 11 divided by \(u\). The two
+DCF bounds give
+\[
+(a-p)z<1,\qquad (b-p)r<1 .
+\]
+The high chart at \(a\ge1\) and \((a-1)z>1\) passes the split test just
+proved, with axis 11 free. The remaining charts use these two reciprocal
+bounds. The coefficient on axis 10 stays free in each of them.
+
+Write \(m\ge n\) for the ordered principal coefficients. If \(m\ge1\),
+use \(m=1+s\), \(n=t/[m(1+t)]\). If both coefficients are at most one,
+use \(m=1/(1+s)\), \(n=m/(1+t)\), with \(s,t\ge0\), \(s+t>0\).
+Let \(x,x'\) be the crossed coefficients divided by \(u\), in order of
+the corresponding principal coefficients \(m,n\). On both small-principal
+orders and on \(b\ge1\), use the following three charts.
+
+| Range | \(p\) | \(x\) | \(x'\) |
+| --- | --- | --- | --- |
+| \(p\ge m\) | \(m+v\) if \(b\ge1\), \(m(1+v)\) in the small charts | free | free |
+| \(n\le p<m\) | \((n+mv)/(1+v)\) | \(1/[(m-p)(1+\xi)]\) | free |
+| \(0<p<n\) | \(n/(1+v)\) | \(1/[(m-p)(1+\xi)]\) | \(1/[(n-p)(1+\xi')]\) |
+
+Here \(v\ge0\) in the first two rows and \(v>0\) in the third.
+The variables \(\xi,\xi'\) for the strict bounds are positive. When
+\(a\ge1\) in the remaining region \((a-1)z\le1\), take \(m=a\), \(n=b\)
+and \(x=z\). For \(p\ge1\), use \(p=1+v\) and \(x=1/(s+\xi)\) with
+\(\xi\ge0\) and \(s+\xi>0\), with \(x'\) free. For \(n\le p<1\), use the
+middle row with \(p=(n+v)/(1+v)\). For \(0<p<n\), use the last row.
+When \(p<1\) the strict bound on \(x\) from DCF implies \(s x<1\)
+since \(a-p>s\).
+
+The checker substitutes the original coefficients \(c=u/p\), \(ux\),
+and \(ux'\). In all twelve resulting charts, the cleared polynomial
+has nonnegative coefficients and a positive term on each permitted
+boundary. The high-chart split completes the strict positivity test.
 
 The checker reconstructs each restriction from the 5,005 points of
 its degree-nine interpolation grid, or accepts the restrictions
