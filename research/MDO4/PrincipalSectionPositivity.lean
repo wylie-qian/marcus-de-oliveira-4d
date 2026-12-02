@@ -151,40 +151,88 @@ private theorem termValue_lift (u : ℝ) (x : Fin s → ℝ) (t : Term s) :
     termValue (Fin.cons u x) (liftTerm t) = termValue x t := by
   simp [termValue, liftTerm, Fin.prod_univ_succ]
 
-private def insertTerm (t : Term s) : List (Term s) → List (Term s)
+private def insertBucket : ℕ → Term s → List (List (Term s)) → List (List (Term s))
+  | 0, t, [] => [[t]]
+  | 0, t, l :: r => (t :: l) :: r
+  | k+1, t, [] => [] :: insertBucket k t []
+  | k+1, t, l :: r => l :: insertBucket k t r
+
+private theorem value_insertBucket (x : Fin s → ℝ) (k : ℕ) (t : Term s)
+    (groups : List (List (Term s))) :
+    value x (insertBucket k t groups).flatten = termValue x t + value x groups.flatten := by
+  induction k generalizing groups with
+  | zero => cases groups <;> simp [insertBucket, value_append, value]
+  | succ k ih =>
+    cases groups <;> simp [insertBucket, value_append, value, ih, add_left_comm]
+
+private def buckets (i : Fin s) (l : List (Term s)) : List (List (Term s)) :=
+  l.foldr (fun t => insertBucket (t.powers i) t) []
+
+private theorem value_buckets (x : Fin s → ℝ) (i : Fin s) (l : List (Term s)) :
+    value x (buckets i l).flatten = value x l := by
+  induction l with
+  | nil => rfl
+  | cons t l ih =>
+    change value x (insertBucket (t.powers i) t (buckets i l)).flatten =
+      termValue x t + value x l
+    rw [value_insertBucket, ih]
+
+private def orderByPowers : List (Fin s) → List (Term s) → List (Term s)
+  | [], l => l
+  | i :: rest, l => (buckets i l).flatMap (orderByPowers rest)
+
+private theorem value_orderByPowers (x : Fin s → ℝ) (indices : List (Fin s)) (l : List (Term s)) :
+    value x (orderByPowers indices l) = value x l := by
+  induction indices generalizing l with
+  | nil => rfl
+  | cons i rest ih =>
+    rw [orderByPowers, ← value_buckets x i l]
+    generalize buckets i l = groups
+    induction groups with
+    | nil => rfl
+    | cons a g hg => simp [List.flatMap_cons, value_append, ih, hg]
+
+private def mergeNext (t : Term s) : List (Term s) → List (Term s)
   | [] => [t]
   | a :: l =>
-    if List.ofFn t.powers = List.ofFn a.powers then ⟨t.coefficient + a.coefficient, a.powers⟩ :: l
-    else a :: insertTerm t l
+    if List.ofFn t.powers = List.ofFn a.powers then
+      mergeNext ⟨t.coefficient + a.coefficient, a.powers⟩ l
+    else t :: mergeNext a l
 
-private theorem value_insertTerm (x : Fin s → ℝ) (t : Term s) (l : List (Term s)) :
-    value x (insertTerm t l) = termValue x t + value x l := by
-  induction l with
-  | nil => simp [insertTerm, value]
+private theorem value_mergeNext (x : Fin s → ℝ) (t : Term s) (l : List (Term s)) :
+    value x (mergeNext t l) = termValue x t + value x l := by
+  induction l generalizing t with
+  | nil => rfl
   | cons a l ih =>
     by_cases h : List.ofFn t.powers = List.ofFn a.powers
     · have hp : t.powers = a.powers := List.ofFn_inj.mp h
-      rw [insertTerm, if_pos h]
+      rw [mergeNext, if_pos h, ih]
       simp only [value, termValue, Int.cast_add, hp]
       ring
-    · simp only [insertTerm, if_neg h, value, ih]
-      ring
+    · rw [mergeNext, if_neg h, value, ih, value]
 
-private theorem value_foldr (x : Fin s → ℝ) (l : List (Term s)) :
-    value x (l.foldr insertTerm []) = value x l := by
-  induction l with
+/-- Merge repeated monomials after sorting by their exponents. -/
+def mergeTerms (l : List (Term s)) : List (Term s) :=
+  match orderByPowers (List.finRange s) l with
+  | [] => []
+  | t :: r => mergeNext t r
+
+theorem value_mergeTerms (x : Fin s → ℝ) (l : List (Term s)) :
+    value x (mergeTerms l) = value x l := by
+  rw [← value_orderByPowers x (List.finRange s) l]
+  unfold mergeTerms
+  cases orderByPowers (List.finRange s) l with
   | nil => rfl
-  | cons t l ih => simp [List.foldr_cons, value, value_insertTerm, ih]
+  | cons t r => exact value_mergeNext x t r
 
 private def slackTable (star : Fin s) (others : List (Fin s)) (D : ℕ) (l : List (Term s)) :
     List (Term (s+1)) :=
-  (l.flatMap fun t => expand star others (D - (others.map t.powers).sum) (liftTerm t)).foldr
-    insertTerm []
+  mergeTerms (l.flatMap fun t => expand star others (D - (others.map t.powers).sum) (liftTerm t))
 
 private theorem value_slackTable (u : ℝ) (x : Fin s → ℝ) (star : Fin s) (others : List (Fin s))
     (h : u + x star * (others.map x).sum = 1) (D : ℕ) (l : List (Term s)) :
     value (Fin.cons u x) (slackTable star others D l) = value x l := by
-  rw [slackTable, value_foldr]
+  rw [slackTable, value_mergeTerms]
   exact value_flatMap x _ _ l fun t => (value_expand u x star others h _ _).trans
     (termValue_lift u x t)
 
