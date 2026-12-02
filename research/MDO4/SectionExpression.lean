@@ -275,4 +275,10 @@ theorem monotone_of_checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Ex
   rw [funext hf] at h
   exact monotone_of_checkNonnegativeAt d w e h x y hx hxy
 
+/-- Absolute coefficient bound computed from the arithmetic expression. -/
+abbrev Expr.coefficientBound (e : Expr s) : ℕ := e.bound
+
+/-- Degree bound in one coordinate computed from the arithmetic expression. -/
+abbrev Expr.coordinateDegree (e : Expr s) (i : Fin s) : ℕ := e.deg i
+
 end OMA.MDO4.SectionExpression
