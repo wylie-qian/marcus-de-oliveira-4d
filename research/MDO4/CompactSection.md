@@ -58,7 +58,7 @@ axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 All 103 six-axis sections passed two exact determinant checks in one
 Lean 4.33.1 process with precompiled research imports. The bases were
-(2^{38}) and (2^{40}), with the coordinate ordering preserved
+\(2^{38}\) and \(2^{40}\), with the coordinate ordering preserved
 and the mixed degree box supplying the positional weights. Each
 check used `decide +kernel`. The shared transfer theorem converts
 the checked determinant into the actual integer eliminant value.
@@ -74,6 +74,9 @@ reported no errors or warnings. The two measured stages total
 24 minutes and 21.34 seconds. The measurement covers the numerical
 layer with precompiled imports. The whole standalone proof has a
 separate source and runtime requirement.
+
+The basis, determinant transfer, and numerical checks on rows 11 and 102
+use only `propext`, `Classical.choice`, and `Quot.sound`.
 
 From the repository root, generate the exact input files with the
 following command. The generator reproduced both files from the
