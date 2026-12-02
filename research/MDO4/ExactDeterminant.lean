@@ -198,6 +198,93 @@ theorem evaluate_eq_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : evaluate A 
   unfold evaluate
   rw [evaluateAux_eq_det, unpack_pack]
 
+private def finalPivot (previous : ℤ) : (n : ℕ) → Square n → Option ℤ
+  | 0, _ => some 1
+  | 1, A => some (entry A 0 0)
+  | n + 2, A =>
+    match pivot A with
+    | none => some 0
+    | some r =>
+      let T := movePivot A r
+      let p := entry T 0 0
+      let B := adjStep T
+      if divisor previous B = previous then
+        (finalPivot p (n+1) (divideEntries previous B)).map fun z => if r = 0 then z else -z
+      else none
+termination_by structural n => n
+
+private theorem finalPivot_sound (previous : ℤ) : (n : ℕ) → (A : Square n) → (z : ℤ) →
+    finalPivot previous n A = some z → (unpack A).det = previous^(n-1) * z
+  | 0, A, z, hz => by simpa [finalPivot] using hz
+  | 1, A, z, hz => by simpa [finalPivot, Matrix.det_fin_one, unpack] using hz
+  | n + 2, A, z, hresult => by
+    rw [finalPivot] at hresult
+    cases hpivot : pivot A with
+    | none =>
+      have hz : 0 = z := by simpa [hpivot] using hresult
+      have hcol (i : Fin (n+2)) : unpack A i 0 = 0 := by
+        have hi := List.find?_eq_none.mp hpivot i (List.mem_finRange i)
+        simpa [unpack] using hi
+      rw [← hz, mul_zero, Matrix.det_eq_zero_of_column_eq_zero 0 hcol]
+    | some r =>
+      let T := movePivot A r
+      let p := entry T 0 0
+      let B := adjStep T
+      let C := divideEntries previous B
+      simp only [hpivot] at hresult
+      change (if divisor previous B = previous then
+        (finalPivot p (n+1) C).map (fun y => if r = 0 then y else -y) else none) = some z at hresult
+      split at hresult
+      next hd =>
+        cases hrec : finalPivot p (n+1) C with
+        | none => simp [hrec] at hresult
+        | some y =>
+          have hz : (if r = 0 then y else -y) = z := by simpa [hrec] using hresult
+          have hp : p ≠ 0 := by
+            have hi := List.find?_some hpivot
+            change unpack T 0 0 ≠ 0
+            rw [show unpack T = (unpack A).submatrix (Equiv.swap 0 r) id from unpack_movePivot A r]
+            simpa [unpack] using hi
+          have hC : (unpack C).det = p^n * y :=
+            finalPivot_sound p (n+1) C y hrec
+          have hB : previous^(n+1) * (unpack C).det = (unpack B).det := by
+            have hs := congrArg Matrix.det (divideEntries_exact previous B)
+            rwa [hd, Matrix.det_smul, Fintype.card_fin] at hs
+          have hn : (unpack B).det = p^n * (unpack T).det := by
+            change (unpack (adjStep T)).det = _
+            rw [unpack_adjStep]
+            exact det_numeratorMatrix (unpack T) hp
+          have ht : (unpack T).det = previous^(n+1)*y := by
+            apply mul_left_cancel₀ (pow_ne_zero n hp)
+            rw [← hn, ← hB, hC]
+            ring
+          have hr : (unpack T).det = if r = 0 then (unpack A).det else -(unpack A).det := by
+            rw [show unpack T = (unpack A).submatrix (Equiv.swap 0 r) id from unpack_movePivot A r,
+              Matrix.det_permute, Equiv.Perm.sign_swap']
+            by_cases h : r = 0 <;> simp [h, eq_comm]
+          change (unpack A).det = previous^(n+1) * z
+          rw [← hz]
+          by_cases h : r = 0
+          · rw [if_pos h] at hr ⊢
+            rw [← hr, ht]
+          · rw [if_neg h] at hr ⊢
+            rw [← neg_neg ((unpack A).det), ← hr, ht, mul_neg]
+      next hd => simp at hresult
+termination_by structural n => n
+
+/-- Use the final signed Bareiss pivot whenever every division was exact. -/
+def evaluateFast {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : ℤ :=
+  match finalPivot 1 n (pack A) with
+  | some z => z
+  | none => evaluate A
+
+/-- The final-pivot implementation gives the Mathlib determinant. -/
+theorem evaluateFast_eq_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : evaluateFast A = A.det := by
+  unfold evaluateFast
+  cases h : finalPivot 1 n (pack A) with
+  | none => rw [evaluate_eq_det]
+  | some z => simpa [unpack_pack] using (finalPivot_sound 1 n (pack A) z h).symm
+
 /-- An integer determinant can be evaluated before mapping the entries into a coefficient ring. -/
 theorem map_evaluate_eq_det {R : Type*} [CommRing R] {n : ℕ} (f : ℤ →+* R)
     (A : Matrix (Fin n) (Fin n) ℤ) : f (evaluate A) = (A.map f).det :=

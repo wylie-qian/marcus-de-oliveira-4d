@@ -25,6 +25,13 @@ recurses on \(B=N/d\), restores the sign of the row swap, and uses
 This division is exact by the determinant identity. The correctness proof
 covers zero columns, row swaps, signed pivots, and either divisor branch.
 
+`evaluateFast` uses the same entrywise checks and carries the last signed
+pivot through the recursion. On a subproblem of size \(n\) with preceding
+pivot \(d\), the determinant is \(d^{n-1}\) times the returned pivot.
+The powers telescope by the same numerator identity at each step.
+The implementation uses `evaluate` if a division fails the exactness
+check. `evaluateFast_eq_det` proves correctness for every integer matrix.
+
 The module computes the reference \(14\times14\) Hessian determinant
 \(\det H(\mathbf1-e)=-4\) by `decide +kernel`. It also computes
 \(-8226356490141696\) for the cleared Hessian
