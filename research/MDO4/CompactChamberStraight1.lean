@@ -658,8 +658,16 @@ private def certificate43 : Certificate 6 5 :=
 private theorem checked43 : check generators43 strict43 certificate43 = true := by
   decide +kernel
 
-theorem row43_pos : PositiveOnBudget (axes 43) (terms 43) := by
+private def projectionCofactor161 : List (SectionPolynomial.Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
+    ⟨1, ![0, 1, 0, 0, 0]⟩]
+
+theorem row43_pos_of_lower
+    (lower23 : PositiveOnBudget (FiveSectionData.axes 23) (FiveSectionData.terms 23))
+    : PositiveOnBudget (axes 43) (terms 43) := by
   intro U x hx hc
+  have face161 : PositiveOnBudget (FiveSectionData.axes 23) divisor161 :=
+    SectionFactorBudget.positive_factor _ (FiveSectionData.terms 23) _ projectionCofactor161
+      lower23 (by decide +kernel) (by decide +kernel)
   have h0 : 0 < (generators43 0).value x :=
     slack_pos U (axes 43) 1 0 (by decide) (by decide) (by decide) x hx hc
   have h1 : 0 < (generators43 1).value x :=
@@ -673,7 +681,7 @@ theorem row43_pos : PositiveOnBudget (axes 43) (terms 43) := by
       (by decide +kernel) (by decide +kernel) divisor160 divisor160_pos x hx hc
   have h161 : 0 < (generators43 4).value x :=
     lift_pos U 0 (FiveSectionData.axes 23) (axes 43) faceMap43_161
-      (by decide +kernel) (by decide +kernel) divisor161 divisor161_pos x hx hc
+      (by decide +kernel) (by decide +kernel) divisor161 face161 x hx hc
   have hg (i : Fin 5) : 0 ≤ (generators43 i).value x := by
     fin_cases i
     · exact h0.le
@@ -690,6 +698,9 @@ theorem row43_pos : PositiveOnBudget (axes 43) (terms 43) := by
     · exact h161
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
   exact section_pos _ _ _ checked43 x hx hg hs
+
+theorem row43_pos : PositiveOnBudget (axes 43) (terms 43) :=
+  row43_pos_of_lower (FiveCompleteSigns.evaluate_pos 23)
 
 private def costMap69_9 : Fin 3 ↪ Fin 6 := ⟨![0, 1, 4], by decide +kernel⟩
 

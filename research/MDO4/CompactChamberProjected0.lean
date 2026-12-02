@@ -101,7 +101,9 @@ private def certificate14 : Certificate 6 7 :=
 private theorem checked14 : check generators14 strict14 certificate14 = true := by
   decide +kernel
 
-theorem row14_pos : PositiveOnBudget (axes 14) (terms 14) := by
+theorem row14_pos_of_lower
+    (lower7 : PositiveOnBudget (FiveSectionData.axes 7) (FiveSectionData.terms 7))
+    : PositiveOnBudget (axes 14) (terms 14) := by
   intro U x hx hc
   have h9 : 0 ≤ generator14_9.value x := by
     exact dcf_nonneg U (axes 14) 0 costMap14_9 (by decide +kernel) x hx hc
@@ -113,7 +115,7 @@ theorem row14_pos : PositiveOnBudget (axes 14) (terms 14) := by
     exact shifted_pos U false (axes 14) 0 mergedMap14_84 (by decide +kernel) x hx hc
   have h139 : 0 < generator14_139.value x := by
     exact lift_pos U 0 (FiveSectionData.axes 7) (axes 14) faceMap14_139
-      (by decide +kernel) (by decide +kernel) (FiveSectionData.terms 7) (FiveCompleteSigns.evaluate_pos 7) x hx hc
+      (by decide +kernel) (by decide +kernel) (FiveSectionData.terms 7) (lower7) x hx hc
   have h140 : 0 ≤ generator14_140.value x := by
     obtain ⟨hu,hy,hbudget⟩ := projected_budget U (axes 14) 0 1
       (by decide) (by decide +kernel) x hx hc
@@ -157,6 +159,9 @@ theorem row14_pos : PositiveOnBudget (axes 14) (terms 14) := by
       cases hi
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
   exact section_pos _ _ _ checked14 x hx hg hs
+
+theorem row14_pos : PositiveOnBudget (axes 14) (terms 14) :=
+  row14_pos_of_lower (FiveCompleteSigns.evaluate_pos 7)
 
 private def generator17_0 : Expr 6 := slack 1 0
 

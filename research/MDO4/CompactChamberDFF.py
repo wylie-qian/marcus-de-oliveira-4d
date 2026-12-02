@@ -6,6 +6,7 @@ import json
 from math import prod
 
 from CompactChamberStraight import degree, mass
+from CompactFiveProviders import five_sign
 from FiveChamberData import HERE, lean_terms, lean_vector
 from HoldenFiveCycles import add, monomials, multiply, scale
 from IsoclinicGlobal import require
@@ -92,13 +93,30 @@ def render(j, tables):
         ])
     powers = [lean_vector(p if i == k else 0 for i in range(6)) for p in (1, 2)]
     intro = [f"theorem evaluate_pos : PositiveOnBudget (axes {j}) (terms {j}) := by", "  intro U x hx hc"]
+    wrapper = []
+    lower_sign = "FiveCompleteSigns.evaluate_pos 18"
+    if j in (37, 41):
+        lower_sign = "lower18"
+        intro = [f"theorem evaluate_pos_of_lower (lower18 : {five_sign(18)})",
+                 f"    : PositiveOnBudget (axes {j}) (terms {j}) := by", "  intro U x hx hc"]
+        wrapper = [f"theorem evaluate_pos : PositiveOnBudget (axes {j}) (terms {j}) :=",
+                   "  evaluate_pos_of_lower (FiveCompleteSigns.evaluate_pos 18)", ""]
     if low:
         intro = [
-            "theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)",
+            f"theorem evaluate_pos_of_cap_and_lower (lower18 : {five_sign(18)})",
+            "    (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)",
             "    (hc : (∑ i, x i * BlockGapCoordinates.ordinaryCost (weight U) (axes 41 i)) <",
             "      -BlockGapCoordinates.expectation (weight U) BlockGapCoordinates.exceptional)",
             "    (hcap_input : x 1*x 2 ≤ 1-x 0*x 1) :",
             "    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 41)) := by",
+        ]
+        wrapper = [
+            "theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)",
+            "    (hc : (∑ i, x i * BlockGapCoordinates.ordinaryCost (weight U) (axes 41 i)) <",
+            "      -BlockGapCoordinates.expectation (weight U) BlockGapCoordinates.exceptional)",
+            "    (hcap : x 1*x 2 ≤ 1-x 0*x 1) :",
+            "    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 41)) :=",
+            "  evaluate_pos_of_cap_and_lower (FiveCompleteSigns.evaluate_pos 18) U x hx hc hcap", "",
         ]
     lines.extend([
         "private def coefficients : Fin 3 → List (Term 5) := ![FiveSectionData.terms 18, slope1, slope2]", "",
@@ -113,7 +131,7 @@ def render(j, tables):
         "  have hy (i : Fin 5) : 0 ≤ y i := hx (keep i)",
         "  obtain ⟨u,z,hz,hn,hg⟩ := FiveDFFCosts.project_signs V y hy hc'",
         *(["  have hcap := DoubleDCFCapLow.cap_nonneg hz hcap_input"] if low else []),
-        "  have hpos := FiveCompleteSigns.evaluate_pos 18 V y hy hc'",
+        f"  have hpos := {lower_sign} V y hy hc'",
         "  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] at hpos ⊢",
         "  have hh (i : Fin 3) : 0 ≤ value y (coefficients i) := by",
         "    fin_cases i",
@@ -126,7 +144,7 @@ def render(j, tables):
         "    exact hpos",
         "  · intro p _",
         "    simpa only [lifted, SectionEmbedding.value_lift keep keep.injective] using hh p.2", "",
-        f"end OMA.MDO4.{name}", "",
+        *wrapper, f"end OMA.MDO4.{name}", "",
     ])
     return name, "\n".join(lines), widths
 

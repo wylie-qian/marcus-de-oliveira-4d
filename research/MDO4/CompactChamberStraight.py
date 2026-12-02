@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 
+from CompactFiveProviders import parameterize_row
 from FiveChamberData import HERE, lean_terms, lean_vector
 from HoldenChambers import chamber_generators, polynomial
 from HoldenFiveCycles import add, multiply, scale
@@ -179,7 +180,7 @@ def render_batch(k, inputs, faces):
                   "set_option maxHeartbeats 160000000", ""])
     for j in BATCHES[k]:
         if j != 76:
-            lines.extend(render_row(j, *inputs, faces))
+            lines.extend(parameterize_row(j, render_row(j, *inputs, faces)))
     return "\n".join([*lines, f"end OMA.MDO4.{name}", ""])
 
 

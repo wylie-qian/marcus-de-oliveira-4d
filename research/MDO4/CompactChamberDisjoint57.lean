@@ -578,8 +578,72 @@ private def certificate57 : Certificate 6 53 :=
 private theorem checked57 : check generators57 strict57 certificate57 = true := by
   decide +kernel
 
-theorem row57_pos : PositiveOnBudget (axes 57) (terms 57) := by
+private def projectionCofactor14 : List (SectionPolynomial.Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
+    ⟨1, ![0, 0, 0, 0, 1]⟩,
+    ⟨1, ![0, 0, 1, 0, 0]⟩,
+    ⟨1, ![0, 0, 1, 0, 1]⟩,
+    ⟨1, ![0, 1, 0, 0, 0]⟩,
+    ⟨1, ![0, 1, 0, 0, 1]⟩,
+    ⟨1, ![0, 1, 1, 0, 0]⟩,
+    ⟨1, ![0, 1, 1, 0, 1]⟩]
+
+private def projectionCofactor48 : List (SectionPolynomial.Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
+    ⟨1, ![0, 0, 0, 0, 1]⟩,
+    ⟨2, ![0, 0, 0, 1, 0]⟩,
+    ⟨1, ![0, 0, 0, 1, 1]⟩,
+    ⟨1, ![0, 0, 0, 2, 0]⟩,
+    ⟨2, ![0, 0, 1, 0, 0]⟩,
+    ⟨2, ![0, 0, 1, 0, 1]⟩,
+    ⟨4, ![0, 0, 1, 1, 0]⟩,
+    ⟨2, ![0, 0, 1, 1, 1]⟩,
+    ⟨2, ![0, 0, 1, 2, 0]⟩,
+    ⟨1, ![0, 0, 2, 0, 0]⟩,
+    ⟨1, ![0, 0, 2, 0, 1]⟩,
+    ⟨2, ![0, 0, 2, 1, 0]⟩,
+    ⟨1, ![0, 0, 2, 1, 1]⟩,
+    ⟨1, ![0, 0, 2, 2, 0]⟩,
+    ⟨2, ![0, 1, 0, 0, 0]⟩,
+    ⟨2, ![0, 1, 0, 0, 1]⟩,
+    ⟨4, ![0, 1, 0, 1, 0]⟩,
+    ⟨2, ![0, 1, 0, 1, 1]⟩,
+    ⟨2, ![0, 1, 0, 2, 0]⟩,
+    ⟨4, ![0, 1, 1, 0, 0]⟩,
+    ⟨4, ![0, 1, 1, 0, 1]⟩,
+    ⟨8, ![0, 1, 1, 1, 0]⟩,
+    ⟨4, ![0, 1, 1, 1, 1]⟩,
+    ⟨4, ![0, 1, 1, 2, 0]⟩,
+    ⟨2, ![0, 1, 2, 0, 0]⟩,
+    ⟨2, ![0, 1, 2, 0, 1]⟩,
+    ⟨4, ![0, 1, 2, 1, 0]⟩,
+    ⟨2, ![0, 1, 2, 1, 1]⟩,
+    ⟨2, ![0, 1, 2, 2, 0]⟩,
+    ⟨1, ![0, 2, 0, 0, 0]⟩,
+    ⟨1, ![0, 2, 0, 0, 1]⟩,
+    ⟨2, ![0, 2, 0, 1, 0]⟩,
+    ⟨1, ![0, 2, 0, 1, 1]⟩,
+    ⟨1, ![0, 2, 0, 2, 0]⟩,
+    ⟨2, ![0, 2, 1, 0, 0]⟩,
+    ⟨2, ![0, 2, 1, 0, 1]⟩,
+    ⟨4, ![0, 2, 1, 1, 0]⟩,
+    ⟨2, ![0, 2, 1, 1, 1]⟩,
+    ⟨2, ![0, 2, 1, 2, 0]⟩,
+    ⟨1, ![0, 2, 2, 0, 0]⟩,
+    ⟨1, ![0, 2, 2, 0, 1]⟩,
+    ⟨2, ![0, 2, 2, 1, 0]⟩,
+    ⟨1, ![0, 2, 2, 1, 1]⟩,
+    ⟨1, ![0, 2, 2, 2, 0]⟩]
+
+theorem row57_pos_of_lower
+    (lower31 : PositiveOnBudget (FiveSectionData.axes 31) (FiveSectionData.terms 31))
+    (lower37 : PositiveOnBudget (FiveSectionData.axes 37) (FiveSectionData.terms 37))
+    : PositiveOnBudget (axes 57) (terms 57) := by
   intro U x hx hc
+  have face14 : PositiveOnBudget (FiveSectionData.axes 37) divisor14 :=
+    SectionFactorBudget.positive_factor _ (FiveSectionData.terms 37) _ projectionCofactor14
+      lower37 (by decide +kernel) (by decide +kernel)
+  have face48 : PositiveOnBudget (FiveSectionData.axes 31) divisor48 :=
+    SectionFactorBudget.positive_factor _ (FiveSectionData.terms 31) _ projectionCofactor48
+      lower31 (by decide +kernel) (by decide +kernel)
   have h0 : 0 ≤ generator0.value x := by
     exact dcf_nonneg U (axes 57) 16 costMap57_0 (by decide +kernel) x hx hc
   have h1 : 0 < generator1.value x := by
@@ -622,7 +686,7 @@ theorem row57_pos : PositiveOnBudget (axes 57) (terms 57) := by
       (by decide +kernel) (by decide +kernel) divisor13 divisor13_pos x hx hc
   have h14 : 0 < generator14.value x := by
     exact lift_pos U 0 (FiveSectionData.axes 37) (axes 57) faceMap57_14
-      (by decide +kernel) (by decide +kernel) divisor14 divisor14_pos x hx hc
+      (by decide +kernel) (by decide +kernel) divisor14 face14 x hx hc
   have h15 : 0 ≤ generator15.value x := by
     exact differenceSquare_nonneg x 0 1 (1) (1)
   have h16 : 0 ≤ generator16.value x := by
@@ -698,7 +762,7 @@ theorem row57_pos : PositiveOnBudget (axes 57) (terms 57) := by
     exact mul_nonneg h3 h37.le
   have h48 : 0 < generator48.value x := by
     exact lift_pos U 0 (FiveSectionData.axes 31) (axes 57) faceMap57_48
-      (by decide +kernel) (by decide +kernel) divisor48 divisor48_pos x hx hc
+      (by decide +kernel) (by decide +kernel) divisor48 face48 x hx hc
   have h49 : 0 ≤ generator49.value x := by
     exact mul_nonneg h3 h48.le
   have h50 : 0 ≤ generator50.value x := by
@@ -883,5 +947,8 @@ theorem row57_pos : PositiveOnBudget (axes 57) (terms 57) := by
       cases hi
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
   exact section_pos _ _ _ checked57 x hx hg hs
+
+theorem row57_pos : PositiveOnBudget (axes 57) (terms 57) :=
+  row57_pos_of_lower (FiveCompleteSigns.evaluate_pos 31) (FiveCompleteSigns.evaluate_pos 37)
 
 end OMA.MDO4.CompactChamberDisjoint57

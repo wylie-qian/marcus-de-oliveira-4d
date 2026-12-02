@@ -633,7 +633,9 @@ private def certificate84 : Certificate 6 16 :=
 private theorem checked84 : check generators84 strict84 certificate84 = true := by
   decide +kernel
 
-theorem row84_pos : PositiveOnBudget (axes 84) (terms 84) := by
+theorem row84_pos_of_lower
+    (lower51 : PositiveOnBudget (FiveSectionData.axes 51) (FiveSectionData.terms 51))
+    : PositiveOnBudget (axes 84) (terms 84) := by
   intro U x hx hc
   have h7 : 0 ≤ (generators84 0).value x :=
     differenceSquare_nonneg x 0 1 (1) (1)
@@ -661,7 +663,7 @@ theorem row84_pos : PositiveOnBudget (axes 84) (terms 84) := by
     differenceSquare_nonneg x 1 2 (1) (1)
   have h187 : 0 < (generators84 11).value x :=
     lift_pos U 0 (FiveSectionData.axes 51) (axes 84) faceMap84_187
-      (by decide +kernel) (by decide +kernel) (FiveSectionData.terms 51) (FiveCompleteSigns.evaluate_pos 51) x hx hc
+      (by decide +kernel) (by decide +kernel) (FiveSectionData.terms 51) (lower51) x hx hc
   have h189 : 0 ≤ (generators84 12).value x :=
     differenceSquare_nonneg x 1 4 (1) (1)
   have h191 : 0 < (generators84 13).value x :=
@@ -672,7 +674,7 @@ theorem row84_pos : PositiveOnBudget (axes 84) (terms 84) := by
       (by decide +kernel) (by decide +kernel) (FourSectionData.terms 31) (fun V => NineMaximizers.evaluate_pos_table V 31) x hx hc
   have h193 : 0 < (generators84 15).value x :=
     lift_pos U 1 (FiveSectionData.axes 51) (axes 84) faceMap84_193
-      (by decide +kernel) (by decide +kernel) (FiveSectionData.terms 51) (FiveCompleteSigns.evaluate_pos 51) x hx hc
+      (by decide +kernel) (by decide +kernel) (FiveSectionData.terms 51) (lower51) x hx hc
   have hg (i : Fin 16) : 0 ≤ (generators84 i).value x := by
     fin_cases i
     · exact h7
@@ -720,5 +722,8 @@ theorem row84_pos : PositiveOnBudget (axes 84) (terms 84) := by
     · exact h193
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
   exact section_pos _ _ _ checked84 x hx hg hs
+
+theorem row84_pos : PositiveOnBudget (axes 84) (terms 84) :=
+  row84_pos_of_lower (FiveCompleteSigns.evaluate_pos 51)
 
 end OMA.MDO4.CompactChamberStraight2

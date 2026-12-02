@@ -7,6 +7,7 @@ from math import prod
 from CompactChamberStraight import (
     certificate_data, degree, face_setup, factorization, finish_certificate, mass, render_certificate,
 )
+from CompactFiveProviders import parameterize_row
 from FiveChamberData import HERE
 from HoldenChambers import chamber_generators, polynomial
 from IsoclinicGlobal import require
@@ -80,7 +81,7 @@ def render_batch(name, rows, inputs, faces, face_module):
     widths = []
     for j in rows:
         row, width = render_row(j, *inputs, faces)
-        lines.extend(row)
+        lines.extend(parameterize_row(j, row))
         widths.append(width)
     return "\n".join([*lines, f"end OMA.MDO4.{name}", ""]), widths
 

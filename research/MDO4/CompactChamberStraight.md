@@ -32,7 +32,7 @@ has the same row membership and positivity statement as the expanded
 dispatcher. It supplies row 76 using the short factored weights in
 `CompactChamber76`.
 
-The affected Lean sources occupy 134,912 UTF-8 bytes including both
+The affected Lean sources occupy 136,545 UTF-8 bytes including both
 generic modules, compared with 567,701 bytes for the expanded
 dispatcher and its four batches. With a fixed dictionary from the
 original sparse table encoder, the raw table payload unique to these

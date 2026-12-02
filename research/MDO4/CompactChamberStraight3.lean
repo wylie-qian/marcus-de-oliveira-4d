@@ -496,13 +496,32 @@ private def certificate91 : Certificate 6 2 :=
 private theorem checked91 : check generators91 strict91 certificate91 = true := by
   decide +kernel
 
-theorem row91_pos : PositiveOnBudget (axes 91) (terms 91) := by
+private def projectionCofactor198 : List (SectionPolynomial.Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
+    ⟨1, ![0, 0, 0, 0, 1]⟩,
+    ⟨1, ![0, 0, 0, 1, 0]⟩,
+    ⟨1, ![0, 0, 0, 1, 1]⟩,
+    ⟨1, ![0, 0, 1, 0, 0]⟩,
+    ⟨1, ![0, 0, 1, 0, 1]⟩,
+    ⟨1, ![0, 1, 0, 0, 0]⟩,
+    ⟨1, ![0, 1, 1, 0, 0]⟩,
+    ⟨1, ![1, 0, 0, 0, 0]⟩,
+    ⟨1, ![1, 0, 0, 1, 0]⟩,
+    ⟨1, ![1, 0, 1, 0, 0]⟩,
+    ⟨1, ![1, 1, 0, 0, 0]⟩,
+    ⟨1, ![1, 1, 1, 0, 0]⟩]
+
+theorem row91_pos_of_lower
+    (lower67 : PositiveOnBudget (FiveSectionData.axes 67) (FiveSectionData.terms 67))
+    : PositiveOnBudget (axes 91) (terms 91) := by
   intro U x hx hc
+  have face198 : PositiveOnBudget (FiveSectionData.axes 67) divisor198 :=
+    SectionFactorBudget.positive_factor _ (FiveSectionData.terms 67) _ projectionCofactor198
+      lower67 (by decide +kernel) (by decide +kernel)
   have h197 : 0 < (generators91 0).value x :=
     ccf_pos U (axes 91) 8 costMap91_197 (by decide +kernel) x hx hc
   have h198 : 0 < (generators91 1).value x :=
     lift_pos U 0 (FiveSectionData.axes 67) (axes 91) faceMap91_198
-      (by decide +kernel) (by decide +kernel) divisor198 divisor198_pos x hx hc
+      (by decide +kernel) (by decide +kernel) divisor198 face198 x hx hc
   have hg (i : Fin 2) : 0 ≤ (generators91 i).value x := by
     fin_cases i
     · exact h197.le
@@ -513,6 +532,9 @@ theorem row91_pos : PositiveOnBudget (axes 91) (terms 91) := by
     · exact h198
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
   exact section_pos _ _ _ checked91 x hx hg hs
+
+theorem row91_pos : PositiveOnBudget (axes 91) (terms 91) :=
+  row91_pos_of_lower (FiveCompleteSigns.evaluate_pos 67)
 
 private def costMap97_2 : Fin 3 ↪ Fin 6 := ⟨![4, 0, 1], by decide +kernel⟩
 

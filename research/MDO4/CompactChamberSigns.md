@@ -24,15 +24,15 @@ original data and deduplicate against that baseline.
 
 | Certificate group | Expanded UTF-8 bytes | Compact UTF-8 bytes |
 | --- | ---: | ---: |
-| Straight | 567,701 | 126,554 |
-| Projected | 345,463 | 113,530 |
+| Straight | 567,701 | 128,187 |
+| Projected | 345,463 | 114,626 |
 | Proper faces | 584,669 | 137,107 |
 | Extra | 129,129 | 30,601 |
-| Crossed and disjoint | 155,423 | 66,961 |
-| DFF slopes | 144,743 | 28,078 |
+| Crossed and disjoint | 155,423 | 69,502 |
+| DFF slopes | 144,743 | 29,122 |
 | Two singletons | 53,811 | 20,350 |
 | Dispatcher and shared checker | 2,265 | 10,882 |
-| Total | 1,983,204 | 534,063 |
+| Total | 1,983,204 | 540,377 |
 
 The raw unique sparse table payload falls from 64,689 to 17,793 bytes.
 The comparison is reproducible against the expanded sources.
@@ -55,7 +55,7 @@ the already compiled dependencies.
 
 `CompactChamberSignsAudit.lean` checks equality of the two row sets
 with `decide +kernel` and traverses the actual declarations of the
-compact theorem. The audit visits 7,279 declarations in 177 project
+compact theorem. The audit visits 7,289 declarations in 177 project
 modules and finds no replaced six-axis sign module. The row 21 proof
 uses its shared Bernstein data without the old residual certificate
 and boundary table. `#print axioms` reports `propext`,

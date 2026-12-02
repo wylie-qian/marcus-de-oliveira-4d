@@ -181,7 +181,8 @@ private def termsInSpectator : List (Term 6 × Fin 3) := [(⟨1,![0, 0, 0, 0, 0,
 private theorem identity_checked : SectionCombination.check 3 1 1 (terms 41) lifted 0 [] termsInSpectator = true := by
   decide +kernel
 
-theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
+theorem evaluate_pos_of_cap_and_lower (lower18 : PositiveOnBudget (FiveSectionData.axes 18) (FiveSectionData.terms 18))
+    (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
     (hc : (∑ i, x i * BlockGapCoordinates.ordinaryCost (weight U) (axes 41 i)) <
       -BlockGapCoordinates.expectation (weight U) BlockGapCoordinates.exceptional)
     (hcap_input : x 1*x 2 ≤ 1-x 0*x 1) :
@@ -192,7 +193,7 @@ theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx
   have hy (i : Fin 5) : 0 ≤ y i := hx (keep i)
   obtain ⟨u,z,hz,hn,hg⟩ := FiveDFFCosts.project_signs V y hy hc'
   have hcap := DoubleDCFCapLow.cap_nonneg hz hcap_input
-  have hpos := FiveCompleteSigns.evaluate_pos 18 V y hy hc'
+  have hpos := lower18 V y hy hc'
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] at hpos ⊢
   have hh (i : Fin 3) : 0 ≤ value y (coefficients i) := by
     fin_cases i
@@ -205,5 +206,12 @@ theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx
     exact hpos
   · intro p _
     simpa only [lifted, SectionEmbedding.value_lift keep keep.injective] using hh p.2
+
+theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i * BlockGapCoordinates.ordinaryCost (weight U) (axes 41 i)) <
+      -BlockGapCoordinates.expectation (weight U) BlockGapCoordinates.exceptional)
+    (hcap : x 1*x 2 ≤ 1-x 0*x 1) :
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 41)) :=
+  evaluate_pos_of_cap_and_lower (FiveCompleteSigns.evaluate_pos 18) U x hx hc hcap
 
 end OMA.MDO4.CompactChamberDFF41Low

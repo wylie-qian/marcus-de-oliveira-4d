@@ -138,14 +138,15 @@ private def termsInSpectator : List (Term 6 × Fin 3) := [(⟨1,![0, 0, 0, 1, 0,
 private theorem identity_checked : SectionCombination.check 3 1 1 (terms 37) lifted 0 [] termsInSpectator = true := by
   decide +kernel
 
-theorem evaluate_pos : PositiveOnBudget (axes 37) (terms 37) := by
+theorem evaluate_pos_of_lower (lower18 : PositiveOnBudget (FiveSectionData.axes 18) (FiveSectionData.terms 18))
+    : PositiveOnBudget (axes 37) (terms 37) := by
   intro U x hx hc
   have hc' := SectionEmbedding.restrict_budget U 0 FiveDFFCosts.axes (axes 37) keep (by decide +kernel) x hx hc
   let y := x ∘ keep
   let V := BudgetSymmetry.stabilizerUnitary 0 U
   have hy (i : Fin 5) : 0 ≤ y i := hx (keep i)
   obtain ⟨u,z,hz,hn,hg⟩ := FiveDFFCosts.project_signs V y hy hc'
-  have hpos := FiveCompleteSigns.evaluate_pos 18 V y hy hc'
+  have hpos := lower18 V y hy hc'
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] at hpos ⊢
   have hh (i : Fin 3) : 0 ≤ value y (coefficients i) := by
     fin_cases i
@@ -158,5 +159,8 @@ theorem evaluate_pos : PositiveOnBudget (axes 37) (terms 37) := by
     exact hpos
   · intro p _
     simpa only [lifted, SectionEmbedding.value_lift keep keep.injective] using hh p.2
+
+theorem evaluate_pos : PositiveOnBudget (axes 37) (terms 37) :=
+  evaluate_pos_of_lower (FiveCompleteSigns.evaluate_pos 18)
 
 end OMA.MDO4.CompactChamberDFF37

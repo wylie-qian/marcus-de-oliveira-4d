@@ -828,8 +828,22 @@ private def certificate62 : Certificate 6 11 :=
 private theorem checked62 : check generators62 strict62 certificate62 = true := by
   decide +kernel
 
-theorem row62_pos : PositiveOnBudget (axes 62) (terms 62) := by
+private def projectionCofactor168 : List (SectionPolynomial.Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
+    ⟨1, ![0, 0, 1, 0, 0]⟩]
+
+private def projectionCofactor178 : List (SectionPolynomial.Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
+    ⟨1, ![0, 0, 1, 0, 0]⟩]
+
+theorem row62_pos_of_lower
+    (lower33 : PositiveOnBudget (FiveSectionData.axes 33) (FiveSectionData.terms 33))
+    : PositiveOnBudget (axes 62) (terms 62) := by
   intro U x hx hc
+  have face168 : PositiveOnBudget (FiveSectionData.axes 33) divisor168 :=
+    SectionFactorBudget.positive_factor _ (FiveSectionData.terms 33) _ projectionCofactor168
+      lower33 (by decide +kernel) (by decide +kernel)
+  have face178 : PositiveOnBudget (FiveSectionData.axes 33) divisor178 :=
+    SectionFactorBudget.positive_factor _ (FiveSectionData.terms 33) _ projectionCofactor178
+      lower33 (by decide +kernel) (by decide +kernel)
   have h2 : 0 < generator62_2.value x := by
     exact ccf_pos U (axes 62) 0 costMap62_2 (by decide +kernel) x hx hc
   have h6 : 0 < generator62_6.value x := by
@@ -849,12 +863,12 @@ theorem row62_pos : PositiveOnBudget (axes 62) (terms 62) := by
     exact differenceSquare_nonneg x 1 5 (1) (1)
   have h168 : 0 < generator62_168.value x := by
     exact lift_pos U 0 (FiveSectionData.axes 33) (axes 62) faceMap62_168
-      (by decide +kernel) (by decide +kernel) divisor168 divisor168_pos x hx hc
+      (by decide +kernel) (by decide +kernel) divisor168 face168 x hx hc
   have h169 : 0 ≤ generator62_169.value x := by
     exact differenceSquare_nonneg x 1 3 (1) (1)
   have h178 : 0 < generator62_178.value x := by
     exact lift_pos U 1 (FiveSectionData.axes 33) (axes 62) faceMap62_178
-      (by decide +kernel) (by decide +kernel) divisor178 divisor178_pos x hx hc
+      (by decide +kernel) (by decide +kernel) divisor178 face178 x hx hc
   have hg (i : Fin 11) : 0 ≤ (generators62 i).value x := by
     fin_cases i
     · exact h2.le
@@ -888,5 +902,8 @@ theorem row62_pos : PositiveOnBudget (axes 62) (terms 62) := by
     · exact h178
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
   exact section_pos _ _ _ checked62 x hx hg hs
+
+theorem row62_pos : PositiveOnBudget (axes 62) (terms 62) :=
+  row62_pos_of_lower (FiveCompleteSigns.evaluate_pos 33)
 
 end OMA.MDO4.CompactChamberProjected2

@@ -8,6 +8,7 @@ from CompactChamberStraight import (
     certificate_data, certificate_definition, degree, face_setup, factorization,
     finish_certificate, local_signs, mass, render_certificate,
 )
+from CompactFiveProviders import parameterize_row
 from FiveChamberData import HERE, lower_witness
 from HoldenChambers import chamber_generators, change_coordinates, polynomial
 from IsoclinicGlobal import require
@@ -117,9 +118,10 @@ def render_original(j, family, tables, actions, costs):
         lines.extend(setup)
     strict = [signs[i] for i in ids]
     data = certificate_data(j, q, factor, combination, simple, reorder, g, ids, strict, bounds)
-    lines.extend(render_certificate(j, [f"generator{i}" for i in ids], strict, simple, ids, data))
-    lines.extend(sign_proofs(indices, signs, proofs))
-    lines.extend(finish_certificate(j, ids, strict))
+    body = render_certificate(j, [f"generator{i}" for i in ids], strict, simple, ids, data)
+    body.extend(sign_proofs(indices, signs, proofs))
+    body.extend(finish_certificate(j, ids, strict))
+    lines.extend(parameterize_row(j, body))
     return name, "\n".join([*lines, f"end OMA.MDO4.{name}", ""]), [packed_width(data)]
 
 
