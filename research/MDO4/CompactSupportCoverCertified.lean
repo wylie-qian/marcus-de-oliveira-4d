@@ -1,5 +1,5 @@
 import MDO4.CompactSupportCover
-import MDO4.CompactChamberSigns
+import MDO4.CompactOrdinarySigns
 import MDO4.SixKroneckerValue
 
 /-! The ordinary six-axis certificates discharge the compact lower-support cover. -/
@@ -14,14 +14,14 @@ open SixSectionData (axes)
 
 set_option maxRecDepth 58000 in
 set_option maxHeartbeats 32000000 in
-private theorem selected_checked : selectedRows ⊆ CompactChamberSigns.cases ∩ SixKroneckerValue.checkedRows := by
+private theorem selected_checked : selectedRows ⊆ CompactOrdinarySigns.cases ∩ SixKroneckerValue.checkedRows := by
   decide +kernel
 
 /-- Each selected six-axis section certifies every subset of its own support. -/
 theorem closed : ClosedRows :=
   CompactSupportCover.closed_rows_of_certificates
     (fun j hj => SixKroneckerValue.square_of_mem j (Finset.mem_inter.mp (selected_checked hj)).2)
-    (fun j hj => CompactChamberSigns.evaluate_pos j (Finset.mem_inter.mp (selected_checked hj)).1)
+    (fun j hj => CompactOrdinarySigns.evaluate_pos j (Finset.mem_inter.mp (selected_checked hj)).1)
 
 theorem lower_budget (S : Finset (Fin 13)) (hs : S.card ≤ 5) : BudgetOn S :=
   CompactSupportCover.lower_budget_of_selected closed S hs
