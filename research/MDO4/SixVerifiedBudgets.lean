@@ -9,7 +9,7 @@ import MDO4.PrincipalTriangle
 import MDO4.TwoPrincipalTriangle
 import MDO4.SixChamberTriangle
 import MDO4.CompactTail96
-import MDO4.SixSharedSingleton
+import MDO4.CompactSharedSection
 import MDO4.SixPrincipalSingleton
 import MDO4.SixHarmonicRow1
 import MDO4.SixHarmonicRow6
@@ -39,7 +39,7 @@ theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (ac
   · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
       (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
   · exact SixPrincipalSingleton.budgetOn
-  · exact SixSharedSingleton.budgetOn
+  · exact CompactSharedSection.budgetOn
   · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
       (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
   · exact SectionBudget.budgetOn_of_interior_square (axes 24) _
