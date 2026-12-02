@@ -12,7 +12,10 @@ import MDO4.SixKroneckerBatch32
 import MDO4.SixKroneckerBatch37
 import MDO4.SixKroneckerBatch42
 import MDO4.SixKroneckerBatch47
+import MDO4.SixKroneckerBatch52
 import MDO4.SixKroneckerBatch53
+import MDO4.SixKroneckerBatch54
+import MDO4.SixKroneckerBatch87
 import MDO4.MixedSingletonValues
 import MDO4.SixKroneckerBatch102
 
@@ -30,8 +33,8 @@ open SectionPolynomial (polynomial)
 /-- The residual six-axis rows whose three integer checks are included here. -/
 def checkedRows : Finset (Fin 103) := {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
   18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
-  36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 53, 101,
-  102}
+  36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+  54, 55, 56, 57, 58, 87, 101, 102}
 
 /-- Every included row has the verified value at all three bases. -/
 theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Checked j i := by
@@ -41,7 +44,8 @@ theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Chec
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl
   · exact SixKroneckerBatch0.checked 0 i
   · exact SixKroneckerBatch1.checked 0 i
   · exact SixKroneckerBatch1.checked 1 i
@@ -94,7 +98,14 @@ theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Chec
   · exact SixKroneckerBatch47.checked 2 i
   · exact SixKroneckerBatch47.checked 3 i
   · exact SixKroneckerBatch47.checked 4 i
+  · exact SixKroneckerBatch52.checked 0 i
   · exact SixKroneckerBatch53.checked 0 i
+  · exact SixKroneckerBatch54.checked 0 i
+  · exact SixKroneckerBatch54.checked 1 i
+  · exact SixKroneckerBatch54.checked 2 i
+  · exact SixKroneckerBatch54.checked 3 i
+  · exact SixKroneckerBatch54.checked 4 i
+  · exact SixKroneckerBatch87.checked i
   · exact MixedSingletonValues.checked i
   · exact SixKroneckerBatch102.checked i
 
