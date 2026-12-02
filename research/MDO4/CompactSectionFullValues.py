@@ -139,7 +139,7 @@ end OMA.MDO4.CompactSectionAllBasis
 """
 
 
-def samples_module(start, stop, widths, basis_module):
+def samples_module(start, stop, widths, basis_module, exclude=()):
     out = ["import "+basis_module+"""
 import MDO4.SixSectionData
 
@@ -209,7 +209,7 @@ set_option trace.profiler true
 set_option profiler.threshold 100
 """]
     for j,axes in enumerate(axes_in_order()):
-        if not start<=j<stop:
+        if not start<=j<stop or j in exclude:
             continue
         d=[7 if 3<=a<=6 else 5 for a in axes]
         places=[prod(d[:i]) for i in range(6)]
@@ -226,6 +226,8 @@ if __name__=='__main__':
     parser.add_argument('destination',type=Path)
     parser.add_argument('--start',type=int,default=0)
     parser.add_argument('--stop',type=int,default=103)
+    parser.add_argument('--exclude',type=int,action='append',default=[],
+                        help='omit this zero-based row, for example one covered analytically')
     parser.add_argument('--width',type=int,action='append')
     parser.add_argument('--sample-name',default='CompactSectionAllSamples')
     parser.add_argument('--basis-module',default='CompactSectionAllBasis')
@@ -233,4 +235,5 @@ if __name__=='__main__':
     a.destination.mkdir(parents=True, exist_ok=True)
     (a.destination/'CompactSectionAllBasis.lean').write_text(basis_module(),encoding='utf-8')
     (a.destination/(a.sample_name+'.lean')).write_text(
-        samples_module(a.start,a.stop,a.width or [38,40],a.basis_module),encoding='utf-8')
+        samples_module(a.start,a.stop,a.width or [38,40],a.basis_module,frozenset(a.exclude)),
+        encoding='utf-8')

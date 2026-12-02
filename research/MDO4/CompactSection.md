@@ -92,3 +92,5 @@ research modules and the output directory for the generated basis.
 Build `CompactSectionAllBasis.lean` first with the generated directory
 as the Lean root. Time `CompactSectionAllSamplesFull.lean` with the
 same root and the generated basis already compiled.
+The generator accepts repeated `--exclude ROW` arguments to leave out
+zero-based section indices covered by a separate certificate.
