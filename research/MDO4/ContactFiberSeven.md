@@ -65,7 +65,10 @@ multiplication of row \(i\) by \(e^{-p_i}\) and column \(j\) by \(e^{p_j}\)
 bounds each entry by \(R\). This scaling preserves every permutation
 product. A convergent matrix subsequence has rank at most two. Multiply
 one row of its limit by the limiting identity product to restore the
-original normalization. The zero array also belongs to \(X\).
+original normalization. The zero array also belongs to \(X\). The Lean
+proof chooses a largest matching and bounds the normalized entries
+using simple paths. It proves both bounded representability and closedness
+of the rank-two image. [Closed product cone](ProductCone.md)
 
 Every real array in \(X\) obeys the permutation interval bound for the
 weights of a unitary. To prove this, again normalize a nonzero matching
