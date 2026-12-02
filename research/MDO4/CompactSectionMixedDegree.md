@@ -78,6 +78,10 @@ seven. The mixed box yields the following distribution over the 103 rows.
 | 8,575 | 20 |
 | 12,005 | 5 |
 
-The measured Lean proof of section 0 uses the uniform radix. The
-degree-four argument and the finite checks here supply a separate
-bound for a mixed-radix implementation. [Uniform Lean check](CompactSection.md)
+Lean proves the bound for an arbitrary univariate slice, including
+the specialization where the height quadratic has zero slope.
+The multivariate theorem `CompactSectionDegreeOf.eliminant_degreeOf`
+isolates each coordinate in turn. [Lean degree proof](CompactSectionDegrees.lean)
+
+The original uniform-radix check and the full mixed-radix integer
+benchmark are measured separately. [Benchmark and reproduction](CompactSection.md)

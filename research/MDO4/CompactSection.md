@@ -94,3 +94,15 @@ as the Lean root. Time `CompactSectionAllSamplesFull.lean` with the
 same root and the generated basis already compiled.
 The generator accepts repeated `--exclude ROW` arguments to leave out
 zero-based section indices covered by a separate certificate.
+
+The theorem `CompactSectionSixSquare.square_of_samples` recovers the
+polynomial square for a selected section given its two checked integer
+values. The coefficient bound and the degree bound are proved for
+the matching section itself. [Lean single-section recovery](CompactSectionSixSquare.lean)
+
+The degree proof, shared arithmetic, and single-section interface took
+57.02, 62.26, and 95.01 seconds respectively with precompiled imports.
+The last build includes the exponent checks for all 103 factor tables.
+The complete polynomial identities on rows 11 and 102 were checked
+using the two mixed-radix values. Both identities and the general
+recovery theorem use only `propext`, `Classical.choice`, and `Quot.sound`.
