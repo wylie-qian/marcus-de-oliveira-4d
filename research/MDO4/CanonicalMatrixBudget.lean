@@ -689,6 +689,51 @@ theorem exists_orthogonal_spin_costs (O : Orthogonal4) :
     change (minor (spin q r false) 0 2 1 2)^2 = _
     rw [spin_other_crossed_eq q r hq hr, neg_sq]
 
+private theorem spin_cff_crossed_eq (q r : Quat) (hq : Quaternion.normSq q = 1)
+    (hr : Quaternion.normSq r = 1) : minor (spin q r false) 0 3 0 1 =
+    -((coords q 0)*(coords q 2)-(coords q 1)*(coords q 3)+
+      (coords r 0)*(coords r 2)-(coords r 1)*(coords r 3)) := by
+  have h : minor (spin q r false) 0 3 0 1 =
+      (-q.re*q.imJ+q.imI*q.imK)*Quaternion.normSq r +
+      (-r.re*r.imJ+r.imI*r.imK)*Quaternion.normSq q := by
+    simp [spin_eq_entries, spinEntries, minor, Quaternion.normSq_def']
+    ring
+  rw [h, hq, hr]
+  simp [coords]
+  ring
+
+/-- Unit spin coordinates for the canonical CFF budget and its three costs. -/
+theorem exists_orthogonal_cff_spin_costs (O : Orthogonal4) :
+    let w := weight (complexOrthogonal O)
+    ∃ q r : Vec, (∑ i, (q i)^2) = 1 ∧ (∑ i, (r i)^2) = 1 ∧
+      canonicalObstruction w = 2*(q 0*q 1*q 2*q 3+r 0*r 1*r 2*r 3) - ∑ i, (q i)^2*(r i)^2 ∧
+      ordinaryCost w 3 = (q 0*r 0+q 1*r 1+q 2*r 2+q 3*r 3)^2 ∧
+      ordinaryCost w 9 = (q 0*q 1-q 2*q 3+r 0*r 1-r 2*r 3)^2 ∧
+      ordinaryCost w 11 = (q 0*q 2-q 1*q 3+r 0*r 2-r 1*r 3)^2 := by
+  dsimp only
+  obtain ⟨q, r, hq, hr, hweight⟩ := exists_proper_spin_law O
+  let P := orthogonalSpin q r false hq hr
+  rw [show weight (complexOrthogonal O) = weight (complexOrthogonal P) from hweight]
+  have hq' : (∑ i, (coords q i)^2) = 1 := by
+    simpa [Fin.sum_univ_four, squaredNorm] using (squaredNorm_coords q).trans hq
+  have hr' : (∑ i, (coords r i)^2) = 1 := by
+    simpa [Fin.sum_univ_four, squaredNorm] using (squaredNorm_coords r).trans hr
+  refine ⟨coords q, coords r, hq', hr', canonicalObstruction_spin q r hq hr, ?_, ?_, ?_⟩
+  · change blockMass (weight (complexOrthogonal P)) {0} {0} = _
+    rw [realSingletonMass]
+    change (spin q r false 0 0)^2 = _
+    simp only [spin_singleton_eq, spinSingleton]
+  · change blockMass (weight (complexOrthogonal P)) {0,2} {0,3} = _
+    rw [realPairMass P 0 2 0 3 (by decide) (by decide)]
+    change (minor (spin q r false) 0 2 0 3)^2 = _
+    rw [spin_crossed_eq q r hq hr, neg_sq]
+    unfold spinCrossed
+    ring
+  · change blockMass (weight (complexOrthogonal P)) {0,3} {0,1} = _
+    rw [realPairMass P 0 3 0 1 (by decide) (by decide)]
+    change (minor (spin q r false) 0 3 0 1)^2 = _
+    rw [spin_cff_crossed_eq q r hq hr, neg_sq]
+
 end
 
 end OMA.MDO4.CanonicalMatrixBudget

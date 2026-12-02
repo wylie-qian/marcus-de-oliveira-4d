@@ -177,7 +177,8 @@ theorem orthogonal_ccf (O : Orthogonal4) :
     show q 0*q 1+r 0*r 1-q 2*q 3-r 2*r 3 = q 0*q 1+r 0*r 1-(q 2*q 3+r 2*r 3) by ring]
   exact h
 
-private theorem unitary_three_block_bound (U : Unitary4) (i j k : Fin 13)
+/-- A three-block root-product bound on real orthogonal weights extends to all unitary weights. -/
+theorem unitary_three_block_bound (U : Unitary4) (i j k : Fin 13)
     (h : ∀ O : Orthogonal4,
       let w := weight (complexOrthogonal O)
       2*canonicalObstruction w ≤ ordinaryCost w i +
