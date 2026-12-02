@@ -1,0 +1,98 @@
+import MDO4.SectionFactorization
+
+/-! Exact equalities between arithmetic expressions in signed matching factors. -/
+namespace OMA.MDO4.SectionExpression
+
+open MvPolynomial PolynomialBounds SectionPolynomial
+variable {s : ℕ}
+
+/-- Arithmetic operations needed in the finite positivity certificates. -/
+inductive Expr (s : ℕ)
+  | table (l : List (Term s))
+  | add (a b : Expr s)
+  | mul (a b : Expr s)
+  | neg (a : Expr s)
+
+namespace Expr
+
+def value {R : Type*} [CommRing R] : Expr s → (Fin s → R) → R
+  | .table l, x => SectionPolynomial.value x l
+  | .add a b, x => a.value x + b.value x
+  | .mul a b, x => a.value x * b.value x
+  | .neg a, x => -a.value x
+
+private noncomputable def poly : Expr s → MvPolynomial (Fin s) ℤ
+  | .table l => polynomial l
+  | .add a b => a.poly + b.poly
+  | .mul a b => a.poly * b.poly
+  | .neg a => -a.poly
+
+private def bound : Expr s → ℕ
+  | .table l => mass l
+  | .add a b => a.bound + b.bound
+  | .mul a b => a.bound * b.bound
+  | .neg a => a.bound
+
+private def deg (i : Fin s) : Expr s → ℕ
+  | .table l => SectionFactorization.exponentBound i l
+  | .add a b => max (a.deg i) (b.deg i)
+  | .mul a b => a.deg i + b.deg i
+  | .neg a => a.deg i
+
+private theorem size (a : Expr s) : Majorized a.poly a.bound := by
+  induction a with
+  | table l => exact majorized_polynomial l
+  | add a b ha hb => exact PolynomialBounds.add ha hb
+  | mul a b ha hb => exact PolynomialBounds.mul ha hb
+  | neg a ha => exact PolynomialBounds.neg ha
+
+private theorem degree (i : Fin s) (a : Expr s) : a.poly.degreeOf i ≤ a.deg i := by
+  induction a with
+  | table l => exact SectionFactorization.degree_le_exponentBound i l
+  | add a b ha hb => exact (degreeOf_add_le i _ _).trans (max_le_max ha hb)
+  | mul a b ha hb => exact (degreeOf_mul_le i _ _).trans (Nat.add_le_add ha hb)
+  | neg a ha => simpa only [poly, deg, degreeOf_neg] using ha
+
+private theorem eval₂_poly {R : Type*} [CommRing R] (x : Fin s → R) (a : Expr s) :
+    MvPolynomial.eval₂Hom (Int.castRingHom R) x a.poly = a.value x := by
+  induction a with
+  | table l => exact eval₂_polynomial x l
+  | add a b ha hb => simp only [poly, value, map_add, ha, hb]
+  | mul a b ha hb => simp only [poly, value, map_mul, ha, hb]
+  | neg a ha => simp only [poly, value, map_neg, ha]
+
+private theorem eval_poly (x : Fin s → ℤ) (a : Expr s) :
+    MvPolynomial.eval x a.poly = a.value x := by
+  induction a with
+  | table l => exact eval_polynomial x l
+  | add a b ha hb => simp only [poly, value, map_add, ha, hb]
+  | mul a b ha hb => simp only [poly, value, map_mul, ha, hb]
+  | neg a ha => simp only [poly, value, map_neg, ha]
+
+end Expr
+
+private def base (a b : Expr s) : ℤ := ((a.bound + b.bound + 1 : ℕ) : ℤ)
+
+/-- A degree bound and one integer equality suffice for equality of the complete expressions. -/
+def check (d : ℕ) (a b : Expr s) : Bool :=
+  let x := fun i : Fin s => (base a b)^((d+1)^i.val)
+  decide (∀ i, a.deg i ≤ d ∧ b.deg i ≤ d) && decide (a.value x = b.value x)
+
+/-- The checked expressions agree everywhere over any commutative ring. -/
+theorem value_eq_of_check {R : Type*} [CommRing R] (d : ℕ) (a b : Expr s)
+    (h : check d a b = true) (x : Fin s → R) : a.value x = b.value x := by
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨hd, hv⟩ := h
+  have he : a.poly = b.poly := by
+    apply KroneckerCertificate.eq_of_kronecker_eval_eq d _ _ (b := base a b)
+    · dsimp only [base]
+      positivity
+    · exact fun i => (a.degree i).trans (hd i).1
+    · exact fun i => (b.degree i).trans (hd i).2
+    · intro m
+      have hm := (abs_sub _ _).trans (add_le_add (abs_coeff_le a.size m) (abs_coeff_le b.size m))
+      exact hm.trans_lt (by simp [base])
+    · simpa only [Expr.eval_poly] using hv
+  rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, he]
+
+end OMA.MDO4.SectionExpression

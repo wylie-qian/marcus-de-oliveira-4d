@@ -38,7 +38,14 @@ MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Fl
            "TripleKroneckerValue", "TripleSectionCertificate", "ThreeAxisBudget", "TenMaximizers",
            "KroneckerSlices", "SectionSquareSlices", "FourAxisFactors", "FourSectionData",
            "FourKroneckerValue", "FourSectionCertificate", "SectionSupportTable", "FourBudgetTable",
-           "FourFactorTables", "PrincipalSectionPositivity", "NineMaximizers")
+           "FourFactorTables", "PrincipalSectionPositivity", "NineMaximizers",
+           "HessianReferenceSigns", "HessianReferenceData", "ReducedHeightData",
+           "ReducedHeightValue", "FiveSectionData", "SectionDominance", "FiveSectionPositivity",
+           "FiveSectionDeletion", "FiveSectionProjection", "FivePrincipalBernstein",
+           "SectionFactorization", "SectionFactorBudget", "FiveFactorData", "FiveFactorBudget",
+           "FiveBudgetTable", "SectionEmbedding", "SectionExpression", "SectionCombination",
+           "FiveSubfaceFirst", "FiveSubfaceSecond", "FiveSubfaceThird", "FiveSubfaceFourth",
+           "FiveSubfaceBudget")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -59,14 +66,14 @@ def check_pins():
 
 def public_theorems(path):
     """Collect the declarations in the local files' named top-level namespaces."""
-    names, scope = [], ""
+    names, namespaces = [], []
     for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("namespace "):
-            scope = line.split()[1]
-        elif line == f"end {scope}":
-            scope = ""
+        if match := re.fullmatch(r"namespace ([\w.]+)", line):
+            namespaces.append(match[1])
+        elif namespaces and line == f"end {namespaces[-1]}":
+            namespaces.pop()
         elif match := re.match(r"^(?:@\[[^\]]+\]\s+)*(?:theorem|lemma)\s+([^\s:{(]+)", line):
-            names.append(f"{scope}.{match[1]}" if scope else match[1])
+            names.append(".".join([*namespaces, match[1]]))
     return names
 
 

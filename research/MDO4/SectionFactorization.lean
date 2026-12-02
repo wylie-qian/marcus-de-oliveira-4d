@@ -21,6 +21,11 @@ private theorem powers_le (i : Fin s) (l : List (Term s)) (t : Term s) (ht : t �
     · exact le_max_left _ _
     · exact (ih hm).trans (le_max_right _ _)
 
+/-- The largest tabulated exponent bounds the degree of the resulting polynomial. -/
+theorem degree_le_exponentBound (i : Fin s) (l : List (Term s)) :
+    (polynomial l).degreeOf i ≤ exponentBound i l :=
+  degreeOf_polynomial_le l i _ (powers_le i l)
+
 private noncomputable def productPolynomial (fs : List (List (Term s))) :=
   (fs.map polynomial).prod
 
