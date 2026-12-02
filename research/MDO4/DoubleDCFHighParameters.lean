@@ -116,14 +116,27 @@ private def cffMap : Fin 3 ↪ Fin 6 := ⟨![2,3,5], by decide +kernel⟩
 private def firstShift : Fin 4 ↪ Fin 6 := ⟨![0,2,3,5], by decide +kernel⟩
 private def secondShift : Fin 4 ↪ Fin 6 := ⟨![1,2,5,3], by decide +kernel⟩
 
+/-- The coordinates after paying the second principal coefficient. -/
+noncomputable def enlargedPoint (x : Fin 6 → ℝ) : Fin 6 → ℝ :=
+  let u := 1-x 0*x 1
+  ![x 0,x 1/u,x 2/u,x 3/u,x 4/u,x 5/u]
+
+structure HighChart (x p z : Fin 6 → ℝ) : Prop where
+  nonneg : ∀ i, 0 ≤ z i
+  firstPos : 0 < z 1
+  excessPos : 0 < z 2
+  projectedDeltaPos : 0 < 1+p 0*p 1
+  second_eq : p 1/(1+p 0*p 1) = x 1
+  original_rep : Represents original x z
+  enlarged_rep : Represents enlarged p z
+
 set_option maxRecDepth 18000 in
 set_option maxHeartbeats 10000000 in
-/-- The two true projections and the positive chart cover the entire high region with a nonzero last coordinate. -/
-theorem exists_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) (hc : Budget U x)
-    (hH : 0 < x 5) (hcap : 1-x 0*x 1 < x 1*x 2) : ∃ p z, Parameters x p z := by
-  obtain ⟨hu,hyA,hcA⟩ := SixChamberProjection.projected_budget U axes 0 1 (by decide) (by decide +kernel) x hx hc
-  obtain ⟨_,hyB,hcB⟩ := SixChamberProjection.projected_budget U axes 1 0 (by decide) (by decide +kernel) x hx hc
-  rw [mul_comm (x 1) (x 0)] at hyB hcB
+/-- The scalar shared-singleton cap yields a positive chart on either physical support. -/
+theorem exists_high_chart (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) (hu : 0 < 1-x 0*x 1)
+    (hH : 0 < x 5) (hcap : 1-x 0*x 1 < x 1*x 2)
+    (hJ : 0 ≤ joint (x 1) (x 2/(1-x 0*x 1)) (x 5/(1-x 0*x 1))) :
+    ∃ z, HighChart x (enlargedPoint x) z := by
   let u := 1-x 0*x 1
   let A := x 0
   let B := x 1
@@ -134,9 +147,7 @@ theorem exists_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ 
   let T := B/u
   let D := 1+A*T
   let L := T*C-D
-  let yA := SixChamberProjection.projected axes 1 x u
-  let yB := SixChamberProjection.projected axes 0 x u
-  let p : Fin 6 → ℝ := ![A,T,C,F,G,H]
+  let p := enlargedPoint x
   have hu' : 0 < u := hu
   have hAA : 0 ≤ A := hx 0
   have hBB : 0 ≤ B := hx 1
@@ -160,8 +171,6 @@ theorem exists_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ 
   have hT : 0 < T := by
     by_contra! ht
     nlinarith only [hL,hD,mul_nonpos_of_nonpos_of_nonneg ht hC]
-  have hJ := FiveChamberGenerators.dcf_nonneg U axes 2 dcfMap (by decide +kernel) yB hyB hcB
-  rw [FiveChamberGenerators.dcf_value] at hJ
   change 0 ≤ joint B C H at hJ
   have hbTd : D*B=T := by
     dsimp only [T] at hdu ⊢
@@ -217,6 +226,31 @@ theorem exists_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ 
       have heq : x 5=u*H := by dsimp only [H]; field_simp [hu'.ne']
       rw [htC,heq]
       nlinarith only [congrArg (u*·) hbH,congrArg (fun p => T*C*p) hdu]
+  have hratio : p 1/(1+p 0*p 1)=x 1 := by
+    change T/D=B
+    exact (div_eq_iff hD.ne').2 (by simpa only [mul_comm] using hbTd.symm)
+  have hp : Represents enlarged (enlargedPoint x) z := by
+    change Represents enlarged p z
+    rw [← he]
+    exact enlarged_rep z hT hb'
+  refine ⟨z,⟨?_,hT,hL,hD,hratio,ho ▸ original_rep z hD hT hb',hp⟩⟩
+  intro i
+  fin_cases i <;> first | exact hAA | exact hT.le | exact hL.le | exact hF | exact hG | exact hR
+
+set_option maxRecDepth 18000 in
+set_option maxHeartbeats 10000000 in
+/-- The two true projections and the positive chart cover the entire high region with a nonzero last coordinate. -/
+theorem exists_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) (hc : Budget U x)
+    (hH : 0 < x 5) (hcap : 1-x 0*x 1 < x 1*x 2) : ∃ p z, Parameters x p z := by
+  obtain ⟨hu,hyA,hcA⟩ := SixChamberProjection.projected_budget U axes 0 1 (by decide) (by decide +kernel) x hx hc
+  obtain ⟨_,hyB,hcB⟩ := SixChamberProjection.projected_budget U axes 1 0 (by decide) (by decide +kernel) x hx hc
+  rw [mul_comm (x 1) (x 0)] at hyB hcB
+  let yA := SixChamberProjection.projected axes 1 x (1-x 0*x 1)
+  let yB := SixChamberProjection.projected axes 0 x (1-x 0*x 1)
+  let p := enlargedPoint x
+  have hJ := FiveChamberGenerators.dcf_nonneg U axes 2 dcfMap (by decide +kernel) yB hyB hcB
+  rw [FiveChamberGenerators.dcf_value] at hJ
+  obtain ⟨z,hz⟩ := exists_high_chart x hx hu hH hcap hJ
   have hCFF := SixCrossedCosts.cff_pos U false axes 0 cffMap (by decide +kernel) yA hyA hcA
   have hCFFS := SixCrossedCosts.cff_pos U true axes 0 cffMap (by decide +kernel) yA hyA hcA
   have hA' := SixCrossedCosts.shifted_pos U false axes 0 firstShift (by decide +kernel) yA hyA hcA
@@ -224,24 +258,25 @@ theorem exists_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ 
   have hB' := SixCrossedCosts.shifted_pos U false axes 2 secondShift (by decide +kernel) yB hyB hcB
   have hDFF := SectionEmbedding.restrict_budget U 0 FiveDFFCosts.axes axes retained (by decide +kernel) yA hyA hcA
   have hDFF' := FiveDFFCosts.signs (BudgetSymmetry.stabilizerUnitary 0 U) (yA ∘ retained) (fun i => hyA _) hDFF
-  have hB'D : 0 < crossed C H (F+T/D) := by
-    rw [show T/D=B from (div_eq_iff hD.ne').2 (by simpa only [mul_comm] using hbTd.symm)]
+  have hB'D : 0 < crossed (p 2) (p 5) (p 3+p 1/(1+p 0*p 1)) := by
+    rw [hz.second_eq]
     exact hB'
-  refine ⟨p,z,⟨?_,hT,hL,hD,ho ▸ original_rep z hD hT hb',he ▸ enlarged_rep z hT hb',?_,
+  refine ⟨p,z,⟨hz.nonneg,hz.firstPos,hz.excessPos,hz.projectedDeltaPos,hz.original_rep,hz.enlarged_rep,?_,
     hCFF,hCFFS,hA',hAS,hB'D⟩⟩
-  · intro i
-    fin_cases i <;> first | exact hAA | exact hT.le | exact hL.le | exact hF | exact hG | exact hR
-  · exact ⟨hDFF'.joint_nonneg,hDFF'.crossed_pos,hDFF'.spectral_pos,hDFF'.shifted_pos,hDFF'.shifted_spectral_pos⟩
+  exact ⟨hDFF'.joint_nonneg,hDFF'.crossed_pos,hDFF'.spectral_pos,hDFF'.shifted_pos,hDFF'.shifted_spectral_pos⟩
 
-theorem scale_pos {x p z : Fin 6 → ℝ} (h : Parameters x p z) (t l w d : ℕ) :
+theorem scale_pos_of_coordinates (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) (ht : 0 < z 1) (hl : 0 < z 2)
+    (t l w d : ℕ) :
     0 < scalarProduct original z ![0,t,l,0,0,w,d,0] := by
-  have ht := h.firstPos
-  have hl := h.excessPos
-  have hw : 0 < 1+z 5 := add_pos_of_pos_of_nonneg zero_lt_one (h.nonneg 5)
-  have hd : 0 < 1+z 0*z 1 := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (h.nonneg 0) ht.le)
+  have hw : 0 < 1+z 5 := add_pos_of_pos_of_nonneg zero_lt_one (hz 5)
+  have hd : 0 < 1+z 0*z 1 := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (hz 0) ht.le)
   have hs : scalarProduct original z ![0,t,l,0,0,w,d,0] = z 1^t*(z 2^l*((1+z 5)^w*(1+z 0*z 1)^d)) := by
     simplify_factors
   rw [hs]
   exact mul_pos (pow_pos ht _) (mul_pos (pow_pos hl _) (mul_pos (pow_pos hw _) (pow_pos hd _)))
+
+theorem scale_pos {x p z : Fin 6 → ℝ} (h : Parameters x p z) (t l w d : ℕ) :
+    0 < scalarProduct original z ![0,t,l,0,0,w,d,0] :=
+  scale_pos_of_coordinates z h.nonneg h.firstPos h.excessPos t l w d
 
 end OMA.MDO4.DoubleDCFHighParameters
