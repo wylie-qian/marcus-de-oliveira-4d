@@ -65,6 +65,9 @@ def check_entries(build, existing=False):
         if not axioms <= ALLOWED:
             raise ValueError(f"Unexpected axioms for {name}: {axioms - ALLOWED}")
         print(name, target, sorted(axioms), flush=True)
+    graph = HERE / "OriginalDependencies.lean"
+    subprocess.run(["lake", "env", "lean", f"--root={HERE}", str(graph)],
+                   cwd=FC, env=env, check=True)
 
 
 if __name__ == "__main__":
