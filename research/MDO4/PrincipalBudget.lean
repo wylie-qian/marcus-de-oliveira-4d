@@ -148,6 +148,23 @@ theorem harmonic_root_budget {τ A B F s t : ℝ} (hτ : 0 ≤ τ) (hA : 0 ≤ A
   nlinarith only [mul_le_mul_of_nonneg_left root (mul_nonneg hs ht),
     mul_le_mul_of_nonneg_left hcs (sq_nonneg A)]
 
+/-- The strict unitary budget bounds the simultaneous cost of two other
+principal axes and a compatible singleton and crossed pair. -/
+theorem principal_harmonic_star {τ A B C Y F a b c y f : ℝ}
+    (hτ : 0 < τ) (hA : 0 < A) (hY : 0 ≤ Y) (hF : 0 ≤ F)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hy : 0 ≤ y) (hf : 0 ≤ f) (hsum : 0 < y+f)
+    (hAB : τ^2 ≤ A^2*B) (hAC : τ^2 ≤ A^2*C) (hroot : τ ≤ A*(Y+F))
+    (hcost : a*A^2+b*B+c*C+y*Y^2+f*F^2 < 2*τ) :
+    a*(b+c+y*f/(y+f)) < 1 := by
+  have hr := harmonic_root_budget hτ.le hA.le hY hF hy hf hsum hroot
+  have bound : (b+c+y*f/(y+f))*τ^2 ≤ A^2*(b*B+c*C+y*Y^2+f*F^2) := by
+    nlinarith only [hr,mul_le_mul_of_nonneg_left hAB hb,mul_le_mul_of_nonneg_left hAC hc]
+  have hpos : 0 ≤ b+c+y*f/(y+f) :=
+    add_nonneg (add_nonneg hb hc) (div_nonneg (mul_nonneg hy hf) hsum.le)
+  have h := compress_by_mass_bound (τ := τ) (S := 0) (sq_pos_of_pos hA) ha hpos
+    (le_refl 0) bound (by linarith only [hcost])
+  exact sub_pos.mp h.1
+
 /-- The mixed factor for the three principal indicators and the two
 crossed indicators 3142 and 2413. The first inputs are a+b and ab. -/
 def threePrincipalCrossedFactor (x y c d e : ℝ) : ℝ :=
