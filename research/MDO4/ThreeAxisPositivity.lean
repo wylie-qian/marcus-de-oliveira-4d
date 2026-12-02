@@ -81,7 +81,8 @@ private theorem dcf_factor_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz :
   rw [div_add_div _ _ hy'.ne' hz'.ne', lt_div_iff₀ (mul_pos hy' hz')] at hr
   nlinarith only [hr, mul_nonneg hx hy, mul_nonneg hx hz, hx, mul_nonneg (mul_nonneg hx hx) hz]
 
-private theorem dff_factor_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+/-- Positivity of the signed crossed-pair factor from the corresponding scalar cost bound. -/
+theorem dff_factor_pos {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
     (hbudget : 0 < (1+y)*(1+z)+x*(1-y*z)) :
     0 < (x*x+x+1)*(y+z)+x+1-(2*x*x-x-1)*y*z := by
   by_cases h₁ : x ≤ 1
