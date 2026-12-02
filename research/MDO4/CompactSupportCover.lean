@@ -188,11 +188,12 @@ theorem canonical_of_six (closed : ClosedRows)
 theorem remaining_H2_of_six (closed : ClosedRows)
     (six : ∀ S ∈ FiniteBudgetTarget.residualOfSize 6, BudgetOn S) :
     R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2 :=
-  SevenContactTarget.remaining_H2_iff_canonical_budget_support.mpr (canonical_of_six closed six)
+  SevenContactTarget.remaining_H2_of_canonical_budget_support CurveContactGrowth.grow_below_seven
+    (canonical_of_six closed six)
 
 theorem four_of_six (closed : ClosedRows)
     (six : ∀ S ∈ FiniteBudgetTarget.residualOfSize 6, BudgetOn S) :
     R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1 :=
-  SevenContactTarget.four_iff_canonical_budget_support.mpr (canonical_of_six closed six)
+  OMA.MDO4.four_of_remaining_H2 (remaining_H2_of_six closed six)
 
 end OMA.MDO4.CompactSupportCover
