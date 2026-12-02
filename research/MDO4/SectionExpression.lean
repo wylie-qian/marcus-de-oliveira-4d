@@ -167,6 +167,11 @@ private theorem coeff_nonneg_of_check (w : ℕ) (e : Expr s) (h : checkNonnegati
   simp only [checkNonnegative,Bool.and_eq_true,decide_eq_true_eq] at h
   exact coeff_nonneg_of_box_test _ w e h.1 (fun _ => le_rfl) h.2 m
 
+private theorem coeff_nonneg_of_checkAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
+    (h : checkNonnegativeAt d w e = true) (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by
+  simp only [checkNonnegativeAt,Bool.and_eq_true,decide_eq_true_eq] at h
+  exact coeff_nonneg_of_box_test d w e h.1 h.2.1 h.2.2 m
+
 private theorem nonneg_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.coeff m)
     (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
   rw [← Expr.eval₂_poly,e.poly.as_sum,map_sum]
@@ -184,20 +189,29 @@ theorem nonneg_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative 
 
 /-- The explicit-box sign checker is sound on the nonnegative orthant. -/
 theorem nonneg_of_checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
-    (h : checkNonnegativeAt d w e = true) (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
-  simp only [checkNonnegativeAt,Bool.and_eq_true,decide_eq_true_eq] at h
-  exact nonneg_of_nonneg_coeff e (coeff_nonneg_of_box_test d w e h.1 h.2.1 h.2.2) x hx
+    (h : checkNonnegativeAt d w e = true) (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x :=
+  nonneg_of_nonneg_coeff e (coeff_nonneg_of_checkAt d w e h) x hx
 
-/-- A checked expression is monotone in every coordinate on the nonnegative orthant. -/
-theorem monotone_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+private theorem monotone_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.coeff m)
     (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
   rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, e.poly.as_sum, map_sum, map_sum]
   apply Finset.sum_le_sum
   intro m _
   simp only [MvPolynomial.eval₂Hom_monomial,Finsupp.prod_fintype _ _ (fun _ => pow_zero _),
     Int.coe_castRingHom]
-  apply mul_le_mul_of_nonneg_left _ (by exact_mod_cast coeff_nonneg_of_check w e h m)
+  apply mul_le_mul_of_nonneg_left _ (by exact_mod_cast h m)
   exact Finset.prod_le_prod (fun i _ => pow_nonneg (hx i) _)
     (fun i _ => pow_le_pow_left₀ (hx i) (hxy i) _)
+
+/-- A checked expression is monotone in every coordinate on the nonnegative orthant. -/
+theorem monotone_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
+    (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y :=
+  monotone_of_nonneg_coeff e (coeff_nonneg_of_check w e h) x y hx hxy
+
+/-- The same monotonicity test with a supplied degree box. -/
+theorem monotone_of_checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
+    (h : checkNonnegativeAt d w e = true) (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y :=
+  monotone_of_nonneg_coeff e (coeff_nonneg_of_checkAt d w e h) x y hx hxy
 
 end OMA.MDO4.SectionExpression
