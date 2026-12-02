@@ -1,4 +1,5 @@
-import MDO4.ContactLimit
+import MDO4.CompactRealMatchingSupport
+import MDO4.ProductCone
 import MDO4.HalfPlanePick
 
 /-! The Schwarz–Pick estimate on one real ray forces simultaneous real
@@ -165,7 +166,7 @@ theorem half_plane_mean_nonpositive (U : unitary (Matrix (Fin 4) (Fin 4) ℂ))
   have hcenter (s) : Tendsto (fun n => ProductCone.products (B n) s - ProductCone.products (B n) p)
       atTop (𝓝 ((-v s : ℝ) : ℂ)) := by
     simpa only [B,scale_products,← mul_sub,he,div_eq_inv_mul] using hnorm s
-  have hnonpos := ContactLimit.no_positive_centered_limit U B hB p (fun s => -v s)
+  have hnonpos := CompactRealMatchingSupport.centered_limit_nonpositive U B hB p (fun s => -v s)
     (fun s => neg_nonpos.mpr (hv s)) hcenter
   have hmean : Tendsto (fun n => ∑ s, weight U s * (d s (level (φ n))).re / level (φ n))
       atTop (𝓝 (∑ s, weight U s * (-v s))) := by
