@@ -34,6 +34,18 @@ def section_rows(size):
         yield axes, terms
 
 
+def six_axis_encoding_order(axes, terms):
+    """Put a degree-two coordinate last if the last variable has degree three."""
+    if max(powers[-1] for powers, _ in terms) <= 2:
+        return axes, terms
+    require(max(powers[0] for powers, _ in terms) <= 2,
+            "The first coordinate must have degree at most two")
+    reorder = (5, 1, 2, 3, 4, 0)
+    return (tuple(axes[i] for i in reorder),
+            sorted((tuple(powers[i] for i in reorder), coefficient)
+                   for powers, coefficient in terms))
+
+
 def lean_vector(entries):
     return "![" + ", ".join(map(str, entries)) + "]"
 
@@ -85,5 +97,7 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     rows = list(section_rows(args.size))
+    if args.size == 6:
+        rows = [six_axis_encoding_order(axes, terms) for axes, terms in rows]
     args.destination.write_text(render(args.size, rows), encoding="utf-8", newline="\n")
     print(f"Wrote {len(rows)} sections and {sum(len(terms) for _, terms in rows)} signed terms.")
