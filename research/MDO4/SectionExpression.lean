@@ -1,4 +1,5 @@
 import MDO4.SectionFactorization
+import MDO4.KroneckerSlices
 
 /-! Exact equalities between arithmetic expressions in signed matching factors. -/
 namespace OMA.MDO4.SectionExpression
@@ -92,6 +93,29 @@ theorem value_eq_of_check {R : Type*} [CommRing R] (d : ℕ) (a b : Expr s)
     · intro m
       have hm := (abs_sub _ _).trans (add_le_add (abs_coeff_le a.size m) (abs_coeff_le b.size m))
       exact hm.trans_lt (by simp [base])
+    · simpa only [Expr.eval_poly] using hv
+  rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, he]
+
+/-- Interpolate the first coordinate and use a shorter Kronecker integer for the others. -/
+def checkSlices (d : ℕ) (a b : Expr (s+1)) : Bool :=
+  let tail := fun i : Fin s => (base a b)^((d+1)^i.val)
+  decide (∀ i, a.deg i ≤ d ∧ b.deg i ≤ d) &&
+    decide (∀ k : Fin (d+1), a.value (Fin.cons (k.val : ℤ) tail) = b.value (Fin.cons (k.val : ℤ) tail))
+
+theorem value_eq_of_checkSlices {R : Type*} [CommRing R] (d : ℕ) (a b : Expr (s+1))
+    (h : checkSlices d a b = true) (x : Fin (s+1) → R) : a.value x = b.value x := by
+  simp only [checkSlices,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨hd,hv⟩ := h
+  have he : a.poly = b.poly := by
+    apply KroneckerSlices.eq_of_slices a.poly b.poly (d := d) (b := base a b) (f := fun k => (k.val : ℤ))
+    · dsimp only [base]
+      positivity
+    · exact fun i => (a.degree i).trans (hd i).1
+    · exact fun i => (b.degree i).trans (hd i).2
+    · intro m
+      exact ((abs_sub _ _).trans (add_le_add (abs_coeff_le a.size m) (abs_coeff_le b.size m))).trans_lt
+        (by simp [base])
+    · exact fun _ _ h => Fin.ext (Int.ofNat_inj.mp h)
     · simpa only [Expr.eval_poly] using hv
   rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, he]
 

@@ -70,6 +70,18 @@ theorem value_identity (d D : ℕ) (c : Chart n) (l r : List (Term n))
   rw [← identity c x y hc D l h.1]
   exact SectionExpression.value_eq_of_check d _ _ h.2 y
 
+/-- Test the cleared numerator against a signed arithmetic expression on an interpolated grid. -/
+def checkExpression (d D : ℕ) (c : Chart (n+1)) (q : ℕ) (l : List (Term (n+1))) (e : Expr (n+1)) : Bool :=
+  l.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
+    SectionExpression.checkSlices d (.mul (constant (q : ℤ)) (transformed c D l)) e
+
+theorem expression_identity (d D : ℕ) (c : Chart (n+1)) (q : ℕ) (l : List (Term (n+1))) (e : Expr (n+1))
+    (h : checkExpression d D c q l e = true) (x y : Fin (n+1) → ℝ) (hc : Represents c x y) :
+    (q : ℝ)*(c.denominator.value y^D*value x l) = e.value y := by
+  simp only [checkExpression,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at h
+  have he := SectionExpression.value_eq_of_checkSlices d _ _ h.2 y
+  simpa only [Expr.value,FiveChamberCertificate.constant_value,Int.cast_natCast,identity c x y hc D l h.1] using he
+
 /-- Nonnegative coefficients in a chart numerator suffice on the whole chart. -/
 theorem nonneg (d D : ℕ) (c : Chart n) (l r : List (Term n)) (h : check d D c l r = true)
     (hr : ∀ t ∈ r, 0 ≤ t.coefficient) (x y : Fin n → ℝ) (hy : ∀ i, 0 ≤ y i) (hc : Represents c x y) :
