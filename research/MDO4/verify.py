@@ -17,7 +17,9 @@ MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Fl
            "FacetBoundData", "FacetBound", "Neighborhood", "DenseNodes", "Repeated",
            "MergedH1", "Closure", "PhaseMinor", "LiftedBlocks", "RealReduction", "ThreePhase",
            "FourPhase", "RealEndpoints", "RealSupport", "RationalUnitary", "RealRational",
-           "CayleyMinor", "CayleySupport", "SevenFacet")
+           "CayleyMinor", "CayleySupport", "SevenFacet", "PairCoherence", "ConditionalSupport",
+           "Isoclinic", "RelaxedWitness", "RelaxedOrdersData", "RelaxedOrders", "OrthogonalFiber",
+           "SparseRow", "QuaternionCover", "QuaternionFacet", "WitnessSpectrum")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -83,7 +85,7 @@ if __name__ == "__main__":
     check_pins()
     for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
                    "Neighborhood.py", "RealSigns.py", "BlockCone.py", "CayleyGap.py",
-                   "SevenFacet.py"):
+                   "SevenFacet.py", "RelaxedWitness.py", "WitnessNeighborhood.py"):
         subprocess.run([sys.executable, "-E", "-s", "-B", "-OO", str(HERE / script)], check=True)
     with tempfile.TemporaryDirectory(prefix="mdo4-lean-") as directory:
         verify_lean(Path(directory))
