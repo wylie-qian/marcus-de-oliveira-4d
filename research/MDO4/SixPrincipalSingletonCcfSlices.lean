@@ -1,4 +1,5 @@
 import MDO4.SixPrincipalSingletonCcfValues
+import MDO4.LaurentFastValue
 
 /-! Split the crossed chart parameter before testing packed coefficient signs. -/
 
@@ -117,6 +118,26 @@ def increment (p : Fin 4) (q : Fin 3) (k : Bool) : Expr 6 :=
 /-- In these expressions the last parameter is absent, shortening the packed degree box by a factor of three. -/
 def sliceDegree (p : Fin 4) (q : Fin 3) (i : Fin 6) : ℕ := if i = 5 then 0 else degree p q i
 
+private def groupFast (p : Fin 4) (q : Fin 3) (k : ℕ) (z : Fin 6 → ℤ) : ℤ :=
+  LaurentFastValue.evaluate (flat p q) (clearing q) (terms.filter (fun t => decide (t.powers 5 = k))) z
+
+private theorem groupFast_eq (p : Fin 4) (q : Fin 3) (k : ℕ) (z : Fin 6 → ℤ) :
+    groupFast p q k z = (group p q terms k).value z :=
+  LaurentFastValue.evaluate_eq _ _ _ z
+
+private def incrementValue (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) : ℤ :=
+  if q = 0 then groupFast p q (if k then 2 else 1) z
+  else if k then groupFast p q 0 z+groupFast p q 1 z+groupFast p q 2 z
+  else 2*groupFast p q 0 z+groupFast p q 1 z
+
+private theorem incrementValue_eq (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) :
+    incrementValue p q k z = (increment p q k).value z := by
+  by_cases hq : q = 0 <;> cases k <;> simp [incrementValue,increment,hq,groupFast_eq,Expr.value]
+
+/-- The packed sign test uses the exact cached evaluator for the selected slice. -/
+def sliceCheck (p : Fin 4) (q : Fin 3) (k : Bool) : Bool :=
+  SectionExpression.checkNonnegativeAtWith (sliceDegree p q) (width p q) (increment p q k) (incrementValue p q k)
+
 private theorem numerator_expanded (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) :
     (numerator p q).value z = (group p q terms 0).value z+z 5*(increment p q false).value z+
       (z 5)^2*(increment p q true).value z := by
@@ -155,5 +176,15 @@ theorem face_le (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z
   have h₂ := SectionExpression.nonneg_of_checkNonnegativeAt _ _ _ (h true) z hz
   rw [he,numerator_expanded]
   linarith only [mul_nonneg (hz 5) h₁,mul_nonneg (sq_nonneg (z 5)) h₂]
+
+/-- The same comparison from cached integer check values. -/
+theorem face_le_fast (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
+    (h : ∀ k : Bool, sliceCheck p q k = true) :
+    (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z := by
+  apply face_le p q z hz
+  intro k
+  have h' := h k
+  rw [sliceCheck,funext (incrementValue_eq p q k)] at h'
+  exact h'
 
 end OMA.MDO4.SixPrincipalSingletonCcfSlices
