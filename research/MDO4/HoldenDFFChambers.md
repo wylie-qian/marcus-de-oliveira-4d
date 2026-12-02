@@ -1,10 +1,11 @@
-# Three support classes from shared DCF and DFF budgets
+# Four support classes from shared DCF and DFF budgets
 
 The seven-contact supports \((0,1,3,7,9,10)\), \((0,1,3,8,9,10)\)
-and \((0,1,3,9,10,12)\), in the zero-based contact order, satisfy
-support for every four-dimensional unitary. They differ only in
-the additional crossed coefficient \(r\). The same three charts
-and the same polynomial comparison apply to all of them.
+and \((0,1,3,9,10,12)\), in the zero-based contact order, differ only
+in the additional crossed coefficient \(r\). The same three charts
+and polynomial comparison prove support for every four-dimensional
+unitary. Splitting the last chart also proves support for the
+three-principal class \((0,1,2,3,7,8)\).
 [Remaining setup](ContactBudgets.md) · [Exact checker](HoldenDFFChambers.py)
 
 ## Projecting both budgets onto one principal term
@@ -75,6 +76,35 @@ Setting \(r=0\) leaves the original \(uy,uz,uw\) fixed and stays
 in the strict unitary budget. Thus \(P(0)>0\) by the five-axis
 case \((0,1,3,9,10)\). This proves \(P(r)>0\) in the last chart.
 [Five-axis positivity](HoldenTwoPrincipals.md)
+
+## The three-principal class
+
+On \((0,1,2,3,7,8)\) the distinguished principal axis is 2. Relabeling
+the row and column indices by \(1\mapsto1,2\mapsto4,3\mapsto2,4\mapsto3\)
+sends \((0,3,9,10)\) to \((2,3,7,8)\) and preserves the exceptional
+direction. This gives the same DCF and DFF bounds. Write \(b_1,b_2\) for
+the other principal coefficients and \(a\) for the distinguished
+coefficient. Delete the other principals at the cost of dividing by
+\(u=1-a(b_1+b_2)>0\). For \(a=1+s\) the three charts still apply, with
+\(b_i=t_i/[a(1+t_1+t_2)]\) and \(u=1/(1+t_1+t_2)\). The harmonic
+chart calculation covers the small region and the other two large
+regions. The first two DFF charts again have nonnegative coefficients
+and a positive term on every included boundary.
+
+In the high DFF chart the coefficient \(P_0\) of \(\omega^0\) is
+the only coefficient in \(\omega\) that needs a further subdivision.
+On this boundary, the three-axis DFF spectral factor
+\[
+\Psi=(a^2+a+1)(z+w)+a+1-(2a^2-a-1)zw
+\]
+satisfies \(\Psi=a(a-\lambda)^2/\lambda\). This identifies the split at
+\(\lambda=a\). In \(P_0\) substitute \(\lambda=a/(1+v)\) for
+\(0<\lambda\le a\), or \(\lambda=a(1+v)\) for \(\lambda\ge a\), with
+\(v\ge0\). The checker clears the positive denominator in the first
+substitution and verifies that both resulting polynomials have
+nonnegative coefficients and a positive term of degree zero in \(v\).
+Thus \(P_0>0\) on the whole high chart. The higher coefficients in
+\(\omega\) are already nonnegative, so the full polynomial is positive.
 
 The checker reconstructs each restriction from the 5,005 points of
 its degree-nine interpolation grid, or accepts the restrictions
