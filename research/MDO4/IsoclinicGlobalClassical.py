@@ -128,6 +128,21 @@ def falling_factorial_coefficients():
     return rows
 
 
+def matching_polynomial_value(vector, pencil, shift):
+    """Evaluate Q exactly at an integral sample in the positive reference component."""
+    square = quadratic(shift, vector)
+    cubic = quadratic(pencil, vector)
+    require(square > 0, "The quadratic scale must be positive")
+    matrix = [[cubic * a - 3 * square * b for a, b in zip(r, s)]
+              for r, s in zip(shift, pencil)]
+    discriminant = -determinant(matrix)
+    require(discriminant > 0, "The reference component must be nonsingular")
+    root = isqrt(discriminant)
+    value, remainder = divmod(root, 3**7 * square**6)
+    require(root**2 == discriminant and remainder == 0, "Incorrect exact square root")
+    return value
+
+
 def interpolate_monomials(directions, pencils, shift, actions):
     @lru_cache(maxsize=None)
     def sample(powers):
@@ -135,17 +150,7 @@ def interpolate_monomials(directions, pencils, shift, actions):
         vector = [sum(power * directions[i][j] for i, power in chosen) for j in range(14)]
         pencil = [[sum(power * pencils[i][j][k] for i, power in chosen) for k in range(14)]
                   for j in range(14)]
-        square = quadratic(shift, vector)
-        cubic = quadratic(pencil, vector)
-        require(square > 0, "The quadratic scale must be positive")
-        matrix = [[cubic * a - 3 * square * b for a, b in zip(r, s)]
-                  for r, s in zip(shift, pencil)]
-        discriminant = -determinant(matrix)
-        require(discriminant > 0, "The reference component must be nonsingular")
-        root = isqrt(discriminant)
-        value, remainder = divmod(root, 3**7 * square**6)
-        require(root**2 == discriminant and remainder == 0, "Incorrect exact square root")
-        return value
+        return matching_polynomial_value(vector, pencil, shift)
 
     require(Fraction(2 * DEGREE, SCALE) < Fraction(1, 16),
             "The interpolation grid must stay in the reference component")
