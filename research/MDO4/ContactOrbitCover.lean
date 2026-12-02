@@ -163,6 +163,15 @@ private def representativeMasks : List Mask := representativeRows.flatten
 def representatives : Finset (Finset (Fin 13)) :=
   representativeMasks.toFinset.map decodeEmbedding
 
+/-- Check an integer mask against the canonical list without decoding all its entries. -/
+def listedMask (n : ℕ) : Bool := representativeMasks.any fun m => m.val == n
+
+theorem mem_representatives_of_listedMask {S : Finset (Fin 13)} (h : listedMask (mask S) = true) :
+    S ∈ representatives := by
+  obtain ⟨m, hm, hv⟩ := List.any_eq_true.mp h
+  exact Finset.mem_map.mpr ⟨m, List.mem_toFinset.mpr hm,
+    mask_injective ((mask_decode m).trans (of_decide_eq_true (by simpa using hv)))⟩
+
 /-- Representatives with exactly `k` positive axes. -/
 def representativesOfSize (k : ℕ) : Finset (Finset (Fin 13)) :=
   representatives.filter fun S => S.card = k

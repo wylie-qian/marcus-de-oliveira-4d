@@ -35,7 +35,10 @@ MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Fl
            "SpectralTangent", "KroneckerCertificate", "ThreeAxisPositivity", "PolynomialBounds",
            "SpectralCoefficientBound", "EliminantAxisDegree", "SectionAxisDegrees", "ExactDeterminant",
            "SectionBudget", "SectionPolynomial", "TripleSectionData", "SectionSquareCertificate",
-           "TripleKroneckerValue", "TripleSectionCertificate", "ThreeAxisBudget", "TenMaximizers")
+           "TripleKroneckerValue", "TripleSectionCertificate", "ThreeAxisBudget", "TenMaximizers",
+           "KroneckerSlices", "SectionSquareSlices", "FourAxisFactors", "FourSectionData",
+           "FourKroneckerValue", "FourSectionCertificate", "SectionSupportTable", "FourBudgetTable",
+           "FourFactorTables", "PrincipalSectionPositivity", "NineMaximizers")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
