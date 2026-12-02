@@ -15,7 +15,9 @@ FC = Path(os.environ.get("OMA_FC", ROOT / ".oma" / "formal-conjectures")).resolv
 H1 = ROOT / "proofs" / "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H1.lean"
 MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Flat",
            "FacetBoundData", "FacetBound", "Neighborhood", "DenseNodes", "Repeated",
-           "MergedH1", "Closure")
+           "MergedH1", "Closure", "PhaseMinor", "LiftedBlocks", "RealReduction", "ThreePhase",
+           "FourPhase", "RealEndpoints", "RealSupport", "RationalUnitary", "RealRational",
+           "CayleyMinor", "CayleySupport", "SevenFacet")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -80,7 +82,8 @@ def verify_lean(build):
 if __name__ == "__main__":
     check_pins()
     for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
-                   "Neighborhood.py"):
+                   "Neighborhood.py", "RealSigns.py", "BlockCone.py", "CayleyGap.py",
+                   "SevenFacet.py"):
         subprocess.run([sys.executable, "-E", "-s", "-B", "-OO", str(HERE / script)], check=True)
     with tempfile.TemporaryDirectory(prefix="mdo4-lean-") as directory:
         verify_lean(Path(directory))

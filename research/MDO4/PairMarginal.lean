@@ -106,4 +106,73 @@ theorem pairMarginal_eq_normSq (U : unitary (Matrix n n ℂ)) (i j a b : n)
     pairEquiv] using
     blockMarginal_eq_normSq_det U {i, j} {a, b} (pairEquiv i j hij) (pairEquiv a b hab)
 
+/-- The mass when two rows are assigned to specified columns in a specified order. -/
+noncomputable def orderedPairMass (U : unitary (Matrix n n ℂ)) (i j a b : n) : ℝ :=
+  ∑ σ : Equiv.Perm n, if σ i = a ∧ σ j = b then weight U σ else 0
+
+theorem orderedPairMass_eq (U : unitary (Matrix n n ℂ)) (i j a b : n) (hij : i ≠ j) :
+    orderedPairMass U i j a b = ((U.val i a * U.val j b) *
+      star (U.val i a * U.val j b - U.val i b * U.val j a)).re := by
+  classical
+  let I : Finset n := {i, j}
+  let W := star U.val
+  let A : Matrix n n ℂ := Matrix.of fun r t =>
+    if r = i then (if t = a then U.val r t else 0)
+    else if r = j then (if t = b then U.val r t else 0) else U.val r t
+  let M : Matrix n n ℂ := Matrix.of fun r t =>
+    if r = i then U.val i a * W a t else U.val j b * W b t
+  have hunit : U.val * W = 1 := Unitary.coe_mul_star_self U
+  have hmask : A * W = Matrix.of (I.piecewise M.row (1 : Matrix n n ℂ).row) := by
+    ext r t
+    by_cases hi : r = i
+    · subst r
+      simp [A, M, I, Matrix.mul_apply, Finset.piecewise, ite_mul]
+    · by_cases hj : r = j
+      · subst r
+        simp [A, M, I, hi, Matrix.mul_apply, Finset.piecewise, ite_mul]
+      · simpa [A, I, hi, hj, Matrix.mul_apply, Finset.piecewise] using
+          congrArg (fun N : Matrix n n ℂ => N r t) hunit
+  have hm : A.det * W.det = (U.val i a * U.val j b) *
+      star (U.val i a * U.val j b - U.val i b * U.val j a) := by
+    rw [← Matrix.det_mul, hmask, Matrix.det_piecewise_one_eq_submatrix_det,
+      ← Matrix.det_submatrix_equiv_self (pairEquiv i j hij), Matrix.det_fin_two]
+    simp [M, W, pairEquiv, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply,
+      Ne.symm hij, Matrix.submatrix_apply]
+    ring
+  have hsum : A.det * W.det = ∑ σ : Equiv.Perm n, if σ i = a ∧ σ j = b then
+      ((Equiv.Perm.sign σ : ℤ) : ℂ) * (∏ r, U.val r (σ r)) * W.det else 0 := by
+    rw [← Matrix.det_transpose A, Matrix.det_apply', Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro σ _
+    simp only [Matrix.transpose_apply]
+    by_cases hi : σ i = a
+    · by_cases hj : σ j = b
+      · rw [if_pos ⟨hi,hj⟩]
+        congr 2
+        apply Finset.prod_congr rfl
+        intro r _
+        by_cases hr : r = i
+        · subst r; simp [A, hi]
+        · by_cases hs : r = j
+          · subst r; simp [A, hr, hj]
+          · simp [A, hr, hs]
+      · have hz : (∏ r, A r (σ r)) = 0 :=
+          Finset.prod_eq_zero (Finset.mem_univ j) (by simp [A, Ne.symm hij, hj])
+        simp [hj, hz]
+    · have hz : (∏ r, A r (σ r)) = 0 :=
+        Finset.prod_eq_zero (Finset.mem_univ i) (by simp [A, hi])
+      simp [hi, hz]
+  simpa only [orderedPairMass, weight, W, Complex.re_sum, apply_ite Complex.re, Complex.zero_re]
+    using congrArg Complex.re (hsum.symm.trans hm)
+
+/-- Alternating the two possible assignments yields a two-by-two minor of the
+matrix of singleton masses, for the same unitary and with no spectrum involved. -/
+theorem orderedPairMass_sub_swap (U : unitary (Matrix n n ℂ)) (i j a b : n) (hij : i ≠ j) :
+    orderedPairMass U i j a b - orderedPairMass U i j b a =
+      rowMarginal U i a * rowMarginal U j b - rowMarginal U i b * rowMarginal U j a := by
+  rw [orderedPairMass_eq U i j a b hij, orderedPairMass_eq U i j b a hij]
+  simp only [rowMarginal_eq_normSq, Complex.normSq_apply, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.sub_re, Complex.sub_im, Complex.conj_re, Complex.conj_im]
+  ring
+
 end OMA.MDO4
