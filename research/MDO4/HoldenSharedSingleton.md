@@ -91,6 +91,14 @@ arithmetic. The optional python-flint package speeds up the same integer
 operations. The degree box and the sum of absolute coefficients bound every
 packed digit. [Generator](SharedSingletonData.py) · [Factorizations](shared-singleton-factors.json) · [Lean check for a chart](SharedSingletonChart.lean) · [Implication for the section](SharedSingletonSection.lean)
 
+On the middle reciprocal interval the largest check has degree box
+\((23,23,23,5)\), with 137 input terms. A 273-bit binary tree records which
+consecutive term ranges to pair. At each merge the algorithm factors out the
+coordinatewise minimum of the two exponent vectors. The kernel checks the
+resulting tree against the ordered list of original coefficients and exponents,
+then tests the signs by evaluating the factored expression. The degree and
+coefficient bounds are checked on that same expression. [Factored evaluation](LaurentHorner.lean)
+
 ```sh
 python -E -s -B -OO research/MDO4/SharedSingletonData.py /tmp/mdo4-shared --check-signs
 ```

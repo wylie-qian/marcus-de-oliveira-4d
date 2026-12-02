@@ -187,6 +187,35 @@ def matrix(rows):
     return lean_vector(map(lean_vector, rows))
 
 
+def shape_code(q, powers, clearing):
+    """Postorder bits for a factorization that preserves the input monomial order."""
+    exponents = [tuple(d+sum(k*(p[0][j]-p[1][j]) for k,p in zip(e,powers))
+                       for j,d in enumerate(clearing)) for e in sorted(q)]
+
+    def prefix_masses(rows):
+        common = rows[0]
+        masses = [sum(common)]
+        for row in rows[1:]:
+            common = tuple(min(x,y) for x,y in zip(common,row))
+            masses.append(sum(common))
+        return masses
+
+    def operations(rows):
+        n = len(rows)
+        if n == 1:
+            return [0]
+        left = prefix_masses(rows)
+        right = prefix_masses(rows[::-1])[::-1]
+        mass = left[-1]
+        def savings(i):
+            cost = (i-1)*(left[i-1]-mass)+(n-i-1)*(right[i]-mass)
+            return cost, -abs(2*i-n)
+        i = max(range(1,n), key=savings)
+        return operations(rows[:i])+operations(rows[i:])+[1]
+
+    return sum(bit << i for i,bit in enumerate(operations(exponents)))
+
+
 def render_map(idx, order, shape, branch, factors, powers):
     name = f"SharedSingletonMap{idx:02d}"
     m = len(factors)
@@ -219,24 +248,37 @@ def render_sign(idx, order, shape, branch, factors, powers, q):
     name = f"SharedSingletonSign{idx:02d}"
     source = f"SharedSingletonMap{idx:02d}"
     branch_label = BRANCHES[branch]
-    bounds = [sign_bounds(coefficients(q, branch, i, j), factors, powers) for i, j in PAIRS]
-    lines = write_headers(name, [source, "SharedTailTables"], f"Eight exact signs of shared-singleton chart {idx}.")
+    sections = [coefficients(q, branch, i, j) for i, j in PAIRS]
+    bounds = [sign_bounds(section, factors, powers) for section in sections]
+    factored = branch == "mid"
+    imports = [source, "SharedTailTables"]+(["LaurentHorner"] if factored else [])
+    lines = write_headers(name, imports, f"Eight exact signs of shared-singleton chart {idx}.")
     lines += [f"open {source} (chart)", "open SharedSingletonChart (checkSection powers)", "",
               "set_option maxRecDepth 96000", "set_option maxHeartbeats 0", "set_option Elab.async false", "",
               f"private def clearing : Fin 8 → Fin {len(factors)} → ℕ := "+matrix([x[0] for x in bounds]),
               "private def box : Fin 8 → Fin 4 → ℕ := "+matrix([x[1] for x in bounds]),
               "private def width : Fin 8 → ℕ := "+lean_vector(x[2] for x in bounds),
-              f"private def q (k : Fin 8) := SharedTailTables.table .{branch_label} (powers k).1 (powers k).2",
-              "private def test (k : Fin 8) := checkSection chart (clearing k) (q k) (box k) (width k)", ""]
+              f"private def q (k : Fin 8) := SharedTailTables.table .{branch_label} (powers k).1 (powers k).2"]
+    if factored:
+        shapes = [shape_code(section, powers, bound[0]) for section, bound in zip(sections,bounds)]
+        lines += ["private def shape : Fin 8 → ℕ := "+lean_vector(shapes),
+                  "private def tree (k : Fin 8) := LaurentHorner.build chart (clearing k) (q k) (shape k)",
+                  "private def test (k : Fin 8) := LaurentHorner.checkSign chart (clearing k) (q k) (tree k) (box k) (width k)", ""]
+    else:
+        lines += ["private def test (k : Fin 8) := checkSection chart (clearing k) (q k) (box k) (width k)", ""]
+    check = "LaurentHorner.checkSign" if factored else "checkSection"
+    components = ",".join(["by decide +kernel"]*(5 if factored else 4))
     for k in range(8):
         lines += [f"private theorem checked{k} : test {k} = true := by",
-                  "  simp only [test,checkSection,SectionExpression.checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq]",
-                  "  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩", ""]
+                  f"  simp only [test,{check},SectionExpression.checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq]",
+                  f"  exact ⟨{components}⟩", ""]
+    proof = ("LaurentHorner.nonneg chart (clearing k) (q k) (tree k)" if factored else
+             "SharedSingletonChart.nonneg chart (clearing k) (q k)")
     lines += [f"theorem signs : SharedSingletonChart.Signs .{ORDERS[tuple(order)]} .{SHAPES[shape]} .{branch_label} := by",
               "  intro x y z h hx k", "  have ht : test k = true := by",
               "    fin_cases k", *(f"    · exact checked{i}" for i in range(8)),
               "  rw [← SharedTailTables.table_eq]",
-              "  exact SharedSingletonChart.nonneg chart (clearing k) (q k) (box k) (width k) ht",
+              f"  exact {proof} (box k) (width k) ht",
               f"    (SharedParameterSupport.joined_nonneg h) ({source}.positive h) ({source}.represents h hx)",
               "", f"end OMA.MDO4.{name}", ""]
     return name, lines
