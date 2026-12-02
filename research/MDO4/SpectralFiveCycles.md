@@ -12,6 +12,13 @@ the tangent proof. Conjugation by \((12)(34)\) exchanges \(1423\) and
 fixing the exceptional ray and the two other four-cycle axes.
 [Matching coordinates](BlockGapCoordinates.lean) · [Mixed classes](HoldenTangent.md)
 
+For the original unitary budget, every support contained in the seven
+directions and every image of such a support under one of the 24
+physical symmetries passes. This includes subsets on the boundary
+where some coefficients vanish. The proof uses the singular
+matching equations for the actual rank-two matrix on each of these
+subsets. [Budget theorem](BudgetFiveCycles.lean) · [Unitary symmetry](BudgetSymmetry.lean)
+
 Write \(h=M\mathbf1-g\), \(J=H(\mathbf1)\), \(C(x)=x^TH(x)x\),
 and \(K(x)=x^TJx\). The quadratic \(K(g)\) has the positive pure
 five-cycle formula. Adding the two singleton coefficients adds
