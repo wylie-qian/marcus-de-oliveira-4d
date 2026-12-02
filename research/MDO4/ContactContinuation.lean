@@ -920,13 +920,15 @@ private theorem exists_bezout_multiple_of_separable {R F : Type*} [CommRing R] [
     ← Polynomial.derivative_map, map_mul]
   linear_combination (Polynomial.C (algebraMap R F a) * Polynomial.C (algebraMap R F b)) * h
 
-/-- A monic polynomial separable over the rational function field gives a finite
-covering on the complement of a finite set of parameters. -/
-theorem exists_cover_of_separable (P : Polynomial (Polynomial ℂ)) (hP : P.Monic)
+/-- All roots of a generically separable polynomial family are simple after
+excluding the roots of one nonzero parameter polynomial. -/
+theorem exists_simple_parameters_of_separable (P : Polynomial (Polynomial ℂ))
     (hsep : (P.map (algebraMap (Polynomial ℂ) (FractionRing (Polynomial ℂ)))).Separable) :
-    ∃ g : Polynomial ℂ, g ≠ 0 ∧ IsCoveringMapOn (rootProjection P) {a | g.eval a ≠ 0} := by
+    ∃ g : Polynomial ℂ, g ≠ 0 ∧
+      ∀ a, g.eval a ≠ 0 → ∀ b, (specializePolynomial P a).eval b = 0 →
+        (specializePolynomial P a).derivative.eval b ≠ 0 := by
   obtain ⟨A, B, g, hg, h⟩ := exists_bezout_multiple_of_separable P hsep
-  refine ⟨g, hg, isCoveringMapOn_rootProjection P hP _ ?_⟩
+  refine ⟨g, hg, ?_⟩
   intro a ha b h0 h1
   have he := congrArg (fun Q : Polynomial (Polynomial ℂ) => (specializePolynomial Q a).eval b) h
   simp only [specializePolynomial, Polynomial.map_add, Polynomial.map_mul, Polynomial.eval_add,
@@ -936,6 +938,14 @@ theorem exists_cover_of_separable (P : Polynomial (Polynomial ℂ)) (hP : P.Moni
     (specializePolynomial B a).eval b * (specializePolynomial P a).derivative.eval b = g.eval a at he
   rw [h0, h1, mul_zero, mul_zero, add_zero] at he
   exact ha he.symm
+
+/-- A monic polynomial separable over the rational function field gives a finite
+covering on the complement of a finite set of parameters. -/
+theorem exists_cover_of_separable (P : Polynomial (Polynomial ℂ)) (hP : P.Monic)
+    (hsep : (P.map (algebraMap (Polynomial ℂ) (FractionRing (Polynomial ℂ)))).Separable) :
+    ∃ g : Polynomial ℂ, g ≠ 0 ∧ IsCoveringMapOn (rootProjection P) {a | g.eval a ≠ 0} := by
+  obtain ⟨g, hg, hsimple⟩ := exists_simple_parameters_of_separable P hsep
+  exact ⟨g, hg, isCoveringMapOn_rootProjection P hP _ hsimple⟩
 
 private noncomputable def rightHalfPlaneHomeomorph : ℂ ≃ₜ {z : ℂ // 0 < z.re} where
   toFun z := ⟨⟨Real.exp z.re, z.im⟩, Real.exp_pos _⟩
@@ -980,15 +990,12 @@ theorem isPathConnected_rightHalfPlane_sdiff {s : Set ℂ} (hs : s.Finite) :
   rw [← he]
   exact hpath.image (continuous_subtype_val.comp H.continuous)
 
-/-- A sheet reached from the initial point over the punctured half-plane reaches
-every parameter in that half-plane by a lifted path. -/
-theorem exists_joined_over_rightHalfPlane_sdiff {E : Type*} [TopologicalSpace E]
-    (p : E → ℂ) {s : Set ℂ} (hs : s.Finite)
-    (hcover : IsCoveringMapOn p ({z : ℂ | 0 < z.re} \ s)) {x : E} {a : ℂ}
-    (hx : p x ∈ {z : ℂ | 0 < z.re} \ s) (ha : a ∈ {z : ℂ | 0 < z.re} \ s) :
-    ∃ y, p y = a ∧ JoinedIn (p ⁻¹' ({z : ℂ | 0 < z.re} \ s)) x y := by
-  let V := {z : ℂ | 0 < z.re} \ s
-  have := isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_rightHalfPlane_sdiff hs)
+/-- Within a path-connected covering base one can reach any parameter by a lifted path. -/
+theorem exists_joined_of_isPathConnected {E : Type*} [TopologicalSpace E]
+    (p : E → ℂ) {V : Set ℂ} (hV : IsPathConnected V)
+    (hcover : IsCoveringMapOn p V) {x : E} {a : ℂ} (hx : p x ∈ V) (ha : a ∈ V) :
+    ∃ y, p y = a ∧ JoinedIn (p ⁻¹' V) x y := by
+  have := isPathConnected_iff_pathConnectedSpace.mp hV
   let x' : p ⁻¹' V := ⟨x, hx⟩
   let a' : V := ⟨a, ha⟩
   let γ := PathConnectedSpace.somePath (V.restrictPreimage p x') a'
@@ -999,6 +1006,15 @@ theorem exists_joined_over_rightHalfPlane_sdiff {E : Type*} [TopologicalSpace E]
     exact he.trans (congrArg Subtype.val γ.target)
   · refine ⟨⟨⟨fun t => (Γ t).val, continuous_subtype_val.comp Γ.continuous⟩,
       congrArg Subtype.val hΓ0, rfl⟩, fun t => (Γ t).property⟩
+
+/-- A sheet reached from the initial point over the punctured half-plane reaches
+every parameter in that half-plane by a lifted path. -/
+theorem exists_joined_over_rightHalfPlane_sdiff {E : Type*} [TopologicalSpace E]
+    (p : E → ℂ) {s : Set ℂ} (hs : s.Finite)
+    (hcover : IsCoveringMapOn p ({z : ℂ | 0 < z.re} \ s)) {x : E} {a : ℂ}
+    (hx : p x ∈ {z : ℂ | 0 < z.re} \ s) (ha : a ∈ {z : ℂ | 0 < z.re} \ s) :
+    ∃ y, p y = a ∧ JoinedIn (p ⁻¹' ({z : ℂ | 0 < z.re} \ s)) x y :=
+  exists_joined_of_isPathConnected p (isPathConnected_rightHalfPlane_sdiff hs) hcover hx ha
 
 /-- Above an open convex set of simple parameters, each chosen root extends to
 a single-valued holomorphic branch on that set. -/
