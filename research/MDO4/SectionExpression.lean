@@ -154,6 +154,10 @@ def checkNonnegative (w : ℕ) (e : Expr s) : Bool :=
 def checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s) : Bool :=
   decide (e.bound < 2^w) && (decide (∀ i, e.deg i ≤ d i) && PackedSignCertificate.checkBox d w e.value)
 
+/-- Use a separate integer evaluator with the same coefficient and degree bounds. -/
+def checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr s) (f : (Fin s → ℤ) → ℤ) : Bool :=
+  decide (e.bound < 2^w) && (decide (∀ i, e.deg i ≤ d i) && PackedSignCertificate.checkBox d w f)
+
 private theorem coeff_nonneg_of_box_test (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
     (hw : e.bound < 2^w) (hd : ∀ i, e.deg i ≤ d i) (he : PackedSignCertificate.checkBox d w e.value = true)
     (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by
@@ -192,6 +196,13 @@ theorem nonneg_of_checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
     (h : checkNonnegativeAt d w e = true) (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x :=
   nonneg_of_nonneg_coeff e (coeff_nonneg_of_checkAt d w e h) x hx
 
+/-- Correct integer evaluation is enough for the explicit-box sign checker. -/
+theorem nonneg_of_checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr s) (f : (Fin s → ℤ) → ℤ)
+    (hf : ∀ x, f x = e.value x) (h : checkNonnegativeAtWith d w e f = true)
+    (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
+  rw [funext hf] at h
+  exact nonneg_of_checkNonnegativeAt d w e h x hx
+
 private theorem monotone_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.coeff m)
     (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
   rw [← Expr.eval₂_poly, ← Expr.eval₂_poly, e.poly.as_sum, map_sum, map_sum]
@@ -213,5 +224,12 @@ theorem monotone_of_checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s
     (h : checkNonnegativeAt d w e = true) (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i)
     (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y :=
   monotone_of_nonneg_coeff e (coeff_nonneg_of_checkAt d w e h) x y hx hxy
+
+/-- Correct integer evaluation also yields the componentwise monotonicity certificate. -/
+theorem monotone_of_checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr s) (f : (Fin s → ℤ) → ℤ)
+    (hf : ∀ x, f x = e.value x) (h : checkNonnegativeAtWith d w e f = true)
+    (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
+  rw [funext hf] at h
+  exact monotone_of_checkNonnegativeAt d w e h x y hx hxy
 
 end OMA.MDO4.SectionExpression
