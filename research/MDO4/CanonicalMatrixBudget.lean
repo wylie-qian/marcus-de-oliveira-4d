@@ -469,13 +469,15 @@ theorem orthogonal_dcf (O : Orthogonal4) :
   simp only [Real.sqrt_sq_eq_abs, abs_neg]
   exact spin_dcf (coords q) (coords r) (by rw [squaredNorm_coords, squaredNorm_coords, hq, hr])
 
-private theorem canonicalObstruction_mix (w v z : Perm → ℝ) (a : ℝ)
+/-- The canonical obstruction is affine in the unordered block law. -/
+theorem canonicalObstruction_mix (w v z : Perm → ℝ) (a : ℝ)
     (hm : ∀ I J, blockMass w I J = a * blockMass v I J + (1-a) * blockMass z I J) :
     canonicalObstruction w = a * canonicalObstruction v + (1-a) * canonicalObstruction z := by
   simp only [canonicalObstruction_eq_blocks, hm, Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
 
-private theorem sqrt_mul_mix (a b x y u v : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+/-- A nonnegative weighted sum of geometric means is bounded by the geometric mean of the sums. -/
+theorem sqrt_mul_mix (a b x y u v : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hu : 0 ≤ u) (hv : 0 ≤ v) :
     a * (Real.sqrt x * Real.sqrt y) + b * (Real.sqrt u * Real.sqrt v) ≤
       Real.sqrt (a*x+b*u) * Real.sqrt (a*y+b*v) := by
@@ -622,6 +624,70 @@ theorem orthogonal_principal_product (O : Orthogonal4) (i j : Fin 4) (hi : i ≠
   simpa only [SpectralOrbit.principal, realPairMass O 0 i 0 i hi.symm hi.symm,
     realPairMass O 0 j 0 j hj.symm hj.symm, minor] using
     unitary_principal_product (complexOrthogonal O) i j hi hj hij hτ
+
+private theorem spin_other_singleton_eq (q r : Quat) : spin q r false 1 1 =
+    (coords q 0)*(coords r 0)+(coords q 1)*(coords r 1)-
+      (coords q 2)*(coords r 2)-(coords q 3)*(coords r 3) := by
+  simp [spin_eq_entries, spinEntries, coords]
+
+private theorem spin_other_crossed_eq (q r : Quat) (hq : Quaternion.normSq q = 1)
+    (hr : Quaternion.normSq r = 1) : minor (spin q r false) 0 2 1 2 =
+    -((coords q 0)*(coords q 1)-(coords q 2)*(coords q 3)-
+      ((coords r 0)*(coords r 1)-(coords r 2)*(coords r 3))) := by
+  have h : minor (spin q r false) 0 2 1 2 =
+      (-q.re*q.imI+q.imJ*q.imK)*Quaternion.normSq r +
+      (r.re*r.imI-r.imJ*r.imK)*Quaternion.normSq q := by
+    simp [spin_eq_entries, spinEntries, minor, Quaternion.normSq_def']
+    ring
+  rw [h, hq, hr]
+  simp [coords]
+  ring
+
+/-- Unit spin coordinates for the canonical obstruction and the five ordinary
+masses used by the singleton and crossed-minor inequalities. -/
+theorem exists_orthogonal_spin_costs (O : Orthogonal4) :
+    let w := weight (complexOrthogonal O)
+    ∃ q r : Vec, (∑ i, (q i)^2) = 1 ∧ (∑ i, (r i)^2) = 1 ∧
+      canonicalObstruction w = 2*(q 0*q 1*q 2*q 3+r 0*r 1*r 2*r 3) - ∑ i, (q i)^2*(r i)^2 ∧
+      ordinaryCost w 0 = ((q 0)^2+(q 1)^2+(r 0)^2+(r 1)^2-1)^2 ∧
+      ordinaryCost w 3 = (q 0*r 0+q 1*r 1+q 2*r 2+q 3*r 3)^2 ∧
+      ordinaryCost w 4 = (q 0*r 0+q 1*r 1-q 2*r 2-q 3*r 3)^2 ∧
+      ordinaryCost w 9 = (q 0*q 1+r 0*r 1-q 2*q 3-r 2*r 3)^2 ∧
+      ordinaryCost w 10 = (q 0*q 1-q 2*q 3-(r 0*r 1-r 2*r 3))^2 := by
+  dsimp only
+  obtain ⟨q, r, hq, hr, hweight⟩ := exists_proper_spin_law O
+  let P := orthogonalSpin q r false hq hr
+  rw [show weight (complexOrthogonal O) = weight (complexOrthogonal P) from hweight]
+  have hq' : (∑ i, (coords q i)^2) = 1 := by
+    simpa [Fin.sum_univ_four, squaredNorm] using (squaredNorm_coords q).trans hq
+  have hr' : (∑ i, (coords r i)^2) = 1 := by
+    simpa [Fin.sum_univ_four, squaredNorm] using (squaredNorm_coords r).trans hr
+  refine ⟨coords q, coords r, hq', hr', ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact canonicalObstruction_spin q r hq hr
+  · change blockMass (weight (complexOrthogonal P)) {0,1} {0,1} = _
+    rw [realPairMass P 0 1 0 1 (by decide) (by decide)]
+    change (minor (spin q r false) 0 1 0 1)^2 = _
+    rw [spin_principal_eq q r hq hr]
+    congr 1
+    rw [Fin.sum_univ_four] at hq' hr'
+    unfold spinPrincipal
+    linarith only [hq', hr']
+  · change blockMass (weight (complexOrthogonal P)) {0} {0} = _
+    rw [realSingletonMass]
+    change (spin q r false 0 0)^2 = _
+    simp only [spin_singleton_eq, spinSingleton]
+  · change blockMass (weight (complexOrthogonal P)) {1} {1} = _
+    rw [realSingletonMass]
+    change (spin q r false 1 1)^2 = _
+    rw [spin_other_singleton_eq]
+  · change blockMass (weight (complexOrthogonal P)) {0,2} {0,3} = _
+    rw [realPairMass P 0 2 0 3 (by decide) (by decide)]
+    change (minor (spin q r false) 0 2 0 3)^2 = _
+    simp only [spin_crossed_eq q r hq hr, neg_sq, spinCrossed]
+  · change blockMass (weight (complexOrthogonal P)) {0,2} {1,2} = _
+    rw [realPairMass P 0 2 1 2 (by decide) (by decide)]
+    change (minor (spin q r false) 0 2 1 2)^2 = _
+    rw [spin_other_crossed_eq q r hq hr, neg_sq]
 
 end
 
