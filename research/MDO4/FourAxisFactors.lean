@@ -89,6 +89,12 @@ def factoredPolynomial (t : Fin 14) (a b c d : R) : R :=
 
 end Formulas
 
+/-- Expand the section formulas for a symbolic coefficient comparison. -/
+macro "unfold_four_axis_factors" : tactic =>
+  `(tactic| simp [factoredPolynomial, positiveFactor, signedFactor, threePrincipalsSingleton,
+    twoPrincipalsTwoPairs, shiftedSingletons, singletonTwoPairs, principalTriple,
+    principalSingletonPair, principalTwoPairs, twoSingletonsPair])
+
 set_option maxHeartbeats 2000000 in
 theorem map_factoredPolynomial {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (t : Fin 14) (a b c d : R) :
