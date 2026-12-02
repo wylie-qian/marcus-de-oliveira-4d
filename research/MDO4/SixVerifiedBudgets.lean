@@ -4,6 +4,7 @@ import MDO4.SixKroneckerValue
 import MDO4.MixedSingleton
 import MDO4.MixedPrincipal
 import MDO4.PureSixCycles
+import MDO4.TwoPrincipalCycles
 import MDO4.SixHarmonicRow1
 import MDO4.SixHarmonicRow6
 import MDO4.DisjointConeRow24
@@ -38,11 +39,13 @@ theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (ac
   · exact SectionBudget.budgetOn_of_interior_square (axes 28) _
       (SixKroneckerValue.square_of_mem 28 (by decide +kernel)) DisjointConeRow28.evaluate_pos
 
-def spectralRows : Finset (Fin 103) := {87,101,102}
+def spectralRows : Finset (Fin 103) := {46,87,101,102}
 
 theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (activeSet (axes j)) := by
   simp only [spectralRows,Finset.mem_insert,Finset.mem_singleton] at hj
-  rcases hj with rfl | rfl | rfl
+  rcases hj with rfl | rfl | rfl | rfl
+  · have he : activeSet (axes 46) = ({0,1,9,10,11,12} : Finset (Fin 13)) := by decide +kernel
+    exact he ▸ TwoPrincipalCycles.budgetOn
   · have he : activeSet (axes 87) = ({0,7,8,9,10,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ MixedPrincipal.budgetOn
   · have he : activeSet (axes 101) = MixedSingleton.support := by decide +kernel
@@ -69,10 +72,10 @@ theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
-theorem remaining_rows : Finset.univ \ cases = ({2,4,5,10,22,38,41,46,63,96} : Finset (Fin 103)) := by
+theorem remaining_rows : Finset.univ \ cases = ({2,4,5,10,22,38,63,96} : Finset (Fin 103)) := by
   decide +kernel
 
-theorem remaining_le : (Finset.univ \ cases).card ≤ 10 := by decide +kernel
+theorem remaining_le : (Finset.univ \ cases).card ≤ 8 := by decide +kernel
 
 private theorem remaining_iff : EightMaximizers.RemainingBudget ↔ RemainingBudget := by
   constructor
