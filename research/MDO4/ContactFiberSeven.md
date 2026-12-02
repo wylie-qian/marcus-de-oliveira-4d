@@ -247,3 +247,12 @@ the same unitary weights and the same retained rows at every step.
 For the seven-cardinality conclusion alone, fix all \(|S|-1\) old
 differences whenever \(|S|\le6\). A new contact strictly increases
 \(|S|\), so iteration terminates without computing an evaluation rank.
+In the six polynomial coordinates, `regular_of_failure` supplies the
+distinct nodes and nonzero functional, and `centered_separates` proves
+point separation. With at most five contacts, `fixed_excess_component`
+produces a prime component through the starting point on which the old
+contacts and complex excess stay fixed and another height becomes positive.
+`gain_on_preconnected_fiber` turns such a crossing into a strict
+increase of the contact set on a connected fiber. For a sheet using the
+nonconstant excess as parameter, `positive_height_on_sheet` supplies
+the positive height. [Finite-chart statements](ContactGrowth.lean)
