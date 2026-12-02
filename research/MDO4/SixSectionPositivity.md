@@ -1,0 +1,5 @@
+# Strict signs on the six-axis residual table
+
+The table contains exactly the 103 residual canonical supports with six active axes. The embedding order may differ from the increasing order used in the written enumeration. The support itself is the image of the six coordinates, and the finite coverage proof checks these images against the original budget predicate. [Six-axis table](SixSectionData.lean) · [Coverage and deletion of verified rows](SixBudgetTable.lean)
+
+Ten factors have a positive constant and nonnegative remaining coefficients. On six more rows, two principal coefficients \(x_i,x_j\) satisfy \(u=1-x_ix_j>0\) on the true unitary budget. Substituting \(1=u+x_ix_j\) and collecting terms gives nonnegative coefficients and a positive \(u^2\) term. Both certificates include zero ordinary coordinates. The kernel checks ten direct and six principal rows in the same table used to test the signed square. [Positive factors](SixSectionPositivity.lean) · [Principal budget](PrincipalSectionPositivity.lean)

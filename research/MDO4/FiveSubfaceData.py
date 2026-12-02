@@ -19,11 +19,11 @@ HERE = Path(__file__).resolve().parent
 GROUPS = ("First", "Second", "Third", "Fourth")
 
 
-def lower_tables():
+def lower_tables(max_size=5):
     data = certificate_data()
     actions, vectors, matrices = normalized_directions(data)
     tables = {}
-    for n in (3, 4, 5):
+    for n in range(3, max_size + 1):
         rows = []
         for axes in representatives(actions, n):
             if any({a[i] for i in axes} <= FIVE_CYCLE_AXES for a in actions):
@@ -116,20 +116,22 @@ def pos_coeff(name, q):
 
 
 def row_source(row, high, target, tables, actions, records, gs):
-    j, q = next((j, q) for j, (a, q) in enumerate(tables[5]) if a == high)
+    size = len(high)
+    upper = {5: "FiveSectionData", 6: "SixSectionData"}[size]
+    j, q = next((j, q) for j, (a, q) in enumerate(tables[size]) if a == high)
     zero = (0,) * len(high)
-    factor_data = [(polynomial(entries, 5), m, ls) for entries, m, ls in target]
+    factor_data = [(polynomial(entries, size), m, ls) for entries, m, ls in target]
     refs = [i for f, _, ls in factor_data if min(f.values()) < 0 for i, _, _, _ in ls]
     ids = [-1, *dependency_ids(refs, records)]
     index = {i: k for k, i in enumerate(ids)}
-    lines = [f"namespace Row{row}", "", f"private abbrev axes := FiveSectionData.axes {j}", "",
-             f"private def gen0 : List (Term 5) := {term_list({zero:1})}", ""]
+    lines = [f"namespace Row{row}", "", f"private abbrev axes := {upper}.axes {j}", "",
+             f"private def gen0 : List (Term {size}) := {term_list({zero:1})}", ""]
     lines += pos_coeff("sign0", "gen0")
     for i in ids[1:]:
         k = index[i]
         small, f = gs[i]
         high_poly = embed(f, small, high)
-        lines += [f"private def gen{k} : List (Term 5) := {term_list(high_poly)}", ""]
+        lines += [f"private def gen{k} : List (Term {size}) := {term_list(high_poly)}", ""]
         kind, a, b = records[i]
         if min(f.values()) >= 0:
             lines += pos_coeff(f"sign{k}", f"gen{k}")
@@ -140,15 +142,17 @@ def row_source(row, high, target, tables, actions, records, gs):
                       "    (by decide) (by decide +kernel) (by decide) (by decide) (by decide +kernel)", ""]
         elif kind == "factor":
             n, lower, r, positions, divisor, quo = face_data(high, small, f, tables, actions)
-            module = "TripleSectionData" if n == 3 else "FourSectionData"
-            thm = "ThreeAxisBudget.evaluate_pos" if n == 3 else "NineMaximizers.evaluate_pos_table"
-            lines += [f"private def embed{k} : Fin {n} → Fin 5 := {lean_vector(positions)}",
+            module = {3: "TripleSectionData", 4: "FourSectionData", 5: "FiveSectionData"}[n]
+            positive = {3: f"(fun U => ThreeAxisBudget.evaluate_pos U {lower})",
+                        4: f"(fun U => NineMaximizers.evaluate_pos_table U {lower})",
+                        5: f"(FiveSignCases.evaluate_pos {lower} (by decide +kernel))"}[n]
+            lines += [f"private def embed{k} : Fin {n} → Fin {size} := {lean_vector(positions)}",
                       f"private def div{k} : List (Term {n}) := {term_list(divisor)}",
                       f"private def co{k} : List (Term {n}) := {term_list(quo)}", "",
                       f"private theorem sign{k} : PositiveOnBudget axes gen{k} := by",
                       f"  have h : PositiveOnBudget ({module}.axes {lower}) div{k} :=",
                       f"    SectionFactorBudget.positive_factor _ ({module}.terms {lower}) div{k} co{k}",
-                      f"      (fun U => {thm} U {lower}) (by decide +kernel) (by decide +kernel)",
+                      f"      {positive} (by decide +kernel) (by decide +kernel)",
                       f"  exact SectionEmbedding.positive_of_equal_table axes {degree(high_poly)} gen{k}",
                       f"    (SectionEmbedding.liftTable embed{k} div{k}) (by decide +kernel)",
                       f"    (SectionEmbedding.positive_lift {r} _ axes embed{k} (by decide +kernel)",
@@ -158,7 +162,7 @@ def row_source(row, high, target, tables, actions, records, gs):
             lines += [f"private theorem sign{k} : PositiveOnBudget axes gen{k} :=",
                       f"  SectionEmbedding.positive_of_two_factors axes {degree(high_poly)} gen{k} gen{aa} gen{bb}",
                       f"    (by decide +kernel) sign{aa} sign{bb}", ""]
-    lines += [f"private def gen : Fin {len(ids)} → List (Term 5) := " + lean_vector(
+    lines += [f"private def gen : Fin {len(ids)} → List (Term {size}) := " + lean_vector(
         [f"gen{k}" for k in range(len(ids))]), "",
         f"private theorem sign (k : Fin {len(ids)}) : PositiveOnBudget axes (gen k) := by", "  fin_cases k"]
     lines += [f"  · exact sign{k}" for k in range(len(ids))]
@@ -166,7 +170,7 @@ def row_source(row, high, target, tables, actions, records, gs):
     product = {zero: 1}
     factor_ids = []
     for k, (f, m, multipliers) in enumerate(factor_data):
-        lines += [f"private def fac{k} : List (Term 5) := {term_list(f)}", ""]
+        lines += [f"private def fac{k} : List (Term {size}) := {term_list(f)}", ""]
         factor_ids.extend([k] * m)
         for _ in range(m):
             product = multiply(product, f)
@@ -180,14 +184,14 @@ def row_source(row, high, target, tables, actions, records, gs):
             powers.extend(tuple(a+b for a,b in zip(e,v)) for v in embed(p,sup,high))
         d = max(max(e) for e in powers)
         raw = [f"  (⟨{c}, {lean_vector(e)}⟩, {index[i]})" for c,e,i in ls]
-        lines += [f"private def rem{k} : List (Term 5) := {term_list(remainder)}",
-                  f"private def pieces{k} : List (Term 5 × Fin {len(ids)}) := [" + ",\n".join(raw) + "]", "",
+        lines += [f"private def rem{k} : List (Term {size}) := {term_list(remainder)}",
+                  f"private def pieces{k} : List (Term {size} × Fin {len(ids)}) := [" + ",\n".join(raw) + "]", "",
                   f"private theorem factorPos{k} : PositiveOnBudget axes fac{k} :=",
                   f"  SectionCombination.positive_of_check axes {d} {scale} {b} fac{k} gen {index[anchor]}",
                   f"    rem{k} pieces{k} (by decide +kernel) (sign _) (fun p _ => sign p.2)", ""]
     require(q == product, "Signed normalized factorization")
     flist = "[" + ", ".join(f"fac{k}" for k in factor_ids) + "]"
-    lines += [f"theorem evaluate_pos : PositiveOnBudget axes (FiveSectionData.terms {j}) := by",
+    lines += [f"theorem evaluate_pos : PositiveOnBudget axes ({upper}.terms {j}) := by",
               f"  apply SectionFactorBudget.positive_product _ _ {flist} (by decide +kernel)",
               "  intro f hf", "  simp only [List.mem_cons, List.not_mem_nil, or_false] at hf"]
     if len(factor_ids) == 1:
