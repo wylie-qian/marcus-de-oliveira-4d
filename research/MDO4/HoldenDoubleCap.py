@@ -62,17 +62,20 @@ def chart(p):
     return clear_denominators(p, factors, powers)
 
 
-def high_sources():
+def budget_polynomials():
     # Here the singleton coefficient is the distinguished variable in CFF.
     shifted_second = add(product(add(ONE,H), add(product(DELTA,add(ONE,F)),T)),
                          product(C, add(product(DELTA,add(ONE,scale(product(F,H),-1))),
                                         scale(product(T,H),-1))))
-    bounds = [add(C, F, scale(product(A,C,F),-1)), crossed(A,F,G), spectral(A,F,G),
-              crossed(A,F,add(G,C)), spectral(A,F,add(G,C)),
-              crossed(C,F,H), spectral(C,F,H), crossed(C,F,add(H,A)), spectral(C,F,add(H,A)),
-              shifted_second]
+    return [add(C, F, scale(product(A,C,F),-1)), crossed(A,F,G), spectral(A,F,G),
+            crossed(A,F,add(G,C)), spectral(A,F,add(G,C)),
+            crossed(C,F,H), spectral(C,F,H), crossed(C,F,add(H,A)), spectral(C,F,add(H,A)),
+            shifted_second]
+
+
+def high_sources():
     differences = (add(p,scale(q,-1)) for p,q in combinations((A,T,C,F,G,H,ONE),2))
-    return [*(chart(p) for p in bounds), *(multiply(p,p) for p in differences)]
+    return [*(chart(p) for p in budget_polynomials()), *(multiply(p,p) for p in differences)]
 
 
 def verify():

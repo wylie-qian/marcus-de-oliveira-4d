@@ -51,8 +51,9 @@ ordinary CFF and DFF inequalities.
 
 The high-region parameters and their unitary inequalities are
 also verified in Lean. The Laurent chart interface proves the
-corresponding clearing identity from supplied bounded integer
-polynomial checks.
+denominator-clearing identity. The positive combination is then
+subtracted from the cleared numerator, and a mixed-radix integer mask
+checks the coefficients of the remainder in its degree box.
 [High-region parameters](DoubleDCFHighParameters.lean) · [Clearing interface](LaurentSection.lean)
 
 After clearing the positive denominators, the numerator is a
@@ -61,7 +62,14 @@ multiples of squares and a nonnegative coefficient remainder.
 The remainder contains the strictly positive term \(t^2\). This
 gives positivity at every point of the high region, including
 \(\rho=0\) and zero coefficients at any other ordinary axis.
+[High-region Lean sign](SixDoubleCapHigh.lean) · [All unitary budgets](SixDoubleCap.lean)
 
 The standard-library verifier checks both regions directly from the
-signed section table. Run `python -B -OO HoldenDoubleCap.py`.
-[Exact verifier](HoldenDoubleCap.py) · [Rational weights](double-dcf-cap.json)
+signed section table. The generator reproduces the two Lean high-region tables.
+[Exact verifier](HoldenDoubleCap.py) · [Rational weights](double-dcf-cap.json) · [Lean generator](SixDoubleCapHigh.py)
+
+```sh
+python -B -OO HoldenDoubleCap.py
+python -B -OO SixDoubleCapHigh.py --part costs SixDoubleCapHighCosts.lean
+python -B -OO SixDoubleCapHigh.py SixDoubleCapHigh.lean
+```

@@ -1,0 +1,50 @@
+import MDO4.SixDoubleCapLow
+import MDO4.SixDoubleCapHigh
+
+/-! The three exhaustive ordinary-coordinate cases of the shared-singleton DCF section. -/
+namespace OMA.MDO4.SixDoubleCap
+
+open scoped BigOperators
+open SixSectionData (axes terms)
+open SectionFactorBudget (PositiveOnBudget)
+open SectionPolynomial (Term value)
+open SectionEmbedding (liftTable)
+open DoubleDCFHighParameters (retained)
+
+private theorem value_filter_of_zero (x : Fin 6 → ℝ) (hx : x 5 = 0) (p : List (Term 6)) :
+    value x p = value x (p.filter (fun t => t.powers 5 == 0)) := by
+  induction p with
+  | nil => rfl
+  | cons t p ih =>
+    by_cases hz : t.powers 5 = 0
+    · simp only [List.filter_cons,beq_iff_eq,hz,if_true,value,ih]
+    · have hp : (∏ i, x i ^ t.powers i) = 0 := Finset.prod_eq_zero (Finset.mem_univ 5) (by
+        rw [hx,zero_pow hz])
+      simp only [List.filter_cons,beq_iff_eq,hz,if_false,value,hp,mul_zero,zero_add,ih]
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 0 in
+private theorem evaluate_pos_of_zero {U : SpectralOrbit.Unitary4} (x : Fin 6 → ℝ)
+    (hx : ∀ i, 0 ≤ x i) (hc : DoubleDCFHighParameters.Budget U x) (hzero : x 5 = 0) :
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 41)) := by
+  have hd := SectionEmbedding.restrict_budget U 0 (FiveSectionData.axes 18) (axes 41) retained
+    (by decide +kernel) x hx hc
+  have hpos := FiveCompleteSigns.evaluate_pos 18 (BudgetSymmetry.stabilizerUnitary 0 U)
+    (x ∘ retained) (fun _ => hx _) hd
+  have hE := SectionExpression.value_eq_of_check 3 (.table ((terms 41).filter (fun t => t.powers 5 == 0)))
+    (.table (liftTable retained (FiveSectionData.terms 18))) (by decide +kernel) x
+  simp only [SectionExpression.Expr.value] at hE
+  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] at hpos ⊢
+  rw [value_filter_of_zero x hzero,hE,SectionEmbedding.value_lift retained retained.injective]
+  exact hpos
+
+/-- Strict positivity for row 41 on every genuine unitary budget. -/
+theorem evaluate_pos : PositiveOnBudget (axes 41) (terms 41) := by
+  intro U x hx hc
+  rcases (hx 5).eq_or_lt with hzero | hpos
+  · exact evaluate_pos_of_zero x hx hc hzero.symm
+  rcases le_or_gt (x 1*x 2) (1-x 0*x 1) with hlow | hhigh
+  · exact SixDoubleCapLow.evaluate_pos_of_cap U x hx hc hlow
+  · exact SixDoubleCapHigh.evaluate_pos_of_high U x hx hc hpos hhigh
+
+end OMA.MDO4.SixDoubleCap
