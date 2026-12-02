@@ -55,6 +55,16 @@ the kernel and make its tangent quadratic value zero. Definiteness
 forces it to vanish, contradicting \(K(h)=K(g)\ne0\).
 [Checked matching and tangent equations](SpectralCubic.lean)
 
+For a polynomial transverse curve \(g(t)\), Lean checks the rank
+conclusion using the polynomial matrix \(C(g)J-3K(g)H(g)\).
+Its determinant has factor \(-3^{14}K(g)^{12}Q(g)^2\). The order-
+of-vanishing bound follows by bringing the matrix at zero to rank
+normal form over the coefficient field. Every Leibniz term takes
+one factor of the parameter from each of the columns zero at that
+point. `rank_hessian_at_simple_matching_root` takes the square identity
+and the two adjacent indices as hypotheses, and gives rank twelve for
+the original height-normalized Hessian. [Lean rank theorem](SpectralRootOrder.lean)
+
 The same local proof starts from endpoint indices on a single ray
 whenever the ray has just one positive simple root and its height is
 defined throughout. Nonsingularity between each endpoint and the
