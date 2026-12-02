@@ -104,3 +104,15 @@ quadratic on the Hessian kernel in free coordinates \((11,13)\) is
 \(K(g)=-67/2\). Both exact forms admit real kernel vectors satisfying
 \(K(y)=K(g)\). The tangent proof uses a further quadratic form at these
 points. [Exact reference checker](SpectralInertia.py)
+
+The remaining eight classes each have an algebraic matching root
+with nonsingular gap Hessian \(H(g)\). The checker uses four rational
+references and five affine rays, one for each of the other branches.
+On a ray, the cleared matrix \(C(g)J-3K(g)H(g)\) has entries of degree
+at most three. Evaluations at the integers from zero through 42
+therefore verify its stated determinant identity. The bracketed root
+factor changes sign, and polynomial greatest common divisors show
+that no positive root of this factor is a zero of \(K(g)\) or of
+\(\det H(g)\). This gives a specific failure of the extra gap-kernel
+row used above as a method for the remaining classes.
+[Exact checker](SpectralRowObstruction.py)
