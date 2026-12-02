@@ -65,10 +65,10 @@ def verify_height_cut(coefficients, k, slope):
     require(positive_coefficients(cleared), "A root must avoid the zero quadratic-height threshold")
 
 
-def verify_reference(pencils, shift, k, p, q, point):
+def verify_reference(pencils, shift, k, p, q, point, omitted=(11, 13)):
     require(evaluate(q, point) == 0 and evaluate(k, point) != 0, "Expected a nonzero-height candidate")
     height = Fraction(evaluate(p, point), evaluate(k, point))
-    keep = [i for i in range(14) if i not in (11, 13)]
+    keep = [i for i in range(14) if i not in omitted]
     pencil = combined_pencil(pencils, point)
     minor = [[height*shift[i][j]-pencil[i][j] for j in keep] for i in keep]
     denominator = lcm(*(value.denominator for row in minor for value in row))
