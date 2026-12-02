@@ -181,6 +181,37 @@ private theorem twoPrincipals_pos {a b c d f : ℝ}
 private theorem axes_row7 : ∀ i : Fin 5, axes 7 i = (![0, 1, 3, 4, 9] : Fin 5 → Fin 13) i := by
   decide +kernel
 
+/-- Removing the second principal axis pays for uniform compression of the
+remaining nonprincipal costs by the principal slack. -/
+theorem compress_principal_pair (U : Unitary4) {a b E : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hE : 0 ≤ E)
+    (hcost : a*ordinaryCost (weight U) 0+b*ordinaryCost (weight U) 1+E <
+      -expectation (weight U) exceptional) :
+    0 < 1-a*b ∧ a*ordinaryCost (weight U) 0+E/(1-a*b) <
+      -expectation (weight U) exceptional := by
+  let m := ordinaryCost (weight U)
+  let τ := CanonicalMatrixBudget.canonicalObstruction (weight U)
+  have hm (i : Fin 13) : 0 ≤ m i := ordinaryCost_nonneg U i
+  have hsum : a*m 0+b*m 1+E < 2*τ := by
+    dsimp only [τ, CanonicalMatrixBudget.canonicalObstruction]
+    linarith only [hcost]
+  have hτ : 0 < τ := by
+    linarith only [hsum, mul_nonneg ha (hm 0), mul_nonneg hb (hm 1), hE]
+  have hAB : τ^2 ≤ m 0*m 1 :=
+    CanonicalMatrixBudget.unitary_principal_product U 1 2 (by decide) (by decide) (by decide) hτ.le
+  have hA : 0 < m 0 := by
+    rcases (hm 0).eq_or_lt with hz | hp
+    · rw [← hz, zero_mul] at hAB
+      nlinarith only [hAB, sq_pos_of_pos hτ]
+    · exact hp
+  have hcomp : 0 < 1-a*b ∧ a*m 0+E/(1-a*b) < 2*τ := by
+    simpa using SpectralOrbit.compress_principal_budget (c := 0) hτ hA ha hb (le_refl 0) hE
+      hAB hAB (by simpa using hsum)
+  refine ⟨hcomp.1, ?_⟩
+  have h := hcomp.2
+  dsimp only [τ, CanonicalMatrixBudget.canonicalObstruction] at h
+  linarith only [h]
+
 /-- Paying for the second principal block keeps the first coefficient fixed
 and permits a uniform increase of all three remaining coefficients. -/
 theorem evaluate_pos_two_principals_ccf (U : Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
@@ -193,7 +224,6 @@ theorem evaluate_pos_two_principals_ccf (U : Unitary4) (x : Fin 5 → ℝ) (hx :
   let d := x 3
   let f := x 4
   let m := ordinaryCost (weight U)
-  let τ := CanonicalMatrixBudget.canonicalObstruction (weight U)
   let E := c*m 3+d*m 4+f*m 9
   have hm (i : Fin 13) : 0 ≤ m i := ordinaryCost_nonneg U i
   have ha : 0 ≤ a := hx 0
@@ -205,22 +235,12 @@ theorem evaluate_pos_two_principals_ccf (U : Unitary4) (x : Fin 5 → ℝ) (hx :
     (mul_nonneg hf (hm 9))
   simp only [Fin.sum_univ_five, axes_row7] at hcost
   change a*m 0+b*m 1+c*m 3+d*m 4+f*m 9 < -expectation (weight U) exceptional at hcost
-  have hsum : a*m 0+b*m 1+E < 2*τ := by
-    dsimp only [E, τ, CanonicalMatrixBudget.canonicalObstruction]
+  have hsum : a*m 0+b*m 1+E < -expectation (weight U) exceptional := by
+    dsimp only [E]
     linarith only [hcost]
   have haCost := mul_nonneg ha (hm 0)
   have hbCost := mul_nonneg hb (hm 1)
-  have hτ : 0 < τ := by linarith only [hsum, haCost, hbCost, hE]
-  have hAB : τ^2 ≤ m 0*m 1 :=
-    CanonicalMatrixBudget.unitary_principal_product U 1 2 (by decide) (by decide) (by decide) hτ.le
-  have hA : 0 < m 0 := by
-    rcases (hm 0).eq_or_lt with hz | hp
-    · rw [← hz, zero_mul] at hAB
-      nlinarith only [hAB, sq_pos_of_pos hτ]
-    · exact hp
-  have hcomp : 0 < 1-a*b ∧ a*m 0+E/(1-a*b) < 2*τ := by
-    simpa using SpectralOrbit.compress_principal_budget (c := 0) hτ hA ha hb (le_refl 0) hE
-      hAB hAB (by simpa using hsum)
+  have hcomp := compress_principal_pair U ha hb hE hsum
   let u := 1-a*b
   have hu : 0 < u := hcomp.1
   have hT : 0 < ccf c d f := ccf_pos U hc hd hf (by linarith only [hcost, haCost, hbCost])
@@ -228,9 +248,7 @@ theorem evaluate_pos_two_principals_ccf (U : Unitary4) (x : Fin 5 → ℝ) (hx :
     apply ccf_pos U (div_nonneg hc hu.le) (div_nonneg hd hu.le) (div_nonneg hf hu.le)
     have hval : c/u*m 3+d/u*m 4+f/u*m 9 = E/u := by dsimp only [E]; ring
     rw [hval]
-    have hpay := hcomp.2
-    dsimp only [τ, CanonicalMatrixBudget.canonicalObstruction] at hpay
-    linarith only [hpay, haCost]
+    linarith only [hcomp.2, haCost]
   have hface : 0 < twoPrincipals a 0 c d f := by
     rw [twoPrincipals_face]
     let y : Fin 4 → ℝ := ![a,c,d,f]
