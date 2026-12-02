@@ -29,12 +29,12 @@ def polar_mass(matrices, vectors):
                for matrix in matrices for a in vectors for b in vectors)
 
 
-def kernel_columns():
+def height_basis():
     source = (HERE/"SpectralHeight.lean").read_text(encoding="utf-8")
     block = source.split("private def basisZ", 1)[1].split("!![", 1)[1].split("]", 1)[0]
     basis = [list(map(int, row.split(","))) for row in block.split(";")]
     check(len(basis) == 14 and all(len(row) == 14 for row in basis), "Incorrect height basis")
-    return [row[4:13] for row in basis]
+    return basis
 
 
 def determinant_bound(pair, family):
@@ -70,7 +70,7 @@ def verify():
     for height, transform in zip((0,1,-1,2), changes[:4], strict=True):
         start = [[height*J[i][j]-pencils[0][i][j] for j in range(14)] for i in range(14)]
         bounds.append(determinant_bound(transform, [start, *pencils[1:]]))
-    K = kernel_columns()
+    K = [row[4:13] for row in height_basis()]
     Kt = list(zip(*K, strict=True))
     check(all(not any(row) for row in matrix_product(J, K)), "Incorrect compression columns")
     compression = [matrix_product(matrix_product(Kt, matrix), K) for matrix in pencils]

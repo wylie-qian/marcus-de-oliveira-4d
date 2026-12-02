@@ -53,3 +53,39 @@ measurement, build `CompactSectionSchur`, `CompactSectionValue`,
 `CompactSectionCheck.lean` with `lake env lean`.
 The determinant transfer and the resulting square use only the Lean
 axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Integer evaluations on all six-axis sections
+
+All 103 six-axis sections passed two exact determinant checks in one
+Lean 4.33.1 process with precompiled research imports. The bases were
+(2^{38}) and (2^{40}), with the coordinate ordering preserved
+and the mixed degree box supplying the positional weights. Each
+check used `decide +kernel`. The shared transfer theorem converts
+the checked determinant into the actual integer eliminant value.
+[Mixed degree proof](CompactSectionMixedDegree.md) · [Coefficient bound](CompactSectionBound.md)
+
+| Measured build | Wall time | Peak working set |
+|---|---:|---:|
+| Seven common-kernel basis certificates | 128.44 s | 3,690.6 MiB |
+| All 206 determinant evaluations | 1,332.90 s | 5,347.1 MiB |
+
+The timed evaluation build used 1,311.78 seconds of Lean CPU and
+reported no errors or warnings. The two measured stages total
+24 minutes and 21.34 seconds. The measurement covers the numerical
+layer with precompiled imports. The whole standalone proof has a
+separate source and runtime requirement.
+
+From the repository root, generate the exact input files with the
+following command. The generator reproduced both files from the
+measured build byte for byte. [Standard-library generator](CompactSectionFullValues.py)
+
+```sh
+python -E -s -B -OO research/MDO4/CompactSectionFullValues.py generated \
+  --sample-name CompactSectionAllSamplesFull
+```
+
+Use the fixed Lake environment and point `LEAN_PATH` at the compiled
+research modules and the output directory for the generated basis.
+Build `CompactSectionAllBasis.lean` first with the generated directory
+as the Lean root. Time `CompactSectionAllSamplesFull.lean` with the
+same root and the generated basis already compiled.
