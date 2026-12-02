@@ -6,6 +6,7 @@ The --compare-table option also reconstructs the original interpolation table.
 import argparse
 from hashlib import sha256
 from itertools import combinations
+from pathlib import Path
 
 from flint import fmpz_mpoly_ctx
 
@@ -79,8 +80,8 @@ def section(axes, vectors, pencils, shift):
     return root
 
 
-def verify(compare_table=False):
-    indices, directions, pencils, shift, even = certificate_data()
+def normalized_directions(data):
+    indices, directions, pencils, shift, even = data
     mirror = transpose_action(indices, directions, pencils, shift)
     actions = even + [tuple(mirror[i] for i in action) for action in even]
     require(len(set(actions)) == 24, "The orbit list needs all physical symmetries")
@@ -89,6 +90,48 @@ def verify(compare_table=False):
         scale = SCALE if i == 0 else 2
         vectors[i] = [exact_quotient(v, scale) for v in vectors[i]]
         matrices[i] = [[exact_quotient(v, scale) for v in row] for row in matrices[i]]
+    return actions, vectors, matrices
+
+
+def representatives(actions, size):
+    return sorted({min(tuple(sorted(action[i] for i in axes)) for action in actions)
+                   for axes in combinations(range(13), size)})
+
+
+def write_lean_triples(destination):
+    data = certificate_data()
+    actions, vectors, matrices = normalized_directions(data)
+    covered = {4, 6, 7, 8, 9, 10, 11}
+    axes = [item for item in representatives(actions, 3)
+            if all(not {action[i] for i in item} <= covered for action in actions)]
+    require(len(axes) == 16, "The Lean three-axis target has sixteen residual representatives")
+    lines = ["import MDO4.SectionPolynomial", "",
+             "/-! The sixteen residual three-axis factors from the exact determinant sections. -/",
+             "namespace OMA.MDO4.TripleSectionData", "",
+             "private def axisOrder : Fin 16 → Fin 3 → Fin 13 := !["]
+    lines.extend("  ![" + ",".join(map(str, item)) + "]" + ("," if i < 15 else "]")
+                 for i, item in enumerate(axes))
+    lines.extend(["", "private theorem axisOrder_injective : ∀ j, Function.Injective (axisOrder j) := by",
+                  "  decide +kernel", "", "/-- The ordered embedding of each residual support. -/",
+                  "def axes (j : Fin 16) : Fin 3 ↪ Fin 13 := ⟨axisOrder j, axisOrder_injective j⟩", "",
+                  "/-- Terms in lexicographic exponent order, beginning with the positive constant. -/",
+                  "def terms : Fin 16 → List (SectionPolynomial.Term 3) := !["])
+    for j, item in enumerate(axes):
+        polynomial = section(item, vectors, matrices, data[3])
+        entries = sorted((tuple(map(int, m)), int(c)) for m, c in polynomial.terms())
+        require(entries[0] == ((0, 0, 0), 1), "The first table entry must be the constant one")
+        lines.append("  [")
+        for i, (powers, coefficient) in enumerate(entries):
+            suffix = "," if i+1 < len(entries) else ("]" if j == 15 else "],")
+            lines.append(f"    ⟨{coefficient}, ![{','.join(map(str, powers))}]⟩{suffix}")
+    lines.extend(["  ]", "", "end OMA.MDO4.TripleSectionData", ""])
+    destination.write_text("\n".join(lines), encoding="utf-8")
+
+
+def verify(compare_table=False):
+    data = certificate_data()
+    _, directions, pencils, shift, even = data
+    actions, vectors, matrices = normalized_directions(data)
     table = None
     if compare_table:
         coefficients = interpolate_monomials(directions, pencils, shift, even)
@@ -96,10 +139,9 @@ def verify(compare_table=False):
         del coefficients
     digest = sha256()
     for size, expected in enumerate((1, 3, 9, 25, 51, 81, 106)):
-        representatives = sorted({min(tuple(sorted(action[i] for i in axes)) for action in actions)
-                                  for axes in combinations(range(13), size)})
-        require(len(representatives) == expected, "Unexpected number of axis supports")
-        for axes in representatives:
+        classes = representatives(actions, size)
+        require(len(classes) == expected, "Unexpected number of axis supports")
+        for axes in classes:
             root = section(axes, vectors, matrices, shift)
             terms = {tuple(map(int, exponents)): int(value) for exponents, value in root.terms()}
             if table is not None:
@@ -117,4 +159,9 @@ def verify(compare_table=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compare-table", action="store_true")
-    verify(parser.parse_args().compare_table)
+    parser.add_argument("--write-lean-triples", type=Path, metavar="FILE")
+    args = parser.parse_args()
+    if args.write_lean_triples:
+        write_lean_triples(args.write_lean_triples)
+    else:
+        verify(args.compare_table)

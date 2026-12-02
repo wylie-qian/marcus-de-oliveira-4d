@@ -50,3 +50,12 @@ their oriented, sorted coefficient lists is
 The 276-way comparison runs in exact computer algebra. The Lean
 module for the entire 2413 axis separately checks its square
 identity in the kernel. [Direct checker](EliminantSections.py) · [Single-axis Lean identity](MatchingDetCertificate.lean)
+
+## Three-axis coefficient tables
+
+The sixteen residual three-axis representatives have an integral factor normalized to constant term one. The generator enumerates the physical orbit representatives, removes the supports already contained in a crossed-block translate, computes the polynomial determinant and emits its signed coefficients in lexicographic exponent order. To reproduce the Lean table, run the following from the repository root and compare the output with the checked-in data. [TripleSectionData.lean](TripleSectionData.lean) · [Sparse evaluation and coefficient bounds](SectionPolynomial.lean)
+
+```sh
+python research/MDO4/EliminantSections.py --write-lean-triples triples.lean
+git diff --no-index research/MDO4/TripleSectionData.lean triples.lean
+```
