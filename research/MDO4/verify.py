@@ -1,0 +1,86 @@
+"""Compile and audit the local results after running the project checker on the merged H1."""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+FC = Path(os.environ.get("OMA_FC", ROOT / ".oma" / "formal-conjectures")).resolve()
+H1 = ROOT / "proofs" / "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H1.lean"
+MODULES = ("Weights", "PairMarginal", "Gram", "Certificate", "ZeroDiagonal", "Flat",
+           "FacetBoundData", "FacetBound", "Neighborhood", "DenseNodes", "Repeated",
+           "MergedH1", "Closure")
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def head(path):
+    return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+
+
+def check_pins():
+    catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
+    if head(FC) != catalog["meta"]["upstreamCommit"]:
+        raise ValueError("formal-conjectures differs from the repository pin")
+    manifest = json.loads((FC / "lake-manifest.json").read_text(encoding="utf-8"))
+    mathlib = next(package for package in manifest["packages"] if package["name"] == "mathlib")
+    if head(FC / manifest["packagesDir"] / "mathlib") != mathlib["rev"]:
+        raise ValueError("Mathlib differs from the formal-conjectures manifest")
+    print(f"formal-conjectures {head(FC)}, mathlib {mathlib['rev']}", flush=True)
+
+
+def public_theorems(path):
+    """Collect the declarations in the local files' named top-level namespaces."""
+    names, scope = [], ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("namespace "):
+            scope = line.split()[1]
+        elif line == f"end {scope}":
+            scope = ""
+        elif match := re.match(r"^theorem ([A-Za-z0-9_]+)\b", line):
+            names.append(f"{scope}.{match[1]}" if scope else match[1])
+    return names
+
+
+def verify_lean(build):
+    package = build / "MDO4"
+    package.mkdir()
+    env = {**os.environ, "LEAN_PATH": str(build)}
+    names = []
+    for module in MODULES:
+        source = H1 if module == "MergedH1" else HERE / f"{module}.lean"
+        copy = package / f"{module}.lean"
+        shutil.copyfile(source, copy)
+        print(f"Lean  MDO4.{module}", flush=True)
+        subprocess.run(["lake", "env", "lean", f"--root={build}", "-o", str(copy.with_suffix(".olean")),
+                        str(copy)], cwd=FC, env=env, check=True)
+        names.extend(["OMA.solution"] if module == "MergedH1" else public_theorems(source))
+    audit = build / "Audit.lean"
+    lines = [f"import MDO4.{module}" for module in MODULES]
+    lines.extend(f"#print axioms {name}" for name in names)
+    audit.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    log = subprocess.check_output(["lake", "env", "lean", f"--root={build}", str(audit)],
+                                  cwd=FC, env=env, encoding="utf-8", stderr=subprocess.STDOUT)
+    found = {}
+    for name, axioms in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log):
+        found[name] = {value.strip() for value in axioms.split(",") if value.strip()}
+    for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
+        found[name] = set()
+    if set(names) != set(found) or any(axioms - ALLOWED for axioms in found.values()):
+        raise ValueError(f"Incomplete or unexpected axiom report\n{log}")
+    print(f"Lean accepted {len(names)} public theorems including the conditional closure. "
+          f"Axioms used: {', '.join(sorted(set().union(*found.values())))}.")
+
+
+if __name__ == "__main__":
+    check_pins()
+    for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
+                   "Neighborhood.py"):
+        subprocess.run([sys.executable, "-E", "-s", "-B", "-OO", str(HERE / script)], check=True)
+    with tempfile.TemporaryDirectory(prefix="mdo4-lean-") as directory:
+        verify_lean(Path(directory))
