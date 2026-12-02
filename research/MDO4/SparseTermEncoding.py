@@ -109,6 +109,8 @@ def decode(dims, data, dictionary):
 
 TERM = r"⟨\s*(-?\d+),\s*!\[([\d,\s]+)\]\s*⟩"
 TABLE = re.compile(r"\[\s*"+TERM+r"(?:\s*,\s*"+TERM+r")*\s*\]")
+TAGGED_TERM = r"(?:⟨\s*|\(\s*)"+TERM+r"\s*,\s*(\d+)\s*(?:⟩|\))"
+TAGGED_TABLE = re.compile(r"\[\s*"+TAGGED_TERM+r"(?:\s*,\s*"+TAGGED_TERM+r")*\s*\]")
 HERE = Path(__file__).resolve().parent
 
 
@@ -152,10 +154,17 @@ def named_table(module, name):
 def sample(target):
     tests=[("face","SixChamberFaces.divisor179",named_table("SixChamberFaces","divisor179")),
            ("tail","SharedTailTables.table .middle 0 2",named_table("SharedTailTables","mid02"))]
-    dictionary=codebook([t for _,_,t in tests])
-    verify([t for _,_,t in tests],dictionary)
-    lines=["import MDO4.SparseTermEncoding","import MDO4.SixChamberFaces","import MDO4.SharedTailTables","",
-           "/-! Decode a five-axis divisor and a shared-singleton tail coefficient in the kernel. -/",
+    source=(HERE/"SixTwoSingletonData.lean").read_text(encoding="utf8").split("private def certificate6 :",1)[1]
+    weights=TAGGED_TABLE.match(source.split("weighted :=",1)[1].lstrip())
+    require(weights is not None,"Missing weighted cone certificate")
+    tagged=tuple((tuple(map(int,e.split(',')))+(int(j),),int(c)) for c,e,j in re.findall(TAGGED_TERM,weights[0]))
+    require(all(len(e)==6 and 0<=e[-1]<24 for e,_ in tagged),"Invalid generator index")
+    tables=[t for _,_,t in tests]+[tagged]
+    dictionary=codebook(tables)
+    verify(tables,dictionary)
+    lines=["import MDO4.SparseTermEncoding","import MDO4.SixChamberFaces","import MDO4.SharedTailTables",
+           "import MDO4.SixTwoSingletonData","",
+           "/-! End-to-end kernel comparisons for sparse terms and their finite generator indices. -/",
            "namespace OMA.MDO4.SparseTermEncodingCheck","","open SparseTermEncoding (decode same eq_of_same)","",
            "private def dictionary : Array (ℤ × ℤ) := #["+
            ", ".join("("+str(a)+", "+str(b)+")" for a,b in dictionary)+"]",""]
@@ -166,14 +175,22 @@ def sample(target):
         lines += ["set_option maxRecDepth 32000 in","set_option maxHeartbeats 0 in",
                   f"theorem {label} : decode dictionary {bases} {len(terms)} {encoded} = {original} :=",
                   "  eq_of_same _ _ (by decide +kernel)",""]
-    lines+=["end OMA.MDO4.SparseTermEncodingCheck",""]
+    dims,payload=encode(tagged,dictionary)
+    bases="!["+",".join(map(str,dims))+"]"
+    encoded=hex(int.from_bytes(payload,'little'))
+    table=f"decode dictionary {bases} {len(tagged)} {encoded}"
+    lines += ["set_option maxRecDepth 64000 in", "set_option maxHeartbeats 0 in",
+              f"theorem generator_weights : SparseTermEncoding.tagged ({table}) = (SixTwoSingletonData.certificate 5).weighted := by",
+              "  rw [← SparseTermEncoding.tagged_attach ((SixTwoSingletonData.certificate 5).weighted)]",
+              "  exact congrArg SparseTermEncoding.tagged (eq_of_same _ _ (by decide +kernel))", "",
+              "end OMA.MDO4.SparseTermEncodingCheck",""]
     target.write_text("\n".join(lines),encoding="utf8",newline="\n")
 
 
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("inputs",nargs="*",type=Path,help="Lean files containing literal polynomial tables")
-    parser.add_argument("--sample",type=Path,help="write the two end-to-end Lean checks")
+    parser.add_argument("--sample",type=Path,help="write the three end-to-end Lean checks")
     args=parser.parse_args()
     if args.inputs:
         tables,size=literal_tables(args.inputs)

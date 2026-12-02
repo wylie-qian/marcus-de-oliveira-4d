@@ -52,6 +52,24 @@ def decode {s : ℕ} (dictionary : Array (ℤ × ℤ)) (bases : Fin s → ℕ) (
     List (Term s) :=
   fromPairs bases (readPairs dictionary length length packed #[]).toList 0 []
 
+/-- The last exponent of an augmented term stores its finite generator index. -/
+def tagged {s n : ℕ} [NeZero n] (l : List (Term (s+1))) : List (Term s × Fin n) :=
+  l.map fun t => (⟨t.coefficient, fun j => t.powers j.castSucc⟩, Fin.ofNat n (t.powers (Fin.last s)))
+
+def attachTag {s n : ℕ} (item : Term s × Fin n) : Term (s+1) :=
+  ⟨item.1.coefficient, Fin.snoc item.1.powers item.2.val⟩
+
+/-- Appending the generator index as a final exponent preserves the entire ordered certificate. -/
+theorem tagged_attach {s n : ℕ} [NeZero n] (l : List (Term s × Fin n)) : tagged (l.map attachTag) = l := by
+  induction l with
+  | nil => rfl
+  | cons h l ih =>
+    obtain ⟨⟨c,p⟩,j⟩ := h
+    simp only [tagged, List.map_cons, attachTag, Fin.snoc_castSucc, Fin.snoc_last] at ih ⊢
+    rw [ih]
+    have hj : Fin.ofNat n j.val = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)
+    rw [hj]
+
 def same {s : ℕ} : List (Term s) → List (Term s) → Bool
   | [], [] => true
   | a::l,b::r => decide (a.coefficient=b.coefficient) &&

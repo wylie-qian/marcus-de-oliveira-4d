@@ -19,7 +19,7 @@ can regenerate the main four-, five- and six-axis matching tables.
 
 The kernel comparisons `face` and `tail` check the 227 terms of divisor 179
 and the 137 terms of the middle reciprocal chart's coefficient of crossed
-degrees zero and two. The command regenerates both proofs. Passing Lean
+degrees zero and two. The comparison `generator_weights` recovers all 69 monomials and their generator indices in the sixth certificate of `SixTwoSingletonData`. The index is an extra mixed-radix digit. The theorem `tagged_attach` proves that appending and reading this digit preserves every finite index and original coefficient. The command regenerates the three comparisons. Passing Lean
 source paths as positional arguments also reports the exact round-trip
 size of their literal tables. [Kernel checks](SparseTermEncodingCheck.lean)
 
