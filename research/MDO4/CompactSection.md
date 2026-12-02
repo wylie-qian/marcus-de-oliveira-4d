@@ -1,0 +1,55 @@
+# Common-kernel elimination for matching sections
+
+Put the largest encoded ordinary coordinate last and write the gap as
+\(g=g_0+t u\). In the adapted height basis, let \(J=H(\mathbf 1)\)
+and \(B=H(u)\). A unimodular change inside the ten-dimensional
+kernel of \(J\) places seven common kernel directions of \(J\) and
+\(B\) first for ordinary axis 0. The two hard sections of indices
+0 and 11 both place axis 0 last. The certificate checks the basis,
+the transformed integer direction matrices and their common support
+with the Lean kernel. [Integral basis certificate](CompactSectionBasis.lean)
+
+Let \(D\) be the combined trailing update from \(t B\) and the
+height term. Let \(L\) be the column-scaling diagonal. At each
+iteration, \(D\) vanishes in the leading rows and columns awaiting
+elimination. The diagonal \(L\) equals one on these positions.
+With current scale \(d\), pivot \(p\), and ordinary unscaled
+Bareiss numerator \(N(A)\), the step is
+\[
+N(A L+dD)=d\big((N(A)/d)L'+pD'\big).
+\]
+Primes here denote dropping the first row or column as appropriate.
+The determinant relation for a matrix of size \(n\) multiplies its
+determinant by \(p^{n-2}\). This carries the preceding scale into
+the smaller determinant. The evaluator uses ordinary integer
+elimination when no leading pivot or exact division is available.
+[Exact update and determinant proof](CompactSectionSchur.lean)
+
+The matching quadratic and cubic are affine in \(t\), since the
+axis vector satisfies the matching quadrics and its own height
+quadratic vanishes. Both are evaluated from the smaller gap, with
+the affine terms appended at the end. The signed factor combines the
+exponents first and uses one integer power per monomial at a power-of-two base.
+[Height evaluator](CompactSectionHeight.lean) · [Factor evaluator](CompactSectionValue.lean)
+
+The check for section 0 uses the original axis order, the original
+signed factor, and the three bases \(2^{31},2^{32},2^{34}\). It
+proves the equality of multivariate polynomials \(E=-432q^2\)
+through the same exact coefficient recovery theorem as the original
+calculation.
+[Checked section](CompactSectionCheck.lean) · [Original calculation](SixKroneckerValue.md)
+
+On the fixed Windows Lean 4.33.1 environment with precompiled
+imports, the section check took 43.97 seconds wall time and
+40.91 seconds of Lean CPU. The observed peak working set was
+5,203.7 MiB. The original three-base check for the same section
+took about 81 seconds with a 5.97 GiB peak. The timings cover
+section 0 and exclude the one-time proof and basis builds.
+
+The name of the polynomial identity is
+`OMA.MDO4.CompactSectionCheck.square_zero`. To reproduce the
+measurement, build `CompactSectionSchur`, `CompactSectionValue`,
+`CompactSectionHeight`, and `CompactSectionBasis` before timing
+`CompactSectionCheck.lean` with `lake env lean`.
+The determinant transfer and the resulting square use only the Lean
+axioms `propext`, `Classical.choice`, and `Quot.sound`.
