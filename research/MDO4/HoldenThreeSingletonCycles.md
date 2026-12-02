@@ -1,17 +1,16 @@
-# A radial exclusion for three singleton axes and three four-cycles
+# Three singleton axes and three four-cycles
 
-Consider the seven-maximizer class with positive contact coefficients
-\(a,b,c,d,e,f\) at \(1423,3241,4132,2413,4312,2341\), respectively.
-No complex rank-at-most-two gap in this class satisfies
-\(ab,ac,bc\le1\). More generally, fix \(a,b,c\) and vary the
-three crossed coefficients on a positive ray. Its unique positive
-simple matching root is excluded whenever
+The seven-maximizer class with positive coefficients \(a,b,c,d,e,f\)
+at \(1423,3241,4132,2413,4312,2341\) satisfies the support bound
+for every four-dimensional unitary. In the strict unitary budget,
+any matching root is the unique positive simple root on the ray
+scaling the three crossed coefficients, with
 \[
 \chi=a^2+b^2+c^2-2ab-2ac-2bc<0.
 \]
-[Exact checker](HoldenThreeSingletonCycles.py)
-
-A strict violation in this class also requires \(ab,ac,bc>1\).
+The change of Hessian inertia along this ray excludes a genuine
+complex rank-at-most-two score.
+[Exact checker](HoldenThreeSingletonCycles.py) · [Gap coordinates](SevenContacts.md)
 
 Let the ray be \((d,e,f)=t(v_1,v_2,v_3)\) with all \(v_i>0\).
 The exact interpolation identities give \(k=K(g)/2=1+d+e+f+de+df+ef\),
@@ -79,124 +78,56 @@ must be definite. Contracting the matching quadrics with
 \(h'(t_*)\) then excludes a genuine score.
 [Cubic tangent and matching quadrics](HoldenTangent.md)
 
-## One singleton product greater than one
+## The CCF budget and radial extrapolation
 
-By the verified symmetries, take \(ab>1\), \(ac,bc\le1\), and \(a\ge b\).
-The two-singleton and one-crossed-pair bound for \(a,b,e\)
-gives \(e<(1+a)(1+b)/(ab-1)\) under the strict budget.
-Cover this region by
+The symmetries of the support permute the three singleton
+coefficients and move the opposite crossed axes with them.
+The two-singleton and one-crossed-pair bound gives
 \[
-a=1+A,\quad b=\frac{1+a^2B}{a(1+B)},\quad
-c=\frac{C}{a(1+C)},\quad e=\frac{(1+a)(1+aB)E}{aAB(1+E)} .
+e<\frac{(1+a)(1+b)}{ab-1}
 \]
-Here \(A,B,C,E>0\), with \(B\) or \(C\) tending to infinity
-at \(b=a\) or \(ac=1\). The cap on \(e\) is the last quotient
-with the factor \(E/(1+E)\) omitted.
-[Three-axis bound](HoldenTriples.md) · [Exact projection](HoldenThreeSingletonCycles.py)
+when \(ab>1\), and gives the corresponding bounds for \(f\)
+when \(ac>1\) and \(d\) when \(bc>1\).
+For a crossed coefficient with upper bound \(L\), use
+\(L U/(1+U)\) with \(U>0\).
+[Three-axis bound](HoldenTriples.md)
 
-Keep \(e\) fixed and instead vary only \(d=v_1t\), \(f=v_3t\).
-The polynomial in \(t\) has degree at most four. In the projected
-region its coefficients of degrees zero, one and two are positive.
-Its degree-four coefficient is \(v_1^2v_3^2 L\), where
+The following singleton parameters cover all cases with at least one
+such cap. The parameters \(A,B,C\) are positive, apart from \(A=0\)
+when allowed in the last row.
+
+| Exceeded products | Order | Singleton parameters |
+| --- | --- | --- |
+| \(ab\) only | \(a\ge b\) | \(a=1+A,\quad b=(1+a^2B)/(a(1+B)),\quad c=C/(a(1+C))\) |
+| \(ab,ac\) only | \(a\) common to the two products | \(a=1+A,\quad b=(1+a^2B)/(a(1+B)),\quad c=(b+aC)/(ab(1+C))\) |
+| \(ab,ac,bc\) | \(a\ge b\ge c\) | \(b=1+B,\quad a=b+A,\quad c=(1+b^2C)/(b(1+C))\) |
+
+For a given triple \((d,e,f)\), write \(q(t)=\sum_{j=0}^5 q_jt^j\)
+along \((td,te,tf)\) with the singleton coefficients fixed.
+Define
 \[
-L=A_0+e\chi,\qquad
-A_0=(1+a)(1+b)(1+c^2)+c(1-a^2-b^2)>0 .
+W_k=\sum_{j=0}^4\left(\binom5k-\binom jk\right)q_j,\qquad 1\le k\le5.
 \]
-The positivity of \(A_0\) uses \(c(a^2+b^2)\le a+b\).
-Each coefficient of the monomials \(d^2f,df^2\) exceeds
-\((1+e)L\) throughout the projection. The checker verifies these
-claims by coefficient signs after clearing denominators, including
-the two limiting boundaries. Thus there are no positive roots when
-\(L\ge0\). When \(L<0\), division by \(t^3\) gives a strictly
-decreasing function from positive to negative infinity. There is a
-unique positive simple root and necessarily \(\chi<0\).
+The checker clears positive denominators under each parametrization
+and finds nonnegative coefficients for all five \(W_k\).
+A positive term survives at every limiting boundary where \(B\)
+or \(C\) tends to infinity or \(A=0\). Thus \(W_k>0\)
+throughout the corresponding strict cap region.
+[Exact extrapolation certificate](HoldenThreeSingletonCycles.py)
 
-At \(t=0\), vary \(e\) down to zero within the projection.
-The constant radial term stays positive, including at \(e=0\).
-The negative index is therefore seven. At large \(t\), consider the
-larger connected parameter domain
+At a candidate \(q(1)=0\), the inequality \(W_5=q(1)-q_5>0\)
+forces \(\chi<0\). For \(0<t\le1\), scaling the crossed
+coefficients down preserves the caps. Applied at that scaled point,
+the inequality \(W_1>0\) reads \(5q(t)-tq'(t)>0\).
+Thus \(q(t)/t^5\) is strictly decreasing up to \(t=1\),
+and the root there is simple. For \(\lambda>1\), use the
+binomial identity
 \[
-\chi<0,\qquad e>\max(0,A_0/(-\chi)),\qquad v_1,v_3>0.
+\lambda^5q(1)-q(\lambda)=\sum_{k=1}^5(\lambda-1)^k W_k>0 .
 \]
-Its connectedness follows from the strict triangle coordinates
-and the continuous lower bound on \(e\). Its leading radial term
-is negative, so the eventual index is locally constant as before.
-At the reference \(a=b=c=1/2\), \(e=14\), \(v_1=v_3=1\)
-the first three coefficients are positive and the fourth-degree
-coefficient is negative. The checked point \(t=14\) is beyond
-the unique positive root and has negative index five.
-The index change from seven to five across the unique simple
-root excludes the corresponding spectral gap.
-
-## Two singleton products greater than one
-
-Take \(ab,ac>1\) and \(bc\le1\). Here \(a>1\), \(1/a<b<a\),
-and \(1/a<c\le1/b\). The two CCF caps apply to \(e,f\).
-Use the simultaneous parametrization
-\[
-\begin{gathered}
-a=1+A,\qquad b=\frac{1+a^2B}{a(1+B)},\qquad
-c=\frac{b+aC}{ab(1+C)},\\
-e=\frac{(1+a)(1+b)}{ab-1}\frac{E}{1+E},\qquad
-f=\frac{(1+a)(1+c)}{ac-1}\frac{F}{1+F}.
-\end{gathered}
-\]
-The five parameters are positive, with \(C\) tending to infinity
-when \(bc=1\). Keep these coordinates fixed and vary only \(d\).
-Write \(q=q_0+dq_1+d^2q_2\).
-
-After the substitution and clearing denominators, the checker gives
-positive coefficients for \(q_0\), including at \(bc=1\) and \(e=f=0\).
-It gives nonnegative remainders for
-\[
-q_2-\chi ef(e+f),\qquad q_1-\chi e^2f^2 .
-\]
-Thus \(\chi\ge0\) excludes a positive root. To treat \(\chi<0\),
-the checker clears the denominators in
-\(R=(e+f)q_1-efq_2\) and in \(\chi\). It verifies that
-\(R_{\mathrm{clear}}+\chi_{\mathrm{clear}}M\) has nonnegative
-coefficients, where \(M\) is the sum of 26 monomials with positive
-rational coefficients. Therefore \(R\ge0\) in this part of the
-parameter region, including \(bc=1\) by continuity. If \(q_2\ge0\),
-then \(q_1\ge0\) and the constant excludes a root. The remaining
-case \(q_2<0\) gives a unique positive simple root since \(q_0>0\).
-[Exact projection and multiplier](HoldenThreeSingletonCycles.py)
-
-At \(d=0\), scaling \(e,f\) to zero preserves the cap, and the
-constant term stays positive. The negative index is seven as before.
-For large \(d\), extend the parameter domain to all
-\(\chi<0,\ bc\le1,\ e,f>0,\ q_2<0\).
-To see that it is connected, fix the singleton coefficients and
-the positive ratio \(e:f\), and scale \(e,f\) together.
-The resulting \(q_2\) is cubic in that scale. Its constant coefficient
-is positive because it is \((1+a)^2(1+b)(1+c)(1+a-bc)\).
-Its term linear in \(e\) is \(1+a\) times
-\[
-ab(1+b+c-a+bc)+2a(c+1)+b^2-b^2c^2-2bc^2+2b+2c+2.
-\]
-The triangle inequality \(a<b+c+2\sqrt{bc}\) makes the bracket
-beside \(ab\) at least \((1-\sqrt{bc})^2\).
-Use \(b^2c^2\le1\) and \(2bc^2\le2c\) for the remaining terms.
-The coefficient of \(f\) is positive by exchanging \(b,c\).
-The cubic term is \(\chi ef(e+f)\), so the polynomial divided by
-the square of the common scale strictly decreases from positive
-to negative infinity.
-
-The base \(\chi<0,\ bc\le1\) is path connected. Scale the positive
-triangle coordinates \((\sqrt a,\sqrt b,\sqrt c)\) into the unit box
-and use convex interpolation there. Together with the positive
-ratio \(e:f\) and the continuous scale threshold, this proves
-connectedness of \(q_2<0\) in the extended domain.
-The eventual negative index is consequently constant.
-At \(a=b=c=1/2,\ e=f=14\), the polynomial in \(d\) has
-positive constant and negative leading term. The point \(d=14\)
-is beyond its unique positive root and has negative index five,
-by the same exact reference check. The index change again
-excludes any genuine score at the unique simple root.
-
-An unresolved candidate in this support must have \(ab,ac,bc>1\).
-It must also have either \(\chi\ge0\), more than one positive root
-on its three-crossing ray, or a nonsimple positive root.
+This excludes every larger root, including beyond the caps.
+The simple-root inertia argument now applies in all three cap
+regions and completes the support proof.
 
 ## A genuine gap outside the strict budget
 
