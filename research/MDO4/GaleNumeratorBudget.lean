@@ -89,4 +89,34 @@ theorem budgetOn_of_positive_terms (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13
   intro U y hy _ hc
   simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using (hp U y hy hc).ne'
 
+/-- A spectral exclusion may use the same normalized matrix on all 24 permutations,
+the signed root equation and the strict cost of the original unitary. -/
+theorem budgetOn_of_excluded (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+    (hs : S ⊆ Finset.univ.map axes) {q : (Fin s → ℝ) → ℝ} (hid : SectionIdentity axes q)
+    (hn : ∀ (U : Unitary4) (B : Mat) (m : ℝ) (y : Fin s → ℝ), B.rank ≤ 2 →
+      (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
+      (∑ a, y a*ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      (∀ p, (SpectralCubic.products B p).re = m-(exceptional p+∑ a, y a*ordinary (axes a) p)) →
+      q y = 0 → False) : BudgetOn S := by
+  intro U A M μ x hA hμ hx hg hsupport _
+  apply le_of_not_gt
+  intro hc
+  have hsub := hsupport.symm ▸ hs
+  rw [restrict_sum axes x hx hsub] at hc
+  let B : Mat := Matrix.diagonal (fun i : Fin 4 => if i = 0 then ((μ⁻¹ : ℝ) : ℂ) else 1) * A
+  refine hn U B (M/μ) (x ∘ axes) ((Matrix.rank_mul_le_right _ _).trans hA) (fun a => hx _) ?_
+    hc ?_ (zero_of_realized axes hid A hA M μ hμ x hx hsub hg)
+  · intro a ha
+    exact (Finset.mem_filter.mp (hsupport.symm ▸ ha : axes a ∈ positiveSupport x)).2
+  · intro p
+    have hp := hg p
+    change M-(SpectralCubic.products A p).re = _ at hp
+    rw [restrict_sum axes x hx hsub] at hp
+    have he : SpectralCubic.products B p = ((μ⁻¹ : ℝ) : ℂ)*SpectralCubic.products A p := by
+      simp [B,SpectralCubic.products,Matrix.diagonal_mul,Fin.prod_univ_four,mul_assoc]
+    rw [he]
+    simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,Function.comp_apply]
+    field_simp [hμ.ne']
+    linarith only [hp]
+
 end OMA.MDO4.GaleNumeratorBudget

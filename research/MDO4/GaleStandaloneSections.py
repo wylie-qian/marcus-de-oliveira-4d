@@ -49,11 +49,22 @@ def replace_section_tree(source):
     end = "end OMA.MDO4.SectionTreeData\n"
     if source.count(start) != 1 or source.count(end) != 1:
         raise ValueError("Expected one inlined section tree with its coefficient data")
-    if "namespace OMA.MDO4.GaleSectionValue\n" in source:
-        raise ValueError("The input already contains a Gale section evaluator")
+    evaluator = evaluator_source()
+    scope = "namespace OMA.MDO4.GaleSectionValue\n"
+    if scope in source:
+        # The signed numerator uses the same matching rows through their public views.
+        # Move the common declarations to the evaluator and keep the later views in scope.
+        at = source.index(scope)
+        if source.count(scope) != 1 or at < source.index(end):
+            raise ValueError("Unexpected placement of the signed matching rows")
+        views = source.index("abbrev Row := Matching", at)
+        shared = " ".join(source[at:views].split())
+        if not " ".join(evaluator.split()).startswith(shared):
+            raise ValueError("The signed numerator and the evaluator use different matching rows")
+        source = source[:at] + scope + "\n" + source[views:]
     lo = source.index(start)
     hi = source.index(end, lo) + len(end)
-    source = source[:lo] + evaluator_source() + source[hi:]
+    source = source[:lo] + evaluator + source[hi:]
     for s, _, count in FAMILIES:
         header = f"def terms : Fin {count} → List (SectionPolynomial.Term {s}) :="
         old = f"{header} fun j => SectionTree.terms {s} SectionTreeData.levels (SectionTreeData.roots{s} j)"

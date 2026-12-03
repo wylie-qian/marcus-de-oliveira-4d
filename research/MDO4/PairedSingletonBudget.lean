@@ -53,13 +53,19 @@ private theorem actual_zero (A : Mat) (hA : A.rank ≤ 2) (m : ℝ) (x : Fin 6 �
 private theorem matching_excluded (A : Mat) (hA : A.rank ≤ 2) (m : ℝ) (x : Fin 6 → ℝ)
     (hx : ∀ i, 0 < x i) (hc : Admissible (x 0) (x 1) (x 2) (x 4))
     (h : ∀ p, (products A p).re = score m x p)
-    (hsquare : SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes) =
-      -(432 : MvPolynomial (Fin 6) ℤ) * (SectionPolynomial.polynomial terms)^2) : False := by
+    (hz : value x terms = 0) : False := by
   have he : (![x 0,x 1,x 2,x 3,x 4,x 5] : Fin 6 → ℝ) = x := by funext i; fin_cases i <;> rfl
   have ht := PairedSingletonSpectral.paired_nonneg A hA m (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
     (by have := hx 3; have := hx 1; positivity) (by simpa only [he] using h)
   exact (PairedSingletonBoundary.pairedFactor_neg_of_root (hx 0) (hx 1) (hx 2) (hx 3) (hx 4) (hx 5) hc
-    (by rw [he]; exact actual_zero A hA m x h hsquare)).not_ge ht
+    (by rwa [he])).not_ge ht
+
+/-- A signed root under the genuine unitary budget excludes a rank-two lift on the open section. -/
+theorem excluded_of_unitary_root (U : Unitary4) (A : Mat) (m : ℝ) (x : Fin 6 → ℝ)
+    (hA : A.rank ≤ 2) (hx : ∀ i, 0 < x i)
+    (hc : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (h : ∀ p, (products A p).re = score m x p) (hz : value x terms = 0) : False :=
+  matching_excluded A hA m x hx (SixChamberTriangleCosts.admissible_of_unitary U x (fun i => (hx i).le) hc) h hz
 
 /-- The budget proof takes any exact square certificate for the canonical section. -/
 theorem budgetOn_of_section_square
@@ -94,7 +100,8 @@ theorem budgetOn_of_section_square
     field_simp [hμ.ne']
     linarith only [ht]
   exact matching_excluded B hB (M/μ) y hy
-    (SixChamberTriangleCosts.admissible_of_unitary U y (fun i => (hy i).le) hc) hr hsquare
+    (SixChamberTriangleCosts.admissible_of_unitary U y (fun i => (hy i).le) hc) hr
+    (actual_zero B hB _ y hr hsquare)
 
 /-- The canonical two-singleton crossed triangle passes the exact budget. -/
 theorem budgetOn : BudgetSymmetry.BudgetOn ({0,3,4,7,9,12} : Finset (Fin 13)) :=

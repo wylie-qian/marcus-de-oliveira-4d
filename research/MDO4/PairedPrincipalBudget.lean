@@ -157,8 +157,7 @@ private theorem actual_zero (A : Mat) (hA : A.rank ≤ 2) (m : ℝ) (x : Fin 6 �
 private theorem matching_excluded (A : Mat) (hA : A.rank ≤ 2) (m : ℝ) (x : Fin 6 → ℝ)
     (hx : ∀ i, 0 ≤ x i) (hc : Feasible (x ∘ principalIndex))
     (h : ∀ p, (products A p).re = score m x p)
-    (hsquare : SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes) =
-      -(432 : MvPolynomial (Fin 6) ℤ) * (SectionPolynomial.polynomial terms)^2) : False := by
+    (hz : value x terms = 0) : False := by
   let B := BudgetSymmetry.stabilizerMatrix 11 A
   let C := BudgetSymmetry.stabilizerMatrix 11 B
   have hB : B.rank ≤ 2 := (BudgetSymmetry.rank_stabilizerMatrix 11 A).trans_le hA
@@ -173,10 +172,17 @@ private theorem matching_excluded (A : Mat) (hA : A.rank ≤ 2) (m : ℝ) (x : F
     (mul_nonneg (hx 4) (hp C hC _ hxC))) (mul_nonneg (hx 5) (hp A hA _ h))
   have hn : 0 ≤ x 3*pairValue (x ∘ rotate)+x 4*pairValue (x ∘ rotate ∘ rotate)+x 5*pairValue x := hneg
   have he := residual_identity x
-  rw [actual_zero A hA m x h hsquare,mul_zero,zero_sub] at he
+  rw [hz,mul_zero,zero_sub] at he
   have hpos := residual_pos x hx hc
   rw [he] at hpos
   exact (neg_nonpos.mpr hn).not_gt hpos
+
+/-- A genuine unitary budget and a signed root exclude all rank-two lifts on this closed section. -/
+theorem excluded_of_unitary_root (U : Unitary4) (A : Mat) (m : ℝ) (x : Fin 6 → ℝ)
+    (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (h : ∀ p, (products A p).re = score m x p) (hz : value x terms = 0) : False :=
+  matching_excluded A hA m x hx (projected_budget U x hx hc) h hz
 
 /-- An exact polynomial square gives the paired budget on the section and all its faces. -/
 theorem budgetOn_of_section_square {S : Finset (Fin 13)} (hS : S ⊆ Finset.univ.map axes)
@@ -208,7 +214,7 @@ theorem budgetOn_of_section_square {S : Finset (Fin 13)} (hS : S ⊆ Finset.univ
     field_simp [hμ.ne']
     linarith only [ht]
   exact matching_excluded B hB (M/μ) y (fun i => hx (axes i))
-    (projected_budget U y (fun i => hx (axes i)) hc) hr hsquare
+    (projected_budget U y (fun i => hx (axes i)) hc) hr (actual_zero B hB _ y hr hsquare)
 
 /-- The paired proof also covers every lower-support face of the section. -/
 theorem budgetOn_subset {S : Finset (Fin 13)} (hS : S ⊆ Finset.univ.map axes) :
