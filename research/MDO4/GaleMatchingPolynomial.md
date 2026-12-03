@@ -57,6 +57,13 @@ away from finitely many points and hence also at zero. This proves the
 identity for all real or complex columns. The identity applies to every
 complex binary configuration by the preceding tensor formula.
 
+The fixed Lean kernel also checks the real-matrix identity and the complex
+binary configuration identity by a direct oriented-volume proof. It checks
+that every covering ordered rectangle on one rank-two score comes from
+the same binary configuration. Together they give `scoreQuartic_zero` on
+the fourteen original real matching scores without any polynomial or
+nondegeneracy hypothesis. [Oriented-volume quartic](GaleVolumeQuartic.lean) · [Ordered score rectangles](GaleScoreRectangle.lean) · [Spectral vanishing](GaleSpectralQuartic.lean)
+
 ## Eliminating the common height
 
 For a gap \(g\) let \(k=K(g)/2\), \(h=C(g)/6\) in the spectral cubic
@@ -90,6 +97,14 @@ Lean proves the height relation, the coefficient expansion of an individual
 discriminant and the elimination implication under its explicit quartic and
 coefficient identities. The global divisions and section comparisons here
 use exact computer algebra. [Lean height and elimination lemmas](GaleQuarticHeight.lean) · [Rank-two cubic](SpectralCubic.lean)
+
+Lean also verifies the selected linear form on the full canonical cone and
+the homogeneous identity \(R(h\mathbf1-kg)=0\) on every genuine gap.
+A second route to singular gaps only needs a continuous function \(F\)
+and the global comparison \(R(h\mathbf1-kg)=-12k^7F(g)\). The kernel
+checks that these two explicit hypotheses imply \(F(g)=0\) on every
+rank-two gap by density of the nonzero quadratic locus. The proposed
+factor for this comparison is \(F=\ell q\). [Orientation on the canonical cone](GaleCanonicalMatching.lean) · [Scaled spectral identity](GaleSpectralQuartic.lean) · [Extension at zero quadratic height](GaleQuarticContinuity.lean)
 
 ## Reproduction
 
