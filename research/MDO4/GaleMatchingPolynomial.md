@@ -110,8 +110,9 @@ including at \(k=0\). On the normalized cone the selected matching has
 numbering. In particular \(q\) vanishes on every normalized genuine gap.
 Lean proves the height relation, the coefficient expansion of an individual
 discriminant and the elimination implication under its explicit quartic and
-coefficient identities. The global divisions and section comparisons here
-use exact computer algebra. [Lean height and elimination lemmas](GaleQuarticHeight.lean) · [Rank-two cubic](SpectralCubic.lean)
+coefficient identities. Exact multivariate arithmetic verifies the global
+divisions. Lean also gives the cubic and quartic height coefficients from
+their rectangle slopes and paired means. [Lean height and elimination lemmas](GaleQuarticHeight.lean) · [Indexed height coefficients](GaleCubicHeight.lean) · [Global factor identities](GaleHeightFactors.py)
 
 Lean also verifies the selected linear form on the full canonical cone and
 the homogeneous identity \(R(h\mathbf1-kg)=0\) on every genuine gap.
@@ -120,6 +121,16 @@ and the global comparison \(R(h\mathbf1-kg)=-12k^7F(g)\). The kernel
 checks that these two explicit hypotheses imply \(F(g)=0\) on every
 rank-two gap by density of the nonzero quadratic locus. The proposed
 factor for this comparison is \(F=\ell q\). [Orientation on the canonical cone](GaleCanonicalMatching.lean) · [Scaled spectral identity](GaleSpectralQuartic.lean) · [Extension at zero quadratic height](GaleQuarticContinuity.lean)
+
+The theorem `GaleCanonicalBudget.canonical_budget_of_nonzero` applies
+this identity to the exact canonical budget used by the original H2.
+It normalizes the rank-two realization by its positive exceptional
+coefficient and cancels the strictly negative selected matching. Its
+remaining sign premise concerns genuine unitary weights and at most six
+positive ordinary coefficients. Both the global identity for the supplied
+continuous function and this sign premise are explicit arguments.
+Fixed Lean compiled the bridge in 27.11 seconds and audited its two
+theorems with `propext`, `Classical.choice` and `Quot.sound`. [Canonical budget bridge](GaleCanonicalBudget.lean) · [Canonical budget statement](SevenContactTarget.lean)
 
 ## Recovering signed coefficients in the kernel
 
@@ -135,6 +146,14 @@ recoverable exponents and nonzero coefficients between \(-128\) and 127.
 The generic reconstruction theorem proves that equality after multiplying
 by the nonzero denominator gives the complete ordered list of signed
 terms. It skips each run of zero digits at once. [Integer quartic](GaleSectionValue.lean) · [Sparse reconstruction and exact division](GalePackedNumber.lean)
+
+For arbitrary integer axes and coordinates,
+`GaleEvaluationCorrect.scaledEvaluation_eq` identifies both computed
+integers with the original quadratic and cubic heights, selected matching
+and geometric quartic. The height numerators are divisible by two and six
+on the entire integer lattice. As an orientation check, the original
+geometric formula gives \(-2{,}052{,}864\) at \((1,2,3,4,5,6)\) in six-axis
+row 88. [Evaluator comparison](GaleEvaluationCorrect.lean) · [Integral heights](GaleIntegralHeight.lean) · [Signed row 88](GaleIndexedGap.lean)
 
 ## Reproduction
 
