@@ -13,7 +13,7 @@ On 3 December 2026, the reference submission client at `5e4a62190f81` stopped bo
 
 The request asks the registry maintainers to allow 2,560 KiB for each step. The public archive contains both candidate files and their SHA-256 digests. [Size allowance request #186411](https://github.com/lefttosolve2/open-math-agents/issues/186411) · [Public proof archive](https://gist.github.com/wylie-qian/2c6fbccaa5deb2740dfa3bcf0a1907e2/0bed4d4a259a6316d1b01e379dd86755f5759595)
 
-The compression work has checked all 206 integer comparisons for two short projections across the 103 six-axis sections in Lean. The theorem extending them to all real inputs assumes that this specific pair distinguishes every possible nonempty coefficient support in the degree-ten space. The finite proof of that assumption is in progress. [All 206 comparisons](research/MDO4/GaleNumeratorSectionSixPeelingComparisons.lean) · [Conditional identity for all real inputs](research/MDO4/GaleNumeratorSectionSixPeelingAll.lean) · [General recovery theorem](research/MDO4/GalePackedHomogeneous.lean)
+The compression work now proves the signed numerator identity for every real input on each of the 103 six-axis sections. Lean checked 206 integer comparisons and proved that the two short projections distinguish the coefficients among all 8,008 degree-ten monomials. The resulting theorem has no additional hypotheses. Its effect on the complete standalone source size and checking time still requires an integrated build. [All-real identity](research/MDO4/GaleNumeratorSectionSixVerified.lean) · [Finite coefficient check](research/MDO4/GalePeelingCheck.lean) · [All 206 comparisons](research/MDO4/GaleNumeratorSectionSixPeelingComparisons.lean)
 
 The subsequent paired proof for section 88 reduces each standalone file by a further 4,462 bytes. H2 occupies 2,486,095 bytes and the parent 2,529,570 bytes. The modular entries pass the same axiom audit and both standalone files still reach the size gate. [New candidates](candidates/row88) · [Hashes and verdicts](verification/row88.json) · [Section 88 proof](research/MDO4/PairedRow88Cycle.md)
 
@@ -46,7 +46,7 @@ tools/check.sh proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `33e62a978cbcb86fab79c4b183a20aa6ed8dd16e`. Its 445 research commits were copied from the original working branch through `e9d9ac74a5e960a11a495eda5e30138a2a14d29d`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `c3970f897defbea49abb1eb8a39f550b2588ec75`. Its 447 research commits were copied from the original working branch through `924b5125934640889fe73d98fbf36470dd109d7f`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
