@@ -3328,7 +3328,7 @@ end OMA.MDO4.SparseTermEncoding
 
 namespace OMA.MDO4.PackedProofTables
 
-private def dictionary : Array (ℤ × ℤ) := #[(1,1), (1,2), (1,-1), (1,4), (1,3), (2,1), (1,-2), (1,6), (2,2), (1,8), (0,1), (3,1), (1,9), (2,-1), (1,12), (1,5), (1,-4), (1,10), (2,4), (4,1), (1,7), (2,3), (3,-1), (3,2), (1,24), (2,6), (1,-3), (2,-2), (6,1), (1,11), (3,3), (1,16), (4,2), (1,36), (5,1), (1,13), (1,14), (1,18), (1,20), (2,12), (1,-6), (3,4), (1,30), (1,48), (4,4), (8,1), (1,15), (4,-1), (1,32), (2,5), (2,8), (6,2), (1,27), (9,1), (1,40), (3,6), (4,12), (5,3), (1,19), (1,26), (3,8), (5,2), (1,34), (3,9), (6,-1), (1,21), (1,28), (2,16), (3,-2), (7,1), (14,1), (1,17), (2,7), (3,12), (4,3), (6,3), (1,22), (2,-4), (3,5), (1,23), (1,42), (2,9), (6,4), (8,2), (1,-27), (1,128504894646), (2,10), (2,11), (2,24), (5,4), (-2,1), (-1,1), (1,-12), (1,33), (1,35), (1,41), (1,60), (1,66), (3,16), (3,27), (4,5), (6,-2), (6,5), (6,6), (7,-1), (1,-36), (1,25), (1,80), (3,36), (4,24), (5,-1), (6,8), (9,-1), (9,3), (27,1), (0,2), (1,-20), (1,50), (1,55), (1,64), (1,70), (2,18), (2,27), (2,32), (3,7), (3,24), (3,14046596)]
+private def dictionary : Array (ℤ × ℤ) := #[(1,1), (1,2), (1,-1), (1,4), (1,3), (2,1), (1,-2), (1,6), (2,2), (1,8), (0,1), (1,9), (3,1), (2,-1), (1,12), (1,5), (1,-4), (1,10), (4,1), (1,7), (2,3), (1,24), (2,4), (3,-1), (3,2), (1,-3), (2,6), (3,3), (1,11), (1,16), (2,-2), (4,2), (6,1), (5,1), (1,36), (1,14), (1,18), (1,-6), (1,13), (1,20), (2,12), (3,4), (1,48), (4,4), (8,1), (1,30), (1,15), (1,27), (1,32), (1,40), (4,12), (5,3), (2,5), (4,-1), (3,6), (3,8), (2,8), (3,9), (1,19), (1,26), (5,2), (6,-1), (9,1), (1,34), (6,2), (1,21), (14,1), (1,17), (4,3), (6,3), (2,-4), (3,5), (3,12), (1,28), (1,42), (2,7), (2,16), (7,1), (1,-27), (1,23), (1,128504894646), (5,4), (-2,1), (-1,1), (1,-12), (1,22), (1,33), (1,41), (1,60), (2,9), (2,24), (3,-2), (3,16), (3,27), (4,5), (6,4), (6,5), (8,2), (1,-36), (1,25), (1,35), (1,80), (2,11), (3,36), (4,24), (5,-1), (7,-1), (27,1), (1,-20), (1,50), (1,55), (1,64), (1,66), (1,70), (2,10), (2,27), (3,7), (3,24), (3,14046596), (4,6), (6,-2), (6,6), (6,7), (8,-1), (8,3), (9,12), (1,-10)]
 
 def read {s : ℕ} (bases : Fin s → ℕ) (length packed : ℕ) : List (SectionPolynomial.Term s) :=
   SparseTermEncoding.decode dictionary bases length packed
@@ -3343,71 +3343,71 @@ def t4 : List (SectionPolynomial.Term 3) := read ![1,3,2] 5 0x1000a
 
 def t5 : List (SectionPolynomial.Term 3) := read ![3,3,2] 13 0x508050100030008000001000a
 
-def t6 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x2050202000b000a
+def t6 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x2050202000c000a
 
 def t9 : List (SectionPolynomial.Term 3) := read ![2,3,3] 18 0x9830380000480030100010a
 
-def t25 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 14 0xb0002068105050180000a
+def t25 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 14 0xc0002068105050180000a
 
-def t26 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 18 0x2000b0002000201058008050180000a
+def t26 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 18 0x2000c0002000201058008050180000a
 
-def t28 : List (SectionPolynomial.Term 4) := read ![2,3,2,2] 13 0x13200505000280010000000a
+def t28 : List (SectionPolynomial.Term 4) := read ![2,3,2,2] 13 0x121f0505000280010000000a
 
 def t31 : List (SectionPolynomial.Term 4) := read ![2,2,2,2] 11 0x6810002050500000a
 
-def t32 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 28 0xd1600020016052202020d050b020501002d058105000001000a
+def t32 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 28 0xd1700020017052102020d050c020501002c058105000001000a
 
-def t34 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 39 0x1a8905081208030109011201010301080508050100030008000001000a
+def t34 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 39 0x1a8905081608030109011601010301080508050100030008000001000a
 
 def t35 : List (SectionPolynomial.Term 4) := read ![1,3,3,2] 15 0x508078103000100000101000a
 
-def t36 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 37 0x502000506000200130481020200000c8422000b01010480000101000a
+def t36 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 37 0x502000506000200120481020200000c8421000c01010480000101000a
 
 def t38 : List (SectionPolynomial.Term 4) := read ![1,2,1,2] 4 0xa
 
-def t39 : List (SectionPolynomial.Term 4) := read ![3,3,3,3] 43 0x20b1c05001c0211810005040200080200020012800502050217050201020012011705010100010a
+def t39 : List (SectionPolynomial.Term 4) := read ![3,3,3,3] 43 0x20c200500200211810005040200080200020012800502050218050201020016011805010100010a
 
 def t41 : List (SectionPolynomial.Term 4) := read ![1,2,2,1] 4 0xa
 
-def t55 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 13 0x1313050513130b0181000a
+def t53 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 13 0x1212050512120c0181000a
 
-def t58 : List (SectionPolynomial.Term 5) := read ![1,2,2,2,2] 8 0x1305050180000a
+def t56 : List (SectionPolynomial.Term 5) := read ![1,2,2,2,2] 8 0x1205050180000a
 
-def t62 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 56 0x132d0b001c050d080d050501020000030d1b880b02000502010b000200020808030a800805000280010000000a
+def t60 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 56 0x122c0c0020050d080d050501020000030d1b880c02000502010c000200020808030a800805000280010000000a
 
-def t63 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 72 0xb02170213080002030200022005050805050d011f8003050208020012000032082906800111800100080d00000d010b0002020017010304801700058001010000000a
+def t61 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 72 0xc02180212080002030200021f05050805050d011f8003050208020016000038082906800111800100080d00000d010c0002020018010304801800058001010000000a
 
-def t66 : List (SectionPolynomial.Term 5) := read ![3,1,1,2,2] 11 0x600050183000a
+def t64 : List (SectionPolynomial.Term 5) := read ![3,1,1,2,2] 11 0x600050183000a
 
-def t67 : List (SectionPolynomial.Term 5) := read ![2,1,1,2,2] 6 0x160180000a
+def t65 : List (SectionPolynomial.Term 5) := read ![2,1,1,2,2] 6 0x170180000a
 
-def t68 : List (SectionPolynomial.Term 5) := read ![3,2,2,2,2] 23 0x450782000203880500000a
+def t66 : List (SectionPolynomial.Term 5) := read ![3,2,2,2,2] 23 0x4d0782000203880500000a
 
-def t69 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 20 0x5050480020503860500000a
+def t67 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 20 0x5050480020503860500000a
 
-def t76 : List (SectionPolynomial.Term 5) := read ![1,3,3,3,2] 45 0xa82148c03030903120a86050101030108000001000a
+def t71 : List (SectionPolynomial.Term 5) := read ![1,3,3,3,2] 45 0xa82148c03030903160a86050101030108000001000a
 
-def t78 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,2] 91 0x2088004802d050200050600020002147f020222830881000b04040a821704811a8124830481068110810202010102020000032906803d000b01010480000101000a
+def t73 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,2] 91 0x2088004802c050200050600020002147f020222830881000c04040a821804811a8124830481068110810202010102020000032906803c000c01010480000101000a
 
-def t79 : List (SectionPolynomial.Term 5) := read ![3,1,3,3,2] 37 0x502000506000200130481020200000c8422000b01010480000101000a
+def t74 : List (SectionPolynomial.Term 5) := read ![3,1,3,3,2] 37 0x502000506000200120481020200000c8421000c01010480000101000a
 
-def t82 : List (SectionPolynomial.Term 5) := read ![3,3,1,3,2] 37 0x502000506000200130481020200000c8422000b01010480000101000a
+def t77 : List (SectionPolynomial.Term 5) := read ![3,3,1,3,2] 37 0x502000506000200120481020200000c8421000c01010480000101000a
 
-def t85 : List (SectionPolynomial.Term 5) := read ![1,2,2,1,2] 8 0x183000a
+def t79 : List (SectionPolynomial.Term 5) := read ![1,2,2,1,2] 8 0x183000a
 
-def t91 : List (SectionPolynomial.Term 5) := read ![3,4,3,3,3] 145 0x235460208023d00080004187f74800072800002247f02802d021300020100022c0202010d393180010500000019000f0d0002041204308108020030810103020042862d02220b023d132206080615050200030d07000500040801150205061202040200010603090204071281070300031e0b1705010803120101000480030100010a
+def t85 : List (SectionPolynomial.Term 5) := read ![3,4,3,3,3] 145 0x23e420208023c00080004187f74800072800002247f02802c021200020100022b0202010d33318001050000001a000f0d0002041604308108020030810103020042862c02210c023c122106080614050200030d07000500040801140205061602040200010603090204071281070300031b0c1805010803160101000480030100010a
 
-def t100 : List (SectionPolynomial.Term 5) := read ![3,3,3,4,3] 137 0x4020053000049800d8201107f188a368701287f5080278070298240020501247f05010100012d20911c0d021b02400d0606020601227f000200000605160e811c178522050008000b02000d150409800b05010400030400010a
+def t92 : List (SectionPolynomial.Term 5) := read ![3,3,3,4,3] 137 0x4020061000049800d827b188a368701287f5080278001127f29823d020501247f05010100012c2091200d021e023d0d0606020601227f000200000605170e8120178521050008000c02000d140409800c05010400030400010a
 
-def t106 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2050002050500000a
+def t97 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2050002050500000a
 
-def t107 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2130002050500000a
+def t98 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2120002050500000a
 
-def t109 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,1] 43 0x20b1c05001c0211810005040200080200020012800502050217050201020012011705010100010a
+def t100 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,1] 43 0x20c200500200211810005040200080200020012800502050218050201020016011805010100010a
 
-def t236 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 5 0xd68050000
+def t206 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 5 0xd6a050000
 
-def t369 : List (SectionPolynomial.Term 5) := read ![5,2,2,2,2] 15 0x35130501012d2008000053131302207f
+def t338 : List (SectionPolynomial.Term 5) := read ![5,2,2,2,2] 15 0x3e120501012c1f08000061121202207f
 
 end OMA.MDO4.PackedProofTables
 
@@ -7430,22 +7430,22 @@ private theorem axisOrder_injective : ∀ j, Function.Injective (axisOrder j) :=
 def axes (j : Fin 16) : Fin 3 ↪ Fin 13 := ⟨axisOrder j, axisOrder_injective j⟩
 
 def terms : Fin 16 → List (SectionPolynomial.Term 3) := ![
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 17 0x100020502020d052f0d00020d0d05000a,
-  OMA.MDO4.PackedProofTables.read ![3,3,4] 24 0x2060d0206400206020001050480220480000004040a,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x20602038002062f00011300010000010a,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x2020502000502062f00011300010000010a,
-  OMA.MDO4.PackedProofTables.read ![2,4,4] 31 0x100000f14040114090404810c80000481040c0c040004040a,
-  OMA.MDO4.PackedProofTables.read ![2,4,4] 32 0x108904810c80000481040c0c040004040a,
-  OMA.MDO4.PackedProofTables.read ![2,4,3] 18 0x9850b05010400030400010a,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 17 0x100020502020d05350d00020d0d05000a,
+  OMA.MDO4.PackedProofTables.read ![3,3,4] 24 0x2060d02063d0206020001050480210480000004040a,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x20602038002063500011200010000010a,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x2020502000502063500011200010000010a,
+  OMA.MDO4.PackedProofTables.read ![2,4,4] 31 0x100000f13040113090404810c80000481040b0b040004040a,
+  OMA.MDO4.PackedProofTables.read ![2,4,4] 32 0x108904810c80000481040b0b040004040a,
+  OMA.MDO4.PackedProofTables.read ![2,4,3] 18 0x9850c05010400030400010a,
   OMA.MDO4.PackedProofTables.read ![2,4,3] 24 0xc860380000100038004070400010a,
-  OMA.MDO4.PackedProofTables.read ![3,4,3] 23 0x50008000b02000d150409800b05010400030400010a,
+  OMA.MDO4.PackedProofTables.read ![3,4,3] 23 0x50008000c02000d140409800c05010400030400010a,
   OMA.MDO4.PackedProofTables.read ![3,4,3] 30 0x5010800050c860380000100038004070400010a,
   OMA.MDO4.PackedProofTables.t9,
   OMA.MDO4.PackedProofTables.read ![3,3,3] 24 0x50108000509830380000480030100010a,
   OMA.MDO4.PackedProofTables.t9,
   OMA.MDO4.PackedProofTables.read ![3,3,3] 25 0x602000d00000509830380000480030100010a,
-  OMA.MDO4.PackedProofTables.read ![4,4,4] 64 0xc8524851089188504810c34340c0c84000481040c0c040004040a,
-  OMA.MDO4.PackedProofTables.read ![4,4,3] 36 0x2050615021e05060402060c078001150204020151140c00031e05010400030400010a
+  OMA.MDO4.PackedProofTables.read ![4,4,4] 64 0xc8524851089188504810b2f2f0b0c84000481040b0b040004040a,
+  OMA.MDO4.PackedProofTables.read ![4,4,3] 36 0x2050614021b05060402060b078001140204020159130b00031b05010400030400010a
   ]
 
 end OMA.MDO4.TripleSectionData
@@ -8581,7 +8581,7 @@ private theorem generator2_value (x : Fin 5 → ℝ) :
     value x table2 = generator2.value x :=
   SectionExpression.value_eq_of_check 1 (.table table2) generator2 (by decide +kernel) x
 
-private def table6 : List (Term 5) := OMA.MDO4.PackedProofTables.t109
+private def table6 : List (Term 5) := OMA.MDO4.PackedProofTables.t100
 
 private def faceMap37_6 : Fin 4 → Fin 5 := ![0, 1, 2, 3]
 
@@ -8665,7 +8665,7 @@ private theorem generator82_value (x : Fin 5 → ℝ) :
     value x table82 = generator82.value x :=
   SectionExpression.value_eq_of_check 2 (.table table82) generator82 (by decide +kernel) x
 
-private def table83 : List (Term 5) := OMA.MDO4.PackedProofTables.t236
+private def table83 : List (Term 5) := OMA.MDO4.PackedProofTables.t206
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8679,7 +8679,7 @@ private theorem scalar83_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table84 : List (Term 5) := OMA.MDO4.PackedProofTables.t107
+private def table84 : List (Term 5) := OMA.MDO4.PackedProofTables.t98
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8695,7 +8695,7 @@ private theorem scalar84_value (x : Fin 5 → ℝ) :
 
 private def generator84 : Expr 5 := .table table84
 
-private def table85 : List (Term 5) := OMA.MDO4.PackedProofTables.t106
+private def table85 : List (Term 5) := OMA.MDO4.PackedProofTables.t97
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8711,7 +8711,7 @@ private theorem scalar85_value (x : Fin 5 → ℝ) :
 
 private def generator85 : Expr 5 := .table table85
 
-private def table86 : List (Term 5) := OMA.MDO4.PackedProofTables.t66
+private def table86 : List (Term 5) := OMA.MDO4.PackedProofTables.t64
 
 private def faceMap37_86 : Fin 3 → Fin 5 := ![0, 3, 4]
 
@@ -8721,7 +8721,7 @@ private theorem generator86_value (x : Fin 5 → ℝ) :
     value x table86 = generator86.value x :=
   SectionExpression.value_eq_of_check 2 (.table table86) generator86 (by decide +kernel) x
 
-private def table87 : List (Term 5) := OMA.MDO4.PackedProofTables.t82
+private def table87 : List (Term 5) := OMA.MDO4.PackedProofTables.t77
 
 private def faceMap37_87 : Fin 4 → Fin 5 := ![0, 1, 3, 4]
 
@@ -8731,7 +8731,7 @@ private theorem generator87_value (x : Fin 5 → ℝ) :
     value x table87 = generator87.value x :=
   SectionExpression.value_eq_of_check 2 (.table table87) generator87 (by decide +kernel) x
 
-private def table88 : List (Term 5) := OMA.MDO4.PackedProofTables.t79
+private def table88 : List (Term 5) := OMA.MDO4.PackedProofTables.t74
 
 private def faceMap37_88 : Fin 4 → Fin 5 := ![0, 2, 3, 4]
 
@@ -8751,7 +8751,7 @@ private theorem generator89_value (x : Fin 5 → ℝ) :
     value x table89 = generator89.value x :=
   SectionExpression.value_eq_of_check 2 (.table table89) generator89 (by decide +kernel) x
 
-private def table90 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 26 0x6307f15230c7f0b207f285423047f7a061d027f0b047f24067f4471252534630e0e2524067f0101044a
+private def table90 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 26 0x6307f14230c7f0b207f254e23047f73061d027f0b047f24067f5b06127f24242f5d0e0e2424067f01010444
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8766,7 +8766,7 @@ private theorem scalar90_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table91 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 40 0x7230a7f1017227f0769546310695c48087f0f027f0318127f2811027f54347a4d5c0c8218127f0c0c34630e0e216c03030e38
+private def table91 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 40 0x7230a7f1017227f07624e5d10625448087f0f027f037d2511027f4e2f7346540c827d0b0b2f5d0e0e226703030e32
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8781,7 +8781,7 @@ private theorem scalar91_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table92 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 26 0x6307f15230c7f0b207f285423047f7a061d027f0b047f24067f4471252534630e0e2524067f0101044a
+private def table92 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 26 0x6307f14230c7f0b207f254e23047f73061d027f0b047f24067f5b06127f24242f5d0e0e2424067f01010444
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8796,7 +8796,7 @@ private theorem scalar92_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table93 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 40 0x7230a7f1017227f0769546310695c48087f0f027f0318127f2811027f54347a4d5c0c8218127f0c0c34630e0e216c03030e38
+private def table93 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 40 0x7230a7f1017227f07624e5d10625448087f0f027f037d2511027f4e2f7346540c827d0b0b2f5d0e0e226703030e32
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8811,7 +8811,7 @@ private theorem scalar93_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table94 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 57 0x4207f08207f04507f080f1c7f121f0c7f07107f080f0c7f07407f0c8010187f101f027f1f047f4308806f060f027f0f047f3202284d3c1604327f0880101a7f09091f620480100e7f04810303093c00000120
+private def table94 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 57 0x4207f08207f04507f080f1c7f161f0c7f07107f080f0c7f07407f0c8010187f101f027f1f047f4c0880100c7f060f027f0f047f38022546371704327f0880101a7f09091d5c0480100e7f0481030309370000011f
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8826,7 +8826,7 @@ private theorem scalar94_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table95 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 84 0x7231e7f0e470a7f1017127f07230a7f1017427f0c80361a7f0e018f027f6b027f6c067f0880480e7f0769546310695c48087f0f027f0318327f0e8136187f5c23027f6b027f6c027f6c047f0980480c7f2811027f54347a4d5c188218327f0c80361a7f25256c027f6c067f0880480e7f0c0c34630e0e216c03030e38
+private def table95 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 84 0x7231e7f0e470a7f1017127f07230a7f1017427f0c80361a7f0e018f027f6b027f6c067f0880480e7f07624e5d10625448087f0f027f0318327f0e8136187f5423027f6b027f6c027f6c047f0980480c7f2511027f4e2f734654188218327f0c80361a7f24246c027f6c067f0880480e7f0b0b2f5d0e0e226703030e32
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8841,7 +8841,7 @@ private theorem scalar95_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table96 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,3,3,3,1] 22 0x2050615020806040201140203120201020303040f73
+private def table96 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,3,3,3,1] 22 0x2050614020806040201130203160201020303040f04007f
 
 private def generator96 : Expr 5 := replace 0 (constant 1) generator6
 
@@ -8849,7 +8849,7 @@ private theorem generator96_value (x : Fin 5 → ℝ) :
     value x table96 = generator96.value x :=
   SectionExpression.value_eq_of_check 3 (.table table96) generator96 (by decide +kernel) x
 
-private def table97 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x2000208000073
+private def table97 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x2000208000004007f
 
 private def generator97 : Expr 5 := replace 0 (constant 1) generator84
 
@@ -8857,7 +8857,7 @@ private theorem generator97_value (x : Fin 5 → ℝ) :
     value x table97 = generator97.value x :=
   SectionExpression.value_eq_of_check 2 (.table table97) generator97 (by decide +kernel) x
 
-private def table98 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x2050002010073
+private def table98 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x2050002010004007f
 
 private def generator98 : Expr 5 := replace 0 (constant 1) generator85
 
@@ -9203,7 +9203,7 @@ def rowIndex : Fin 4 → Fin 73 := ![10, 40, 63, 64]
 
 private def termList0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x50500000a
 
-private def termList1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 5 0x700000000a
+private def termList1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 5 0x1127f0000000a
 
 private def termList2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 20 0x5850506810002050500000a
 
@@ -9215,13 +9215,13 @@ private def termList5 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 
 
 private def termList6 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 0, 1, 0]⟩, ⟨1, ![0, 1, 0, 0, 0]⟩]
 
-private def termList7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,1,2] 14 0xb0000000203820500000a
+private def termList7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,1,2] 14 0xc0000000203820500000a
 
 private def termList8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 15 0x18a000a
 
 private def termList9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 19 0x18303860500000a
 
-private def termList10 : List (Term 5) := OMA.MDO4.PackedProofTables.t69
+private def termList10 : List (Term 5) := OMA.MDO4.PackedProofTables.t67
 
 private def termList11 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 1, 0, 0, 0]⟩]
 
@@ -10429,39 +10429,39 @@ namespace OMA.MDO4.SixPrincipalDFFCapData
 
 open SectionPolynomial (Term)
 
-def quotient : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 273 0x2152681041e7f108402187f2484011e7f00018181160202167f00020e80011e7f168a01187f16000d0605000d705f810213800106020b006803800502000601080600020002207f01814a83128201227f448b02020201467f168602227f408b14801700000035020200000216041e01800430830c8801167f0c8801467f021606060480020606026e000b018001128202167f128e023a7f128e22000b010106810303040400000101000a
+def quotient : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 273 0x2142681041e7f108402187f2484011e7f00018181170202167f00020e80011e7f168a01187f17000d0605000d01127f5f810213800106020c006a03800502000601080600020002207f01814a83128201227f448b02020201467f168602227f408b1480180000003e020200000217041b01800430830c8801167f0c8801467f0217060604800206060269000c018001128202167f128e023a7f128e21000c010106810303040400000101000a
 
-def boundaryFour : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,4,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b010106810303040400000101000a
+def boundaryFour : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,4,3,2] 50 0x3800502000601080600020012020200000217041b0404128421000c010106810303040400000101000a
 
-def boundaryThree : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 17 0x100020502020d052f0d00020d0d05000a
+def boundaryThree : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 17 0x100020502020d05350d00020d0d05000a
 
 private def cost0 : List (Term 6) := [⟨1, ![0, 0, 0, 0, 1, 0]⟩,
     ⟨1, ![0, 0, 0, 1, 0, 0]⟩,
     ⟨-1, ![1, 0, 0, 1, 1, 0]⟩]
 
-private def cost1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,1,2,2] 6 0x160180000a
+private def cost1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,1,2,2] 6 0x170180000a
 
 private def cost2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,2,2] 11 0x600050183000a
 
-private def cost3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,2] 9 0x161605050180000a
+private def cost3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,2] 9 0x171705050180000a
 
-private def cost4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,2] 17 0x1b0006000b068205050180000a
+private def cost4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,2] 17 0x1e0006000c068205050180000a
 
-private def cost5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 16 0x132c0c087f2c462c383808247f0c087f380c2c7f2c081c7f01187f0a
+private def cost5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 16 0x122b772b422b323208247f77320c2c7f2b081c7f01187f0a
 
-private def cost6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 35 0x132c0c087f2c351303290749034900081a7f4a0c370c49040c167f2f1b150d072904081c7f022f0d13000a
+private def cost6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 35 0x122b772b3e1203290748034800081a7f440b360b48040c167f351e140d072904081c7f02350d12000a
 
-private def cost7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,3,2] 96 0x188202267f0c832a830c83428202019e7f2a830683128318820801ce7f0c820c267f0e0e18180e18267f07070e0e070c01fe7f068208267f030309090308019e7f02020606020101867f00000101000a
+private def cost7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,3,2] 96 0x188202267f0c832a830c83428202019e7f2a830683128318820801ce7f0c820c267f0e0e15150e18267f07070e0e070c01fe7f068208267f030309090308019e7f02020606020101867f00000101000a
 
-private def cost8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,1] 5 0x10005160a
+private def cost8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,1] 5 0x10005170a
 
 private def cost9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,3,2] 17 0x60002000506810180000101000a
 
-private def cost10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 7 0x5082d08332f0a
+private def cost10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 7 0x5082c0840350a
 
-private def cost11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,2,3,1,1,1] 6 0x52205172f0a
+private def cost11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,2,3,1,1,1] 6 0x5210518350a
 
-private def cost12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,2,1,1,1] 6 0x450113160a
+private def cost12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,2,1,1,1] 6 0x4d0112170a
 
 def costs : Fin 13 → List (Term 6) := ![cost0, cost1, cost2, cost3, cost4, cost5, cost6, cost7, cost8, cost9, cost10, cost11, cost12]
 
@@ -11521,7 +11521,7 @@ open SixChamberProjection (projected projected_budget)
 
 private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 9 0x50182000a
 
-private def quotientTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2,2] 93 0x2f2f011c7f03820d0002011a7f02800b0002227f03810d020068000509800d000003087f01107f020200000602000b1685021e7f0180052d068012861083220005078201080182000a
+private def quotientTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2,2] 93 0x3535011c7f03820d0002011a7f02800c0002227f03810d02006a000509800d000003087f7b020200000602000c1685021e7f0180052c068012861083210005078201080182000a
 
 private def dcfMap : Fin 3 ↪ Fin 6 := ⟨![0,2,4], by decide +kernel⟩
 
@@ -11812,7 +11812,7 @@ theorem divisor44_pos : PositiveOnBudget (FourSectionData.axes 18) divisor44 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 18) _ quotient44
     (fun U => NineMaximizers.evaluate_pos_table U 18) (by decide +kernel) (by decide +kernel)
 
-def divisor46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 22 0x50513020002050105810b000480010000000a
+def divisor46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 22 0x50512020002050105810c000480010000000a
 
 private def quotient46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 5 0x180000a
 
@@ -12385,7 +12385,7 @@ theorem divisor159_pos : PositiveOnBudget (TripleSectionData.axes 3) divisor159 
   SectionFactorBudget.positive_factor _ (TripleSectionData.terms 3) _ quotient159
     (fun U => ThreeAxisBudget.evaluate_pos U 3) (by decide +kernel) (by decide +kernel)
 
-def divisor160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 17 0xb020600050180020480220000000a
+def divisor160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 17 0xc020600050180020480210000000a
 
 private def quotient160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 8 0x183000a
 
@@ -12395,13 +12395,13 @@ theorem divisor160_pos : PositiveOnBudget (FourSectionData.axes 10) divisor160 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 10) _ quotient160
     (fun U => NineMaximizers.evaluate_pos_table U 10) (by decide +kernel) (by decide +kernel)
 
-def divisor161 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,3,3,3] 118 0x20d0202000500021b06060005050d021605000f801a020102000101080602000d00000506800c8404800f027f10068104801006020602040306800c8103070107111b8902387f06800c840480090306810480030100010a
+def divisor161 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,3,3,3] 118 0x20d0202000500021e06060005050d021705000f8019020102000101080602000d00000506800c8404800f027f10068104801006020602040306800c8103070107111b8902387f06800c840480090306810480030100010a
 
-def divisor168 : List (Term 5) := OMA.MDO4.PackedProofTables.t91
+def divisor168 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
 
-def divisor178 : List (Term 5) := OMA.MDO4.PackedProofTables.t91
+def divisor178 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
 
-def divisor198 : List (Term 5) := OMA.MDO4.PackedProofTables.t63
+def divisor198 : List (Term 5) := OMA.MDO4.PackedProofTables.t61
 
 end OMA.MDO4.SixChamberFaces
 
@@ -12449,7 +12449,7 @@ private def certificate14 : Certificate 6 7 :=
   ⟨terms 14,
    constTable 6,
    ![[⟨6, ![0, 0, 1, 2, 1, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![3,1,3,3,2,1] 5 0x194a1967044e7f,
+   OMA.MDO4.PackedProofTables.read ![3,1,3,3,2,1] 5 0x1a441a79044e7f,
    [⟨6, ![0, 0, 1, 1, 1, 1]⟩],
    [⟨6, ![0, 0, 0, 1, 1, 1]⟩],
    [⟨6, ![0, 0, 0, 0, 0, 0]⟩,
@@ -12631,10 +12631,10 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 20 :=
   ⟨slope1, constTable 12,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 14 0x1f0067f302c7f305c7f2b01c0047f2b602c7f305a7f182b18182b30127f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 14 0x1f0067f302c7f305c7f2a01c0047f2a602c7f305a7f152a15152a30127f,
    [⟨8, ![1, 0, 0, 1, 0]⟩,
     ⟨48, ![2, 1, 0, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 11 0xc707f2725366a7f0c087f582148727f272627,
+   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 11 0xc707f2824366a7f775a2248727f282728,
    [⟨24, ![1, 0, 0, 0, 1]⟩],
    [⟨12, ![1, 1, 0, 0, 1]⟩,
     ⟨27, ![2, 2, 0, 0, 1]⟩,
@@ -12677,7 +12677,7 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate2 : Certificate 5 20 :=
   ⟨slope2, constTable 1,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x4e0601887f0712070601867f000100000135,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x470601887f0716070601867f00010000013e,
    [],
    [],
    [],
@@ -12818,18 +12818,18 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 21 :=
   ⟨slope1, constTable 24,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,2,2,3] 4 0x245e7f01905e7f1860147f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,2,2,3] 4 0x245e7f01905e7f1560147f,
    [⟨24, ![0, 0, 2, 1, 1]⟩,
     ⟨72, ![3, 2, 0, 1, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 10 0xe18487f492148487f7d284a7f273658,
-   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 7 0xc1a7f01c0267f3c187f1f60247f18300c7f,
-   OMA.MDO4.PackedProofTables.read ![3,4,2,2,2] 6 0x184e7f0e18127f0190027f68027f30527f,
+   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 10 0xe18487f482248487f75284a7f28315a,
+   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 7 0xc1a7f01c0267f3c187f1d60247f15300c7f,
+   OMA.MDO4.PackedProofTables.read ![3,4,2,2,2] 6 0x184e7f0e7d0190027f68027f30527f,
    [],
-   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 5 0x303e7f18483e7f18180c7f,
+   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 5 0x303e7f15483e7f15180c7f,
    [],
    [⟨45, ![1, 1, 1, 2, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,2,3,2] 5 0x18767f0c48787f7c787f28147f,
-   OMA.MDO4.PackedProofTables.read ![2,2,2,2,3] 5 0x1818447f181818127f,
+   OMA.MDO4.PackedProofTables.read ![4,4,2,3,2] 5 0x18767f0b48787f7c787f28147f,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,2,3] 5 0x1518447f15157d,
    [⟨18, ![1, 1, 2, 0, 0]⟩,
     ⟨6, ![1, 1, 2, 0, 1]⟩,
     ⟨18, ![2, 2, 2, 0, 0]⟩],
@@ -12841,7 +12841,7 @@ private def certificate1 : Certificate 5 21 :=
    [],
    [⟨8, ![2, 0, 0, 0, 2]⟩],
    [],
-   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 7 0x30727f24647f2b6001d47f2b2b30247f],
+   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 7 0x30727f24647f2a6001d47f2a2a30247f],
    List.replicate 1 denominatorTable, 1, ![8, 7, 3, 2, 2], 18⟩
 
 set_option maxRecDepth 180000 in
@@ -12877,7 +12877,7 @@ private def certificate2 : Certificate 5 21 :=
    [],
    [],
    [],
-   OMA.MDO4.PackedProofTables.read ![4,4,1,3,3] 14 0x4587f030c527f030001090c507f010400010317,
+   OMA.MDO4.PackedProofTables.read ![4,4,1,3,3] 14 0x4587f030c527f030001090c507f010400010318,
    [⟨2, ![0, 0, 1, 0, 2]⟩,
     ⟨2, ![1, 1, 1, 0, 2]⟩],
    [],
@@ -12888,7 +12888,7 @@ private def certificate2 : Certificate 5 21 :=
    [],
    [],
    [],
-   OMA.MDO4.PackedProofTables.read ![5,4,2,3,3] 19 0x4667f044e7f04607f0803370401a67f03030109370201a47f010301010304127f],
+   OMA.MDO4.PackedProofTables.read ![5,4,2,3,3] 19 0x4667f044e7f04607f0803360401a67f03030109360201a47f010301010304127f],
    List.replicate 0 denominatorTable, 1, ![7, 6, 2, 2, 2], 12⟩
 
 set_option maxRecDepth 180000 in
@@ -13259,7 +13259,7 @@ private def p0 : List (Term 6) := [⟨1, ![0, 0, 0, 1, 0, 0]⟩,
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,1] 6 0x160180000a
+private def p1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,1] 6 0x170180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
@@ -13267,15 +13267,15 @@ private def p2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,1]
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x161605050180000a
+private def p3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x171705050180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2,1] 17 0x1b0006000b068205050180000a
+private def p4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2,1] 17 0x1e0006000c068205050180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,1,2] 6 0x160180000a
+private def p5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,1,2] 6 0x170180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
@@ -13283,15 +13283,15 @@ private def p6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,2,1,2]
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,1,2] 9 0x2f0500160180000a
+private def p7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,1,2] 9 0x350500170180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,2,1,2] 17 0x1b018005000600050183000a
+private def p8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,2,1,2] 17 0x1e018005000600050183000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1,2] 15 0x98202167f2f0000160180000a
+private def p9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1,2] 15 0x98202167f350000170180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
@@ -13700,7 +13700,7 @@ theorem divisor13_pos : PositiveOnBudget (FourSectionData.axes 28) divisor13 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 28) _ quotient13
     (fun U => NineMaximizers.evaluate_pos_table U 28) (by decide +kernel) (by decide +kernel)
 
-def divisor14 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
+def divisor14 : List (Term 5) := OMA.MDO4.PackedProofTables.t73
 
 def divisor33 : List (Term 4) := OMA.MDO4.PackedProofTables.t25
 
@@ -13752,7 +13752,7 @@ theorem divisor42_pos : PositiveOnBudget (TripleSectionData.axes 8) divisor42 :=
   SectionFactorBudget.positive_factor _ (TripleSectionData.terms 8) _ quotient42
     (fun U => ThreeAxisBudget.evaluate_pos U 8) (by decide +kernel) (by decide +kernel)
 
-def divisor48 : List (Term 5) := OMA.MDO4.PackedProofTables.t68
+def divisor48 : List (Term 5) := OMA.MDO4.PackedProofTables.t66
 
 def divisor53 : List (Term 4) := OMA.MDO4.PackedProofTables.t25
 
@@ -14020,11 +14020,11 @@ private theorem checked : CompactGeneratorProducts.check (axes 57) atoms product
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def projectionCofactor14 : List (SectionPolynomial.Term 5) := OMA.MDO4.PackedProofTables.t85
+private def projectionCofactor14 : List (SectionPolynomial.Term 5) := OMA.MDO4.PackedProofTables.t79
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def projectionCofactor48 : List (SectionPolynomial.Term 5) := OMA.MDO4.PackedProofTables.t76
+private def projectionCofactor48 : List (SectionPolynomial.Term 5) := OMA.MDO4.PackedProofTables.t71
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -14199,10 +14199,10 @@ set_option maxHeartbeats 160000000 in
 private def certificate43 : Certificate 6 5 :=
   ⟨terms 43,
    constTable 48,
-   ![OMA.MDO4.PackedProofTables.read ![2,1,3,3,3,3] 22 0x600c7f7b40207f7b400c7f01c0027f0180047f01801e7f1e067f300c7f2a4340267f60387f1f200a7f40067f401a7f060e7f150c0e7f0c147f,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,3] 17 0x600a7f770180047f1f20107f770180047f626b60147f075d7d153b28067f67,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,2] 16 0x60087f0180047f0180147f0180047f2b626b306b400e7f585a047f792744047f200e7f,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,2] 19 0x60047f303001a00c7f30306b01c0027f01e0027f01e0027f02c00a7f2e182a5a027f019c027f0198027f6b01b4087f,
+   ![OMA.MDO4.PackedProofTables.read ![2,1,3,3,3,3] 22 0x600c7f40047f40207f40047f400c7f01c0027f0180047f01801e7f1e067f300c7f2d4c40267f60387f1d200a7f40067f401a7f060e7f140c0e7f0c147f,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,3] 17 0x600a7f6f0180047f1d20107f6f0180047f5c6560147f075675143b28067f79,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,2] 16 0x60087f0180047f0180147f0180047f2a5c653065400e7f5a5a047f24047f2844047f200e7f,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,2] 19 0x60047f303001a00c7f30306501c0027f01e0027f01e0027f02c00a7f2e152d5a027f019c027f0198027f6501b4087f,
    [⟨48, ![0, 0, 0, 0, 0, 0]⟩]],
    [[⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 0, 0, 0, 0]⟩]],
@@ -14290,7 +14290,7 @@ private def certificate62 : Certificate 6 11 :=
     ⟨1, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨1, ![0, 1, 0, 0, 1, 1]⟩,
     ⟨1, ![0, 1, 0, 1, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 14 0x222d06821703092009100a7f3d,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 14 0x212c06821803091f09100a7f3c,
    [⟨2, ![1, 0, 0, 2, 2, 0]⟩],
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩],
    [⟨2, ![1, 0, 0, 0, 2, 2]⟩],
@@ -14456,7 +14456,7 @@ private def certificate91 : Certificate 6 2 :=
    [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 0, 0, 1, 0, 0]⟩,
     ⟨1, ![1, 0, 0, 0, 0, 0]⟩]],
-   [OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,2] 21 0x2d2d1c050180130b000b0185000a],
+   [OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,2] 21 0x2c2c20050180120c000c0185000a],
    0, ![4, 3, 3, 2, 2, 2], 14⟩
 
 set_option maxRecDepth 140000 in
@@ -14466,7 +14466,7 @@ private theorem checked91 : check (axes 91) generators91 certificate91 = true :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def projectionCofactor198 : List (SectionPolynomial.Term 5) := OMA.MDO4.PackedProofTables.t55
+private def projectionCofactor198 : List (SectionPolynomial.Term 5) := OMA.MDO4.PackedProofTables.t53
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -21160,137 +21160,6 @@ theorem eq_of_slices {s d : ℕ} (p q : MvPolynomial (Fin (s+1)) ℤ)
 
 end OMA.MDO4.KroneckerSlices
 
-namespace OMA.MDO4.PackedSignSlicing
-
-open scoped BigOperators Polynomial
-
-open MvPolynomial
-
-variable {s : ℕ}
-
-def sample (r : Equiv.Perm (Fin (s+1))) (t : ℤ) (z : Fin s → ℤ) : Fin (s+1) → ℤ :=
-  Fin.cons t z ∘ r
-
-def Interpolates {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (a : ℤ) : Prop :=
-  ∀ j k, ∑ t, W j t * (t.val : ℤ)^k.val = if j = k then a else 0
-
-private def sumWeighted : List (ℤ × ℤ) → ℤ → ℤ
-  | [], v => v
-  | (w,x)::l, v =>
-    if w = 0 then sumWeighted l v
-    else match v+w*x with
-    | .ofNat n => sumWeighted l (.ofNat n)
-    | .negSucc n => sumWeighted l (.negSucc n)
-
-private theorem sumWeighted_eq (l : List (ℤ × ℤ)) (v : ℤ) :
-    sumWeighted l v = v+(l.map (fun u => u.1*u.2)).sum := by
-  induction l generalizing v with
-  | nil => simp [sumWeighted]
-  | cons h l ih =>
-    rcases h with ⟨w,x⟩
-    by_cases hw : w = 0
-    · simp [sumWeighted,hw,ih]
-    · simp only [sumWeighted,if_neg hw,List.map_cons,List.sum_cons]
-      generalize hv : v+w*x = u
-      cases u <;> simp only [] <;> rw [ih,← hv] <;> ring
-
-def weightedValue {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (j : Fin (n+1))
-    (v : Fin (n+1) → ℤ) : ℤ :=
-  sumWeighted (List.ofFn fun t => (W j t,v t)) 0
-
-theorem weightedValue_eq {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (j : Fin (n+1))
-    (v : Fin (n+1) → ℤ) : weightedValue W j v = ∑ t, W j t*v t := by
-  simp only [weightedValue,sumWeighted_eq,zero_add,List.map_ofFn,Function.comp_apply,List.sum_ofFn]
-
-theorem weightedValue_eval {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (a : ℤ) (hW : Interpolates W a)
-    (p : Polynomial ℤ) (hd : p.natDegree ≤ n) (j : Fin (n+1)) :
-    weightedValue W j (fun t => p.eval (t.val : ℤ)) = a*p.coeff j.val := by
-  rw [weightedValue_eq]
-  have he (t : Fin (n+1)) : p.eval (t.val : ℤ) = ∑ k : Fin (n+1), p.coeff k.val*(t.val : ℤ)^k.val := by
-    rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hd)]
-    exact (Fin.sum_univ_eq_sum_range (fun k => p.coeff k*(t.val : ℤ)^k) (n := n+1)).symm
-  simp_rw [he,Finset.mul_sum]
-  rw [Finset.sum_comm]
-  calc
-    _ = ∑ k : Fin (n+1), p.coeff k.val * ∑ t : Fin (n+1), W j t * (t.val : ℤ)^k.val := by
-      apply Finset.sum_congr rfl
-      intro k _
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro t _
-      ring
-    _ = a*p.coeff j.val := by
-      simp_rw [hW j]
-      rw [Finset.sum_eq_single j]
-      · simp [mul_comm]
-      · intro k _ hk
-        simp [Ne.symm hk]
-      · simp
-
-noncomputable def univariate (r : Equiv.Perm (Fin (s+1))) (p : MvPolynomial (Fin (s+1)) ℤ) :
-    Polynomial (MvPolynomial (Fin s) ℤ) := finSuccEquiv ℤ s (rename r p)
-
-private theorem rename_degree (r : Equiv.Perm (Fin (s+1))) (p : MvPolynomial (Fin (s+1)) ℤ) (i : Fin (s+1)) :
-    (rename r p).degreeOf i = p.degreeOf (r.symm i) := by
-  simpa only [Equiv.apply_symm_apply] using degreeOf_rename_of_injective (p := p) r.injective (r.symm i)
-
-private theorem rename_coeff (r : Equiv.Perm (Fin (s+1))) (p : MvPolynomial (Fin (s+1)) ℤ)
-    (m : Fin (s+1) →₀ ℕ) : (rename r p).coeff m = p.coeff (m.mapDomain r.symm) := by
-  have hm : (m.mapDomain r.symm).mapDomain r = m := by
-    ext i
-    simp only [Finsupp.mapDomain_equiv_apply]
-    simp
-  simpa only [hm] using coeff_rename_mapDomain r r.injective p (m.mapDomain r.symm)
-
-theorem sample_evaluation (r : Equiv.Perm (Fin (s+1))) (p : MvPolynomial (Fin (s+1)) ℤ)
-    (t : ℤ) (z : Fin s → ℤ) :
-    MvPolynomial.eval (sample r t z) p = (Polynomial.map (MvPolynomial.eval z) (univariate r p)).eval t := by
-  rw [univariate,← MvPolynomial.eval_eq_eval_mv_eval', MvPolynomial.eval_rename]
-  rfl
-
-theorem sample_degree (r : Equiv.Perm (Fin (s+1))) (p : MvPolynomial (Fin (s+1)) ℤ) (z : Fin s → ℤ) :
-    (Polynomial.map (MvPolynomial.eval z) (univariate r p)).natDegree ≤ p.degreeOf (r.symm 0) := by
-  apply Polynomial.natDegree_map_le.trans
-  rw [univariate,natDegree_finSuccEquiv,rename_degree]
-
-theorem nonneg_coeff_of_sliced_box (d : Fin (s+1) → ℕ) (v w : ℕ) (r : Equiv.Perm (Fin (s+1)))
-    (p : MvPolynomial (Fin (s+1)) ℤ) (a : ℤ) (ha : 0 < a) (hw : a*(2:ℤ)^v ≤ (2:ℤ)^w)
-    (hd : ∀ i, p.degreeOf i ≤ d i) (hb : ∀ m, |p.coeff m| < (2:ℤ)^v)
-    (F : Fin (d (r.symm 0)+1) → (Fin s → ℤ) → ℤ)
-    (hF : ∀ j z, F j z = a*(Polynomial.map (MvPolynomial.eval z) (univariate r p)).coeff j.val)
-    (hcheck : ∀ j, PackedSignCertificate.checkBox (d ∘ r.symm ∘ Fin.succ) w (F j) = true)
-    (m : Fin (s+1) →₀ ℕ) : 0 ≤ p.coeff m := by
-  let m' := m.mapDomain r
-  have hm : (rename r p).coeff m' = p.coeff m := coeff_rename_mapDomain r r.injective p m
-  by_cases hmp : m' ∈ (rename r p).support
-  · have hi : m' 0 ≤ d (r.symm 0) :=
-      (MvPolynomial.degreeOf_le_iff.mp (show (rename r p).degreeOf 0 ≤ d (r.symm 0) by
-       rw [rename_degree]; exact hd _) m' hmp)
-    let i : Fin (d (r.symm 0)+1) := ⟨m' 0,Nat.lt_succ_of_le hi⟩
-    let q := (univariate r p).coeff i.val
-    have he : q.coeff m'.tail = p.coeff m := by
-      change ((finSuccEquiv ℤ s (rename r p)).coeff _).coeff _ = _
-      rw [finSuccEquiv_coeff_coeff]
-      exact (congrArg ((rename r p).coeff) (Finsupp.cons_tail m')).trans hm
-    have hqdeg (j : Fin s) : (MvPolynomial.C a*q).degreeOf j ≤ (d ∘ r.symm ∘ Fin.succ) j := by
-      exact (degreeOf_C_mul_le _ _ _).trans ((degreeOf_coeff_finSuccEquiv _ _ _).trans
-        (by rw [rename_degree]; exact hd _))
-    have hqbd (j : Fin s →₀ ℕ) : |(MvPolynomial.C a*q).coeff j| < (2:ℤ)^w := by
-      rw [coeff_C_mul,abs_mul,abs_of_pos ha,show q = (univariate r p).coeff i.val from rfl,
-        univariate,finSuccEquiv_coeff_coeff,rename_coeff]
-      exact (mul_lt_mul_of_pos_left (hb _) ha).trans_le hw
-    have hval : ∀ z, F i z = MvPolynomial.eval z (MvPolynomial.C a*q) := by
-      intro z
-      rw [hF,Polynomial.coeff_map,map_mul,MvPolynomial.eval_C]
-    have htest := hcheck i
-    rw [funext hval] at htest
-    have h := PackedSignCertificate.nonneg_coeff_of_box _ w _ hqdeg hqbd htest m'.tail
-    rw [coeff_C_mul,he] at h
-    exact (mul_nonneg_iff_of_pos_left ha).mp h
-  · rw [← hm,notMem_support_iff.mp hmp]
-
-end OMA.MDO4.PackedSignSlicing
-
 namespace OMA.MDO4.SectionExpression
 
 open MvPolynomial PolynomialBounds SectionPolynomial
@@ -21332,12 +21201,6 @@ def checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr s) (f : (Fin 
 def checkBounds (d : Fin s → ℕ) (w : ℕ) (e : Expr s) : Bool :=
   decide (e.bound < 2^w) && decide (∀ i, e.deg i ≤ d i)
 
-theorem checkNonnegativeAtWith_zero_of_bounds (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
-    (h : checkBounds d w e = true) : checkNonnegativeAtWith d w e (fun _ => 0) = true := by
-  have hs : PackedSignCertificate.checkBox d w (fun _ => 0) = true := by
-    simp [PackedSignCertificate.checkBox,PackedSignCertificate.checkValue]
-  simpa only [checkNonnegativeAtWith,checkBounds,hs,Bool.and_true] using h
-
 private theorem coeff_nonneg_of_check (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
     (m : Fin s →₀ ℕ) : 0 ≤ e.poly.coeff m := by
   simp only [checkNonnegative,Bool.and_eq_true,decide_eq_true_eq] at h
@@ -21352,36 +21215,6 @@ theorem nonneg_of_checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr
     (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
   rw [funext hf] at h
   exact nonneg_of_checkNonnegativeAt d w e h x hx
-
-theorem nonneg_of_sliced_signs (d : Fin (s+1) → ℕ) (v w : ℕ) (r : Equiv.Perm (Fin (s+1)))
-    (e : Expr (s+1)) (a : ℤ) (ha : 0 < a) (hw : a*(2:ℤ)^v ≤ (2:ℤ)^w)
-    (hmeta : checkNonnegativeAtWith d v e (fun _ => 0) = true)
-    (F : Fin (d (r.symm 0)+1) → (Fin s → ℤ) → ℤ)
-    (hF : ∀ j z, F j z = a*(Polynomial.map (MvPolynomial.eval z) (PackedSignSlicing.univariate r e.poly)).coeff j.val)
-    (hcheck : ∀ j, PackedSignCertificate.checkBox (d ∘ r.symm ∘ Fin.succ) w (F j) = true)
-    (x : Fin (s+1) → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
-  have h := hmeta
-  simp only [checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq] at h
-  apply nonneg_of_nonneg_coeff e _ x hx
-  exact PackedSignSlicing.nonneg_coeff_of_sliced_box d v w r e.poly a ha hw
-    (fun i => (e.degree i).trans (h.2.1 i))
-    (fun m => (abs_coeff_le e.size m).trans_lt (by exact_mod_cast h.1)) F hF hcheck
-
-theorem nonneg_of_interpolation_signs (d : Fin (s+1) → ℕ) (v w : ℕ) (r : Equiv.Perm (Fin (s+1)))
-    (e : Expr (s+1)) (a : ℤ) (ha : 0 < a) (hw : a*(2:ℤ)^v ≤ (2:ℤ)^w)
-    (hmeta : checkNonnegativeAtWith d v e (fun _ => 0) = true)
-    (W : Fin (d (r.symm 0)+1) → Fin (d (r.symm 0)+1) → ℤ) (hW : PackedSignSlicing.Interpolates W a)
-    (f : (Fin (s+1) → ℤ) → ℤ) (hf : ∀ x, f x = e.value x)
-    (hcheck : ∀ j, PackedSignCertificate.checkBox (d ∘ r.symm ∘ Fin.succ) w
-      (fun z => PackedSignSlicing.weightedValue W j (fun t => f (PackedSignSlicing.sample r (t.val : ℤ) z))) = true)
-    (x : Fin (s+1) → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ e.value x := by
-  have h := hmeta
-  simp only [checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq] at h
-  refine nonneg_of_sliced_signs d v w r e a ha hw hmeta _ ?_ hcheck x hx
-  intro j z
-  simp_rw [hf,← Expr.eval_poly,PackedSignSlicing.sample_evaluation]
-  exact PackedSignSlicing.weightedValue_eval W a hW _
-    ((PackedSignSlicing.sample_degree r e.poly z).trans ((e.degree _).trans (h.2.1 _))) j
 
 private theorem monotone_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.coeff m)
     (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
@@ -22304,10 +22137,10 @@ private def base (a c d f u : R) : R :=
   W*L₀+a*(1+c)*W*L₁+a^2*(1+c)*L₂
 
 private def remainderTerms : Fin 4 → List (Term 4) := ![
-  OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xe180a7f27181838580e0e6d3818007f,
-  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x187d2750540e7f6d2b600190047f182501b4027f019c027f540c7f60087f2b2b0288047f0e2a6150019c0c7f6d180e78087f180e48007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xe49276078067f582b600e7f380e21800e01f0027f02a0027f0288047f2b2101c0027f01a8027f600c7f6d216002a0047f0e6002a0027f01f0027f03b0047f0e2101a8027f2b01a80c7f38181878047f0e180190027f2b01a8047f0e182b1848007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2628067f795a027f5a067f2725240c7f0e300a7f0188027f01b8067f2401ae027f01d2027f01ba047f1f11502a240a7f187d181801a8027f01f0067f6101d8027f01ba027f0282047f00113e253c0a7f0e491f1f4238067f215d2148047f001f1f0e18007f
+  OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xe180a7f281515325a0e0e683218007f,
+  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x1575284a540e7f682a580190047f152401b4027f019c027f540c7f60087f2a2a0288047f0e2d704a019c0c7f68150e78087f150e48007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xe48285878067f5a2a600e7f320e21800e01f0027f02a0027f0288047f2a2201c0027f01a8027f600c7f68225802a0047f0e5802a0027f01f0027f03b0047f0e2201a8027f2a01a80c7f32151578047f0e150190027f2a01a8047f0e152a1548007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2728067f24047f5a027f5a067f2824240c7f0e300a7f0188027f01b8067f2301ae027f01d2027f01ba047f1d114a2d240a7f1575151501a8027f01f0067f7001d8027f01ba027f0282047f00113f243c0a7f0e481d1d4938067f22562248047f001d1d0e18007f
 ]
 
 def bernsteinRow (j : Fin 5) (a c d f : R) : R :=
@@ -22484,7 +22317,7 @@ open SectionPolynomial (Term)
 
 open SectionFactorBudget (PositiveOnBudget)
 
-def divisor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 9 0x1107f0d0000220000000a
+def divisor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 9 0x7b0d0000210000000a
 
 private def quotient3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,3,3] 18 0x9830380000480030100010a
 
@@ -22551,7 +22384,7 @@ theorem divisor81_pos : PositiveOnBudget (FourSectionData.axes 37) divisor81 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 37) _ quotient81
     (fun U => NineMaximizers.evaluate_pos_table U 37) (by decide +kernel) (by decide +kernel)
 
-def divisor124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 24 0xd00020200130200022f068105050183000a
+def divisor124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 24 0xd000202001202000235068105050183000a
 
 private def quotient124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,1,2,2] 4 0xa
 
@@ -22561,7 +22394,7 @@ theorem divisor124_pos : PositiveOnBudget (FourSectionData.axes 11) divisor124 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 11) _ quotient124
     (fun U => NineMaximizers.evaluate_pos_table U 11) (by decide +kernel) (by decide +kernel)
 
-def divisor142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2] 49 0xd0d6800118000680505350180022f05804502000205098102207f0a8205810b000480010000000a
+def divisor142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2] 49 0xd0d6a001180006a05053e0180023505804d02000205098102207f0a8205810c000480010000000a
 
 private def quotient142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x180000a
 
@@ -22590,7 +22423,7 @@ theorem divisor161_pos : PositiveOnBudget (FiveSectionData.axes 23) divisor161 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 23) _ quotient161
     (CompactFiveSigns.evaluate_pos 23) (by decide +kernel) (by decide +kernel)
 
-def divisor163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 45 0x2f03800d000202000b001302000d02000203087f6e000a8405050b0783050182000a
+def divisor163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 45 0x3503800d000202000c001202000d02000203087f69000a8405050c0783050182000a
 
 private def quotient163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 7 0x182000a
 
@@ -22619,7 +22452,7 @@ theorem divisor171_pos : PositiveOnBudget (FourSectionData.axes 37) divisor171 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 37) _ quotient171
     (fun U => NineMaximizers.evaluate_pos_table U 37) (by decide +kernel) (by decide +kernel)
 
-def divisor172 : List (Term 5) := OMA.MDO4.PackedProofTables.t91
+def divisor172 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
 
 private def quotient172 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 0, 1, 0, 0]⟩]
@@ -22630,9 +22463,9 @@ theorem divisor172_pos : PositiveOnBudget (FiveSectionData.axes 33) divisor172 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 33) _ quotient172
     (CompactFiveSigns.evaluate_pos 33) (by decide +kernel) (by decide +kernel)
 
-def divisor173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 49 0x20b0502000201050b050b02000502010205080803000a83010b000b000484010183000a
+def divisor173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 49 0x20c0502000201050c050c02000502010205080803000a83010c000c000484010183000a
 
-private def quotient173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 13 0x1c0513130184000a
+private def quotient173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 13 0x200512120184000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -22640,7 +22473,7 @@ theorem divisor173_pos : PositiveOnBudget (FiveSectionData.axes 68) divisor173 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 68) _ quotient173
     (CompactFiveSigns.evaluate_pos 68) (by decide +kernel) (by decide +kernel)
 
-def divisor194 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 163 0x128100051382000514801305000000051a02010e80010808800d0000220c804b8015804b80188312800403128106100603074e810206021883040306800c810307010711368703800001450103040e7f0001130c8220188003092c038006830c840480090306810480030100010a
+def divisor194 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 163 0x128100051382000514801205000000051902010e80010808800d0000210c804b8015804b80188312800403128106100603074e810206021883040306800c8103070107113687038000014d0103040e7f0001120c821f188003092b038006830c840480090306810480030100010a
 
 private def quotient194 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 0, 0, 0]⟩]
@@ -22919,9 +22752,9 @@ set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
 private def certificate58 : Certificate 6 23 :=
   ⟨terms 58,
-   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,2] 5 0x1abb1e0d980087f05d5cffeb6b8047f05d5cffeb6b8027f556ec685bbaea0007f,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,2] 5 0x1abb1e0d980087f05d5cffeb6b8047f05d5cffeb6b8027f506ec685bbaea0007f,
    ![OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,3] 12 0x11a68ba6b0067f2589f0d9ade00c7f05adc782e4801e7f51dd87cbd03c7f11a68ba6b0067f05adc782e4800c7f08b3f3a39fc4287f05adc782e4800c7f05adc782e4801e7f06d0d3b7f2c42c7f51dd87cbd0347f06d0d3b7f2c4647f,
-   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 26 0x1abb1e0d980247f01abb1e0d980487f01abb1e0d980247f01abb1e0d980487f05d5cffeb6b8207f0190f1c3d1f0047f05d5cffeb6b8247f05d5cffeb6b8187f048295a28b80087f048295a28b80027f07bdb7e8d2ec1e7f02b6b3db9bc0027f028ff0e5eeec027f07eb87ddacf4027f07bdb7e8d2ec1a7f0190f1c3d1f00c7f05d5cffeb6b80c7f02b6b3db9bc00a7f028ff0e5eeec027f07eb87ddacf40a7f07bdb7e8d2ec0e7f02b6b3db9bc00a7f02e9f39984f8067f02b6b3db9bc0027f02e9f39984f8047f55,
+   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 26 0x1abb1e0d980247f01abb1e0d980487f01abb1e0d980247f01abb1e0d980487f05d5cffeb6b8207f0190f1c3d1f0047f05d5cffeb6b8247f05d5cffeb6b8187f048295a28b80087f048295a28b80027f07bdb7e8d2ec1e7f02b6b3db9bc0027f028ff0e5eeec027f07eb87ddacf4027f07bdb7e8d2ec1a7f0190f1c3d1f00c7f05d5cffeb6b80c7f02b6b3db9bc00a7f028ff0e5eeec027f07eb87ddacf40a7f07bdb7e8d2ec0e7f02b6b3db9bc00a7f02e9f39984f8067f02b6b3db9bc0027f02e9f39984f8047f50,
    OMA.MDO4.PackedProofTables.read ![1,2,4,3,3,4] 15 0x2d6e3c1b28001ae7f0198ac9d8880087f01f3eac2c1f8087f02958f8eeedc107f0dfbf0af88dc087f0d9387e789a4327f55d8f0acc0187f018cfcbdc7d0667f0391f280d5b8467f03dedbf4a9b6027f26efb9ce93b6067f03dedbf4a9b6027f3ad5faeed3c4087f189180bfa3ec087f06f6b0e58be82c7f,
    OMA.MDO4.PackedProofTables.read ![2,3,2,3,3,2] 11 0x1e7e7ea9cb4087f04ece7b6b780047f5a82b3968c107f03dedbf4a9b62c7f04fff78e89f8287f078181df8fb81c7f06e0d1f8f8f8047f05d5cffeb6b8087f01e4edc0d49e047f46f2dbc394107f01dcdf828e906a7f,
    OMA.MDO4.PackedProofTables.read ![3,3,2,2,3,3] 7 0x1abb1e0d98003807f05d5cffeb6b80e7f3b98d3a5b0387f06e3b5b5bce0027f0ee7dff9d2e0067f18bea7e3f694067f12f4b1edddc0507f,
@@ -22930,14 +22763,14 @@ private def certificate58 : Certificate 6 23 :=
    OMA.MDO4.PackedProofTables.read ![2,2,3,3,3,2] 12 0x4ece7b6b780087f01e7e7ea9cb4047f5a82b3968c507f03dedbf4a9b6047f07bdb7e8d2ec387f04fff78e89f8187f06e0d1f8f8f8047f01e4edc0d49e087f05d5cffeb6b8047f46f2dbc394307f078181df8fb8207f01dcdf828e90467f,
    OMA.MDO4.PackedProofTables.read ![1,2,2,2,3,3] 5 0x3f8f0fca8a8147f03ede8949a841c7f10e2d7bbc28c027f04a0b2ebed98147f6ce4b0e0a8227f,
    OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,4] 10 0x5d5cffeb6b801967f06d4cfa0d3b4027f108adfd5deee3e7f0d9387e789a43a7f05d5cffeb6b8467f0d9387e789a43e7f02f1f7c3c98e027f2796afa7c9e2067f3cb689c3b4107f3cb689c3b42e7f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,3] 21 0x5d5cffeb6b8067f06beb8c6b5f05a7f03c1b5d5de800c7f03c1b5d5de80247f03a6e190d380107f554e969a9aeda4047f5545fbb5b6b2fc047f5a82b3968c207f05d5cffeb6b8127f06beb8c6b5f01e7f03a6e190d380047f554e969a9aeda4107f553fcdc7c79284107f5a82b3968c0e7f06fdb8dab8a00a7f01e7e7ea9cb4187f01e7e7ea9cb4107f,
-   OMA.MDO4.PackedProofTables.read ![1,4,3,3,3,3] 22 0x5adc782e480307f05d5cffeb6b8067f05adc782e480587f04ece7b6b780127f05d5cffeb6b8027f1b94f3cbf9802e7f0d9387e789a4027f33b59ac9bd8c047f0adb8e85c880027f1da5cdaba6c0227f57c2bcd988347f07bdb7e8d2ec127f028ff0e5eeec027f1eefe3e1efa01e7f05c1a2f0c5bc107f5517a7a3918e90047f05adc782e480027f0884aac49680127f018b81fac2c0367f0385d0ecaa8c3a7f05d5cffeb6b8287f,
-   OMA.MDO4.PackedProofTables.read ![1,3,4,3,3,3] 22 0x57c2bcd988307f018b81fac2c0447f05adc782e4802e7f04ece7b6b780067f05d5cffeb6b8027f1b94f3cbf9802c7f07bdb7e8d2ec067f028ff0e5eeec027f1eefe3e1efa02a7f0385d0ecaa8c327f05d5cffeb6b8127f05adc782e480227f0d9387e789a4027f33b59ac9bd8c107f0adb8e85c880027f1da5cdaba6c01c7f05c1a2f0c5bc047f5517a7a3918e90107f05adc782e480027f0884aac496803a7f05d5cffeb6b8107f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,3] 21 0x5d5cffeb6b8067f06beb8c6b5f05a7f03c1b5d5de800c7f03c1b5d5de80247f03a6e190d380107f504e969a9aeda4047f5045fbb5b6b2fc047f5a82b3968c207f05d5cffeb6b8127f06beb8c6b5f01e7f03a6e190d380047f504e969a9aeda4107f503fcdc7c79284107f5a82b3968c0e7f06fdb8dab8a00a7f01e7e7ea9cb4187f01e7e7ea9cb4107f,
+   OMA.MDO4.PackedProofTables.read ![1,4,3,3,3,3] 22 0x5adc782e480307f05d5cffeb6b8067f05adc782e480587f04ece7b6b780127f05d5cffeb6b8027f1b94f3cbf9802e7f0d9387e789a4027f33b59ac9bd8c047f0adb8e85c880027f1da5cdaba6c0227f57c2bcd988347f07bdb7e8d2ec127f028ff0e5eeec027f1eefe3e1efa01e7f05c1a2f0c5bc107f5017a7a3918e90047f05adc782e480027f0884aac49680127f018b81fac2c0367f0385d0ecaa8c3a7f05d5cffeb6b8287f,
+   OMA.MDO4.PackedProofTables.read ![1,3,4,3,3,3] 22 0x57c2bcd988307f018b81fac2c0447f05adc782e4802e7f04ece7b6b780067f05d5cffeb6b8027f1b94f3cbf9802c7f07bdb7e8d2ec067f028ff0e5eeec027f1eefe3e1efa02a7f0385d0ecaa8c327f05d5cffeb6b8127f05adc782e480227f0d9387e789a4027f33b59ac9bd8c107f0adb8e85c880027f1da5cdaba6c01c7f05c1a2f0c5bc047f5017a7a3918e90107f05adc782e480027f0884aac496803a7f05d5cffeb6b8107f,
    OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,2] 6 0x3e8a19b92b4047f05d5cffeb6b8587f02b6b3db9bc0347f06ff9892e2f00c7f05d5cffeb6b8087f02b6b3db9bc0467f,
    OMA.MDO4.PackedProofTables.read ![2,3,3,1,3,3] 8 0x18ba885c9e201887f66fefbd2f0067f26cae7f494e40c7f0be7d686b0a4027f0abade9fb1c0047f0884aac49680487f04aa9e9dddb80c7f02958f8eeedc227f,
-   OMA.MDO4.PackedProofTables.read ![1,2,2,1,3,2] 7 0x4ece7b6b7800c7f04aa9e9dddb8047f3cf8d2dc8dc8047f039f9ca39af8027f5544e7b2dc94c8047f37a382ddd790007f,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,1,3,2] 7 0x4ece7b6b7800c7f04aa9e9dddb8047f3cf8d2dc8dc8047f039f9ca39af8027f5044e7b2dc94c8047f37a382ddd790007f,
    OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 5 0x10e2d7bbc28c027f04a0b2ebed980a7f03f8f0fca8a8087f03ede8949a841a7f6ce4b0e0a8227f,
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,1,2] 7 0x4aa9e9dddb8047f3cf8d2dc8dc8087f04ece7b6b780087f039f9ca39af8027f5544e7b2dc94c8047f37a382ddd790007f,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,1,2] 7 0x4aa9e9dddb8047f3cf8d2dc8dc8087f04ece7b6b780087f039f9ca39af8027f5044e7b2dc94c8047f37a382ddd790007f,
    [⟨157599940614, ![0, 0, 0, 1, 1, 1]⟩],
    OMA.MDO4.PackedProofTables.read ![2,3,3,3,1,3] 7 0x2d6e3c1b280587f04aa9e9dddb80c7f66fefbd2f0067f26cae7f494e41e7f02958f8eeedc127f0be7d686b0a4067f0884aac496802e7f,
    OMA.MDO4.PackedProofTables.read ![2,2,3,3,1,4] 6 0x1ad9bad85c8507f26f1d8c3ca94407f11bda684e6dc027f149ef1ada0da147f02bdc0dac8f4027f0ad189a1d2f42c7f,
@@ -24009,7 +23842,7 @@ set_option maxHeartbeats 160000000 in
 private def certificate45 : Certificate 6 21 :=
   ⟨terms 45,
    OMA.MDO4.PackedProofTables.read ![2,2,1,1,1,1] 3 0x52d9f2c0027f0db2d688027f02e5ccf690007f,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 65 0xdb2d688127f1ae5ac90247f27de9294127f1ae5ac901e7f5f8ec188187f03d787801e7f01c0999190067f0db2d688347f4492a5b00c7f14d6bcd02a7f0db2d6880c7f0db2d6882c7f02a9ee90127f21bed7941e7f7e1ae5ac900c7f26fffddc067f38b79eda1e7f7e0db2d6880c7f1af0e3f4127f52d9f2c0127f6b95b0c0067f1ae5ac90187f0394cffcb0067f66f7ccd00c7f16accc88247f01a4c38bac127f5585cd800c7f38b194902a7f01a5b3e580047f01a5b3e580147f0287ea9bd8067f02add8afe00a7f1d8f9aa00c7f01a5b3e5801e7f26a2fef4027f04f6caf6bc0a7f52d9f2c02a7f26cea0a4027f01b6c0eca80c7f0db2d688127f02a9ee90067f02a9ee90187f1ae5ac90067f7e1ae5ac90067f25b196d0067f4096c2e0067f1ae5ac90067f0fd193c8067f0acbeac00c7f7e71cb81f8067f7e0db2d6880c7f7e7e0db2d688127f45a79cb8367f02a7e0a1c0307f04da87f7c4067f02eb81e1b00c7f03f2b3c594067f17d3aa8801bc7f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 65 0xdb2d688127f1ae5ac90247f27de9294127f1ae5ac901e7f5f8ec188187f03d787801e7f01c0999190067f0db2d688347f4492a5b00c7f14d6bcd02a7f0db2d6880c7f0db2d6882c7f02a9ee90127f21bed7941e7f761ae5ac900c7f26fffddc067f38b79eda1e7f760db2d6880c7f1af0e3f4127f52d9f2c0127f6b95b0c0067f1ae5ac90187f0394cffcb0067f66f7ccd00c7f16accc88247f01a4c38bac127f5585cd800c7f38b194902a7f01a5b3e580047f01a5b3e580147f0287ea9bd8067f02add8afe00a7f1d8f9aa00c7f01a5b3e5801e7f26a2fef4027f04f6caf6bc0a7f52d9f2c02a7f26cea0a4027f01b6c0eca80c7f0db2d688127f02a9ee90067f02a9ee90187f1ae5ac90067f761ae5ac90067f25b196d0067f4096c2e0067f1ae5ac90067f0fd193c8067f0acbeac00c7f7671cb81f8067f760db2d6880c7f76760db2d688127f45a79cb8367f02a7e0a1c0307f04da87f7c4067f02eb81e1b00c7f03f2b3c594067f17d3aa8801bc7f,
    OMA.MDO4.PackedProofTables.read ![3,2,3,2,3,3] 19 0x1cb4939c127f119594ec0c7f119594ec067f0dbe8dec01a27f358ddae8247f47d18ac8227f0db2d6880e7f37f4c6b0047f1ae5ac90127f37f4c6b00e7f3096efe4167f45a79cb83e7f4af4f3c8067f78c886c81e7f08a5eec4067f02b8f0e2ac287f45a79cb8307f07a3e6c8247f0db2d6880a7f,
    OMA.MDO4.PackedProofTables.read ![3,2,3,3,3,3] 35 0x1cb4939c367f0dbe8dec02887f0585a988187f6498abf0487f01f5e3e9b00c7f52d9f2c0047f1ae5ac90267f51e3a7f40a7f14d6bcd0027f0aab9ea82e7f0de9ade23e7f0db2d688047f0db2d688147f35cad8a00c7f35cad8a0107f0db2d6881a7f1ae5ac90067f0db2d6880c7f35cad8a02a7f1a98ae80067f02cae7ca80047f17a1c1e0067f3086a4a4087f02e5ccf690047f42fdaea8027f02a1bad0e0167f0ec7cd90027f38b3f4c8127f0194f788047f228992d8027f0293bdbf94047f43fcd4d8027f0cc1feac287f40fed2c6087f25f4e2a20e7f,
    OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,3] 5 0x148c818c0c7f1dd1f2ca127f26dfb1c4527f228aa0b6067f6bca9bac587f,
@@ -24115,7 +23948,7 @@ theorem divisor5_pos : PositiveOnBudget (FourSectionData.axes 36) divisor5 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,4,4,3,3] 224 0x5021c0802330b021e7f08023d0029590680041e7f0b220008003d000500021a7f0a8223811705815083310611000631138426831e0806120608011402001c047f024807321143030914841e1d810501040201070d046a8114190465860b050208020d8222823b800b1506190615010c0d2502065113845127821e1502190215030c02072502010c00090c002e79140c12851e0b17050115031901040680010907000304000480030100010a
+def divisor6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,4,4,3,3] 224 0x502200802400c021e7f08023c0029510680041e7f0c210008003c000500021a7f0a8223811805815083340611000634138426831b0806160608011302001c047f024b0738114c030914841b1d810501040201070d046a81131a0465860c050208020d8222823b800c14061a0614010b0d2402065913845927821b14021a0214030b02072402010b00090b002e24047f130b12851b0c18050114031a01040680010907000304000480030100010a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -24130,11 +23963,11 @@ theorem divisor6_pos : PositiveOnBudget (FiveSectionData.axes 30) divisor6 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor7 : List (Term 5) := OMA.MDO4.PackedProofTables.t69
+def divisor7 : List (Term 5) := OMA.MDO4.PackedProofTables.t67
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2] 111 0x130811810808081912068104801208050813010a821484010007011207042403320a870301090112010003000a83148c03030903120a86050101030108000001000a
+private def cofactor7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2] 111 0x120811810808081a16068104801608050812010a821484010007011607042303380a870301090116010003000a83148c03030903160a86050101030108000001000a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -24158,11 +23991,11 @@ theorem divisor8_pos : PositiveOnBudget (FourSectionData.axes 17) divisor8 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor9 : List (Term 5) := OMA.MDO4.PackedProofTables.t68
+def divisor9 : List (Term 5) := OMA.MDO4.PackedProofTables.t66
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor9 : List (Term 5) := OMA.MDO4.PackedProofTables.t76
+private def cofactor9 : List (Term 5) := OMA.MDO4.PackedProofTables.t71
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -24186,7 +24019,7 @@ theorem divisor11_pos : PositiveOnBudget (FourSectionData.axes 37) divisor11 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,3] 183 0x16021e7f051c0016041e7f051c134604803d061b01391381022f8000000f120202000b03370504800b00000007040004010005000408014a0c804b80158001072c1883128004034e8106100639810e090206020003040109070403068030810304800e070680248107030003060e7f0001450103040e7f0001130c8220188003092c038006830c840480090306810480030100010a
+def divisor12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,3] 183 0x17021e7f05200017041e7f0520124204803c061e01331381022f8000000f160202000c03360504800c0000000704000401000500040801440c804b80158001072b1883128004034e8106100639810e090206020003040109070403068030810304800e070680248107030003060e7f00014d0103040e7f0001120c821f188003092b038006830c840480090306810480030100010a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -24201,11 +24034,11 @@ theorem divisor12_pos : PositiveOnBudget (FiveSectionData.axes 70) divisor12 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 32 0xb0213000b0505010200020481010780080505050184000a
+def divisor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 32 0xc0212000c0505010200020481010780080505050184000a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,3,3,2,2] 39 0x1304802c2013200505050808050f800d800301030280010007800180010000000a
+private def cofactor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,3,3,2,2] 39 0x1204802b1f121f0505050808050f800d800301030280010007800180010000000a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -24215,11 +24048,11 @@ theorem divisor13_pos : PositiveOnBudget (FiveSectionData.axes 65) divisor13 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor14 : List (Term 5) := OMA.MDO4.PackedProofTables.t63
+def divisor14 : List (Term 5) := OMA.MDO4.PackedProofTables.t61
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor14 : List (Term 5) := OMA.MDO4.PackedProofTables.t55
+private def cofactor14 : List (Term 5) := OMA.MDO4.PackedProofTables.t53
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -24360,15 +24193,15 @@ set_option maxHeartbeats 160000000 in
 private def certificate48 : Certificate 6 23 :=
   ⟨terms 48,
    constTable 126,
-   ![OMA.MDO4.PackedProofTables.read ![1,3,2,3,3,2] 13 0x6d02b4047f277b200e7f01b4087f64267f018c047f38200c7f01b4087f644c7f1c127f,
-   OMA.MDO4.PackedProofTables.read ![1,2,3,3,3,2] 12 0x6d02b4047f277b20187f01a83e7f019c087f7c1a7f019c087f7c2c7f3862,
-   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 34 0xc0a7f6c0960367f0c0a7f7d095c1c7f48087f7c0c7f6d24107f1c307f48087f28087f6d401c7f60087f019c1c7f36087f480e7f058120327f60087f2101c4047f38200c7f0190087f6c047f7001a27f,
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,3,1] 7 0x1901fc047f100a7f1901fc047f100e7f01c4087f,
+   ![OMA.MDO4.PackedProofTables.read ![1,3,2,3,3,2] 13 0x6802b4047f2840047f200e7f01b4087f64267f018c047f32200c7f01b4087f644c7f1c127f,
+   OMA.MDO4.PackedProofTables.read ![1,2,3,3,3,2] 12 0x6802b4047f2840047f20187f01a83e7f019c087f7c1a7f019c087f7c2c7f325c,
+   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 34 0xc0a7f670960367f0c0a7f75095c1c7f48087f7c0c7f6824107f1c307f48087f28087f68401c7f60087f019c1c7f36087f480e7f058120327f60087f2201c4047f32200c7f0190087f6c047f7001a27f,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,3,1] 7 0x1a01fc047f100a7f1a01fc047f100e7f01c4087f,
    OMA.MDO4.PackedProofTables.read ![1,1,1,2,2,1] 3 0x1a8027f01ec027f019c007f,
-   OMA.MDO4.PackedProofTables.read ![1,1,1,2,2,1] 3 0x19c027f7860007f,
+   OMA.MDO4.PackedProofTables.read ![1,1,1,2,2,1] 3 0x19c027f7160007f,
    [⟨112, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨112, ![0, 0, 1, 1, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,1] 4 0x2160067f0e582a7f,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,1] 4 0x2260067f0e582a7f,
    [⟨32, ![0, 1, 0, 0, 2, 0]⟩],
    [⟨14, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨24, ![0, 1, 0, 2, 0, 0]⟩],
@@ -24384,7 +24217,7 @@ private def certificate48 : Certificate 6 23 :=
     ⟨12, ![0, 1, 0, 1, 0, 0]⟩],
    [⟨16, ![0, 0, 1, 0, 1, 0]⟩,
     ⟨12, ![0, 0, 1, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,1] 6 0x346c0e620e200a7f],
+   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,1] 6 0x2f670e5c0e200a7f],
    [],
    0, ![2, 3, 3, 3, 3, 2], 21⟩
 
@@ -24501,21 +24334,21 @@ set_option maxHeartbeats 160000000 in
 private def certificate93 : Certificate 6 19 :=
   ⟨terms 93,
    constTable 6,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 25 0x4267f0401e87f010601b07f06467f0c227f1d18207f03092c0106367f0e0e0a7f08167f03092900011e150104747f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0x21e7f0c107f4e033d030a2c7f33,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 25 0x4267f0401e87f010601b07f06467f0c227f1c18207f03092b0106367f0e0e0a7f08167f03092900011b140104747f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0x21e7f0c107f47033c030a2c7f40,
    [⟨1, ![0, 2, 1, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 25 0x4707f0402d27f06287f0806627f0c687f57181e7f270e087f083a7f12321208711232030008041e08042a7f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0xc1e7f35311204267f120a0e7f3d,
+   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 25 0x4707f0402d27f06287f0806627f0c687f66181e7f280e087f083a7f1638160806127f1638030008041b08042a7f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0xc1e7f3e341604267f160a0e7f3c,
    [⟨1, ![0, 1, 2, 1, 0, 0]⟩],
    [⟨2, ![0, 1, 0, 0, 0, 0]⟩],
    [⟨2, ![0, 0, 1, 0, 0, 0]⟩],
    [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,2] 5 0x41c7f66640101,
+   OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,2] 5 0x41c7f605e0101,
    [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,2] 5 0x41a7f0a0e7f4e0101,
+   OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,2] 5 0x41a7f0a0e7f470101,
    [⟨3, ![0, 1, 0, 1, 0, 0]⟩,
     ⟨2, ![0, 1, 0, 1, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 7 0x140e7f02810c087f17,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 7 0x140e7f02817718,
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 1, 0, 0, 0]⟩],
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩],
@@ -24546,9 +24379,9 @@ open SectionPolynomial (Term)
 
 open SectionFactorBudget (PositiveOnBudget)
 
-def divisor0 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
+def divisor0 : List (Term 5) := OMA.MDO4.PackedProofTables.t73
 
-private def quotient0 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
+private def quotient0 : List (Term 5) := OMA.MDO4.PackedProofTables.t79
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -24643,7 +24476,7 @@ set_option maxHeartbeats 160000000 in
 private def certificate61 : Certificate 6 7 :=
   ⟨terms 61,
    constTable 2,
-   ![OMA.MDO4.PackedProofTables.read ![1,2,1,2,1,2] 6 0x10103030173,
+   ![OMA.MDO4.PackedProofTables.read ![1,2,1,2,1,2] 6 0x10103030104007f,
    [⟨1, ![0, 0, 0, 2, 2, 0]⟩],
    [⟨1, ![1, 0, 0, 2, 2, 0]⟩],
    [⟨1, ![0, 1, 0, 2, 1, 0]⟩],
@@ -24733,12 +24566,12 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 20 :=
   ⟨slope1, constTable 12,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 13 0x1f0067f3001887f2b01c0047f2b602c7f305a7f182b18182b30127f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 13 0x1f0067f3001887f2a01c0047f2a602c7f305a7f152a15152a30127f,
    [⟨24, ![1, 0, 0, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 9 0xc707f49066a7f19382a48727f2728067f,
+   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 9 0xc707f48066a7f1a322d48727f2828067f,
    [⟨8, ![1, 0, 0, 0, 1]⟩,
     ⟨48, ![2, 1, 0, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 8 0xc4e7f251836487f3c047f1918507f0e,
+   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 8 0xc4e7f241536487f3c047f1a18507f0e,
    [],
    [],
    [],
@@ -24776,7 +24609,7 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate2 : Certificate 5 20 :=
   ⟨slope2, constTable 1,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x4e0201887f0712040401867f000100000135,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x470201887f0716040401867f00010000013e,
    [],
    [],
    [],
@@ -24950,31 +24783,31 @@ namespace OMA.MDO4.SixTwoSingletonData
 
 open SectionPolynomial (Term)
 
-def stripped : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3,2] 363 0x406501187f44000d07067f000d03187f16000d0605000d01447f010016088044148070020401062f800303100a8203127f01ab81022d800106020b0001407f021a8000021a8011802d000206012010031209815303800502000601080600020002487f026e06030a7f0201167f064406061007067f068003167f021601800601bc810201167f0022013d1a802203290a8114803d12810f4e010103290a8022000b4280171280021e7f08811a836e8101800006060f4e0c80141881060601170202147c0303093c0c801e4c80000216041e04043a840201ca7f068039228022041e4a810303468239041e03030681090948960b02020a811a812a810606148106060c0c0e831a801e02020404020201010c3f14140c0c0c8239000b010106810303040400000101000a
+def stripped : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3,2] 363 0x3d7801187f5b000d07067f000d03187f17000d0605000d01447f01001708805b148001127f020401062f800303100a8203127f01ab81022d800106020c0001407f021a8000021a8011802c000206011f10031609816103800502000601080600020002487f026906030a7f0201167f065b06061007067f068003167f021701800601bc810201167f0021013c1a802103290a8114803c12810f47010103290a8021000c4280181280021e7f08811a836e8101800006060f470c801318810606011802021374030309370c801b4c80000217041b04043a840201ca7f068033228021041b4a810303468233041b03030681090948960c02020a811a812a810606148106060b0b0e831a801b02020404020201010b3913130b0b0c8233000c010106810303040400000101000a
 
-private def row0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,2,2,2,2] 15 0x35130501012d200800005313130a
+private def row0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,2,2,2,2] 15 0x3e120501012c1f0800006112120a
 
-private def row1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,2] 48 0x104167f01170002140e267f04187f2c030f120c7f20030f51010124230e247f08187f12087f0303220c7f2c030322047f00040c141a247f04187f6401006f20010010087f01000c007f
+private def row1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,2] 48 0x104167f01180002130e267f04187f2b030f120c7f1f030f59010123260e247f08187f12087f0303220c7f2b030322047f00040b131a247f04187f5e0100100c7f1f010010087f01000c007f
 
-private def row2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 104 0x2227f0329068018167f000b00060e27060728412a327f02247f6400031a187f64090e38047f0981420c7f1300031a047f00014f4242047f1d0e50212a307f04247f38040f30187f38092374047f0981740c7f20040f5800076a4f74027f01071f304148307f02247f0e087f010116187f0e087f070f3a047f0981320c7f1301015700010e1432047f0001110f1e007f
+private def row2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 104 0x2227f0329068018167f000c00060e28060725412a327f02247f5e00031a187f5e090e38047f0981420c7f1200031a047f00014f4942047f1c0e4a222a307f04247f32040f30187f32092674047f0981740c7f1f040f5a0007634f74027f01071d304148307f02247f0e087f010116187f0e087f070f3a047f0981320c7f1201016600010e1332047f0001110f1e007f
 
-private def row3 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 163 0x120020f0a167f0120102628047f08813c147f020f31020f13027f2a3c047f13027f2e1d027f5e46267f2002000a187f2c09801781460c7f20010c7a00012170027f6b0e820182087f0200310202033a5e02031d760182027f0182027f006a2a787646247f0a0a7f0112187f3808801480760c7f64042476067f11367a027f02ae027f0c8201d20a7f013f04244f76027f000f34777601d2027f092e21605e6e247f390008187f10087f03143c067f1580300c7f4a03143c047f00073b18610c82500a7f002901090c18000311422536000309261128007f
+private def row3 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 163 0x11f020f0a167f011f102728047f08813c147f020f34020f7e2d3c047f7e2e1d027f6446267f1f02000a187f2b09801781460c7f1f010b7300012270027f650e820182087f0200340202033a6402031c6e0182027f0182027f00632d716e46247f0a0a7f0112187f3208801480760c7f5e042376067f11317a027f02ae027f0c8201d20a7f013904234f76027f000f2f6f6e01d2027f092e2258646e247f330008187f10087f03133c067f1580300c7f4403133c047f00073b15700c82500a7f002901090b15000311492431000309271128007f
 
-private def row4 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 206 0xb088032108014127f02060910087f1f027f3650047f098150107f051011561011743650047f7426745e461a7f1314802480140c7f220722067f0d811d8264087f06013c060f3e74027f0204117701d0027f01f0027f10820196067f0210031102101a0721751a0718786b0196027f032a36787546187f2c020f240a7f14200c7f2c06235c047f0c8218800198087f020f7902041d66027f01e4067f21019e027f01e4027f0398027f0c8201dc0a7f14621d3b500198027f031162027f01ac027f7801dc027f232658027f0182027f5e64187f3904120a7f04674a010932067f0a8060067f1880340a7f043f030e4f2b00042650500194027f0c82460a7f0437070e2e3b040725304c5e04070e26111e007f
+private def row4 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 206 0xc088038108014127f02060910087f1f027f3150047f098150107f0510117210116c3150047f6c276c64461a7f1214802480140c7f210722067f0d811d8264087f060137060f3f74027f0204116f01d0027f01f0027f10820196067f0210031102101907226d19071571650196027f032d31716d46187f2b020f240a7f13200c7f2b06265c047f0c8218800198087f020f24047f02041c66027f01e4067f22019e027f01e4027f0398027f0c8201dc0a7f135c1c3b4a0198027f031162027f01ac027f7101dc027f262758027f0182027f6464187f3304120a7f047944010932067f0a8060067f1880340a7f0439030e4f2a0004274a4a0194027f0c82460a7f0436070e2e3b04072430556404070e27111e007f
 
-private def row5 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 234 0x2020415098127118014107f001a280e382f027f3650047f09813c107f152811562811742a3c047f742e1d027f412a167f02001e1a812a8014087f02001500060647630e811e8250067f0628074909027f042b7c027f06042570027f01c0027f01c8027f108266067f1a2807111a281a033e361a033b757666027f07262a50342a0c7f13060316067f1880300a7f0c1c087f0603570206285e0182027f0e831a806c067f021a2318021a092e018a027f01d8067f62027f019a027f01d4027f02ae027f0c8201860a7f0c1c067f2e184c027f6c027f07115a027f77750186027f1d2e3e027f5f41360c7f22040c0a7f07120a7f0459043701034734067f0a8044067f18801c0a7f073f090e6a3e01044c2a305f0c82200a7f042907091d2404032425231f040309110f0c007f
+private def row5 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 234 0x2020414098128118014107f0019250e322f027f3150047f09813c107f1425117225116c2d3c047f6c2e1d027f412a167f02001b1a812a8014087f020014000606435d0e811e8250067f0625074809027f042a7c027f06042470027f01c0027f01c8027f108266067f19250711192519033f3119033b6d6e66027f07272d4a2f2a0c7f12060316067f1880300a7f0b1c087f060366020625640182027f0e831a806c067f021926150219092e018a027f01d8067f62027f019a027f01d4027f02ae027f0c8201860a7f0b1c067f2e154c027f6c027f07115a027f6f6d0186027f1c2e3e027f5741360c7f21040c0a7f07120a7f0451043601034334067f0a8044067f18801c0a7f0739090e633f0104552d30570c82200a7f042907091c2304032324261d040309110f0c007f
 
-private def row6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 243 0x606041509813211800a107f011a280910087f1f027f2628047f098118107f15100f31100f13027f0e2713027f0728140e147f0c801e1c812c804e02060104000110101f26067f0e811e8222067f1028073c10022a5d06801858027f58027f108226067f1a10030f1a1002001f470200243a263a03140e24090e087f0200170a8014067f1a801c0a7f0f3706101411020610283e027f360e831a8028067f061a1d24061a140c5f64067f2a4a027f62027f74027f0c822c0a7f0f370c1d4726030f416a3a4c0f070e2414100a7f068039228022041e01010c3f0a803f188039041e0303068109090c0c0c8239000b010106810303040400000101000a
+private def row6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 243 0x606041409813811800a107f0119250910087f1f027f2728047f098118107f14100f34100f7e0e287e0725130e147f0c801b1c812c804702060104000110101d26067f0e811e8222067f1025073710022d5606801558027f58027f108226067f1910030f191002001d430200233a273a03130e23090e087f0200180a8014067f1a801c0a7f0f3606101311020610253e027f310e831a8028067f06191c230619130b5764067f2d4a027f62027f74027f0c822c0a7f0f360b1c4327030f41633a550f070e2313100a7f068033228021041b01010b390a8039188033041b0303068109090b0b0c8233000c010106810303040400000101000a
 
-private def row7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 176 0x21a8000021a8011802d000206012010031209815303800502000601080600020002147f08811a83348101800006060f4e0c80141881060601170202147c0303093c0c801e1280000216041e040448840b02020a811a812a810606148106060c0c0e831a801e02020404020201010c3f14140c0c0c8239000b010106810303040400000101000201c07f
+private def row7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 176 0x21a8000021a8011802c000206011f10031609816103800502000601080600020002147f08811a83348101800006060f470c801318810606011802021374030309370c801b1280000217041b040448840c02020a811a812a810606148106060b0b0e831a801b02020404020201010b3913130b0b0c8233000c010106810303040400000101000201c07f
 
 def row : Fin 8 → List (Term 5) := ![row0,row1,row2,row3,row4,row5,row6,row7]
 
-private def gen0 : List (Term 5) := OMA.MDO4.PackedProofTables.t236
+private def gen0 : List (Term 5) := OMA.MDO4.PackedProofTables.t206
 
-private def gen1 : List (Term 5) := OMA.MDO4.PackedProofTables.t106
+private def gen1 : List (Term 5) := OMA.MDO4.PackedProofTables.t97
 
-private def gen2 : List (Term 5) := OMA.MDO4.PackedProofTables.t107
+private def gen2 : List (Term 5) := OMA.MDO4.PackedProofTables.t98
 
 private def gen3 : List (Term 5) := [
   ⟨1, ![0, 0, 0, 0, 0]⟩,
@@ -24991,41 +24824,41 @@ private def gen5 : List (Term 5) := [
   ⟨-2, ![0, 1, 1, 0, 0]⟩,
   ⟨1, ![0, 2, 0, 0, 0]⟩]
 
-private def gen6 : List (Term 5) := OMA.MDO4.PackedProofTables.t67
+private def gen6 : List (Term 5) := OMA.MDO4.PackedProofTables.t65
 
-private def gen7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,1,2,2] 9 0x161605050180000a
+private def gen7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,1,2,2] 9 0x171705050180000a
 
-private def gen8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x161605050180000a
+private def gen8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x171705050180000a
 
-private def gen9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 12 0x2f16161c0505050180000a
+private def gen9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 12 0x351717200505050180000a
 
-private def gen10 : List (Term 5) := OMA.MDO4.PackedProofTables.t66
+private def gen10 : List (Term 5) := OMA.MDO4.PackedProofTables.t64
 
-private def gen11 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2] 17 0x1b0006000b068205050180000a
+private def gen11 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2] 17 0x1e0006000c068205050180000a
 
-private def gen12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 23 0x1b051b0006004508841c0505050180000a
+private def gen12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 23 0x1e051e0006004d0884200505050180000a
 
 private def gen13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,1,2,1] 8 0x50200000500000a
 
-private def gen14 : List (Term 5) := OMA.MDO4.PackedProofTables.t82
+private def gen14 : List (Term 5) := OMA.MDO4.PackedProofTables.t77
 
-private def gen15 : List (Term 5) := OMA.MDO4.PackedProofTables.t79
+private def gen15 : List (Term 5) := OMA.MDO4.PackedProofTables.t74
 
-private def gen16 : List (Term 5) := OMA.MDO4.PackedProofTables.t109
+private def gen16 : List (Term 5) := OMA.MDO4.PackedProofTables.t100
 
-private def gen17 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
+private def gen17 : List (Term 5) := OMA.MDO4.PackedProofTables.t73
 
-private def gen18 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 54 0xb0006071906041a070c0e7f130022811d23270f070e0c6720040f270007231d3a0104141d07120c7f1301013100010703480001030106007f
+private def gen18 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 54 0xc0006071a060419070c0e7f120022811c26280f070e0b791f040f280007261c3a0104131c07120c7f12010134000107034b0001030106007f
 
-private def gen19 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 69 0x20108020110071910041a0359020008020200140902000f111d11000307090f59011e040f091d00010c23112301040709030a0a7f000b010106810303040400000101000a
+private def gen19 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 69 0x20108020110071a1004190351020008020200130902000f111c11000307090f51011b040f091c00010b26112601040709030a0a7f000c010106810303040400000101000a
 
-private def gen20 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b0101068103030404000001010002307f
+private def gen20 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 50 0x3800502000601080600020012020200000217041b0404128421000c0101068103030404000001010002307f
 
-private def gen21 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 54 0xb0006071906041a070c0e7f130022811d23270f070e0c6720040f270007231d3a0104141d07120c7f1301013100010703480001030106007f
+private def gen21 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 54 0xc0006071a060419070c0e7f120022811c26280f070e0b791f040f280007261c3a0104131c07120c7f12010134000107034b0001030106007f
 
-private def gen22 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 69 0x20108020110071910041a0359020008020200140902000f111d11000307090f59011e040f091d00010c23112301040709030a0a7f000b010106810303040400000101000a
+private def gen22 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 69 0x20108020110071a1004190351020008020200130902000f111c11000307090f51011b040f091c00010b26112601040709030a0a7f000c010106810303040400000101000a
 
-private def gen23 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b0101068103030404000001010002307f
+private def gen23 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 50 0x3800502000601080600020012020200000217041b0404128421000c0101068103030404000001010002307f
 
 def generatorTerms : Fin 24 → List (Term 5) := ![
   gen0, gen1, gen2, gen3, gen4, gen5, gen6, gen7,
@@ -25044,15 +24877,15 @@ def divisor16 : List (Term 4) := OMA.MDO4.PackedProofTables.t39
 
 def cofactor16 : List (Term 4) := OMA.MDO4.PackedProofTables.t41
 
-def divisor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
+def divisor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t73
 
-def cofactor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
+def cofactor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t79
 
-def donor2 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 54 0xb0006071906041a070c0e7f130022811d23270f070e0c6720040f270007231d3a0104141d07120c7f1301013100010703480001030106007f
+def donor2 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 54 0xc0006071a060419070c0e7f120022811c26280f070e0b791f040f280007261c3a0104131c07120c7f12010134000107034b0001030106007f
 
-def donor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 69 0x20108020110071910041a0359020008020200140902000f111d11000307090f59011e040f091d00010c23112301040709030a0a7f000b010106810303040400000101000a
+def donor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 69 0x20108020110071a1004190351020008020200130902000f111c11000307090f51011b040f091c00010b26112601040709030a0a7f000c010106810303040400000101000a
 
-def donor4 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b0101068103030404000001010002307f
+def donor4 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0x3800502000601080600020012020200000217041b0404128421000c0101068103030404000001010002307f
 
 end OMA.MDO4.SixTwoSingletonData
 
@@ -25311,7 +25144,7 @@ set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
 private def certificate3 : Certificate 5 24 :=
   ⟨row 3, constTable 8,
-   ![OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 4 0x3c02187f10347f,
+   ![OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 4 0x3702187f10347f,
    [],
    [],
    [],
@@ -25321,7 +25154,7 @@ private def certificate3 : Certificate 5 24 :=
    [],
    [⟨4, ![0, 1, 0, 1, 0]⟩],
    [⟨4, ![1, 2, 0, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1] 4 0x95d0038,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1] 4 0x9560032,
    [],
    [],
    [⟨4, ![1, 2, 0, 0, 0]⟩],
@@ -26338,7 +26171,7 @@ private def g : Fin 13 → List (Term 6) := Fin.cons anchor (fun j => SectionEmb
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-private def pieces : List (Term 6 × Fin 13) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 13) (OMA.MDO4.PackedProofTables.read ![1,1,1,3,3,3,13] 18 0x682022a7f0680023a7f46022e7f0280724646)
+private def pieces : List (Term 6 × Fin 13) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 13) (OMA.MDO4.PackedProofTables.read ![1,1,1,3,3,3,13] 18 0x682022a7f0680023a7f42022e7f02806b4242)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -26501,7 +26334,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 147 0x4580021880060d025d802e801b06030a7f13862d806e020d57814a86020d4880050051804380238501387f0005050d1284020d1e8522020d02020204801006020601147f0d1305020108013d18820f810d05000000050403000307010380000480030100010a
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 147 0x4580021880060d025d802e801e06030a7f13862d8069020d57814a86020d4880050051804380238501387f0005050d1284020d1e8521020d02020204801006020601147f0d1205020108013c18820f810d05000000050403000307010380000480030100010a
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
@@ -26524,7 +26357,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 118 0x6e2f8001247f01147f0d85460e805a861c050005004c803e80208501427f0d1284020d1d8522020d02020204801006020601187f1305020108013d17850b05000000050403000307010380000480030100010a
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 118 0x692f8001247f01147f0d85420e805a8620050005004c803e80208501427f0d1284020d1d8521020d02020204801006020601187f1205020108013c17850c05000000050403000307010380000480030100010a
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
@@ -26799,328 +26632,6 @@ theorem first_low_signs (U : Unitary4) (x : Fin 6 → ℝ) (p : Projection U x) 
 
 end OMA.MDO4.MixedCapParameters
 
-namespace OMA.MDO4.MixedCapHighGenerators
-
-open SectionPolynomial (Term value)
-
-open MixedCapCosts (FirstSigns SecondSigns spectral_nonneg weighted_spectral_nonneg)
-
-open MixedCapParameters (firstPoint secondPoint keepFirst)
-
-open FiveChamberCosts (crossed joint)
-
-open FiveFractionalBudget (spectralDff)
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem sixth {α : Type*} (a b c d e f : α) :
-    (![a,b,c,d,e,f] : Fin 6 → α) 5 = f := rfl
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def deltaForm (a f g u t : ℝ) := (1+f)*(u*(1+g)+t)+a*(u*(1-f*g)-t*f)
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def psiForm (a f g u t : ℝ) :=
-  (a^2+a+1)*(u*(f+g)+t)+(a+1)*u+(1+a-2*a^2)*f*(u*g+t)
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem delta_identity (a f g u b t : ℝ) (h : u*b=t) :
-    u*crossed a f (g+b) = deltaForm a f g u t := by
-  rw [← h]
-  unfold crossed deltaForm
-  ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem psi_identity (a f g u b t : ℝ) (h : u*b=t) :
-    u*spectralDff a f (g+b) = psiForm a f g u t := by
-  rw [← h]
-  unfold spectralDff psiForm
-  ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g0 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2130002050500000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value0 (p : Fin 6 → ℝ) : value p g0 = crossed (p 4) (p 2) ((p 3)+(p 0)) := by
-  norm_num [g0,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6001304800601830005000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value1 (p : Fin 6 → ℝ) : value p g1 = spectralDff (p 4) (p 2) ((p 3)+(p 0)) := by
-  norm_num [g1,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x600450201040e7f000013100101020120060312032c01010111800606800b8202010803030001010180000108000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value2 (p : Fin 6 → ℝ) : value p g2 = (1+(p 2))*(1+((p 3)+(p 0)))*spectralDff (p 4) (p 2) ((p 3)+(p 0)) := by
-  norm_num [g2,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2050002050500000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value3 (p : Fin 6 → ℝ) : value p g3 = crossed (p 4) (p 3) ((p 2)+(p 0)) := by
-  norm_num [g3,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6830601830005000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value4 (p : Fin 6 → ℝ) : value p g4 = spectralDff (p 4) (p 3) ((p 2)+(p 0)) := by
-  norm_num [g4,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x1a8502147f100e80030301010111850606800b8202010803030001010180000108000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value5 (p : Fin 6 → ℝ) : value p g5 = (1+(p 3))*(1+((p 2)+(p 0)))*spectralDff (p 4) (p 3) ((p 2)+(p 0)) := by
-  norm_num [g5,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,1] 6 0x2050500000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value6 (p : Fin 6 → ℝ) : value p g6 = crossed (p 4) (p 2) (p 3) := by
-  norm_num [g6,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,3,1] 11 0x601830005000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value7 (p : Fin 6 → ℝ) : value p g7 = spectralDff (p 4) (p 2) (p 3) := by
-  norm_num [g7,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,1] 25 0x606800b8202010803030001010180000108000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value8 (p : Fin 6 → ℝ) : value p g8 = (1+(p 2))*(1+(p 3))*spectralDff (p 4) (p 2) (p 3) := by
-  norm_num [g8,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,1,2,2] 9 0x2f0500160180000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value9 (p : Fin 6 → ℝ) : value p g9 = crossed (p 2) (p 4) ((p 5)+(p 0)) := by
-  norm_num [g9,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,1,2,2] 17 0x1b018005000600050183000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value10 (p : Fin 6 → ℝ) : value p g10 = spectralDff (p 2) (p 4) ((p 5)+(p 0)) := by
-  norm_num [g10,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2,2] 15 0x98202167f2f0000160180000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value11 (p : Fin 6 → ℝ) : value p g11 = deltaForm (p 2) (p 5) (p 4) (1+p 0*p 1) (p 1) := by
-  norm_num [g11,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff,deltaForm,psiForm]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,3,1,2,2] 28 0x1187021e7f060b000b00000600050183000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value12 (p : Fin 6 → ℝ) : value p g12 = psiForm (p 2) (p 5) (p 4) (1+p 0*p 1) (p 1) := by
-  norm_num [g12,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff,deltaForm,psiForm]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g13 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,1,2,2] 6 0x160180000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value13 (p : Fin 6 → ℝ) : value p g13 = crossed (p 2) (p 4) (p 5) := by
-  norm_num [g13,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g14 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,2,2] 11 0x600050183000a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value14 (p : Fin 6 → ℝ) : value p g14 = spectralDff (p 2) (p 4) (p 5) := by
-  norm_num [g14,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g15 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,3,3] 25 0x602000d00000509830380000480030100010a
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value15 (p : Fin 6 → ℝ) : value p g15 = (1+(p 4))*(1+(p 5))*spectralDff (p 2) (p 4) (p 5) := by
-  norm_num [g15,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g16 : List (Term 6) := [⟨1, ![0, 0, 0, 0, 1, 0]⟩,
-  ⟨1, ![0, 0, 1, 0, 0, 0]⟩,
-  ⟨-1, ![1, 0, 1, 0, 1, 0]⟩]
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private theorem value16 (p : Fin 6 → ℝ) : value p g16 = joint (p 0) (p 2) (p 4) := by
-  norm_num [g16,value,Fin.prod_univ_six,Matrix.cons_val_two,Matrix.cons_val_three,
-    Matrix.cons_val_four,sixth,joint,crossed,spectralDff]
-  all_goals ring
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g17 := SectionEmbedding.liftTable keepFirst MixedCapCosts.faceMerged
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g18 := SectionEmbedding.liftTable keepFirst MixedCapCosts.faceDCF
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-private def g19 := SectionEmbedding.liftTable keepFirst MixedCapCosts.faceCCF
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-def generator : Fin 20 → List (Term 6) := ![g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, g16, g17, g18, g19]
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 24000000 in
-theorem nonneg (p : Fin 6 → ℝ) (hp : ∀ i, 0 ≤ p i) (hs : FirstSigns (firstPoint p))
-    (hs2 : SecondSigns (secondPoint (p 1/(1+p 0*p 1)) p))
-    (j : Fin 20) : 0 ≤ value p (generator j) := by
-  have hd : 0 < 1+p 0*p 1 := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (hp 0) (hp 1))
-  have hb : (1+p 0*p 1)*(p 1/(1+p 0*p 1)) = p 1 := by
-    rw [mul_comm,div_mul_cancel₀ _ hd.ne']
-  have he : p ∘ keepFirst = firstPoint p := by
-    funext i
-    fin_cases i <;> rfl
-  fin_cases j
-  · change 0 ≤ value p g0
-    rw [value0 p]
-    exact hs.ccfCD.le
-  · change 0 ≤ value p g1
-    rw [value1 p]
-    exact spectral_nonneg (hp 4) (hp 2) (add_nonneg (hp 3) (hp 0)) hs.ccfCD
-  · change 0 ≤ value p g2
-    rw [value2 p]
-    exact weighted_spectral_nonneg (hp 4) (hp 2) (add_nonneg (hp 3) (hp 0)) hs.ccfCD
-  · change 0 ≤ value p g3
-    rw [value3 p]
-    exact hs.ccfDC.le
-  · change 0 ≤ value p g4
-    rw [value4 p]
-    exact spectral_nonneg (hp 4) (hp 3) (add_nonneg (hp 2) (hp 0)) hs.ccfDC
-  · change 0 ≤ value p g5
-    rw [value5 p]
-    exact weighted_spectral_nonneg (hp 4) (hp 3) (add_nonneg (hp 2) (hp 0)) hs.ccfDC
-  · change 0 ≤ value p g6
-    rw [value6 p]
-    exact hs.ccf.le
-  · change 0 ≤ value p g7
-    rw [value7 p]
-    exact spectral_nonneg (hp 4) (hp 2) (hp 3) hs.ccf
-  · change 0 ≤ value p g8
-    rw [value8 p]
-    exact weighted_spectral_nonneg (hp 4) (hp 2) (hp 3) hs.ccf
-  · change 0 ≤ value p g9
-    rw [value9 p]
-    exact hs.cffA.le
-  · change 0 ≤ value p g10
-    rw [value10 p]
-    exact spectral_nonneg (hp 2) (hp 4) (add_nonneg (hp 5) (hp 0)) hs.cffA
-  · change 0 ≤ value p g11
-    rw [value11 p,← delta_identity (p 2) (p 5) (p 4) _ _ _ hb]
-    exact mul_nonneg hd.le (hs2.cff.le)
-  · change 0 ≤ value p g12
-    rw [value12 p,← psi_identity (p 2) (p 5) (p 4) _ _ _ hb]
-    exact mul_nonneg hd.le (spectral_nonneg (hp 2) (hp 5) (add_nonneg (hp 4) (div_nonneg (hp 1) hd.le)) hs2.cff)
-  · change 0 ≤ value p g13
-    rw [value13 p]
-    exact hs.cff.le
-  · change 0 ≤ value p g14
-    rw [value14 p]
-    exact spectral_nonneg (hp 2) (hp 4) (hp 5) hs.cff
-  · change 0 ≤ value p g15
-    rw [value15 p]
-    exact weighted_spectral_nonneg (hp 2) (hp 4) (hp 5) hs.cff
-  · change 0 ≤ value p g16
-    rw [value16 p]
-    exact hs.dcfC
-  · change 0 ≤ value p g17
-    rw [g17,SectionEmbedding.value_lift keepFirst keepFirst.injective,he]
-    exact hs.faceFull.le
-  · change 0 ≤ value p g18
-    rw [g18,SectionEmbedding.value_lift keepFirst keepFirst.injective,he]
-    exact hs.faceDcf.le
-  · change 0 ≤ value p g19
-    rw [g19,SectionEmbedding.value_lift keepFirst keepFirst.injective,he]
-    exact hs.faceCcf.le
-
-end OMA.MDO4.MixedCapHighGenerators
-
 namespace OMA.MDO4.HighCapCone
 
 open SectionExpression (Expr)
@@ -27220,207 +26731,6 @@ theorem positive (c : Certificate k) (q : List (Term 6)) (g : Fin k → List (Te
     ((mul_pos_iff_of_pos_left hm').1 (by linarith only [hw,ha,hr]))
 
 end OMA.MDO4.HighCapCone
-
-namespace OMA.MDO4.MixedCapHigh
-
-open MixedCapHighGenerators (generator)
-
-open MixedCapParameters (axes normalized firstPoint secondPoint)
-
-open SixSectionData (terms)
-
-open DoubleDCFHighParameters (original enlarged)
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-private def cert : HighCapCone.Certificate 20 := ⟨![4, 2, 2, 7],
-  ![![1, 0, 0, 0], ![1, 0, 0, 0], ![2, 0, 0, 0], ![1, 0, 0, 0], ![1, 0, 0, 0], ![2, 0, 0, 0], ![1, 0, 0, 0], ![1, 0, 0, 0], ![2, 0, 0, 0], ![2, 1, 1, 0], ![3, 1, 1, 0], ![2, 1, 1, 0], ![3, 1, 1, 0], ![2, 1, 1, 0], ![3, 1, 1, 0], ![4, 2, 2, 0], ![1, 0, 0, 0], ![3, 0, 0, 0], ![3, 0, 0, 0], ![3, 0, 0, 0]], 336691631224370073600, 7,
-  [(0,[365802314914167547910991, 11034268016127107650515904, 11034268016127107650515953, 19733397482266530308396129, 17210333917211725809524376, 4139917620152372459958928, 47665455095458704018059447, 14930521518474485506033675, 93635617720799209725508405, 14289351008480254342985202, 31207380042814365424353494, 32105351652925518020061463, 26408108808325199046969375, 10156777877414337125410176, 42658467085140215926581778,
-      32611957720593324564428345, 79222867443831829577967236]),
-   (1,[11034268016127107650513895, 13653026440677432991024577, 28624082976446763943281123, 16388376699043508693118886, 1453604820991864401755153, 537641297689579918137282, 11334710304480731115999744, 3954691308079967528455662, 1348981167905293889407196, 19159690318058577350814311, 1614214474703635626887703, 2539194469353584281378134, 5078388938707168562688178, 3300952810159659565764185]),
-   (2,[16499047918616285383899000, 11948744590629782414525887, 3052434355368589503731294]),
-   (3,[9273635229982614318239013, 20099199797180697856304320, 17542897689661699487992727, 66548499065641061635552582, 332563772449973678488056, 53874130687450293693171671, 1829011574570837739543615, 22672028395885833616441468, 29099941188123428133573580, 109540076838582273627810269, 18217388273614346432677236, 3902919533359918198430870, 105477560702813056174068078, 34696394648452080660159925, 3565674241383594726070489,
-      1218324683370435655800044, 50553314908243095054186367, 2861033783677970874369494, 59292031255186931413261854, 15655229807801977066261861, 14527494501995843976208301, 90909269849957149352440806, 116056156501354259383241028, 11172455665155770837947775, 17162105649530462164982285, 4944337867132614139906789, 121620461546011684144543874, 153803827077304785325308716, 7131348482767189452136668, 52194817403405261219923199,
-      108677523288333407241542886, 74398397952060019443415693, 49514292152394893486208821, 99028584304789786972433628, 69320009013352850880725635, 63366531489705470893766182, 88816204469430192757111924, 19805716860957957394486087, 39611433721915914788986094, 19805716860957957394519701, 19805716860957957394484029, 39611433721915914788984036, 19805716860957957394517643, 309521404880615518063925, 9108694136807173216332630,
-      19805716860957957394483932]),
-   (4,[11559068130005611895771840, 42178420371746190799433439, 11034268016127107650513846, 16774976802127509449458828, 8303694012407931094265273, 36140236958703924910066672, 578068558170399238045250, 27073914629988213873169242, 2954640703999523226983904, 3565674241383594726068431, 5303672475985261417845589, 34545788087687161108017748, 26521538579378178642535741, 648022365738295517871350, 18865410639352641950547837,
-      3284749833726794467527004, 46701896057870066615755386, 65287943178157956538674842, 61309032690638745987888069, 42076530437053273899800534, 48434809569499454661452770, 26142901050053341365690917, 25492702819631945948393662, 8944664875493961937908918, 7131348482767189452102630]),
-   (5,[84658771521193674749909434, 30552581538282756886635311, 11681651810753692421509087, 201121529126893977398294, 2448898965866446427605483, 2475714607619744674327370, 12518594562968216941151712, 107262567013192986820442, 5361050502020735467424769, 19297877967087240538231336, 10156777877414337125409743, 1916387109970033518666328]),
-   (6,[3400733148208153624143333, 121679549094889945904338398, 33638025173957642688862927, 59417150582873872183450356, 8719677070110800413943323]),
-   (7,[874617260957929268892140, 26622784619332573176335908, 52039222847310631888671380]),
-   (8,[649363648864434717366014, 9141100089672903412872144]),
-   (9,[14378260625074664911734694, 25238471606647788836693836, 10918495003701518261437710, 16868407105709052543306517, 3306668942341672010587176, 32480085239148725336883823, 32480085239148725336884166, 2475714607619744674312956, 31232091973049086660531705, 27859313695855470762336992, 11883430116574774436690083, 47533720466299097746776650, 3047033363224301137615707, 17280893449793477351442842, 76494393465482291081787489,
-      7922286744383182957793451, 29708575291436936091741778, 19805716860957957394485730, 29708575291436936091744137]),
-   (10,[3471196763211989878902290, 13194833057259393721447966, 28551031607671177076626602, 19805716860957957394500455, 39611433721915914788967191, 39611433721915914788983607, 3267156614908176312751073, 1224449482933223213803109, 42150628191269499070327656, 5563653956706100955522922, 2788530888791375039454934, 12345745738904989976182374, 19805716860957957394483957, 29708575291436936091742364, 8493289572992053663165026,
-      9902858430478978697258815, 4760989630037970527522809, 19805716860957957394502816, 19805716860957957394483657, 34533044783208746226295664, 7363663961125394415900074, 4570550044836451706438481, 7617583408060752844034817, 15235166816121505688083624]),
-   (11,[1698593737077358009893676, 12305380840561048806921432, 14045696852624691233283199, 5668139223110519260472038, 14262696965534378904224437, 1588328587343610961841419, 28577165705788807138489025, 45073739201677086219579954, 77090934924044698113794142, 78603824634070598541807444, 9326162372252194739554446, 3232319764166766436792393, 23766860233149548873380003, 30698861134484833961465930, 11086039790847156980560550,
-      39611433721915914788967452]),
-   (12,[12156148432062363916178313, 1588328587343610961824605, 35039415933436764895935485, 3976231757134892622343195]),
-   (13,[25565736869291223555723199, 14262696965534378904205614, 19948251209989096095551807, 47273898936551721185271709, 17606898927367239546977550, 29173416296807053326282696, 16273321176399459879047838, 11032731704955406103004319, 1588328587343610961841468, 40079489819002865405517204]),
-   (14,[30891756651805114375041725, 19805716860957957394501092, 19805716860957957394483648, 39611433721915914788983998, 19805716860957957394484334, 19805716860957957394501141, 14262696965534378904205229, 15581268685006658301063433]),
-   (15,[7131348482767189452102590]),
-   (16,[6602443044420209764928997]),
-   (17,[35871989979724263896018943, 39611433721915914788983312, 39611433721915914789000119, 24225110681230019476315792, 58662161058765509584323719, 32480085239148725336897886, 51725710916948515419655264, 59417150582873872183466471, 19805716860957957394483313, 59417150582873872183466520, 39611433721915914789000127, 58773575180794714262527752, 118834301165747744366916079]),
-   (18,[88523272824062627121605287, 49657943086462806151153910, 49296285438976513224339837, 80246915481434169910185375, 9902858430478978697275343]),
-   (19,[3739443742191650892981183, 8254974557918705860548592, 6298009419531941089438439, 114556317326028427512201904, 44478926249608870441228871, 46550285109616811773138632, 39611433721915914788966480, 79222867443831829577949687])]⟩
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-private def box : Fin 6 → ℕ := ![10, 11, 5, 3, 2, 2]
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-private def width := 87
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-private theorem bounded : (terms 22).all (fun t => decide
-    (LaurentSection.termBound original (HighCapCone.powers cert.targetPowers) t)) = true := by
-  decide +kernel
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-private theorem costBounded (j : Fin 20) : (generator j).all (fun t => decide
-    (LaurentSection.termBound enlarged (HighCapCone.powers (cert.costPowers j)) t)) = true := by
-  fin_cases j <;> decide +kernel
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-private theorem checked : SectionExpression.checkNonnegativeAt box width
-    (HighCapCone.residual cert (terms 22) generator) = true := by
-  simp only [SectionExpression.checkNonnegativeAt,Bool.and_eq_true,decide_eq_true_eq]
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
-
-set_option maxRecDepth 52000 in
-set_option maxHeartbeats 0 in
-theorem evaluate_pos_of_high (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : MixedCapCosts.Budget U axes x) (hF : 0 < x 5) (hcap : 1-x 0*x 1 < x 1*x 2) :
-    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 22)) := by
-  have P := MixedCapParameters.projection U x hx hc
-  have hA := MixedCapCosts.first_signs _ _ (MixedCapParameters.first_nonneg P.nonneg) P.first_budget
-  have hB := MixedCapCosts.second_signs _ _ (MixedCapParameters.second_nonneg (hx 1) P.nonneg) P.second_budget
-  obtain ⟨z,h⟩ := DoubleDCFHighParameters.exists_high_chart x hx P.coordinates.slack_pos hF hcap hB.dcf
-  have he : DoubleDCFHighParameters.enlargedPoint x = normalized x := by
-    funext i
-    fin_cases i <;> rfl
-  rw [he] at h
-  have hs2 : MixedCapCosts.SecondSigns (secondPoint ((normalized x) 1/(1+(normalized x) 0*(normalized x) 1)) (normalized x)) := by
-    rw [h.second_eq]
-    exact hB
-  have hg := MixedCapHighGenerators.nonneg _ P.nonneg hA hs2
-  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial]
-  exact HighCapCone.positive cert (terms 22) generator
-    (fun t ht => of_decide_eq_true ((List.all_eq_true.mp bounded) t ht))
-    (fun j t ht => of_decide_eq_true ((List.all_eq_true.mp (costBounded j)) t ht))
-    (by decide +kernel) box width checked h hg
-
-end OMA.MDO4.MixedCapHigh
-
-namespace OMA.MDO4.MixedCapLowGenerators
-
-open SectionPolynomial (Term value)
-
-open FiveChamberCosts (crossed joint)
-
-open FiveFractionalBudget (spectralDff)
-
-open MixedCapCosts (FirstSigns spectral_nonneg weighted_spectral_nonneg)
-
-def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2130002050500000a,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6001304800601830005000a,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2050002050500000a,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6830601830005000a,
-  OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 6 0x2050500000a,
-  OMA.MDO4.PackedProofTables.read ![2,1,3,1,2] 11 0x600000480050000000a,
-  OMA.MDO4.PackedProofTables.read ![3,1,3,1,3] 25 0x60203810d800d000380010301000500010000010a,
-  [⟨1, ![0, 0, 0, 0, 1]⟩,
-  ⟨1, ![0, 0, 1, 0, 0]⟩,
-  ⟨-1, ![1, 0, 1, 0, 1]⟩],
-  [⟨1, ![0, 0, 0, 0, 1]⟩,
-  ⟨1, ![0, 0, 0, 1, 0]⟩,
-  ⟨-1, ![1, 0, 0, 1, 1]⟩],
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 5 0xd68050000,
-  [⟨1, ![0, 0, 0, 0, 0]⟩,
-  ⟨-1, ![0, 1, 1, 0, 0]⟩,
-  ⟨1, ![1, 1, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 2, 0, 0]⟩,
-  ⟨-2, ![1, 0, 1, 0, 0]⟩,
-  ⟨1, ![2, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 2]⟩,
-  ⟨-2, ![1, 0, 0, 0, 1]⟩,
-  ⟨1, ![2, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0]⟩,
-  ⟨-2, ![1, 0, 0, 0, 0]⟩,
-  ⟨1, ![2, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 2, 0]⟩,
-  ⟨-2, ![0, 0, 1, 1, 0]⟩,
-  ⟨1, ![0, 0, 2, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 2]⟩,
-  ⟨-2, ![0, 0, 1, 0, 1]⟩,
-  ⟨1, ![0, 0, 2, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0]⟩,
-  ⟨-2, ![0, 0, 1, 0, 0]⟩,
-  ⟨1, ![0, 0, 2, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 2]⟩,
-  ⟨-2, ![0, 0, 0, 1, 1]⟩,
-  ⟨1, ![0, 0, 0, 2, 0]⟩],
-  OMA.MDO4.PackedProofTables.read ![3,3,3,1,1] 6 0x2147f1b53051b05,
-  OMA.MDO4.PackedProofTables.read ![3,3,1,1,3] 6 0x2147f1b53051b05,
-  OMA.MDO4.PackedProofTables.read ![3,3,1,1,1] 6 0xb060800060a]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 22000000 in
-theorem nonneg (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (h : FirstSigns ![x 0,x 2,x 3,x 4,0]) (hcap : 0 ≤ 1+x 0*x 1-x 1*x 2)
-    (j : Fin 21) : 0 ≤ value x (generator j) := by
-  have he : value x (generator j) = (![crossed (x 4) (x 2) ((x 3)+(x 0)),
-      spectralDff (x 4) (x 2) ((x 3)+(x 0)),
-      crossed (x 4) (x 3) ((x 2)+(x 0)),
-      spectralDff (x 4) (x 3) ((x 2)+(x 0)),
-      crossed (x 4) (x 2) (x 3),
-      spectralDff (x 2) (x 4) (0+(x 0)),
-      (1+(x 4))*(1+(0+(x 0)))*spectralDff (x 2) (x 4) (0+(x 0)),
-      joint (x 0) (x 2) (x 4),
-      joint (x 0) (x 3) (x 4),
-      joint (x 0) ((x 2)+(x 3)) (x 4),
-      (1+(x 0)*(x 1))-(x 1)*(x 2),
-      ((x 0)-(x 2))^2,
-      ((x 0)-(x 4))^2,
-      ((x 0)-1)^2,
-      ((x 2)-(x 3))^2,
-      ((x 2)-(x 4))^2,
-      ((x 2)-1)^2,
-      ((x 3)-(x 4))^2,
-      ((x 1)-(1+(x 0)*(x 1))*(x 2))^2,
-      ((x 1)-(1+(x 0)*(x 1))*(x 4))^2,
-      ((x 1)-(1+(x 0)*(x 1))*1)^2] : Fin 21 → ℝ) j := by
-    fin_cases j <;> norm_num [generator,value,Fin.prod_univ_five,Matrix.cons_val_two,
-      Matrix.cons_val_three,Matrix.cons_val_four,joint,crossed,spectralDff] <;> ring
-  rw [he]
-  fin_cases j
-  · exact h.ccfCD.le
-  · exact spectral_nonneg (hx 4) (hx 2) (add_nonneg (hx 3) (hx 0)) h.ccfCD
-  · exact h.ccfDC.le
-  · exact spectral_nonneg (hx 4) (hx 3) (add_nonneg (hx 2) (hx 0)) h.ccfDC
-  · exact h.ccf.le
-  · exact spectral_nonneg (hx 2) (hx 4) (add_nonneg (le_refl 0) (hx 0)) h.cffA
-  · exact weighted_spectral_nonneg (hx 2) (hx 4) (add_nonneg (le_refl 0) (hx 0)) h.cffA
-  · exact h.dcfC
-  · exact h.dcfD
-  · exact h.merged
-  · exact hcap
-  · exact sq_nonneg ((x 0)-(x 2))
-  · exact sq_nonneg ((x 0)-(x 4))
-  · exact sq_nonneg ((x 0)-1)
-  · exact sq_nonneg ((x 2)-(x 3))
-  · exact sq_nonneg ((x 2)-(x 4))
-  · exact sq_nonneg ((x 2)-1)
-  · exact sq_nonneg ((x 3)-(x 4))
-  · exact sq_nonneg ((x 1)-(1+(x 0)*(x 1))*(x 2))
-  · exact sq_nonneg ((x 1)-(1+(x 0)*(x 1))*(x 4))
-  · exact sq_nonneg ((x 1)-(1+(x 0)*(x 1))*1)
-
-end OMA.MDO4.MixedCapLowGenerators
 
 namespace OMA.MDO4.UnitIntervalCone
 
@@ -27570,365 +26880,6 @@ theorem unit_nonneg {s k : ℕ} (radix : ℕ) (i : Fin s) (g : Fin k → List (T
 end OMA.MDO4.CompactChartRemainder
 
 
-namespace OMA.MDO4.MixedCapLowPart1
-
-open SectionPolynomial (Term value)
-
-open MixedCapLowGenerators (generator)
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3] 154 0x1644400d021b02013a7f011b0107067f030a7f00060510000203387f02171200333e8104267f36800b172d0d0201247f060506170b08063106290b0800030d010201227f00024b800202080601000232031102041206011b1907268004247f0b171c080112013305010100011c164416171202082f1203571456041e20853d0b170b060102021903070004080603060127110e010729080307010907010373
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![8,7,4,4,3] 392 0x404c27f02487f04127f080404467f04127f12011403e27f04487f08127f190110307f04127f1904180c7f120724041f14407f12006f080143092803827f02487f08127f190414307f711c047f072a0c7f5114300023302a7f1202568042020e38067f0800250018211d3e283a7f172704180c7f1907580e2802ea7f04127f080108307f3527041e0c7f1914180023282a7f3204160c7f430970027f011856067f120f3e002a610f3e027f48247f08060e021a49080028047f1f2b1a257b060706012a012158027f2e2128387f022927046f190743091402d27f3512016705010700070c187f70120233271444047f0c2a067f080325014c21034128167f4548014c000c1e067f375a047f3b01a4027f072156067f56245e027f035e027f610c5e3a227f0212100e061a320603052c047f24211a0e79100710004c00183b0c3a14387f021712003364810402cc7f1733080132036772810708127f4465310219060b12032e047f247b0c1a067f120925034f180f2e14107f1720081a1a047f0726010c510611060152047f4268027f07182a067f3223420f3030143a18207f00024b800202080601000232031102041206011b190726800403a47f0b171c080112013305010100011c164416171202082f1203571456041e20853d0b170b060102021903070004080603060127110e010729080307010907010373
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def c (high : Bool) : UnitIntervalCone.Certificate 21 :=
-  if high then ⟨3696, [27783069696, 20132724736, 3120693248, 21743276032, 6241193984, 3120570368, 41775268096, 29393748224, 5385617664, 42630910208, 8506118400, 13136568576, 13828620800, 9789571584, 1447166464,
-      19377689088, 10443887104, 3875545600, 3611296512, 7751078656, 7751144192, 3875545856, 3120636672, 31004295184, 31004360720, 7751204880, 62008594448, 46506512400, 7751208976, 38755377168,
-      15502221328, 7751086096, 23253221648, 11626676496, 65884131600, 27128828176, 58133061904, 15502221584, 15502160144, 3447783952, 6895440400, 15502156304, 7751086608, 15502147616, 15502213152,
-      3875668000, 15502151712, 7751143456, 3875545120, 14382268704, 5335220512, 22825406752, 7751143712, 7751082272, 1774191136, 6241128992, 3875545632, 27783069697, 24763236353, 7751204865,
-      26373787649, 15502217217, 7751081985, 4630585345, 17767072001, 44140859649, 15191838977, 23253229825, 409018625, 3875676417, 1610613249, 7751078401, 7751082497, 3875611137, 4186055169,
-      124075900945, 116295532561, 27128889361, 243512905745, 121345478673, 122167500817, 11949645841, 15502159889, 162596389137, 117411217681, 18908053777, 272608792849, 76747444497, 134117073169, 28185735441,
-      5519782161, 40781218321, 21932081681, 71789711889, 23815328273, 3322024465, 32942072337, 7751086609, 7222592273, 3774939921, 7751078673, 5519774481, 116266106913, 96888487969, 19377815585,
-      197652385825, 120141713441, 15502282785, 100763967521, 31004368929, 15502159905, 84833992993, 34879897889, 178274701601, 54257586465, 104639504673, 14401216801, 15502160161, 22397588001, 19377693217,
-      46506442801, 38755434545, 7751204913, 38755373105, 15502217265, 7751082033, 31004295473, 11626676529, 34879836465, 7751143729, 7751082289, 3875537457, 7751078449, 3875607089, 15502147586,
-      23253286914, 7751204866, 23253225474, 27984465922, 6241259522, 7751081986, 5874196482, 11626610946, 13614776578, 205652226, 15502151938, 13681889538, 3875545346, 2055282946, 2055344642,
-      121022447634, 125690773522, 31826509842, 185350492178, 86436286482, 2231504914, 54257524754, 5813317650, 72225915154, 9600827666, 174281724178, 49677406482, 3758231826, 81386283282, 381755666,
-      2583830802, 7751086354, 16999514642, 30417097234, 1644302866, 11626619410, 2583831058, 270364835874, 199128842274, 34879963170, 448116297762, 199347998754, 6114381858, 228656685090, 38388441122,
-      31004307490, 311564435746, 175259058466, 18357551394, 409324228898, 93446017314, 172197159202, 23253233954, 72417804834, 28113437218, 161612322, 80727773730, 4934668834, 1426199074, 27128767010,
-      2202083874, 1468146210, 3611296546, 174399160370, 112390635570, 15502278706, 232532217906, 100764028978, 7751209010, 85261819954, 15502221362, 7751086130, 112390570290, 34879897906, 158897017138,
-      27128828210, 46506451250, 3875537458, 15502152242, 50381979714, 31004360770, 3875668034, 31004299330, 7751143490, 3875545154, 31004295490, 7751139650, 15502152002, 3875537474, 69759664147,
-      100764024851, 31004426259, 81973481491, 105226768403, 22431272979, 21315461139, 15091179539, 39460012307, 51086688531, 39342575891, 42513535251, 11626619155, 12918530323, 1644302867, 261387976739,
-      247059251235, 56907399203, 314505695267, 150999207971, 6929125411, 116266115107, 23253233699, 165519819043, 38807863587, 241927459107, 57663361315, 81386283299, 2774606115, 7751086371, 35436626467,
-      38755373603, 2290225699, 7751082531, 275163119667, 156959309875, 19377815603, 375927083059, 124017250355, 3875672115, 151145947187, 19377758259, 15502159923, 263536509235, 106577330483, 5813436723,
-      248034365747, 31004365107, 62008598835, 48444211763, 9688908339, 31004299827, 131768254531, 58133119043, 3875668035, 120141647939, 27128827971, 23253229635, 69759664451, 11626676547, 46506447171,
-      3875537475, 23253221459, 7751139411, 7751077971, 7751074131, 124017180708, 170523688996, 46506573860, 114621943844, 137875230756, 22842314788, 23253229604, 22886293540, 57516491044, 67255730468,
-      3875668260, 44862279972, 45478908196, 7751082276, 7751147812, 822088228, 822219300, 248034361396, 215092363316, 42631036980, 236407754804, 100764028980, 3875672116, 73635209268, 3875610676,
-      7751086132, 147270402356, 36817666356, 131768258868, 23253291316, 23253229876, 29066527284, 15502152244, 147270402116, 58133119044, 3875668036, 151145943108, 27128827972, 34879840324, 104639496516,
-      23253287236, 54257520964, 11626611268, 50381979732, 11626676308, 23253225556, 15502147924, 3875536996, 108515033141, 139519393845, 31004426293, 69759668277, 77510807605, 7751209013, 7751082037,
-      7751147573, 34879832373, 38755434805, 1937899829, 15502151989, 15502217525, 112390570053, 85261877317, 11626741829, 77510742085, 23253291077, 15502155845, 58133053765, 11626676549, 23253225797,
-      7751074373, 38755369045, 7751139413, 23253225557, 15502147925, 7751073893, 46506442822, 54257582150, 7751204934, 15502151750, 15502217286, 7751074118, 7751139654, 19377684566, 11626676310,
-      7751077974, 7751074134, 3875536998, 7751073879, 7751139415], ![[4630577152, 10116665600, 427819296, 7163875601, 3875537201],
-    [754974976, 3053453329, 4404019473, 1225785378, 2040529186, 734007586],
-    [20132663296, 7751143424, 7751081984, 7751082240, 310448385, 5725229073, 7751143441, 15502155793, 1937776913, 1937776658, 734072866],
-    [1056964882, 1291850002, 205521187],
-    [3875606784, 1510019074],
-    [1610612736, 8543797265, 5048893474, 1937768499],
-    [822087697, 411045922],
-    [],
-    [1291915538, 5255532578, 7751082018],
-    [2365653248, 2055278849, 7751143441, 1761677346],
-    [3875537408, 7751078400, 3875545600, 7751074321, 7751078417, 3875537442],
-    [1887502592, 1937846289, 1887502626],
-    [1644171793],
-    [7428186129, 1291976977],
-    [2231439633],
-    [],
-    [755048704],
-    [880808209],
-    [264241408, 1988165888],
-    [1673527808, 1509954048],
-    [427889152, 1101078785, 367075330, 3670147330, 2055279106, 1937899795]]⟩ else ⟨1, [2097152, 8454144, 8519680, 6295552, 21041152, 16912384, 6299648, 16850944, 10625024, 2109440, 4272128, 2240512, 4194560, 13697280, 11665664,
-      12587264, 35721472, 23204096, 12591360, 27336960, 12722432, 4206848, 6369536, 2240768, 1049088, 5308928, 5374464, 4198912, 12653056, 8524288,
-      5251584, 9511424, 3285504, 2109952, 2175488, 1114880, 1180416, 2167552, 2233088, 1123072, 1188608, 2097168, 8454160, 8519696, 6295568,
-      21041168, 16912400, 6299664, 16850960, 10625040, 2109456, 4272144, 2240528, 3146000, 9502992, 6422800, 10490128, 28381456, 17961232, 11542800,
-      27336976, 15868176, 4206864, 8466704, 4337936, 2101776, 3215888, 1184272, 4203024, 8462864, 4334096, 2109968, 4272656, 2241040, 1048608,
-      4259872, 4325408, 2101280, 6361120, 4329504, 1056800, 2170912, 1187872, 2097440, 6357280, 3277088, 4198688, 10555680, 6426912, 2105632,
-      4268320, 2236704, 1049120, 1114656, 2101792, 4264480, 2232864, 1057312, 2171424, 1188384, 2097153, 8454145, 8519681, 6295553, 18944001,
-      12718081, 6299649, 12656641, 4333569, 2109441, 2174977, 4194561, 11600129, 6422785, 10490113, 25235713, 14815489, 8397057, 15802625, 8528129,
-      2109697, 2175233, 2097665, 3211777, 4198913, 6361601, 2232833, 2105857, 3219969, 2236929, 12582929, 45154321, 39976977, 33558545, 100732945,
-      72486929, 29368337, 72425489, 43130897, 8400913, 16855057, 8531985, 22020369, 68223249, 52560145, 54530321, 138481937, 84021521, 43000081, 88154385,
-      43131153, 10498321, 18952465, 8532241, 6291985, 22086161, 17957393, 16781841, 39916049, 23204369, 12591633, 22094353, 9576977, 2109969, 4272657,
-      2241041, 2163473, 2229009, 2167569, 2233105, 10485793, 36765729, 31588385, 25169953, 74518561, 53612577, 18882593, 46211105, 27402273, 4206625,
-      8466465, 4337697, 13631777, 36765985, 23200033, 33558817, 81858849, 48369953, 24125729, 52502817, 28451105, 4206881, 8466721, 4337953, 1049121,
-      6296097, 11604513, 5378593, 5251617, 10560033, 5382689, 4194353, 14745649, 12714033, 6295601, 16846897, 10620977, 2105393, 4268081, 2236465,
-      6291761, 16843057, 10617137, 8393009, 18944305, 10621233, 2105649, 4268337, 2236721, 2097713, 4260401, 2228785, 2101809, 4264497, 2232881,
-      2162690, 4325378, 4263938, 6426626, 2170882, 2236418, 2162946, 3277058, 4264194, 4329730, 2171138, 1188098, 10485778, 40960018, 39976978,
-      27267090, 79761426, 53612562, 23076882, 47259666, 20062226, 6303762, 8466450, 2240530, 18874642, 50397458, 28442898, 37753106, 90247442, 52564242,
-      23077138, 46211346, 24256786, 4206866, 6369554, 2240786, 8389138, 13697554, 3277330, 12587538, 21041682, 8524306, 4203026, 7414290, 3285522,
-      30408738, 97583138, 76677154, 69210146, 187764770, 122818594, 49291298, 113319970, 64102434, 10498082, 21049378, 10629154, 45089058, 127992098, 89260322,
-      85987618, 199299362, 113381666, 47194402, 94445858, 47325474, 6304034, 12661026, 6435106, 12583458, 34669090, 23200290, 20976162, 44110370, 23204386,
-      7348770, 14754338, 7479842, 1114914, 1180450, 20971570, 64028722, 47317042, 37752882, 98635826, 63049778, 18882610, 42016818, 23207986, 2109490,
-      4272178, 2240562, 22020402, 53543218, 31588658, 35655986, 78713138, 43127090, 12591410, 25239858, 12722482, 2097714, 3211826, 1180210, 4198962,
-      8458802, 4330034, 6291522, 18939970, 13762626, 6295618, 14749762, 8523842, 1056834, 2170946, 1187906, 6291778, 14745922, 8520002, 4198722,
-      8458562, 4329794, 1049154, 2163266, 1180226, 10551315, 19005459, 16846867, 23203859, 6365203, 6430739, 8454419, 11665683, 12652819, 12718355,
-      4268307, 3285267, 20971555, 79757347, 74580003, 46141475, 130093091, 86118435, 31465507, 65085475, 31596579, 6303779, 10563619, 4337699, 33554723,
-      86049059, 49414435, 50336035, 117510435, 67244323, 20980003, 43065635, 22159651, 2109731, 4272419, 2240803, 12583459, 22086179, 8520227, 12587555,
-      23138851, 10621475, 2105891, 4268579, 2236963, 37748787, 108068915, 75628595, 69210163, 169938995, 101847091, 35659827, 76619827, 41033779, 4206643,
-      8466483, 4337715, 45089075, 115409203, 72483123, 58724659, 125899059, 67244339, 16785715, 33628467, 16916787, 10486323, 24183347, 13763123, 8393267,
-      16847411, 8524339, 20971587, 55640131, 35782723, 25169987, 57741379, 32641091, 6299715, 12656707, 6430787, 15728963, 34668867, 19005763, 12587331,
-      25235779, 12718403, 1049155, 2163267, 1180227, 4194387, 10551379, 6422611, 2101331, 4264019, 2232403, 2097491, 4260179, 2228563, 21037092,
-      33685540, 25235492, 31592484, 6365220, 6430756, 12648740, 15860004, 12652836, 12718372, 2171172, 2236708, 20971572, 77660212, 68288564, 37752884,
-      100732980, 64098356, 18882612, 38871092, 20062260, 2109492, 4272180, 2240564, 29360436, 71369012, 41025844, 29364532, 65081652, 35787060, 6299956,
-      12656948, 6431028, 8389172, 15794740, 7471668, 4198964, 8458804, 4330036, 25165892, 64028740, 39977028, 33558596, 74518596, 41029700, 9445444,
-      18948164, 9576516, 22020420, 50397508, 28442948, 14684484, 29430084, 14815556, 3146308, 6357572, 3277380, 10485844, 24182868, 13762644, 6295636,
-      12652628, 6426708, 4194644, 8454484, 4325716, 1048676, 2162788, 1179748, 21037109, 29491253, 16846901, 19009589, 2170933, 2236469, 8454453,
-      9568565, 4264245, 4329781, 10485829, 37814341, 30539845, 14684229, 35721285, 21106757, 4202565, 8462405, 4333637, 12583237, 28377413, 15860037,
-      6295877, 12652869, 6426949, 2097733, 4260421, 2228805, 8388693, 18939989, 10616917, 6295637, 12652629, 6426709, 4194645, 8454485, 4325717,
-      2097253, 4259941, 2228325, 10551366, 12714054, 4264006, 4329542, 2163014, 2228550, 2097238, 7405654, 5374038, 2101334, 4264022, 2232406,
-      2097494, 4260182, 2228566, 1048678, 2162790, 1179750, 2162775, 2228311], ![[],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [1114400],
-    [],
-    [],
-    [1114368, 1179904, 1049088, 2163200, 1180160, 2101760, 4264448, 2232832, 1057280, 2171392, 1188352, 2097681, 4260369, 2228753, 2101777,
-      4264465, 2232849, 1049122, 2163234, 1180194],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    []]⟩
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private theorem checked (high : Bool) : UnitIntervalCone.check 7 16 high 4 generator p (c high) = true := by
-  cases high <;> decide +kernel
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def donor (_ : Fin 1) : SectionExpression.Expr 5 := .table p
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def one : List (Term 5 × Fin 1) := [(⟨1,fun _ => 0⟩,0)]
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private theorem compressed : PrincipalNumerator.check 7 6 1 original [] donor one = true := by
-  decide +kernel
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-theorem nonneg (x z : Fin 5 → ℝ) (u : ℝ) (h : PrincipalNumerator.Coordinates x z u)
-    (hz : ∀ i, 0 ≤ z i) (hg : ∀ i, 0 ≤ value z (generator i)) : 0 ≤ value x original := by
-  have hp := UnitIntervalCone.nonneg 7 16 4 generator p c checked z hz hg
-  exact PrincipalNumerator.nonneg_of_check 7 6 1 _ _ _ _ compressed x z u h hz (fun _ => hp)
-
-end OMA.MDO4.MixedCapLowPart1
-
-namespace OMA.MDO4.MixedCapLowPart2
-
-open SectionPolynomial (Term value)
-
-open MixedCapLowGenerators (generator)
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 96 0x3481013a7f088102267f0b171c1c8102227f44030e7f258301227f050b010d052e8502247f20811c05010100011c0d021b02160b01020200022f178522050008000b02000d150409800b05010400030400010a
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![7,6,3,4,3] 219 0x202ea7f02307f35050002407f08000802a27f04307f3512000a2a7f1752080107000f4c8019040c01da7f02307f3531040e2a7f15015231041e047f0f14247f0b070d370b48140e040c0c3a7f080119040801c27f35080106187f70150233120f23000912167f4515000c00073708011a047f1141000c14247f17071b1202010d3209110414083a7f42810201bc7f0800330501030003711b02651502030206598014000c1d01140a107f080020050619030c01072915031d001d2301140a207f050b010d052e850201fc7f20811c05010100011c0d021b02160b01020200022f178522050008000b02000d150409800b05010400030400010a
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def c (high : Bool) : UnitIntervalCone.Certificate 21 :=
-  if high then ⟨8, [33554432, 33619968, 33558528, 16846848, 8396800, 5243136, 10551552, 4325632, 4198656, 16777728, 10551808, 4325888, 25170432, 33624576, 8524288,
-      8397312, 8462848, 33554448, 14745616, 62918672, 33624080, 4329488, 41951248, 16850960, 8400912, 6291728, 16785680, 8401168, 33554464, 23134240,
-      4325408, 33558560, 16846880, 8396832, 5243168, 25170208, 8397088, 33554433, 33619969, 8519681, 33558529, 16846849, 8396801, 16781569, 16785665,
-      16851201, 8528129, 100663313, 75563025, 2228241, 184553489, 75567121, 117448721, 16850961, 16789521, 10486033, 11600145, 54530321, 16847121, 8524049,
-      33562897, 25166353, 16843281, 8520209, 16781841, 16847377, 113246241, 90243105, 16908321, 169873441, 86052897, 6426657, 75505697, 16850977, 8400929,
-      25170209, 14749985, 4329761, 25174305, 67108913, 50397233, 8519729, 50335793, 16846897, 8396849, 25166129, 4260145, 16781617, 16777218, 16842754,
-      4325378, 25169922, 33624066, 8523778, 8396802, 4268034, 92274706, 83951634, 16908306, 150999058, 67178514, 58728466, 16789522, 16777490, 50336018,
-      25174290, 8462610, 153092130, 81854498, 247468066, 77664290, 125837346, 12656674, 16789538, 51380514, 27328802, 67113250, 12652834, 8524066, 25174306,
-      8389154, 150994994, 83951666, 8519730, 150999090, 42012722, 33562674, 8388914, 25170226, 41943106, 16842818, 16781378, 8388930, 58720275, 79757331,
-      25296915, 67112979, 83955731, 16912403, 16785427, 8462355, 138412067, 113311779, 21102627, 159387683, 58789923, 58728483, 8462371, 8400931, 41943331,
-      50336035, 8397091, 125829171, 42008627, 150999091, 25235507, 41951283, 41943347, 12648755, 25170227, 83886147, 25231427, 41947203, 8388931, 8388691,
-      75497508, 98631716, 25296932, 58724388, 67178532, 8523812, 8396836, 4268068, 83886132, 58785844, 8519732, 67113012, 16846900, 16785460, 33554740,
-      16781620, 50331716, 8454212, 33558596, 8388932, 16777300, 41943093, 50397237, 8519733, 16781365, 16846901, 16777285, 8454213, 8392773, 8388933,
-      8388693, 8388678, 8454214], ![[],
-    [8388625, 4194338],
-    [16781312, 8458240, 8396800, 8454160],
-    [2097185],
-    [],
-    [],
-    [],
-    [4259872],
-    [8458257],
-    [8396817],
-    [8519680, 16777472, 10551552, 29364480, 8458496, 8397056, 6422545, 25166097, 8454417, 16781585, 8388898],
-    [8454144, 4325376, 4259857, 2162722],
-    [],
-    [1114417],
-    [],
-    [4198416],
-    [2162704],
-    [8392977],
-    [6356992],
-    [4194560],
-    [7340288, 4260096, 8458496, 3211537, 4268034]]⟩ else ⟨1, [1048576, 3211264, 2228224, 3149824, 10555392, 7475200, 3153920, 8462336, 5382144, 1060864, 2174976, 1191936, 1114368, 2228480, 1052928,
-      4264192, 3281152, 2105600, 4268288, 1188096, 1061120, 1126656, 1114624, 2228736, 2167296, 3281408, 1122816, 1188352, 1048592, 4259856,
-      4325392, 3149840, 10555408, 8523792, 3153936, 8462352, 5382160, 1060880, 2174992, 1191952, 1052944, 1118480, 2105616, 4268304, 2236688,
-      1061136, 2175248, 1192208, 1048608, 4259872, 2228256, 2101280, 6361120, 4329504, 1056800, 2170912, 1187872, 1048864, 1114400, 2101536,
-      5312800, 3281184, 1057056, 2171168, 1188128, 1048577, 4259841, 4325377, 3149825, 9506817, 6426625, 3153921, 6365185, 2236417, 1060865,
-      1126401, 1048833, 2162945, 2101505, 4264193, 2232577, 1057025, 2171137, 2236673, 5242897, 16842769, 12714001, 13635601, 38866961, 25301009,
-      11542545, 27336721, 15867921, 3158033, 6369297, 3289105, 1048849, 6357265, 7471377, 5247249, 13701393, 8524049, 5251345, 8462609, 3285265,
-      1061137, 2175249, 1192209, 2163217, 3277329, 2167313, 2232849, 5242913, 17891361, 14811169, 11538465, 32575521, 22155297, 7348257, 16850977,
-      9576481, 1060897, 2175009, 1191969, 1048865, 4198689, 7409953, 3281185, 3154209, 6365473, 3285281, 3145777, 10551345, 8519729, 4198449,
-      10555441, 6426673, 1056817, 2170929, 1187889, 2097457, 5308721, 3277105, 2101553, 4264241, 2232625, 1114114, 2228226, 2166786, 3280898,
-      1122306, 1187842, 4194322, 15794194, 14811154, 10489874, 29429778, 19009554, 8396818, 16850962, 7479314, 2109458, 3223570, 1191954, 4194578,
-      8454418, 2228498, 6295826, 12652818, 6426898, 2105618, 4268306, 2236690, 10485794, 30474274, 21102626, 22024226, 54595618, 32641058, 13639714,
-      29433890, 15867938, 2109474, 4272162, 2240546, 3146018, 11600162, 9568546, 7344418, 15798562, 8524066, 3154210, 6365474, 3285282, 1114658,
-      1180194, 9437234, 27328562, 19005490, 13635634, 32575538, 19009586, 4202546, 8462386, 4333618, 2097458, 3211570, 1179954, 3150130, 6361394,
-      3281202, 3145794, 8454210, 5374018, 2101314, 4264002, 2232386, 1048898, 2163010, 1179970, 4259859, 7471123, 6361107, 8523795, 2170899,
-      2236435, 6291491, 22085667, 19005475, 12587043, 32575523, 20058147, 7348259, 14753827, 7479331, 1060899, 2175011, 1191971, 6291747, 12648739,
-      5374243, 6295843, 12652835, 6426915, 1057059, 2171171, 1188131, 10485811, 26279987, 15859763, 15732787, 34672691, 19009587, 5251123, 10559539,
-      5382195, 3146035, 8454451, 5374259, 3150131, 6361395, 3281203, 7340099, 17891395, 10616899, 5247043, 10555459, 5378115, 1048899, 2163011,
-      1179971, 1048659, 2162771, 1179731, 6357028, 9568292, 6361124, 7475236, 1122340, 1187876, 4194356, 13697076, 10616884, 6295604, 14749748,
-      8523828, 2105396, 4268084, 2236468, 4194612, 8454452, 4325684, 2101556, 4264244, 2232628, 5242948, 11599940, 6422596, 4198468, 8458308,
-      4329540, 1048900, 2163012, 1179972, 2097236, 4259924, 2228308, 4259893, 5374005, 2166837, 2232373, 1048645, 3211333, 2228293, 1052741,
-      2166853, 1183813, 1048901, 2163013, 1179973, 1048661, 2162773, 1179733, 1114182, 1179718], ![[],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [2162720],
-    [],
-    [],
-    [1114112, 2228224, 1183744, 1048832, 3211520, 2228480, 2101504, 5312768, 3281152, 1057024, 2171136, 1188096, 2097425, 5308689, 3277073,
-      2101521, 4264209, 2232593, 1048866, 2162978, 1179938],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    []]⟩
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private theorem checked (high : Bool) : UnitIntervalCone.check 6 16 high 4 generator p (c high) = true := by
-  cases high <;> decide +kernel
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def donor (_ : Fin 1) : SectionExpression.Expr 5 := .table p
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private def one : List (Term 5 × Fin 1) := [(⟨1,fun _ => 0⟩,0)]
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-private theorem compressed : PrincipalNumerator.check 6 5 1 original [] donor one = true := by
-  decide +kernel
-
-set_option maxRecDepth 48000 in
-set_option maxHeartbeats 48000000 in
-theorem nonneg (x z : Fin 5 → ℝ) (u : ℝ) (h : PrincipalNumerator.Coordinates x z u)
-    (hz : ∀ i, 0 ≤ z i) (hg : ∀ i, 0 ≤ value z (generator i)) : 0 ≤ value x original := by
-  have hp := UnitIntervalCone.nonneg 6 16 4 generator p c checked z hz hg
-  exact PrincipalNumerator.nonneg_of_check 6 5 1 _ _ _ _ compressed x z u h hz (fun _ => hp)
-
-end OMA.MDO4.MixedCapLowPart2
-
-namespace OMA.MDO4.MixedCapLow
-
-open SectionPolynomial (Term value)
-
-open SectionEmbedding (liftTable)
-
-open MixedCapParameters (axes keep normalized slack)
-
-private def coefficients : Fin 3 → List (Term 5) :=
-  ![FiveSectionData.terms 7,MixedCapLowPart1.original,MixedCapLowPart2.original]
-
-private def lifted (r : Fin 3) := liftTable keep (coefficients r)
-
-private def spectator : List (Term 6 × Fin 3) :=
-  [(⟨1,![0,0,0,0,0,1]⟩,1),(⟨1,![0,0,0,0,0,2]⟩,2)]
-
-set_option maxRecDepth 28000 in
-set_option maxHeartbeats 16000000 in
-private theorem identity_checked :
-    SectionCombination.check 3 1 1 (SixSectionData.terms 22) lifted 0 [] spectator = true := by
-  decide +kernel
-
-set_option maxRecDepth 28000 in
-set_option maxHeartbeats 16000000 in
-theorem evaluate_pos_of_cap (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : MixedCapCosts.Budget U axes x) (hcap : x 1*x 2 ≤ 1-x 0*x 1) :
-    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (SixSectionData.terms 22)) := by
-  let y := x ∘ keep
-  let z := normalized x ∘ keep
-  have hy (i : Fin 5) : 0 ≤ y i := hx (keep i)
-  have P := MixedCapParameters.projection U x hx hc
-  have hz (i : Fin 5) : 0 ≤ z i := P.nonneg (keep i)
-  have hcap' := DoubleDCFCapLow.cap_nonneg P.coordinates hcap
-  simp only [DoubleDCFCapLow.cap,FiveChamberCertificate.sub_value,SectionExpression.Expr.value,
-    FiveChamberCertificate.coordinate_value,PrincipalNumerator.denominator_value] at hcap'
-  have hg := MixedCapLowGenerators.nonneg z hz (MixedCapParameters.first_low_signs U x P) hcap'
-  have hb := SectionEmbedding.restrict_budget U 0 (FiveSectionData.axes 7) axes keep (by decide +kernel) x hx hc
-  have hp := CompactFiveSigns.evaluate_pos 7 (BudgetSymmetry.stabilizerUnitary 0 U) y hy hb
-  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] at hp ⊢
-  have hs (i : Fin 3) : 0 ≤ value y (coefficients i) := by
-    fin_cases i
-    · exact hp.le
-    · exact MixedCapLowPart1.nonneg y z (slack x) P.coordinates hz hg
-    · exact MixedCapLowPart2.nonneg y z (slack x) P.coordinates hz hg
-  apply SectionCombination.value_pos_of_check 3 1 1 (SixSectionData.terms 22) lifted 0 [] spectator
-    identity_checked x hx
-  · rw [lifted,SectionEmbedding.value_lift keep keep.injective]
-    change 0 < value y (FiveSectionData.terms 7)
-    exact hp
-  · intro p _
-    simpa only [lifted,SectionEmbedding.value_lift keep keep.injective] using hs p.2
-
-set_option maxRecDepth 28000 in
-set_option maxHeartbeats 16000000 in
-theorem evaluate_pos_of_zero (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : MixedCapCosts.Budget U axes x) (h : x 5 = 0) :
-    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (SixSectionData.terms 22)) := by
-  have hb := SectionEmbedding.restrict_budget U 0 (FiveSectionData.axes 7) axes keep (by decide +kernel) x hx hc
-  have hp := CompactFiveSigns.evaluate_pos 7 (BudgetSymmetry.stabilizerUnitary 0 U) (x ∘ keep)
-    (fun i => hx (keep i)) hb
-  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] at hp ⊢
-  have he := SectionExpression.value_eq_of_check 3 _ _ (show SectionExpression.check 3
-    (FiveChamberCoordinates.replace 5 (FiveChamberCertificate.constant 0) (.table (SixSectionData.terms 22)))
-    (.table (lifted 0)) = true by decide +kernel) x
-  rw [FiveChamberCoordinates.replace_value] at he
-  have hupdate : Function.update x 5 ((FiveChamberCertificate.constant 0).value x) = x := by
-    rw [FiveChamberCertificate.constant_value]
-    simpa only [Int.cast_zero,← h] using Function.update_eq_self 5 x
-  rw [hupdate] at he
-  change value x (SixSectionData.terms 22) = value x (lifted 0) at he
-  rw [he,lifted,SectionEmbedding.value_lift keep keep.injective]
-  exact hp
-
-end OMA.MDO4.MixedCapLow
-
-namespace OMA.MDO4.SixMixedCap
-
-theorem evaluate_pos : SectionFactorBudget.PositiveOnBudget (SixSectionData.axes 22)
-    (SixSectionData.terms 22) := by
-  intro U x hx hc
-  by_cases low : x 1*x 2 ≤ 1-x 0*x 1
-  · exact MixedCapLow.evaluate_pos_of_cap U x hx hc low
-  rcases (hx 5).eq_or_lt with h | h
-  · exact MixedCapLow.evaluate_pos_of_zero U x hx hc h.symm
-  · exact MixedCapHigh.evaluate_pos_of_high U x hx hc h (lt_of_not_ge low)
-
-end OMA.MDO4.SixMixedCap
-
 namespace OMA.MDO4.SixChamberCompression
 
 open scoped BigOperators Matrix
@@ -27951,25 +26902,25 @@ open SectionEmbedding (liftTable)
 
 open SixChamberProjection (projected projected_budget rescaled rescaled_value_of_checks freeDegree)
 
-private def faceDivisor : List (Term 5) := OMA.MDO4.PackedProofTables.t62
+private def faceDivisor : List (Term 5) := OMA.MDO4.PackedProofTables.t60
 
-private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t58
+private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t56
 
 private def faceMap : Fin 5 → Fin 6 := ![0, 2, 3, 5, 4]
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 8 0x130b0181000a
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 8 0x120c0181000a
 
-private def row1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 78 0x2006107f1515590b0229061e00030201011d0604007c01040104141403040f2c050d0f0b120200310103240003043f04030403140c0403036413200b00010a800304801700058001010000000a
+private def row1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 78 0x1f7c1414510c0229061b00030201011c0604007401040104131303040f2b050d0f0c160200340103230003043904030403130b0403035e121f0c00010a800304801800058001010000000a
 
-private def row2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 65 0x1306107f15150c127f17024a080000110204013f00040004090c0f040c0c107f4a64150101430f041c067f010f010f0924040f0712107f2020080001140a804e00010001040f00010106487f
+private def row2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 65 0x127c14140c127f180244080000110204013900040004090b0f040b0c107f445e1401014c0f041c067f010f010f0923040f0712107f1f1f080001130a804700010001040f00010106487f
 
-private def row3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![6,1,3,3,2,2] 42 0x2d0505081a7f1a81640500040f01001408187f5319010012087f0801040c0001030e187f2d1500002c0500001200000601907f
+private def row3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![6,1,3,3,2,2] 42 0x2c0505081a7f1a815e0500040f01001308187f611a010012087f0801040b0001030e187f2c1400002b0500001600000601907f
 
-private def row4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![7,1,2,2,1,2] 12 0x220500011308010020050502307f
+private def row4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![7,1,2,2,1,2] 12 0x21050001120801001f050502307f
 
-private def remainder1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 71 0x2006107f150859132c1e001201015704007c0116811403040f2c134a0b001200040e0004003c0404010414090403036413200b00010a800304801700058001010000000a
+private def remainder1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 71 0x1f7c140851122b1b00160101660400740116811303040f2b12440c001600040e000400370404010413090403035e121f0c00010a800304801800058001010000000a
 
-private def remainder2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 63 0x1306107f15150c127f204a0800005604013f00040004090c0f040c0c107f4a2c1501014303011c067f010f010f0924010f0712107f2020080001140a804e00010001040f00010106487f
+private def remainder2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 63 0x127c14140c127f1f440800007204013900040004090b0f040b0c107f442b1401014c03011c067f010f010f0923010f0712107f1f1f080001130a804700010001040f00010106487f
 
 private def rows : Fin 5 → List (Term 6) := ![liftTable faceMap faceDivisor, row1, row2, row3, row4]
 
@@ -28219,15 +27170,15 @@ open SixSectionData (axes terms)
 
 open SectionEmbedding (liftTable)
 
-private def faceDivisor : List (Term 5) := OMA.MDO4.PackedProofTables.t62
+private def faceDivisor : List (Term 5) := OMA.MDO4.PackedProofTables.t60
 
-private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t58
+private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t56
 
 private def faceMap : Fin 5 → Fin 6 := ![0, 2, 1, 4, 5]
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 12 0x1c051313050182000a
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 12 0x20051212050182000a
 
-private def slopeTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,2] 38 0xb0002247f1c8001010000050d001b138145050513020006050880000b0500000800000a
+private def slopeTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,2] 38 0xc0002247f1c8001010000050d001e13814d050512020006050880000c0500000800000a
 
 private def dcfMap : Fin 3 ↪ Fin 6 := ⟨![0,2,4], by decide +kernel⟩
 
@@ -28281,6 +27232,737 @@ theorem evaluate_pos : PositiveOnBudget (axes 72) (terms 72) := by
 
 end OMA.MDO4.SixChamberSlope
 
+namespace OMA.MDO4.LaurentFastValue
+
+open scoped BigOperators
+
+open LaurentSection (Chart cleared factors)
+
+open SectionPolynomial (Term)
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (constant constant_value)
+
+variable {s n m : ℕ}
+
+private def forceInteger {α : Type*} (x : ℤ) (k : ℤ → α) : α :=
+  match x with
+  | .ofNat a => k (.ofNat a)
+  | .negSucc a => k (.negSucc a)
+
+@[simp] private theorem forceInteger_eq {α : Type*} (x : ℤ) (k : ℤ → α) :
+    forceInteger x k = k x := by cases x <;> rfl
+
+private def forceList {α β : Type*} (f : List α) (k : List α → β) : β :=
+  match f with
+  | [] => k []
+  | a :: l => k (a :: l)
+
+@[simp] private theorem forceList_eq {α β : Type*} (f : List α) (k : List α → β) :
+    forceList f k = k f := by cases f <;> rfl
+
+private def powers (x : ℤ) : ℕ → ℤ → List ℤ → List ℤ
+  | 0, _, acc => acc.reverse
+  | n+1, t, acc => forceInteger t (fun u => powers x n (u*x) (u::acc))
+
+private theorem powers_eq (x : ℤ) (n : ℕ) (t : ℤ) (acc : List ℤ) :
+    powers x n t acc = acc.reverse ++ List.ofFn (fun i : Fin n => t*x^i.val) := by
+  induction n generalizing t acc with
+  | zero => simp [powers]
+  | succ n ih =>
+    rw [powers,forceInteger_eq,ih,List.ofFn_succ,List.reverse_cons]
+    simp only [Fin.val_zero,pow_zero,mul_one,List.append_assoc,List.singleton_append,Fin.val_succ]
+    congr 2
+    apply congrArg List.ofFn
+    funext i
+    simp only [pow_succ]
+    ring
+
+private def rows : List (ℤ × ℕ) → List (List ℤ) → List (List ℤ)
+  | [], acc => acc.reverse
+  | (x,d)::l, acc => forceList (powers x (d+1) 1 []) (fun r => rows l (r::acc))
+
+private theorem rows_eq (l : List (ℤ × ℕ)) (acc : List (List ℤ)) :
+    rows l acc = acc.reverse ++ l.map (fun r => List.ofFn (fun i : Fin (r.2+1) => r.1^i.val)) := by
+  induction l generalizing acc with
+  | nil => simp [rows]
+  | cons r l ih =>
+    obtain ⟨x,d⟩ := r
+    rw [rows,forceList_eq,ih,List.reverse_cons,powers_eq]
+    simp only [List.reverse_nil,List.nil_append,one_mul,List.append_assoc,List.singleton_append,List.map_cons]
+
+private def exponent (c : Chart s n m) (D : Fin m → ℕ) (t : Term s) (j : Fin m) : ℕ :=
+  D j+(∑ i, c.numerator i j*t.powers i)-(∑ i, c.denominator i j*t.powers i)
+
+private def cap (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s)) (j : Fin m) : ℕ :=
+  l.foldl (fun b t => max b (exponent c D t j)) 0
+
+private def cache (x : Fin m → ℤ) (d : Fin m → ℕ) : List (List ℤ) :=
+  rows (List.ofFn fun j => (x j,d j)) []
+
+private theorem cache_eq (x : Fin m → ℤ) (d : Fin m → ℕ) :
+    cache x d = List.ofFn (fun j : Fin m => List.ofFn (fun i : Fin (d j+1) => (x j)^i.val)) := by
+  rw [cache,rows_eq]
+  simp only [List.reverse_nil,List.nil_append,List.map_ofFn]
+  rfl
+
+private def lookup (table : List (List ℤ)) (x : Fin m → ℤ) (j : Fin m) (i : ℕ) : ℤ :=
+  if i = 0 then 1 else ((table.getD j.val []).getD i ((x j)^i))
+
+private theorem lookup_cache (x : Fin m → ℤ) (d : Fin m → ℕ) (j : Fin m) (i : ℕ) :
+    lookup (cache x d) x j i = (x j)^i := by
+  by_cases hi : i = 0
+  · simp [lookup,hi]
+  · simp only [lookup,if_neg hi,cache_eq,List.getD_eq_getElem?_getD,List.getElem?_ofFn,
+      dif_pos j.isLt,Option.getD_some]
+    split <;> rfl
+
+private def termValue (c : Chart s n m) (D : Fin m → ℕ) (t : Term s)
+    (x : Fin m → ℤ) (table : List (List ℤ)) : ℤ :=
+  (List.finRange m).foldl (fun a j => a*lookup table x j (exponent c D t j)) t.coefficient
+
+private theorem fold_mul (f : Fin m → ℤ) (l : List (Fin m)) (a : ℤ) :
+    l.foldl (fun v j => v*f j) a = a*(l.map f).prod := by
+  induction l generalizing a with
+  | nil => simp
+  | cons j l ih => simp [ih,mul_assoc]
+
+private theorem termValue_eq (c : Chart s n m) (D : Fin m → ℕ) (t : Term s)
+    (x : Fin m → ℤ) (d : Fin m → ℕ) :
+    termValue c D t x (cache x d) = t.coefficient*(∏ j, (x j)^exponent c D t j) := by
+  rw [termValue,fold_mul,← List.ofFn_id,List.map_ofFn,List.prod_ofFn]
+  simp only [Function.comp_apply,id_eq,lookup_cache]
+
+private def accumulate (c : Chart s n m) (D : Fin m → ℕ) (x : Fin m → ℤ) (table : List (List ℤ)) :
+    List (Term s) → ℤ → ℤ
+  | [], a => a
+  | t :: l, a => forceInteger (a+termValue c D t x table) (accumulate c D x table l)
+
+def evaluateWithCaps (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
+    (d : Fin m → ℕ) (z : Fin n → ℤ) : ℤ :=
+  let x := fun j => (c.factor j).value z
+  forceList (cache x d) (fun table => accumulate c D x table l 0)
+
+theorem factors_value_at {R : Type*} [CommRing R] (c : Chart s n m) (e : Fin m → ℕ) (z : Fin n → R) :
+    (factors c e).value z = ∏ j, (c.factor j).value z^e j := by
+  have h : (∏ j, (c.factor j).value z^e j) =
+      ((List.ofFn fun j : Fin m => FiveChamberCoordinates.power (c.factor j) (e j)).map
+        (fun a => a.value z)).prod := by
+    simp only [List.map_ofFn,Function.comp_def,FiveChamberCoordinates.power_value,List.prod_ofFn]
+  rw [h]
+  clear h
+  unfold factors
+  generalize (List.ofFn fun j : Fin m => FiveChamberCoordinates.power (c.factor j) (e j)) = l
+  induction l with
+  | nil => change (constant 1 : Expr n).value z = _; simp
+  | cons a l ih =>
+    change a.value z * _ = _
+    rw [ih]
+    rfl
+
+private theorem accumulate_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
+    (d : Fin m → ℕ) (z : Fin n → ℤ) (a : ℤ) :
+    let x := fun j => (c.factor j).value z
+    accumulate c D x (cache x d) l a = a+(cleared c D l).value z := by
+  dsimp only
+  induction l generalizing a with
+  | nil => simp [accumulate, cleared]
+  | cons t l ih =>
+    rw [accumulate,forceInteger_eq,ih,termValue_eq]
+    change a+t.coefficient*(∏ j, (c.factor j).value z^exponent c D t j)+(cleared c D l).value z =
+      a+((constant t.coefficient : Expr n).value z*(factors c (exponent c D t)).value z+(cleared c D l).value z)
+    rw [constant_value,factors_value_at]
+    simp [add_assoc]
+
+theorem evaluateWithCaps_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
+    (d : Fin m → ℕ) (z : Fin n → ℤ) : evaluateWithCaps c D l d z = (cleared c D l).value z := by
+  simp only [evaluateWithCaps,forceList_eq,accumulate_eq,zero_add]
+
+def evaluate (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s)) (z : Fin n → ℤ) : ℤ :=
+  evaluateWithCaps c D l (cap c D l) z
+
+theorem evaluate_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s)) (z : Fin n → ℤ) :
+    evaluate c D l z = (cleared c D l).value z := evaluateWithCaps_eq c D l _ z
+
+end OMA.MDO4.LaurentFastValue
+
+namespace OMA.MDO4.CompactMixedCapGenerators
+
+open SectionExpression (Expr)
+
+open SectionPolynomial (Term value)
+
+open MixedCapCosts (FirstSigns SecondSigns spectral_nonneg weighted_spectral_nonneg)
+
+open MixedCapParameters (firstPoint secondPoint keepFirst)
+
+open FiveChamberCertificate (constant coordinate sub constant_value coordinate_value sub_value)
+
+open FiveChamberCoordinates (power power_value)
+
+open FiveChamberCosts (crossed joint)
+
+open FiveFractionalBudget (spectralDff)
+
+variable {s : ℕ}
+
+private def jointExpr (a f g : Expr s) := sub (.add f g) (.mul (.mul a f) g)
+
+private def crossedExpr (a f g : Expr s) : Expr s :=
+  .add (.mul (.add (constant 1) f) (.add (constant 1) g)) (.mul a (sub (constant 1) (.mul f g)))
+
+private def spectralExpr (a f g : Expr s) : Expr s :=
+  .add (.add (.mul (.add (.add (.mul a a) a) (constant 1)) (.add f g)) (.add a (constant 1)))
+    (.mul (.mul (sub (.add (constant 1) a) (.mul (.mul (constant 2) a) a)) f) g)
+
+private def weightedSpectral (a f g : Expr s) : Expr s :=
+  .mul (.mul (.add (constant 1) f) (.add (constant 1) g)) (spectralExpr a f g)
+
+private def liftedCrossed (a f g u t : Expr s) : Expr s :=
+  .add (.mul (.add (constant 1) f) (.add (.mul u (.add (constant 1) g)) t))
+    (.mul a (sub (.mul u (sub (constant 1) (.mul f g))) (.mul t f)))
+
+private def liftedSpectral (a f g u t : Expr s) : Expr s :=
+  .add (.add (.mul (.add (.add (.mul a a) a) (constant 1)) (.add (.mul u (.add f g)) t))
+    (.mul (.add a (constant 1)) u))
+    (.mul (.mul (sub (.add (constant 1) a) (.mul (.mul (constant 2) a) a)) f) (.add (.mul u g) t))
+
+private theorem joint_value (p : Fin s → ℝ) (a f g : Expr s) :
+    (jointExpr a f g).value p = joint (a.value p) (f.value p) (g.value p) := by
+  simp [jointExpr, joint, Expr.value]
+
+private theorem crossed_value (p : Fin s → ℝ) (a f g : Expr s) :
+    (crossedExpr a f g).value p = crossed (a.value p) (f.value p) (g.value p) := by
+  simp [crossedExpr, crossed, sub_value, Expr.value]
+
+private theorem spectral_value (p : Fin s → ℝ) (a f g : Expr s) :
+    (spectralExpr a f g).value p = spectralDff (a.value p) (f.value p) (g.value p) := by
+  simp [spectralExpr, spectralDff, sub_value, Expr.value]
+  ring
+
+private theorem weighted_value (p : Fin s → ℝ) (a f g : Expr s) :
+    (weightedSpectral a f g).value p =
+      (1+f.value p)*(1+g.value p)*spectralDff (a.value p) (f.value p) (g.value p) := by
+  simp [weightedSpectral, spectral_value, Expr.value]
+
+private theorem lifted_crossed_value (p : Fin s → ℝ) (a f g u t : Expr s) (b : ℝ)
+    (h : u.value p*b=t.value p) :
+    (liftedCrossed a f g u t).value p = u.value p * crossed (a.value p) (f.value p) (g.value p+b) := by
+  simp [liftedCrossed, crossed, Expr.value, sub_value, ← h]
+  ring
+
+private theorem lifted_spectral_value (p : Fin s → ℝ) (a f g u t : Expr s) (b : ℝ)
+    (h : u.value p*b=t.value p) :
+    (liftedSpectral a f g u t).value p = u.value p * spectralDff (a.value p) (f.value p) (g.value p+b) := by
+  simp [liftedSpectral, spectralDff, Expr.value, sub_value, ← h]
+  ring
+
+private def lowExpr : Fin 19 → Expr 5 :=
+  ![(crossedExpr (coordinate 4) (coordinate 2) (Expr.add (coordinate 3) (coordinate 0))),
+    (spectralExpr (coordinate 4) (coordinate 2) (Expr.add (coordinate 3) (coordinate 0))),
+    (crossedExpr (coordinate 4) (coordinate 3) (Expr.add (coordinate 2) (coordinate 0))),
+    (spectralExpr (coordinate 4) (coordinate 3) (Expr.add (coordinate 2) (coordinate 0))),
+    (crossedExpr (coordinate 4) (coordinate 2) (coordinate 3)),
+    (spectralExpr (coordinate 2) (coordinate 4) (Expr.add (constant 0) (coordinate 0))),
+    (weightedSpectral (coordinate 2) (coordinate 4) (Expr.add (constant 0) (coordinate 0))),
+    (jointExpr (coordinate 0) (coordinate 2) (coordinate 4)),
+    (jointExpr (coordinate 0) (coordinate 3) (coordinate 4)),
+    (jointExpr (coordinate 0) (Expr.add (coordinate 2) (coordinate 3)) (coordinate 4)),
+    (sub (Expr.add (constant 1) (Expr.mul (coordinate 0) (coordinate 1))) (Expr.mul (coordinate 1) (coordinate 2))),
+    (power (sub (coordinate 0) (coordinate 2)) 2),
+    (power (sub (coordinate 0) (constant 1)) 2),
+    (power (sub (coordinate 2) (coordinate 4)) 2),
+    (power (sub (coordinate 2) (constant 1)) 2),
+    (power (sub (coordinate 3) (coordinate 4)) 2),
+    (power (sub (coordinate 1) (Expr.mul (Expr.add (constant 1) (Expr.mul (coordinate 0) (coordinate 1))) (coordinate 2))) 2),
+    (power (sub (coordinate 1) (Expr.mul (Expr.add (constant 1) (Expr.mul (coordinate 0) (coordinate 1))) (coordinate 4))) 2),
+    (power (sub (coordinate 1) (Expr.mul (Expr.add (constant 1) (Expr.mul (coordinate 0) (coordinate 1))) (constant 1))) 2)]
+
+def low (j : Fin 19) : List (Term 5) := CompactCoefficientExpressions.terms (lowExpr j)
+
+theorem low_nonneg (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (h : FirstSigns ![x 0,x 2,x 3,x 4,0]) (hcap : 0 ≤ 1+x 0*x 1-x 1*x 2)
+    (j : Fin 19) : 0 ≤ value x (low j) := by
+  rw [low,CompactCoefficientExpressions.value_terms]
+  fin_cases j <;> simp only [lowExpr,Matrix.cons_val_zero',Matrix.cons_val_succ',
+    joint_value,crossed_value,spectral_value,weighted_value,Expr.value,
+    power_value,coordinate_value,sub_value,constant_value,Int.cast_one,Int.cast_zero]
+  · exact h.ccfCD.le
+  · exact spectral_nonneg (hx 4) (hx 2) (add_nonneg (hx 3) (hx 0)) h.ccfCD
+  · exact h.ccfDC.le
+  · exact spectral_nonneg (hx 4) (hx 3) (add_nonneg (hx 2) (hx 0)) h.ccfDC
+  · exact h.ccf.le
+  · exact spectral_nonneg (hx 2) (hx 4) (add_nonneg (le_refl 0) (hx 0)) h.cffA
+  · exact weighted_spectral_nonneg (hx 2) (hx 4) (add_nonneg (le_refl 0) (hx 0)) h.cffA
+  · exact h.dcfC
+  · exact h.dcfD
+  · exact h.merged
+  · exact hcap
+  · exact sq_nonneg ((x 0)-(x 2))
+  · exact sq_nonneg ((x 0)-1)
+  · exact sq_nonneg ((x 2)-(x 4))
+  · exact sq_nonneg ((x 2)-1)
+  · exact sq_nonneg ((x 3)-(x 4))
+  · exact sq_nonneg ((x 1)-(1+(x 0)*(x 1))*(x 2))
+  · exact sq_nonneg ((x 1)-(1+(x 0)*(x 1))*(x 4))
+  · exact sq_nonneg ((x 1)-(1+(x 0)*(x 1))*1)
+
+private def highExpr : Fin 19 → Expr 6 :=
+  ![(crossedExpr (coordinate 4) (coordinate 2) (Expr.add (coordinate 3) (coordinate 0))),
+    (spectralExpr (coordinate 4) (coordinate 2) (Expr.add (coordinate 3) (coordinate 0))),
+    (weightedSpectral (coordinate 4) (coordinate 2) (Expr.add (coordinate 3) (coordinate 0))),
+    (crossedExpr (coordinate 4) (coordinate 3) (Expr.add (coordinate 2) (coordinate 0))),
+    (spectralExpr (coordinate 4) (coordinate 3) (Expr.add (coordinate 2) (coordinate 0))),
+    (weightedSpectral (coordinate 4) (coordinate 3) (Expr.add (coordinate 2) (coordinate 0))),
+    (crossedExpr (coordinate 4) (coordinate 2) (coordinate 3)),
+    (spectralExpr (coordinate 4) (coordinate 2) (coordinate 3)),
+    (weightedSpectral (coordinate 4) (coordinate 2) (coordinate 3)),
+    (crossedExpr (coordinate 2) (coordinate 4) (Expr.add (coordinate 5) (coordinate 0))),
+    (spectralExpr (coordinate 2) (coordinate 4) (Expr.add (coordinate 5) (coordinate 0))),
+    (liftedCrossed (coordinate 2) (coordinate 5) (coordinate 4) (Expr.add (constant 1) (Expr.mul (coordinate 0) (coordinate 1))) (coordinate 1)),
+    (liftedSpectral (coordinate 2) (coordinate 5) (coordinate 4) (Expr.add (constant 1) (Expr.mul (coordinate 0) (coordinate 1))) (coordinate 1)),
+    (crossedExpr (coordinate 2) (coordinate 4) (coordinate 5)),
+    (spectralExpr (coordinate 2) (coordinate 4) (coordinate 5)),
+    (weightedSpectral (coordinate 2) (coordinate 4) (coordinate 5)),
+    (Expr.table (SectionEmbedding.liftTable keepFirst MixedCapCosts.faceMerged)),
+    (Expr.table (SectionEmbedding.liftTable keepFirst MixedCapCosts.faceDCF)),
+    (Expr.table (SectionEmbedding.liftTable keepFirst MixedCapCosts.faceCCF))]
+
+def high (j : Fin 19) : List (Term 6) := CompactCoefficientExpressions.terms (highExpr j)
+
+theorem high_nonneg (p : Fin 6 → ℝ) (hp : ∀ i, 0 ≤ p i) (hs : FirstSigns (firstPoint p))
+    (hs2 : SecondSigns (secondPoint (p 1/(1+p 0*p 1)) p))
+    (j : Fin 19) : 0 ≤ value p (high j) := by
+  have hd : 0 < 1+p 0*p 1 := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (hp 0) (hp 1))
+  have hb : (1+p 0*p 1)*(p 1/(1+p 0*p 1)) = p 1 := by
+    rw [mul_comm,div_mul_cancel₀ _ hd.ne']
+  have he : p ∘ keepFirst = firstPoint p := by
+    funext i
+    fin_cases i <;> rfl
+  rw [high,CompactCoefficientExpressions.value_terms]
+  fin_cases j <;> simp only [highExpr,Matrix.cons_val_zero',Matrix.cons_val_succ',
+    crossed_value,spectral_value,weighted_value,Expr.value,coordinate_value]
+  · exact hs.ccfCD.le
+  · exact spectral_nonneg (hp 4) (hp 2) (add_nonneg (hp 3) (hp 0)) hs.ccfCD
+  · exact weighted_spectral_nonneg (hp 4) (hp 2) (add_nonneg (hp 3) (hp 0)) hs.ccfCD
+  · exact hs.ccfDC.le
+  · exact spectral_nonneg (hp 4) (hp 3) (add_nonneg (hp 2) (hp 0)) hs.ccfDC
+  · exact weighted_spectral_nonneg (hp 4) (hp 3) (add_nonneg (hp 2) (hp 0)) hs.ccfDC
+  · exact hs.ccf.le
+  · exact spectral_nonneg (hp 4) (hp 2) (hp 3) hs.ccf
+  · exact weighted_spectral_nonneg (hp 4) (hp 2) (hp 3) hs.ccf
+  · exact hs.cffA.le
+  · exact spectral_nonneg (hp 2) (hp 4) (add_nonneg (hp 5) (hp 0)) hs.cffA
+  · rw [lifted_crossed_value _ _ _ _ _ _ (p 1/(1+p 0*p 1))
+      (by simpa only [coordinate_value,Expr.value,constant_value,Int.cast_one] using hb)]
+    simpa only [coordinate_value,Expr.value,constant_value,Int.cast_one] using! mul_nonneg hd.le (hs2.cff.le)
+  · rw [lifted_spectral_value _ _ _ _ _ _ (p 1/(1+p 0*p 1))
+      (by simpa only [coordinate_value,Expr.value,constant_value,Int.cast_one] using hb)]
+    simpa only [coordinate_value,Expr.value,constant_value,Int.cast_one] using! mul_nonneg hd.le (spectral_nonneg (hp 2) (hp 5) (add_nonneg (hp 4) (div_nonneg (hp 1) hd.le)) hs2.cff)
+  · exact hs.cff.le
+  · exact spectral_nonneg (hp 2) (hp 4) (hp 5) hs.cff
+  · exact weighted_spectral_nonneg (hp 2) (hp 4) (hp 5) hs.cff
+  · rw [SectionEmbedding.value_lift keepFirst keepFirst.injective,he]
+    exact hs.faceFull.le
+  · rw [SectionEmbedding.value_lift keepFirst keepFirst.injective,he]
+    exact hs.faceDcf.le
+  · rw [SectionEmbedding.value_lift keepFirst keepFirst.injective,he]
+    exact hs.faceCcf.le
+
+end OMA.MDO4.CompactMixedCapGenerators
+
+namespace OMA.MDO4.CompactMixedCapHigh
+
+open CompactMixedCapGenerators (high)
+
+open MixedCapParameters (axes normalized firstPoint secondPoint)
+
+open SixSectionData (terms)
+
+open DoubleDCFHighParameters (original enlarged)
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def cert : HighCapCone.Certificate 19 := ⟨![4, 2, 2, 7],
+  ![![1, 0, 0, 0], ![1, 0, 0, 0], ![2, 0, 0, 0], ![1, 0, 0, 0], ![1, 0, 0, 0], ![2, 0, 0, 0], ![1, 0, 0, 0], ![1, 0, 0, 0], ![2, 0, 0, 0], ![2, 1, 1, 0], ![3, 1, 1, 0], ![2, 1, 1, 0], ![3, 1, 1, 0], ![2, 1, 1, 0], ![3, 1, 1, 0], ![4, 2, 2, 0], ![3, 0, 0, 0], ![3, 0, 0, 0], ![3, 0, 0, 0]], 16, 7,
+  [(0,[120400, 489860, 254611, 708743, 607901, 2473436, 826105, 2841230, 1767598, 1447923, 622421, 1884962, 1195875, 3799204]),
+   (1,[252553, 706391, 1294202, 706300, 134862, 824047, 118111, 269374, 958063, 151432, 151783, 470774, 252283]),
+   (2,[941312, 605172, 151383]),
+   (3,[706587, 943992, 1078448, 3294914, 607901, 2589069, 120064, 1179248, 1412488, 5059656, 841099, 154119, 11295102, 4841214, 254667,
+      706398, 3530317, 2708741, 607866, 941893, 4473428, 5412562, 977677, 353656, 6002873, 7294954, 387375, 2473508, 5196242, 3683612,
+      2353801, 4723588, 3328607, 3061656, 4236088, 944079, 1902078, 977693, 942021, 1900020, 975635, 473386, 941924]),
+   (4,[588595, 2118081, 487802, 2118130, 487809, 1764847, 1429050, 252609, 370216, 1647444, 1664307, 840820, 151733, 2118048, 3176945,
+      3193752, 1882758, 2353410, 1429025, 1294521, 471034, 353337]),
+   (5,[3882481, 1311010, 605172, 117812, 134619, 588317, 117771, 235427, 958128, 621988, 117737]),
+   (6,[2824332, 370510]),
+   (7,[2588733]),
+   (8,[504340]),
+   (9,[591339, 1059877, 826693, 1078798, 120505, 1549100, 1549443, 237854, 1412293, 1193802, 353110, 2369950, 943714, 3784097, 235469,
+      1428766, 943722, 1431125]),
+   (10,[120099, 605451, 1412530, 958447, 1883175, 1899591, 134562, 118098, 2017289, 353739, 135248, 487810, 941949, 2017597, 355413,
+      487811, 355756, 960808, 941649, 1664350, 237772, 254579, 473413, 725518]),
+   (11,[118685, 591437, 608244, 355705, 255255, 135548, 1431053, 2254645, 3885519, 3765812, 355713, 136922, 1411951, 1546407, 473706,
+      1883436]),
+   (12,[588938, 118734, 1412489, 471305]),
+   (13,[1431787, 707028, 943999, 2353729, 591395, 1414644, 941990, 356146, 135597, 1765779]),
+   (14,[1412873, 959084, 941640, 1899982, 942326, 959133, 706643, 725167]),
+   (15,[353297]),
+   (16,[1428651, 1899296, 1916103, 1176602, 3075793, 1563163, 2470693, 3311043, 941305, 2840496, 1916111, 2705999, 5664031]),
+   (17,[4151442, 2605548, 2622355, 3916152, 504339]),
+   (18,[487459, 353059, 5647216, 1899255, 2117754, 1882464, 3781655])]⟩
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def box : Fin 6 → ℕ := ![10, 11, 5, 3, 2, 2]
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def width := 23
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem bounded : (terms 22).all (fun t => decide
+    (LaurentSection.termBound original (HighCapCone.powers cert.targetPowers) t)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem costBounded (j : Fin 19) : (high j).all (fun t => decide
+    (LaurentSection.termBound enlarged (HighCapCone.powers (cert.costPowers j)) t)) = true := by
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def forceInt {α : Type*} (x : ℤ) (f : ℤ → α) : α :=
+  match x with
+  | .ofNat n => f (.ofNat n)
+  | .negSucc n => f (.negSucc n)
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem forceInt_eq {α : Type*} (x : ℤ) (f : ℤ → α) : forceInt x f = f x := by
+  cases x <;> rfl
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def conic {k : ℕ} (c : HighCapCone.Certificate k) (g : Fin k → List (SectionPolynomial.Term 6)) :
+    List (Fin k × List ℕ) → SectionExpression.Expr 6
+  | [] => FiveChamberCertificate.constant 0
+  | (j,l) :: rest => .add (.mul (.table (ProjectiveSection.natTable c.radix l)) (HighCapCone.costExpr c g j))
+      (conic c g rest)
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def cached (C : LaurentSection.Chart 6 6 8) (d : Fin 4 → ℕ) :=
+  fun (q : List (SectionPolynomial.Term 6)) (z : Fin 6 → ℤ) =>
+    LaurentFastValue.evaluateWithCaps C (HighCapCone.powers d) q ![2,4,2,3,2,2,7,5] z
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def conicFast {k : ℕ} (c : HighCapCone.Certificate k) (g : Fin k → List (SectionPolynomial.Term 6))
+    (z : Fin 6 → ℤ) : List (Fin k × List ℕ) → ℤ → ℤ
+  | [], a => a
+  | (j,l) :: rest, a => forceInt
+      (a + SectionPolynomial.value z (ProjectiveSection.natTable c.radix l) *
+        cached enlarged (c.costPowers j) (g j) z) (conicFast c g z rest)
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem conicFast_eq {k : ℕ} (c : HighCapCone.Certificate k) (g : Fin k → List (SectionPolynomial.Term 6))
+    (z : Fin 6 → ℤ) (l : List (Fin k × List ℕ)) (a : ℤ) :
+    conicFast c g z l a = a+(conic c g l).value z := by
+  induction l generalizing a with
+  | nil => simp [conicFast,conic]
+  | cons t l ih =>
+    rcases t with ⟨j,l'⟩
+    simp only [conicFast,forceInt_eq,ih,conic,SectionExpression.Expr.value,cached,
+      LaurentFastValue.evaluateWithCaps_eq, HighCapCone.costExpr, add_assoc]
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private def fast (z : Fin 6 → ℤ) : ℤ :=
+  (cert.multiplier : ℤ) * cached original cert.targetPowers (terms 22) z -
+    ((cert.multiplier : ℤ) * (z 1 * z 1) + conicFast cert high z cert.weights 0)
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem fast_eq (z : Fin 6 → ℤ) :
+    fast z = (HighCapCone.residual cert (terms 22) high).value z := by
+  unfold fast HighCapCone.residual
+  rw [conicFast_eq,zero_add]
+  simp only [FiveChamberCertificate.sub_value,SectionExpression.Expr.value,
+    FiveChamberCertificate.coordinate_value,FiveChamberCertificate.constant_value,cached,
+    LaurentFastValue.evaluateWithCaps_eq,Int.cast_natCast]
+  rfl
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem checkedFast : SectionExpression.checkNonnegativeAtWith box width
+    (HighCapCone.residual cert (terms 22) high) fast = true := by
+  simp only [SectionExpression.checkNonnegativeAtWith,Bool.and_eq_true,decide_eq_true_eq]
+  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+private theorem checked : SectionExpression.checkNonnegativeAt box width
+    (HighCapCone.residual cert (terms 22) high) = true := by
+  simpa only [SectionExpression.checkNonnegativeAtWith,SectionExpression.checkNonnegativeAt,
+    funext fast_eq] using checkedFast
+
+set_option maxRecDepth 52000 in
+set_option maxHeartbeats 0 in
+theorem evaluate_pos_of_high (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : MixedCapCosts.Budget U axes x) (hF : 0 < x 5) (hcap : 1-x 0*x 1 < x 1*x 2) :
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 22)) := by
+  have P := MixedCapParameters.projection U x hx hc
+  have hA := MixedCapCosts.first_signs _ _ (MixedCapParameters.first_nonneg P.nonneg) P.first_budget
+  have hB := MixedCapCosts.second_signs _ _ (MixedCapParameters.second_nonneg (hx 1) P.nonneg) P.second_budget
+  obtain ⟨z,h⟩ := DoubleDCFHighParameters.exists_high_chart x hx P.coordinates.slack_pos hF hcap hB.dcf
+  have he : DoubleDCFHighParameters.enlargedPoint x = normalized x := by
+    funext i
+    fin_cases i <;> rfl
+  rw [he] at h
+  have hs2 : MixedCapCosts.SecondSigns (secondPoint ((normalized x) 1/(1+(normalized x) 0*(normalized x) 1)) (normalized x)) := by
+    rw [h.second_eq]
+    exact hB
+  have hg := CompactMixedCapGenerators.high_nonneg _ P.nonneg hA hs2
+  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial]
+  exact HighCapCone.positive cert (terms 22) high
+    (fun t ht => of_decide_eq_true ((List.all_eq_true.mp bounded) t ht))
+    (fun j t ht => of_decide_eq_true ((List.all_eq_true.mp (costBounded j)) t ht))
+    (by decide +kernel) box width checked h hg
+
+end OMA.MDO4.CompactMixedCapHigh
+
+namespace OMA.MDO4.CompactMixedCapLowCore
+
+open SectionPolynomial (Term value)
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (constant sub constant_value sub_value)
+
+open ProjectiveSection (natTable)
+
+variable {s k : ℕ}
+
+def slice (d : ℕ) (p : List (Term (s+1))) : List (Term s) :=
+  p.filterMap (fun t => if t.powers (Fin.last s) = d then some ⟨t.coefficient, t.powers ∘ Fin.castSucc⟩ else none)
+
+theorem value_split {R : Type*} [CommRing R] (p : List (Term (s+1))) (x : Fin (s+1) → R)
+    (h : ∀ t ∈ p, t.powers (Fin.last s) ≤ 2) :
+    value x p = value (x ∘ Fin.castSucc) (slice 0 p) +
+      x (Fin.last s) * value (x ∘ Fin.castSucc) (slice 1 p) +
+      x (Fin.last s)^2 * value (x ∘ Fin.castSucc) (slice 2 p) := by
+  induction p with
+  | nil => simp [slice, value]
+  | cons t p ih =>
+    have ht := h t List.mem_cons_self
+    have hp := ih (fun u hu => h u (List.mem_cons_of_mem _ hu))
+    have he : t.powers (Fin.last s) = 0 ∨ t.powers (Fin.last s) = 1 ∨ t.powers (Fin.last s) = 2 := by omega
+    rcases he with d | d | d <;> simp [slice, value, Fin.prod_univ_castSucc, d] at hp ⊢ <;>
+      rw [hp] <;> ring
+
+def numerator (D : ℕ) (p : List (Term 5)) : List (Term 5) :=
+  p.flatMap fun t => (List.range (D-PrincipalNumerator.freeDegree t+1)).map fun i =>
+    ⟨t.coefficient * ((D-PrincipalNumerator.freeDegree t).choose i : ℤ),
+      fun j => t.powers j + if j < 2 then i else 0⟩
+
+structure Certificate (k : ℕ) where
+  scale : ℕ
+  radix : ℕ
+  weights : List (Fin k × List ℕ)
+
+private def combination (c : Certificate k) (g : Fin k → Expr s) : List (Fin k × List ℕ) → Expr s
+  | [] => constant 0
+  | (j, w) :: rest => .add (.mul (.table (natTable c.radix w)) (g j)) (combination c g rest)
+
+def residual (upper : Bool) (i : Fin s) (g : Fin k → List (Term s)) (p : List (Term s))
+    (c : Certificate k) : Expr s :=
+  let tr := UnitIntervalCone.transform upper i
+  sub (.mul (constant c.scale) (tr p)) (combination c (fun j => tr (g j)) c.weights)
+
+private theorem combination_nonneg (c : Certificate k) (g : Fin k → Expr s)
+    (x : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hg : ∀ j, 0 ≤ (g j).value x)
+    (terms : List (Fin k × List ℕ)) : 0 ≤ (combination c g terms).value x := by
+  induction terms with
+  | nil => simp [combination]
+  | cons t terms ih =>
+    obtain ⟨j,w⟩ := t
+    exact add_nonneg (mul_nonneg (SectionPolynomial.value_nonneg x hx _
+      (ProjectiveSection.natTable_nonneg c.radix w)) (hg j)) ih
+
+theorem nonneg (i : Fin s) (g : Fin k → List (Term s)) (p : List (Term s))
+    (c : Bool → Certificate k) (box : Bool → Fin s → ℕ) (width : Bool → ℕ)
+    (hm : ∀ upper, 0 < (c upper).scale)
+    (h : ∀ upper, SectionExpression.checkNonnegativeAt (box upper) (width upper)
+      (residual upper i g p (c upper)) = true)
+    (x : Fin s → ℝ) (hx : ∀ j, 0 ≤ x j) (hg : ∀ j, 0 ≤ value x (g j)) : 0 ≤ value x p := by
+  obtain ⟨upper,y,hy,hval⟩ := UnitIntervalCone.cover i x hx
+  have hr := SectionExpression.nonneg_of_checkNonnegativeAt _ _ _ (h upper) y hy
+  have hc := combination_nonneg (c upper)
+    (fun j => UnitIntervalCone.transform upper i (g j)) y hy
+    (fun j => (hval _).2 (hg j)) (c upper).weights
+  have hscale : (0 : ℝ) < (c upper).scale := by exact_mod_cast hm upper
+  simp only [residual,sub_value,Expr.value,constant_value,Int.cast_natCast] at hr
+  exact (hval p).1 ((mul_nonneg_iff_of_pos_left hscale).mp (by linarith only [hr,hc]))
+
+end OMA.MDO4.CompactMixedCapLowCore
+
+namespace OMA.MDO4.CompactMixedCapLowData
+
+open SectionPolynomial (Term value)
+
+open SectionExpression (Expr)
+
+open CompactMixedCapLowCore (Certificate slice numerator residual)
+
+open CompactMixedCapGenerators (low)
+
+def original (r : Fin 2) : List (Term 5) := slice (r.val+1) (SixSectionData.terms 22)
+
+private def D (r : Fin 2) : ℕ := if r=0 then 6 else 5
+
+private def p (r : Fin 2) := numerator (D r) (original r)
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+private def c (r : Fin 2) (upper : Bool) : Certificate 19 :=
+  if r = 0 then
+    if upper then ⟨2, 4, [(0, [2304, 4176, 2072, 8277, 2077]),
+      (1, [2053, 3093, 2058, 2074]),
+      (2, [11328, 4416, 4224, 4240, 5189, 4421, 8325, 1173, 1158]),
+      (3, [1046, 1110, 1051]),
+      (4, [2384, 2370]),
+      (5, [1024, 4101, 3082, 1039]),
+      (6, [1098]),
+      (8, [4234]),
+      (9, [2320, 4421, 4426]),
+      (10, [2080, 4192, 2208, 4133, 4197, 2090]),
+      (11, [1296, 1477, 1306]),
+      (12, [3461, 2581]),
+      (14, [1424]),
+      (16, [1040, 1296]),
+      (18, [1376, 1554, 1559])]⟩
+    else ⟨1, 3, [(7, [339]),
+      (10, [333, 414, 261, 585, 423, 531, 1098, 693, 315, 639, 477, 508, 1075, 670, 535, 1102, 697, 269, 593, 431])]⟩
+  else
+    if upper then ⟨4, 3, [(1, [976, 494]),
+      (2, [1971, 1080, 1026, 1056]),
+      (3, [250]),
+      (7, [573]),
+      (8, [1084]),
+      (9, [1030]),
+      (10, [1134, 1953, 1305, 3438, 1089, 1035, 895, 2929, 1066, 1984, 989]),
+      (11, [1053, 648, 571, 332]),
+      (13, [516]),
+      (14, [327]),
+      (15, [1012]),
+      (16, [810]),
+      (17, [495]),
+      (18, [981, 576, 1089, 580, 623])]⟩
+    else ⟨1, 3, [(7, [573]),
+      (10, [324, 648, 432, 252, 819, 657, 522, 1332, 927, 306, 630, 468, 499, 1309, 904, 526, 1093, 688, 260, 584, 422])]⟩
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+private def box : Fin 5 → ℕ := ![7,6,3,3,2]
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+private theorem checked (r : Fin 2) (upper : Bool) : SectionExpression.checkNonnegativeAt
+    box 18 (residual upper 4 low (p r) (c r upper)) = true := by
+  fin_cases r <;> cases upper <;> decide +kernel
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+private def donor (r : Fin 2) (_ : Fin 1) : Expr 5 := .table (p r)
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+private def one : List (Term 5 × Fin 1) := [(⟨1,fun _ => 0⟩,0)]
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+private theorem compressed (r : Fin 2) :
+    PrincipalNumerator.check 7 (D r) 1 (original r) [] (donor r) one = true := by
+  fin_cases r <;> decide +kernel
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 0 in
+theorem nonneg (r : Fin 2) (x z : Fin 5 → ℝ) (u : ℝ)
+    (h : PrincipalNumerator.Coordinates x z u) (hz : ∀ j, 0 ≤ z j)
+    (hg : ∀ j, 0 ≤ value z (low j)) : 0 ≤ value x (original r) := by
+  have hm (upper : Bool) : 0 < (c r upper).scale := by
+    fin_cases r <;> cases upper <;> decide
+  have hp := CompactMixedCapLowCore.nonneg 4 low (p r) (c r) (fun _ => box) (fun _ => 18)
+    hm (checked r) z hz hg
+  exact PrincipalNumerator.nonneg_of_check 7 (D r) 1 _ _ _ _ (compressed r) x z u h hz (fun _ => hp)
+
+end OMA.MDO4.CompactMixedCapLowData
+
+namespace OMA.MDO4.CompactMixedCap
+
+open SectionPolynomial (Term value)
+
+open CompactMixedCapLowCore (slice value_split)
+
+open MixedCapParameters (axes keep normalized slack)
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 16000000 in
+private theorem anchor (x : Fin 5 → ℝ) :
+    value x (slice 0 (SixSectionData.terms 22)) = value x (FiveSectionData.terms 7) :=
+  SectionExpression.value_eq_of_check 3 (.table (slice 0 (SixSectionData.terms 22)))
+    (.table (FiveSectionData.terms 7)) (by decide +kernel) x
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 16000000 in
+private theorem split_value (x : Fin 6 → ℝ) :
+    value x (SixSectionData.terms 22) = value (x ∘ keep) (FiveSectionData.terms 7) +
+      x 5 * value (x ∘ keep) (CompactMixedCapLowData.original 0) +
+      x 5^2 * value (x ∘ keep) (CompactMixedCapLowData.original 1) := by
+  have he : (Fin.castSucc : Fin 5 → Fin 6) = keep := by
+    funext j
+    fin_cases j <;> rfl
+  have hb : (SixSectionData.terms 22).all (fun t => decide (t.powers 5 ≤ 2)) = true := by decide +kernel
+  have h := value_split (SixSectionData.terms 22) x
+    (fun t ht => of_decide_eq_true ((List.all_eq_true.mp hb) t ht))
+  rw [he,anchor] at h
+  exact h
+
+set_option maxRecDepth 28000 in
+set_option maxHeartbeats 16000000 in
+theorem evaluate_pos_of_face (face : SectionFactorBudget.PositiveOnBudget (FiveSectionData.axes 7)
+    (FiveSectionData.terms 7)) : SectionFactorBudget.PositiveOnBudget axes (SixSectionData.terms 22) := by
+  intro U x hx hc
+  by_cases hz : x 5 = 0
+  · rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial,split_value,hz]
+    simp only [zero_mul, add_zero, zero_pow (by decide : 2 ≠ 0)]
+    have hb := SectionEmbedding.restrict_budget U 0 (FiveSectionData.axes 7) axes keep (by decide +kernel) x hx hc
+    simpa only [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] using
+      face (BudgetSymmetry.stabilizerUnitary 0 U) (x ∘ keep) (fun i => hx (keep i)) hb
+  by_cases hcap : x 1*x 2 ≤ 1-x 0*x 1
+  · let y := x ∘ keep
+    let z := normalized x ∘ keep
+    have P := MixedCapParameters.projection U x hx hc
+    have hnon (i : Fin 5) : 0 ≤ z i := P.nonneg (keep i)
+    have hc' := DoubleDCFCapLow.cap_nonneg P.coordinates hcap
+    simp only [DoubleDCFCapLow.cap,FiveChamberCertificate.sub_value,SectionExpression.Expr.value,
+      FiveChamberCertificate.coordinate_value,PrincipalNumerator.denominator_value] at hc'
+    have hg := CompactMixedCapGenerators.low_nonneg z hnon (MixedCapParameters.first_low_signs U x P) hc'
+    have hb := SectionEmbedding.restrict_budget U 0 (FiveSectionData.axes 7) axes keep (by decide +kernel) x hx hc
+    have ha := face (BudgetSymmetry.stabilizerUnitary 0 U) y (fun i => hx (keep i)) hb
+    rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial,split_value]
+    rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] at ha
+    have hQ (r : Fin 2) := CompactMixedCapLowData.nonneg r y z (slack x) P.coordinates hnon hg
+    exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg ha (mul_nonneg (hx 5) (hQ 0)))
+      (mul_nonneg (sq_nonneg _) (hQ 1))
+  · exact CompactMixedCapHigh.evaluate_pos_of_high U x hx hc (lt_of_le_of_ne (hx 5) (Ne.symm hz)) (lt_of_not_ge hcap)
+
+end OMA.MDO4.CompactMixedCap
+
 namespace OMA.MDO4.RectangleRemainderSigns
 
 open SixSectionData (axes terms)
@@ -28319,7 +28001,7 @@ private theorem group1_pos (j : Fin 103) (hj : j ∈ group1) : PositiveOnBudget 
   simp only [group1,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact CompactChamberSingleton.evaluate_pos
-  · exact SixMixedCap.evaluate_pos
+  · exact CompactMixedCap.evaluate_pos_of_face FiveSectionProjection.evaluate_pos_two_principals_ccf
   · exact RecursiveCatalogData.signs1 4
   · exact RecursiveCatalogData.signs1 5
   · exact SixChamberCompression.evaluate_pos
@@ -33599,7 +33281,7 @@ theorem coeffAt_eq_powerTerms {R : Type*} [CommRing R] (n : ℕ) (u : Fin 5 → 
     coeffAt n u = value u (powerTerms n terms) := rfl
 
 private def pTerms : List (Term 5) :=
-  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 24 0x2077f02057f020d7f068102327f5a5b02057f5b5a02097f0480022e7f5b5a02077f020f7f02207f0a
+  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 24 0x2077f02057f020d7f068102327f525302057f535202097f0480022e7f535202077f020f7f02207f0a
 
 private def eTerms : List (Term 5) := [⟨1, fun _ => 1⟩]
 
@@ -34395,30 +34077,30 @@ open SectionPolynomial (Term)
 
 def coefficients : Fin 3 → Fin 3 → List (Term 6) :=
   ![
-    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 83 0x138017220217120033050008001c02050d8005020000063102140d15060802480332041502000d150424800502050615021e05060402060c078001150204020151140c00031e05010400030400010a),
-     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x21704127f120108107f00080104127f1b80200002010002091b0c0a7f06120356070c087f020201020420803d0608062908050202070601270319170319110e01091905000401010703010373),
-     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 42 0x2d00530035021305000d4b08044a0d178022020b05050d15010400170404000304000500010000010a)],
-    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x2171200330801120104227f000225800202080601000232031102041206011b190720803d0b170b060102021903070004080603060127110e010729080307010907010373),
-     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 59 0x2120008107f00120408287f00100302102c001012060e1a0110087f0210031a011c8008107f173309027f120209010312170209060f1f01093208010303010909010708007f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 33 0x530004247f1a3d060106022c06060801531c1a01000008080602120103001701080173)],
-    ![(OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 42 0x138102227f050b010d050e8522050008000b02000d150409800b05010400030400010a),
-     (OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 33 0x800042a7f060106063d0a83530800331a0106021201080500000801120173),
-     (OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,1] 13 0x2187f060b060522130605000b050a)]]
+    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 83 0x138018210218160040050008002002050d8005020000063402130d140608024b0338041402000d140424800502050614021b05060402060b078001140204020159130b00031b05010400030400010a),
+     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x21804127f160108107f00080104127f1b801f0002010002091e0c0a7f061603720777020201020420803c060806290805020207060128031a18031a110e01091a05000401010703010304007f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 42 0x2c0061003e021205000d450804440d178021020c05050d14010400180404000304000500010000010a)],
+    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x2181600400801160104227f000225800202080601000238031102041606011e1a0720803c0c180c060102021a03070004080603060128110e010729080307010907010304007f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 59 0x2160008107f00160408287f00100302102b001016060e190110087f02100319011c8008107f184009027f160209010316180209060f1d01093808010303010909010708007f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 33 0x610004247f193c060106022b0606080161201901000008080602160103001801080104007f)],
+    ![(OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 42 0x138102227f050c010d050e8521050008000c02000d140409800c05010400030400010a),
+     (OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 33 0x800042a7f060106063c0a8361080040190106021601080500000801160104007f),
+     (OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,1] 13 0x2187f060c060521120605000c050a)]]
 
 def remainder01 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 22 0x2187f04187f350002187f173505001c0b171c1731004b0500080020
+  OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 22 0x2187f04187f3e0002187f183e0500200c182018340045050008001f
 
 def remainder11 : List (Term 6) :=
   OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 39 0x1f0067f07c0027f02ac0a7f07c0027f02ac067f14d00a7f07c0047f14d0067f14d0027f07c0047f0cb0067f35d0047f05d0027f29a0067f14d0047f05d0027f138014d0067f0cb0067f1ae8027f03a4027f16c0027f14d0067f1ae8047f04a8027f4aa0027f07c0027f29a0027f29a0047f16c0027f14d0027f07c0027f29a0027f29a0027f05d0027f1aa0027f14d0007f
 
 def remainder12 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,1] 14 0x5239122c068029122903030308007f
+  OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,1] 14 0x5f33162b068029162903030308007f
 
 def small02 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 54 0x2d04530135001301010001074a010301070c39011d8022000000010000050107040f09040408070c04091104010503030003030a
+  OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 54 0x2c0461013e0012010100010744010301070b33011d8021000000010000050107040f09040408070b04091104010503030003030a
 
 def largeRemainder02 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 37 0x3080e7f031f18107f0310087f03093c523209200e7f031f4303292903031f270943091f041109031f1f031f20007f
+  OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 37 0x3080e7f031d18107f0310087f0309375f3809200e7f031d4c03292903031d28094c091d041109031d1d031d20007f
 
 end OMA.MDO4.SixChamberTriangleData
 
@@ -36022,7 +35704,7 @@ def k₀ {R : Type*} [CommRing R] (u : Fin 5 → R) : R :=
 private def crossSumTable : List (Term 5) := [⟨1, ![0,0,1,0,0]⟩, ⟨1, ![0,0,0,1,0]⟩]
 
 private def kTable : List (Term 5) :=
-  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 14 0x5a02077f5b5a02097f5b5a02267f5b5a02077f020f7f02207f0a
+  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 14 0x5202077f535202097f535202267f535202077f020f7f02207f0a
 
 private theorem value_cross_sum (u : Fin 5 → ℝ) : value u crossSumTable = crossSum u := by
   norm_num [crossSumTable, crossSum, value, Fin.prod_univ_succ, finThree]
@@ -36739,161 +36421,6 @@ theorem either_order (axes : Fin 6 ↪ Fin 13) (r : Equiv.Perm (Fin 6))
     simp only [haxis,ContactOrbitData.ordinary_vertex,z,Function.comp_apply]
 
 end OMA.MDO4.GaleTwoPrincipalBudget
-
-namespace OMA.MDO4.LaurentFastValue
-
-open scoped BigOperators
-
-open LaurentSection (Chart cleared factors)
-
-open SectionPolynomial (Term)
-
-open SectionExpression (Expr)
-
-open FiveChamberCertificate (constant constant_value)
-
-variable {s n m : ℕ}
-
-private def forceInteger {α : Type*} (x : ℤ) (k : ℤ → α) : α :=
-  match x with
-  | .ofNat a => k (.ofNat a)
-  | .negSucc a => k (.negSucc a)
-
-@[simp] private theorem forceInteger_eq {α : Type*} (x : ℤ) (k : ℤ → α) :
-    forceInteger x k = k x := by cases x <;> rfl
-
-private def forceList {α β : Type*} (f : List α) (k : List α → β) : β :=
-  match f with
-  | [] => k []
-  | a :: l => k (a :: l)
-
-@[simp] private theorem forceList_eq {α β : Type*} (f : List α) (k : List α → β) :
-    forceList f k = k f := by cases f <;> rfl
-
-private def powers (x : ℤ) : ℕ → ℤ → List ℤ → List ℤ
-  | 0, _, acc => acc.reverse
-  | n+1, t, acc => forceInteger t (fun u => powers x n (u*x) (u::acc))
-
-private theorem powers_eq (x : ℤ) (n : ℕ) (t : ℤ) (acc : List ℤ) :
-    powers x n t acc = acc.reverse ++ List.ofFn (fun i : Fin n => t*x^i.val) := by
-  induction n generalizing t acc with
-  | zero => simp [powers]
-  | succ n ih =>
-    rw [powers,forceInteger_eq,ih,List.ofFn_succ,List.reverse_cons]
-    simp only [Fin.val_zero,pow_zero,mul_one,List.append_assoc,List.singleton_append,Fin.val_succ]
-    congr 2
-    apply congrArg List.ofFn
-    funext i
-    simp only [pow_succ]
-    ring
-
-private def rows : List (ℤ × ℕ) → List (List ℤ) → List (List ℤ)
-  | [], acc => acc.reverse
-  | (x,d)::l, acc => forceList (powers x (d+1) 1 []) (fun r => rows l (r::acc))
-
-private theorem rows_eq (l : List (ℤ × ℕ)) (acc : List (List ℤ)) :
-    rows l acc = acc.reverse ++ l.map (fun r => List.ofFn (fun i : Fin (r.2+1) => r.1^i.val)) := by
-  induction l generalizing acc with
-  | nil => simp [rows]
-  | cons r l ih =>
-    obtain ⟨x,d⟩ := r
-    rw [rows,forceList_eq,ih,List.reverse_cons,powers_eq]
-    simp only [List.reverse_nil,List.nil_append,one_mul,List.append_assoc,List.singleton_append,List.map_cons]
-
-private def exponent (c : Chart s n m) (D : Fin m → ℕ) (t : Term s) (j : Fin m) : ℕ :=
-  D j+(∑ i, c.numerator i j*t.powers i)-(∑ i, c.denominator i j*t.powers i)
-
-private def cap (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s)) (j : Fin m) : ℕ :=
-  l.foldl (fun b t => max b (exponent c D t j)) 0
-
-private def cache (x : Fin m → ℤ) (d : Fin m → ℕ) : List (List ℤ) :=
-  rows (List.ofFn fun j => (x j,d j)) []
-
-private theorem cache_eq (x : Fin m → ℤ) (d : Fin m → ℕ) :
-    cache x d = List.ofFn (fun j : Fin m => List.ofFn (fun i : Fin (d j+1) => (x j)^i.val)) := by
-  rw [cache,rows_eq]
-  simp only [List.reverse_nil,List.nil_append,List.map_ofFn]
-  rfl
-
-private def lookup (table : List (List ℤ)) (x : Fin m → ℤ) (j : Fin m) (i : ℕ) : ℤ :=
-  if i = 0 then 1 else ((table.getD j.val []).getD i ((x j)^i))
-
-private theorem lookup_cache (x : Fin m → ℤ) (d : Fin m → ℕ) (j : Fin m) (i : ℕ) :
-    lookup (cache x d) x j i = (x j)^i := by
-  by_cases hi : i = 0
-  · simp [lookup,hi]
-  · simp only [lookup,if_neg hi,cache_eq,List.getD_eq_getElem?_getD,List.getElem?_ofFn,
-      dif_pos j.isLt,Option.getD_some]
-    split <;> rfl
-
-private def termValue (c : Chart s n m) (D : Fin m → ℕ) (t : Term s)
-    (x : Fin m → ℤ) (table : List (List ℤ)) : ℤ :=
-  (List.finRange m).foldl (fun a j => a*lookup table x j (exponent c D t j)) t.coefficient
-
-private theorem fold_mul (f : Fin m → ℤ) (l : List (Fin m)) (a : ℤ) :
-    l.foldl (fun v j => v*f j) a = a*(l.map f).prod := by
-  induction l generalizing a with
-  | nil => simp
-  | cons j l ih => simp [ih,mul_assoc]
-
-private theorem termValue_eq (c : Chart s n m) (D : Fin m → ℕ) (t : Term s)
-    (x : Fin m → ℤ) (d : Fin m → ℕ) :
-    termValue c D t x (cache x d) = t.coefficient*(∏ j, (x j)^exponent c D t j) := by
-  rw [termValue,fold_mul,← List.ofFn_id,List.map_ofFn,List.prod_ofFn]
-  simp only [Function.comp_apply,id_eq,lookup_cache]
-
-private def accumulate (c : Chart s n m) (D : Fin m → ℕ) (x : Fin m → ℤ) (table : List (List ℤ)) :
-    List (Term s) → ℤ → ℤ
-  | [], a => a
-  | t :: l, a => forceInteger (a+termValue c D t x table) (accumulate c D x table l)
-
-def evaluateWithCaps (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
-    (d : Fin m → ℕ) (z : Fin n → ℤ) : ℤ :=
-  let x := fun j => (c.factor j).value z
-  forceList (cache x d) (fun table => accumulate c D x table l 0)
-
-theorem factors_value_at {R : Type*} [CommRing R] (c : Chart s n m) (e : Fin m → ℕ) (z : Fin n → R) :
-    (factors c e).value z = ∏ j, (c.factor j).value z^e j := by
-  have h : (∏ j, (c.factor j).value z^e j) =
-      ((List.ofFn fun j : Fin m => FiveChamberCoordinates.power (c.factor j) (e j)).map
-        (fun a => a.value z)).prod := by
-    simp only [List.map_ofFn,Function.comp_def,FiveChamberCoordinates.power_value,List.prod_ofFn]
-  rw [h]
-  clear h
-  unfold factors
-  generalize (List.ofFn fun j : Fin m => FiveChamberCoordinates.power (c.factor j) (e j)) = l
-  induction l with
-  | nil => change (constant 1 : Expr n).value z = _; simp
-  | cons a l ih =>
-    change a.value z * _ = _
-    rw [ih]
-    rfl
-
-private theorem accumulate_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
-    (d : Fin m → ℕ) (z : Fin n → ℤ) (a : ℤ) :
-    let x := fun j => (c.factor j).value z
-    accumulate c D x (cache x d) l a = a+(cleared c D l).value z := by
-  dsimp only
-  induction l generalizing a with
-  | nil => simp [accumulate, cleared]
-  | cons t l ih =>
-    rw [accumulate,forceInteger_eq,ih,termValue_eq]
-    change a+t.coefficient*(∏ j, (c.factor j).value z^exponent c D t j)+(cleared c D l).value z =
-      a+((constant t.coefficient : Expr n).value z*(factors c (exponent c D t)).value z+(cleared c D l).value z)
-    rw [constant_value,factors_value_at]
-    simp [add_assoc]
-
-theorem evaluateWithCaps_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s))
-    (d : Fin m → ℕ) (z : Fin n → ℤ) : evaluateWithCaps c D l d z = (cleared c D l).value z := by
-  simp only [evaluateWithCaps,forceList_eq,accumulate_eq,zero_add]
-
-def evaluate (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s)) (z : Fin n → ℤ) : ℤ :=
-  evaluateWithCaps c D l (cap c D l) z
-
-theorem evaluate_eq (c : Chart s n m) (D : Fin m → ℕ) (l : List (Term s)) (z : Fin n → ℤ) :
-    evaluate c D l z = (cleared c D l).value z := evaluateWithCaps_eq c D l _ z
-
-end OMA.MDO4.LaurentFastValue
 
 namespace OMA.MDO4.TwoPrincipalTriangleCertificate
 
@@ -41643,41 +41170,6 @@ theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i)
 
 end OMA.MDO4.Row5Budget
 
-namespace OMA.MDO4.SixPrincipalSingletonHarmonicData
-
-open SectionExpression (Expr checkNonnegative)
-
-open FiveChamberCertificate (constant coordinate)
-
-def chart : LaurentSection.Chart 6 6 10 where
-  factor := ![.add (constant 1) (coordinate 0),
-    .add (.add (constant 1) (coordinate 1)) (coordinate 2),
-    coordinate 1, coordinate 2, coordinate 3, .add (constant 1) (coordinate 3),
-    coordinate 4, .add (constant 1) (coordinate 4), coordinate 5, .add (constant 1) (coordinate 5)]
-  numerator := ![
-    ![1,0,0,0,0,0,0,0,0,0], ![0,0,1,0,0,0,0,0,0,0], ![0,0,0,1,0,0,0,0,0,0],
-    ![0,0,0,0,1,0,0,1,1,0], ![0,0,0,0,1,0,0,1,0,0], ![0,0,0,0,1,0,0,1,0,0]]
-  denominator := ![
-    ![0,0,0,0,0,0,0,0,0,0], ![1,1,0,0,0,0,0,0,0,0], ![1,1,0,0,0,0,0,0,0,0],
-    ![1,1,0,0,0,1,0,0,0,1], ![1,1,0,0,0,1,0,0,0,1], ![1,1,0,0,0,1,1,0,0,0]]
-
-def clearing : Fin 10 → ℕ := ![7,7,0,0,0,7,2,0,0,6]
-
-def numerator : Expr 6 := LaurentSection.cleared chart clearing (SixSectionData.terms 2)
-
-set_option maxRecDepth 32000 in
-set_option maxHeartbeats 0 in
-theorem term_bound : ∀ t ∈ SixSectionData.terms 2, LaurentSection.termBound chart clearing t := by
-  have h : (SixSectionData.terms 2).all (fun t => decide (LaurentSection.termBound chart clearing t)) = true := by
-    decide +kernel
-  simpa only [List.all_eq_true,decide_eq_true_eq] using h
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : checkNonnegative 35 numerator = true := by decide +kernel
-
-end OMA.MDO4.SixPrincipalSingletonHarmonicData
-
 namespace OMA.MDO4.SixPrincipalSingletonCosts
 
 open scoped BigOperators
@@ -41786,6 +41278,653 @@ theorem harmonic (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (h : W
     linarith only [hYcost,hcost]
 
 end OMA.MDO4.SixPrincipalSingletonCosts
+
+namespace OMA.MDO4.Row2Quadratic
+
+variable {a d e f u : ℝ}
+
+def shifted (a d e f : ℝ) : ℝ := (1+d)*(1+e+a)+f*(1-d*(e+a))
+
+private theorem shifted_iff (ha : 0 ≤ a) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 < f) :
+    0 < shifted a d e f ↔ 0 < 1/(1+d)+1/(1+e+a)+1/f-1 := by
+  have hD : 0 < 1+d := by positivity
+  have hE : 0 < 1+e+a := by positivity
+  have h := mul_pos (mul_pos hD hE) hf
+  have hEq : (1+d)*(1+e+a)*f*(1/(1+d)+1/(1+e+a)+1/f-1) = shifted a d e f := by
+    unfold shifted
+    field_simp [hD.ne',hE.ne',hf.ne']
+    ring
+  rw [← hEq, mul_pos_iff_of_pos_left h]
+
+theorem shifted_of_scaled (ha : 0 ≤ a) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 < f)
+    (hu : 0 < u) (h₁ : u ≤ 1) (h : 0 < shifted a (d/u) (e/u) (f/u)) :
+    0 < shifted a d e f := by
+  have le_div (x : ℝ) (hx : 0 ≤ x) : x ≤ x/u :=
+    (le_div_iff₀ hu).mpr (by simpa using mul_le_mul_of_nonneg_left h₁ hx)
+  have hD' : 1+d ≤ 1+d/u := by linarith only [le_div d hd]
+  have hE' : 1+e+a ≤ 1+e/u+a := by linarith only [le_div e he]
+  have hD := one_div_le_one_div_of_le (show 0 < 1+d by positivity) hD'
+  have hE := one_div_le_one_div_of_le (show 0 < 1+e+a by positivity) hE'
+  have hF := one_div_le_one_div_of_le hf (le_div f hf.le)
+  rw [shifted_iff ha hd he hf]
+  have hs := (shifted_iff ha (div_nonneg hd hu.le) (div_nonneg he hu.le) (div_pos hf hu)).mp h
+  linarith only [hD,hE,hF,hs]
+
+theorem pos_of_endpoint {q₀ q₁ q₂ H A f : ℝ} (h₀ : 0 < q₀) (hf : 0 ≤ f)
+    (hbound : 0 < A-H*f) (hlinear : 0 ≤ q₂ → 0 ≤ q₁) (hlow : H ≤ 0 → 0 ≤ q₂)
+    (hend : 0 < H → 0 ≤ H^2*q₀+H*A*q₁+A^2*q₂) : 0 < q₀+f*q₁+f^2*q₂ := by
+  by_cases h₂ : 0 ≤ q₂
+  · have h₁ := hlinear h₂
+    positivity
+  have hH : 0 < H := lt_of_not_ge fun hh => h₂ (hlow hh)
+  have hHf := mul_nonneg hH.le hf
+  have hA := hHf.trans_lt (sub_pos.mp hbound)
+  have hN := hend hH
+  have hQ := neg_nonneg.mpr (le_of_not_ge h₂)
+  have hpositive :
+      0 < (A-H*f)*(H^2*q₀)+(H*f)*(H^2*q₀+H*A*q₁+A^2*q₂)+A*(-q₂)*(H*f)*(A-H*f) := by
+    have hleft := mul_pos hbound (mul_pos (pow_pos hH 2) h₀)
+    have hmid := mul_nonneg hHf hN
+    have hright := mul_nonneg (mul_nonneg (mul_nonneg hA.le hQ) hHf) hbound.le
+    linarith only [hleft,hmid,hright]
+  apply (mul_pos_iff_of_pos_left (mul_pos hA (pow_pos hH 2))).mp
+  calc
+    0 < (A-H*f)*(H^2*q₀)+(H*f)*(H^2*q₀+H*A*q₁+A^2*q₂)+A*(-q₂)*(H*f)*(A-H*f) := hpositive
+    _ = A*H^2*(q₀+f*q₁+f^2*q₂) := by ring
+
+theorem nonneg_of_radial_boundary {r v₀ v₁ v₂ v₃ v₄ : ℝ} (hr : 1 ≤ r)
+    (h₀ : 0 ≤ v₀) (h₁ : 0 ≤ v₁) (h₃ : 0 ≤ v₃) (h₄ : 0 ≤ v₄)
+    (h : 0 ≤ v₀+r*v₁+r^2*v₂-r^3*v₃-r^4*v₄) : 0 ≤ v₀+v₁+v₂-v₃-v₄ := by
+  have hrs : 0 < r := lt_of_lt_of_le zero_lt_one hr
+  have hΔ := sub_nonneg.mpr hr
+  have H : 0 ≤ (r-1)*((r+1)*v₀+r*v₁+r^2*v₃+r^2*(r+1)*v₄) := by positivity
+  apply (mul_nonneg_iff_of_pos_left (pow_pos hrs 2)).mp
+  calc
+    0 ≤ (v₀+r*v₁+r^2*v₂-r^3*v₃-r^4*v₄)+(r-1)*((r+1)*v₀+r*v₁+r^2*v₃+r^2*(r+1)*v₄) :=
+      add_nonneg h H
+    _ = r^2*(v₀+v₁+v₂-v₃-v₄) := by ring
+
+theorem exists_radial_boundary (ha : 0 < a) (hd : 0 < d) (he : 0 ≤ e)
+    (h : d*(e+a) ≤ 1) : ∃ r : ℝ, 1 ≤ r ∧ (r*d)*(r*e+a) = 1 := by
+  let b := 1+1/(d*a)
+  have hda := mul_pos hd ha
+  have hb : 1 ≤ b := by dsimp only [b]; linarith only [div_nonneg zero_le_one hda.le]
+  have hb' : 0 ≤ b := (zero_le_one : (0:ℝ) ≤ 1).trans hb
+  have hz : b*d*a = d*a+1 := by
+    dsimp [b]
+    field_simp [hd.ne',ha.ne']
+  have hhigh : 1 ≤ (b*d)*(b*e+a) := by
+    nlinarith only [hz,hda,mul_nonneg (mul_nonneg hb' hd.le) (mul_nonneg hb' he)]
+  have hc : Continuous (fun r : ℝ => (r*d)*(r*e+a)) := by fun_prop
+  obtain ⟨r,hr,hr'⟩ := intermediate_value_Icc hb hc.continuousOn ⟨by simpa only [one_mul] using h,hhigh⟩
+  exact ⟨r,hr.1,hr'⟩
+
+end OMA.MDO4.Row2Quadratic
+
+namespace OMA.MDO4.Row2Parts
+
+open SectionPolynomial (Term value)
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (constant coordinate constant_value coordinate_value)
+
+open FiveChamberCoordinates (power power_value)
+
+abbrev original := SixSectionData.terms 2
+
+def slice (k : ℕ) : List (Term 5) :=
+  (original.filter fun t => decide (t.powers 5 = k)).map fun t => ⟨t.coefficient,t.powers ∘ Fin.castSucc⟩
+
+def q {R : Type*} [CommRing R] (k : ℕ) (a b c d e : R) : R := value ![a,b,c,d,e] (slice k)
+
+private def five : Fin 5 ↪ Fin 6 := ⟨![0,1,2,3,4],by decide⟩
+
+private def lifted (k : ℕ) : Expr 6 := .table (SectionEmbedding.liftTable five (slice k))
+
+private def assembled : Expr 6 :=
+  .add (lifted 0) (.add (.mul (coordinate 5) (lifted 1)) (.mul (power (coordinate 5) 2) (lifted 2)))
+
+private theorem compose {R : Type*} (a b c d e f : R) :
+    (![a,b,c,d,e,f] : Fin 6 → R) ∘ five = (![a,b,c,d,e] : Fin 5 → R) := by
+  funext i
+  fin_cases i <;> rfl
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem checked : SectionExpression.check 3 (.table original) assembled = true := by decide +kernel
+
+theorem value_eq {R : Type*} [CommRing R] (a b c d e f : R) :
+    value ![a,b,c,d,e,f] original = q 0 a b c d e+f*q 1 a b c d e+f^2*q 2 a b c d e := by
+  have h := SectionExpression.value_eq_of_check 3 _ _ checked (![a,b,c,d,e,f] : Fin 6 → R)
+  simp only [assembled,Expr.value,coordinate_value,power_value,lifted,
+    SectionEmbedding.value_lift five five.injective,compose] at h
+  change _ = q 0 a b c d e+(f*q 1 a b c d e+f^2*q 2 a b c d e) at h
+  simpa only [add_assoc] using h
+
+section Formula
+
+variable {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ] [OfNat R 1] [OfNat R 2]
+
+def radial (a b c t v : R) : R :=
+  let p := b*c
+  let s := b+c
+  let L := 1+s+p
+  L*(1-a*s-p+2*a*p+a*(a+1)*(1-p))+(a^2+1)*L*t+
+    ((2*a^2*p+a^2*s-2*a*p+2*a+2*p+s)*v-a*t^2)-
+    (a^2+1)*t*v-(a^2-a+1)*v^2
+
+end Formula
+
+private abbrev E := Expr 5
+
+local instance : Add E := ⟨Expr.add⟩
+
+local instance : Mul E := ⟨Expr.mul⟩
+
+local instance : Sub E := ⟨fun a b => .add a (.neg b)⟩
+
+local instance : Pow E ℕ := ⟨power⟩
+
+local instance (n : ℕ) : OfNat E n := ⟨constant n⟩
+
+private def radialExpr : Expr 5 := radial (coordinate 0) (coordinate 1) (coordinate 2)
+  (coordinate 3+coordinate 4) (coordinate 3*coordinate 4)
+
+@[simp] private theorem eval_sub {R : Type*} [CommRing R] (x : Fin 5 → R) (a b : E) :
+    (a-b).value x = a.value x-b.value x := by
+  change a.value x + -(b.value x) = _
+  rw [sub_eq_add_neg]
+
+@[simp] private theorem eval_pow {R : Type*} [CommRing R] (x : Fin 5 → R) (a : E) (n : ℕ) :
+    (a^n).value x = a.value x^n := power_value _ _ _
+
+@[simp] private theorem eval_one {R : Type*} [CommRing R] (x : Fin 5 → R) : (1 : E).value x = 1 := by
+  change (constant 1 : E).value x = _
+  simp
+
+@[simp] private theorem eval_two {R : Type*} [CommRing R] (x : Fin 5 → R) : (2 : E).value x = 2 := by
+  change (constant 2 : E).value x = _
+  simp
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+theorem leading {R : Type*} [CommRing R] (a b c d e : R) :
+    q 2 a b c d e = radial a b c (d+e) (d*e) := by
+  have h := SectionExpression.value_eq_of_check 2 (.table (slice 2)) radialExpr (by decide +kernel)
+    (![a,b,c,d,e] : Fin 5 → R)
+  simpa [q,radialExpr,radial,Expr.value] using h
+
+end OMA.MDO4.Row2Parts
+
+namespace OMA.MDO4.Row2EndpointData
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (constant coordinate)
+
+open LaurentSection (Chart cleared)
+
+open scoped BigOperators
+
+abbrev principal (j : Fin 4) : ProjectiveSection.Chart 3 := PrincipalCharts.three (![0,1,3,5] j)
+
+def firstThree : Fin 3 ↪ Fin 5 := ⟨![0,1,2],by decide⟩
+
+def extend : Expr 3 → Expr 5
+  | .table t => .table (SectionEmbedding.liftTable firstThree t)
+  | .add x y => .add (extend x) (extend y)
+  | .mul x y => .mul (extend x) (extend y)
+  | .neg x => .neg (extend x)
+
+theorem extend_value {R : Type*} [CommRing R] (q : Expr 3) (x : Fin 5 → R) :
+    (extend q).value x = q.value (x ∘ firstThree) := by
+  induction q with
+  | table t => exact SectionEmbedding.value_lift firstThree firstThree.injective t x
+  | add x₁ x₂ h₁ h₂ => simp only [extend,Expr.value,h₁,h₂]
+  | mul x₁ x₂ h₁ h₂ => simp only [extend,Expr.value,h₁,h₂]
+  | neg x₁ h₁ => simp only [extend,Expr.value,h₁]
+
+private abbrev E := Expr 5
+
+local instance : Add E := ⟨Expr.add⟩
+
+local instance : Mul E := ⟨Expr.mul⟩
+
+def factors (j : Fin 4) (high : Bool) : Fin 10 → Expr 5 :=
+  let a := extend ((principal j).numerator 0)
+  let b := extend ((principal j).numerator 1)
+  let c := extend ((principal j).numerator 2)
+  let r := extend (principal j).denominator
+  let h := coordinate 3
+  let z := coordinate 4
+  let one := constant 1 (s := 5)
+  let w := one+z
+  if high then
+    let k := a*w+z*r
+    let v := (one+h)*r*w
+    ![a,b,c,r,w,k,v,z,(k+v)*(k+r*w),h]
+  else
+    let d := one+h+z
+    let k := a*d+r*(h+constant 2*z+h*z+z*z)
+    ![a,b,c,r,w,k,d,w,(one+d)*(r*(one+w)+a),one]
+
+def numeratorIndex : ℕ → ℕ
+  | 0 => 0
+  | 1 => 1
+  | 2 => 2
+  | 3 => 6
+  | 4 => 7
+  | _ => 8
+
+def chart (j : Fin 4) (high : Bool) : Chart 6 5 10 where
+  factor := factors j high
+  numerator := fun i k => if k.val = numeratorIndex i.val then 1 else 0
+  denominator := fun i k =>
+    if i.val < 3 then if k.val = 3 then 1 else 0
+    else if high then
+      if i.val = 3 then if k.val = 5 then 1 else 0
+      else if i.val = 4 then if k.val = 4 then 1 else 0
+      else if k.val = 3 ∨ k.val = 4 ∨ k.val = 5 ∨ k.val = 9 then 1 else 0
+    else if i.val = 5 ∧ k.val = 5 then 1 else 0
+
+def clearing (high : Bool) (k : Fin 10) : ℕ :=
+  if high then if k.val = 3 then 8 else if k.val = 4 ∨ k.val = 5 then 4 else if k.val = 9 then 2 else 0
+  else if k.val = 3 then 6 else if k.val = 5 then 2 else 0
+
+abbrev terms := SixSectionData.terms 2
+
+def numerator (j : Fin 4) (high : Bool) : Expr 5 := cleared (chart j high) (clearing high) terms
+
+def box (j : Fin 4) (high : Bool) : Fin 5 → ℕ :=
+  if high then ![12,if j = 3 then 13 else 12,12,5,8]
+  else ![8,if j = 3 then 9 else 8,8,5,10]
+
+def checked (j : Fin 4) (high : Bool) : Bool :=
+  SectionExpression.checkNonnegativeAtWith (box j high) (if high then 51 else 42) (numerator j high)
+    (LaurentFastValue.evaluate (chart j high) (clearing high) terms)
+
+private def exponentsBound (t : SectionPolynomial.Term 6) : Prop :=
+  t.powers 0+t.powers 1+t.powers 2 ≤ 6 ∧
+  t.powers 3+t.powers 5 ≤ 4 ∧ t.powers 4+t.powers 5 ≤ 4 ∧ t.powers 5 ≤ 2
+
+private theorem sum_six (f : Fin 6 → ℕ) : (∑ i, f i) = f 0+(f 1+f 2+f 3+f 4+f 5) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_five]
+  rfl
+
+set_option maxHeartbeats 0 in
+private theorem exponents : ∀ t ∈ terms, exponentsBound t := by
+  have h : terms.all (fun t => decide (t.powers 0+t.powers 1+t.powers 2 ≤ 6 ∧
+      t.powers 3+t.powers 5 ≤ 4 ∧ t.powers 4+t.powers 5 ≤ 4 ∧ t.powers 5 ≤ 2)) = true := by decide +kernel
+  simpa only [exponentsBound,List.all_eq_true,decide_eq_true_eq] using h
+
+theorem term_bound (j : Fin 4) (high : Bool) :
+    ∀ t ∈ terms, LaurentSection.termBound (chart j high) (clearing high) t := by
+  intro t ht k
+  change (∑ i, (chart j high).denominator i k*t.powers i) ≤
+    clearing high k+(∑ i, (chart j high).numerator i k*t.powers i)
+  obtain ⟨h₀,h₁,h₂,h₃⟩ := exponents t ht
+  cases high <;> fin_cases k <;> norm_num [sum_six,chart,clearing,numeratorIndex] <;> omega
+
+theorem nonneg_of_check (j : Fin 4) (high : Bool) (h : checked j high = true)
+    (z : Fin 5 → ℝ) (hz : ∀ i, 0 ≤ z i) : 0 ≤ (numerator j high).value z :=
+  SectionExpression.nonneg_of_checkNonnegativeAtWith _ _ _ _
+    (LaurentFastValue.evaluate_eq _ _ _) h z hz
+
+end OMA.MDO4.Row2EndpointData
+
+namespace OMA.MDO4.Row2Endpoint
+
+open Row2EndpointData
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (coordinate_value constant_value)
+
+open LaurentSection (scalarProduct)
+
+open SectionPolynomial (value)
+
+open scoped BigOperators
+
+private def point (w : Fin 3 → ℝ) (x y : ℝ) : Fin 5 → ℝ := ![w 0,w 1,w 2,x,y]
+
+private theorem point_first (w : Fin 3 → ℝ) (x y : ℝ) : point w x y ∘ firstThree = w := by
+  funext i
+  fin_cases i <;> rfl
+
+private theorem high_values (j : Fin 4) (w : Fin 3 → ℝ) (x y a b c : ℝ)
+    (h : ProjectiveSection.Represents (principal j) ![a,b,c] w) :
+    let R := (principal j).denominator.value w
+    let W := 1+y
+    let K := R*a*W+y*R
+    let V := (1+x)*R*W
+    (fun i => (factors j true i).value (point w x y)) =
+      ![R*a,R*b,R*c,R,W,K,V,y,(K+V)*(K+R*W),x] := by
+  dsimp only
+  have hcomp : (![w 0,w 1,w 2,x,y] : Fin 5 → ℝ) ∘ firstThree = w := point_first w x y
+  funext i
+  fin_cases i <;>
+    simp [factors,Expr.value,extend_value,hcomp,coordinate_value,constant_value,point,h.2]
+
+private theorem large_values (j : Fin 4) (w : Fin 3 → ℝ) (x y a b c : ℝ)
+    (h : ProjectiveSection.Represents (principal j) ![a,b,c] w) :
+    let R := (principal j).denominator.value w
+    let D := 1+x+y
+    let E := 1+y
+    let K := R*a*D+R*(x+2*y+x*y+y*y)
+    (fun i => (factors j false i).value (point w x y)) =
+      ![R*a,R*b,R*c,R,E,K,D,E,(1+D)*(R*(1+E)+R*a),1] := by
+  dsimp only
+  have hcomp : (![w 0,w 1,w 2,x,y] : Fin 5 → ℝ) ∘ firstThree = w := point_first w x y
+  funext i
+  fin_cases i <;>
+    simp [factors,Expr.value,extend_value,hcomp,coordinate_value,constant_value,point,h.2]
+
+private lemma point_nonneg (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {x y : ℝ}
+    (hx : 0 ≤ x) (hy : 0 ≤ y) : ∀ i, 0 ≤ point w x y i := by
+  intro i
+  fin_cases i
+  · exact hw 0
+  · exact hw 1
+  · exact hw 2
+  · exact hx
+  · exact hy
+
+private theorem high_nonneg (j : Fin 4) (check : checked j true = true)
+    (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e H A : ℝ}
+    (hp : ProjectiveSection.Represents (principal j) ![a,b,c] w)
+    (ha : 0 < a) (he : 0 ≤ e) (he' : e < 1) (hH : 0 < H)
+    (hde : H = d*(e+a)-1) (hA : A = (1+d)*(1+e+a)) :
+    0 ≤ value ![a,b,c,d,e,A/H] terms := by
+  let y := e/(1-e)
+  let z := point w H y
+  let R := (principal j).denominator.value w
+  let W := 1+y
+  let K := R*a*W+y*R
+  let V := (1+H)*R*W
+  have hy : 0 ≤ y := div_nonneg he (sub_nonneg.mpr he'.le)
+  have hr : 0 < R := hp.1
+  have hW : 0 < W := by dsimp [W]; positivity
+  have hew : e*W = y := by
+    dsimp [W,y]
+    field_simp [(sub_pos.mpr he').ne']
+    ring
+  have hk : K = R*W*(e+a) := by
+    unfold K
+    rw [← hew]
+    ring
+  have hkpos : 0 < K := hk.symm ▸ mul_pos (mul_pos hr hW) (add_pos_of_nonneg_of_pos he ha)
+  have hv : d*K = V := by rw [hk]; dsimp [V]; rw [hde]; ring
+  have hf : (A/H)*(R*W*K*H) = (K+V)*(K+R*W) := by
+    rw [← hv,hk,hA]
+    field_simp [hH.ne']
+    ring
+  have hvectors := high_values j w H y a b c hp
+  change (fun i => (factors j true i).value z) = ![R*a,R*b,R*c,R,W,K,V,y,(K+V)*(K+R*W),H] at hvectors
+  have hprod (n : Fin 10 → ℕ) : scalarProduct (chart j true) z n =
+      ∏ i, (![R*a,R*b,R*c,R,W,K,V,y,(K+V)*(K+R*W),H] : Fin 10 → ℝ) i^n i := by
+    change (∏ i, (factors j true i).value z^n i) = _
+    exact Finset.prod_congr rfl (fun i _ => congrArg (· ^ n i) (congrFun hvectors i))
+  have hrep : LaurentSection.Represents (chart j true) ![a,b,c,d,e,A/H] z := by
+    constructor
+    · intro i
+      fin_cases i <;> rw [hprod] <;> norm_num [chart,Fin.prod_univ_succ] <;> positivity
+    · intro i
+      fin_cases i <;> rw [hprod,hprod] <;>
+        norm_num [chart,Fin.prod_univ_succ,Row2EndpointData.numeratorIndex]
+      all_goals first | exact hew | exact hv | linear_combination hf | ring
+  have hclear : 0 < scalarProduct (chart j true) z (clearing true) := by
+    rw [hprod]
+    norm_num [clearing,Fin.prod_univ_succ]
+    positivity
+  have hsign := nonneg_of_check j true check z (point_nonneg w hw hH.le hy)
+  rw [numerator,LaurentSection.cleared_value _ _ _ _ _ hrep (term_bound j true)] at hsign
+  exact (mul_nonneg_iff_of_pos_left hclear).mp hsign
+
+private theorem large_nonneg (j : Fin 4) (check : checked j false = true)
+    (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e H A : ℝ}
+    (hp : ProjectiveSection.Represents (principal j) ![a,b,c] w)
+    (he : 1 ≤ e) (hed : e ≤ d) (hH : 0 < H)
+    (hde : H = d*(e+a)-1) (hA : A = (1+d)*(1+e+a)) :
+    0 ≤ value ![a,b,c,d,e,A/H] terms := by
+  let x := d-e
+  let y := e-1
+  let z := point w x y
+  let R := (principal j).denominator.value w
+  have hr : 0 < R := hp.1
+  have hx : 0 ≤ x := sub_nonneg.mpr hed
+  have hy : 0 ≤ y := sub_nonneg.mpr he
+  have hk : R*a*(1+x+y)+R*(x+2*y+x*y+y*y) = R*H := by dsimp [x,y]; rw [hde]; ring
+  have hD : 1+x+y = d := by dsimp [x,y]; ring
+  have hE : 1+y = e := by dsimp [y]; ring
+  have hf : A/H*(R*H) = (1+d)*(R*(1+e)+R*a) := by rw [hA]; field_simp [hH.ne']
+  have hvectors := large_values j w x y a b c hp
+  dsimp only at hvectors
+  rw [hk,hD,hE] at hvectors
+  change (fun i => (factors j false i).value z) = ![R*a,R*b,R*c,R,e,R*H,d,e,(1+d)*(R*(1+e)+R*a),1] at hvectors
+  have hprod (n : Fin 10 → ℕ) : scalarProduct (chart j false) z n =
+      ∏ i, (![R*a,R*b,R*c,R,e,R*H,d,e,(1+d)*(R*(1+e)+R*a),1] : Fin 10 → ℝ) i^n i := by
+    change (∏ i, (factors j false i).value z^n i) = _
+    exact Finset.prod_congr rfl (fun i _ => congrArg (· ^ n i) (congrFun hvectors i))
+  have hrep : LaurentSection.Represents (chart j false) ![a,b,c,d,e,A/H] z := by
+    constructor
+    · intro i
+      fin_cases i <;> rw [hprod] <;> norm_num [chart,Fin.prod_univ_succ] <;> positivity
+    · intro i
+      fin_cases i <;> rw [hprod,hprod] <;>
+        norm_num [chart,Fin.prod_univ_succ,Row2EndpointData.numeratorIndex]
+      all_goals first | exact hf | ring
+  have hclear : 0 < scalarProduct (chart j false) z (clearing false) := by
+    rw [hprod]
+    norm_num [clearing,Fin.prod_univ_succ]
+    positivity
+  have hsign := nonneg_of_check j false check z (point_nonneg w hw hx hy)
+  rw [numerator,LaurentSection.cleared_value _ _ _ _ _ hrep (term_bound j false)] at hsign
+  exact (mul_nonneg_iff_of_pos_left hclear).mp hsign
+
+theorem value_at_endpoint (checks : ∀ (j : Fin 4) (high : Bool), checked j high = true)
+    (j : Fin 4) (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e H A : ℝ}
+    (hp : ProjectiveSection.Represents (principal j) ![a,b,c] w)
+    (ha : 0 < a) (he : 0 ≤ e) (hed : e ≤ d) (hH : 0 < H)
+    (hde : H = d*(e+a)-1) (hA : A = (1+d)*(1+e+a)) :
+    0 ≤ value ![a,b,c,d,e,A/H] terms := by
+  by_cases h : e < 1
+  · exact high_nonneg j (checks j true) w hw hp ha he h hH hde hA
+  · exact large_nonneg j (checks j false) w hw hp (le_of_not_gt h) hed hH hde hA
+
+end OMA.MDO4.Row2Endpoint
+
+namespace OMA.MDO4.Row2Vertex
+
+open Row2EndpointData (principal extend extend_value firstThree)
+
+open Row2Parts (q slice)
+
+open LaurentSection (Chart cleared scalarProduct)
+
+open SectionPolynomial (Term value)
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (constant coordinate constant_value coordinate_value)
+
+open scoped BigOperators
+
+private def shift (c : ℤ) (p : Fin 5 → ℕ) (l : List (Term 5)) : List (Term 5) :=
+  l.map fun t => ⟨c*t.coefficient,fun i => p i+t.powers i⟩
+
+private theorem value_append (z : Fin 5 → ℝ) (l r : List (Term 5)) :
+    value z (l++r) = value z l+value z r := by
+  induction l with
+  | nil => simp [value]
+  | cons t l ih => simp only [List.cons_append,value,ih,add_assoc]
+
+private theorem value_shift (z : Fin 5 → ℝ) (c : ℤ) (p : Fin 5 → ℕ) (l : List (Term 5)) :
+    value z (shift c p l) = (c:ℝ)*(∏ i,z i^p i)*value z l := by
+  induction l with
+  | nil => simp [shift,value]
+  | cons t l ih =>
+    simp only [shift,List.map_cons,value,Int.cast_mul,pow_add,Finset.prod_mul_distrib]
+    change _ + value z (shift c p l) = _
+    rw [ih]
+    ring
+
+def residual : List (Term 5) :=
+  slice 1 ++ shift (-1) ![1,0,0,0,0] (slice 1) ++ shift 1 ![2,0,0,0,0] (slice 1) ++
+  shift (-1) ![0,0,0,1,0] (slice 2) ++ shift (-1) ![0,0,0,0,1] (slice 2) ++
+  shift (-1) ![0,0,0,1,1] (slice 2) ++
+  [⟨-2,![2,0,0,3,1]⟩,⟨4,![2,0,0,2,2]⟩,⟨-2,![2,0,0,1,3]⟩,
+   ⟨2,![3,0,0,3,1]⟩,⟨-4,![3,0,0,2,2]⟩,⟨2,![3,0,0,1,3]⟩]
+
+theorem residual_value (a b c d e : ℝ) :
+    value ![a,b,c,d,e] residual = (1-a+a^2)*q 1 a b c d e-(d+e+d*e)*q 2 a b c d e-
+      2*a^2*(1-a)*d*e*(d-e)^2 := by
+  simp only [residual,value_append,value_shift]
+  norm_num [Fin.prod_univ_succ,value,q]
+  ring
+
+private def chart (j : Fin 4) : Chart 5 5 6 where
+  factor k := if h : k.val < 3 then extend ((principal j).numerator ⟨k.val,h⟩)
+    else if k.val = 3 then extend (principal j).denominator else coordinate ⟨k.val-1,by omega⟩
+  numerator i k := if k.val = (if i.val < 3 then i.val else i.val+1) then 1 else 0
+  denominator i k := if i.val < 3 ∧ k.val = 3 then 1 else 0
+
+private def clearing (k : Fin 6) : ℕ := if k.val = 3 then 8 else 0
+
+private def collection (vertex : Bool) : List (Term 5) := if vertex then residual else slice 0
+
+private def expr (j : Fin 4) (vertex : Bool) : Expr 5 := cleared (chart j) clearing (collection vertex)
+
+private def testExpr (j : Fin 4) (vertex : Bool) : Expr 5 :=
+  if vertex then expr j vertex else .add (expr j vertex) (.neg (constant 1))
+
+private def evaluate (j : Fin 4) (vertex : Bool) (z : Fin 5 → ℤ) : ℤ :=
+  LaurentFastValue.evaluate (chart j) clearing (collection vertex) z - if vertex then 0 else 1
+
+def checked (j : Fin 4) (vertex : Bool) : Bool :=
+  SectionExpression.checkNonnegativeAtWith ![8,10,8,3,3] 32 (testExpr j vertex) (evaluate j vertex)
+
+set_option maxHeartbeats 0 in
+private theorem exponents (vertex : Bool) : ∀ t ∈ collection vertex, t.powers 0+t.powers 1+t.powers 2 ≤ 8 := by
+  have h : ∀ b : Bool, (collection b).all (fun t => decide
+      (t.powers 0+t.powers 1+t.powers 2 ≤ 8)) = true := by decide +kernel
+  simpa only [List.all_eq_true,decide_eq_true_eq] using h vertex
+
+private theorem term_bound (j : Fin 4) (vertex : Bool) :
+    ∀ t ∈ collection vertex, LaurentSection.termBound (chart j) clearing t := by
+  intro t ht k
+  change (∑ i, (chart j).denominator i k*t.powers i) ≤ clearing k+(∑ i, (chart j).numerator i k*t.powers i)
+  have ho := exponents vertex t ht
+  fin_cases k <;> norm_num [chart,clearing,Fin.sum_univ_five]
+  omega
+
+private theorem test_sign (j : Fin 4) (vertex : Bool) (h : checked j vertex = true)
+    (z : Fin 5 → ℝ) (hz : ∀ i, 0 ≤ z i) : 0 ≤ (testExpr j vertex).value z := by
+  refine SectionExpression.nonneg_of_checkNonnegativeAtWith _ _ _ _ ?_ h z hz
+  intro y
+  rw [evaluate,LaurentFastValue.evaluate_eq]
+  cases vertex <;> simp [testExpr,expr,Expr.value,constant_value,sub_eq_add_neg]
+
+private def point (w : Fin 3 → ℝ) (d e : ℝ) : Fin 5 → ℝ := ![w 0,w 1,w 2,d,e]
+
+private theorem point_first (w : Fin 3 → ℝ) (d e : ℝ) : point w d e ∘ firstThree = w := by
+  funext i
+  fin_cases i <;> rfl
+
+private theorem real_bound (checks : ∀ (j : Fin 4) (b : Bool), checked j b = true)
+    (j : Fin 4) (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e : ℝ}
+    (h : ProjectiveSection.Represents (principal j) ![a,b,c] w) (hd : 0 ≤ d) (he : 0 ≤ e) :
+    0 < q 0 a b c d e ∧ 0 ≤ value ![a,b,c,d,e] residual := by
+  let R := (principal j).denominator.value w
+  let z := point w d e
+  have hR : 0 < R := h.1
+  have hcomp : (![w 0,w 1,w 2,d,e] : Fin 5 → ℝ) ∘ firstThree = w := point_first w d e
+  have hfactors : (fun i => ((chart j).factor i).value z) =
+      (![R*a,R*b,R*c,R,d,e] : Fin 6 → ℝ) := by
+    funext i
+    fin_cases i <;> simp [chart,extend_value,z,hcomp,h.2,point,coordinate_value,R]
+  have hprod (v : Fin 6 → ℕ) : scalarProduct (chart j) z v =
+      ∏ i, (![R*a,R*b,R*c,R,d,e] : Fin 6 → ℝ) i ^ v i := by
+    change (∏ i, ((chart j).factor i).value z ^ v i) = _
+    exact Finset.prod_congr rfl (fun i _ => congrArg (· ^ v i) (congrFun hfactors i))
+  have hrep : LaurentSection.Represents (chart j) ![a,b,c,d,e] z := by
+    constructor
+    · intro i
+      fin_cases i <;> rw [hprod] <;> norm_num [chart,Fin.prod_univ_succ] <;> positivity
+    · intro i
+      fin_cases i <;> rw [hprod,hprod] <;> norm_num [chart,Fin.prod_univ_succ] <;> ring
+  have hclear : 0 < scalarProduct (chart j) z clearing := by
+    rw [hprod]
+    norm_num [clearing,Fin.prod_univ_succ]
+    positivity
+  have hz (i : Fin 5) : 0 ≤ z i := by
+    fin_cases i
+    · exact hw 0
+    · exact hw 1
+    · exact hw 2
+    · exact hd
+    · exact he
+  have base := test_sign j false (checks j false) z hz
+  have pair := test_sign j true (checks j true) z hz
+  simp only [testExpr,Bool.false_eq_true,if_false,Expr.value,constant_value,Int.cast_one,expr] at base
+  simp only [testExpr,if_true,expr] at pair
+  rw [LaurentSection.cleared_value _ _ _ _ _ hrep (term_bound j false)] at base
+  rw [LaurentSection.cleared_value _ _ _ _ _ hrep (term_bound j true)] at pair
+  refine ⟨(mul_pos_iff_of_pos_left hclear).mp ?_,(mul_nonneg_iff_of_pos_left hclear).mp pair⟩
+  change 0 ≤ scalarProduct (chart j) z clearing * q 0 a b c d e + -1 at base
+  linarith only [base]
+
+theorem vertex_bound (checks : ∀ (j : Fin 4) (b : Bool), checked j b = true)
+    (j : Fin 4) (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e : ℝ}
+    (hp : ProjectiveSection.Represents (principal j) ![a,b,c] w) (ha : a ≤ 1)
+    (hd : 0 ≤ d) (he : 0 ≤ e) : 0 < q 0 a b c d e ∧ (0 ≤ q 2 a b c d e → 0 ≤ q 1 a b c d e) := by
+  obtain ⟨h₀,hr⟩ := real_bound checks j w hw hp hd he
+  refine ⟨h₀,fun h₂ => ?_⟩
+  have hg : 0 < 1-a+a^2 := by nlinarith only [sq_nonneg (a-1/2)]
+  have h := sub_nonneg.mpr ha
+  have hpos : 0 ≤ 2*a^2*(1-a)*d*e*(d-e)^2 := by positivity
+  have hterm : 0 ≤ (d+e+d*e)*q 2 a b c d e := by positivity
+  apply (mul_nonneg_iff_of_pos_left hg).mp
+  rw [residual_value] at hr
+  linarith only [hr,hpos,hterm]
+
+end OMA.MDO4.Row2Vertex
+
+namespace OMA.MDO4.SixPrincipalSingletonHarmonicData
+
+open SectionExpression (Expr checkNonnegative)
+
+open FiveChamberCertificate (constant coordinate)
+
+def chart : LaurentSection.Chart 6 6 10 where
+  factor := ![.add (constant 1) (coordinate 0),
+    .add (.add (constant 1) (coordinate 1)) (coordinate 2),
+    coordinate 1, coordinate 2, coordinate 3, .add (constant 1) (coordinate 3),
+    coordinate 4, .add (constant 1) (coordinate 4), coordinate 5, .add (constant 1) (coordinate 5)]
+  numerator := ![
+    ![1,0,0,0,0,0,0,0,0,0], ![0,0,1,0,0,0,0,0,0,0], ![0,0,0,1,0,0,0,0,0,0],
+    ![0,0,0,0,1,0,0,1,1,0], ![0,0,0,0,1,0,0,1,0,0], ![0,0,0,0,1,0,0,1,0,0]]
+  denominator := ![
+    ![0,0,0,0,0,0,0,0,0,0], ![1,1,0,0,0,0,0,0,0,0], ![1,1,0,0,0,0,0,0,0,0],
+    ![1,1,0,0,0,1,0,0,0,1], ![1,1,0,0,0,1,0,0,0,1], ![1,1,0,0,0,1,1,0,0,0]]
+
+def clearing : Fin 10 → ℕ := ![7,7,0,0,0,7,2,0,0,6]
+
+def numerator : Expr 6 := LaurentSection.cleared chart clearing (SixSectionData.terms 2)
+
+set_option maxRecDepth 32000 in
+set_option maxHeartbeats 0 in
+theorem term_bound : ∀ t ∈ SixSectionData.terms 2, LaurentSection.termBound chart clearing t := by
+  have h : (SixSectionData.terms 2).all (fun t => decide (LaurentSection.termBound chart clearing t)) = true := by
+    decide +kernel
+  simpa only [List.all_eq_true,decide_eq_true_eq] using h
+
+set_option maxRecDepth 96000 in
+set_option maxHeartbeats 0 in
+theorem signs : checkNonnegative 35 numerator = true := by decide +kernel
+
+end OMA.MDO4.SixPrincipalSingletonHarmonicData
 
 namespace OMA.MDO4.SixPrincipalSingletonHarmonic
 
@@ -42011,336 +42150,40 @@ theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (h
 
 end OMA.MDO4.SixPrincipalSingletonHarmonic
 
-namespace OMA.MDO4.SixPrincipalSingletonCcfData
-
-open SectionExpression (Expr)
-
-open FiveChamberCertificate (constant coordinate)
-
-local instance : Add (Expr 6) := ⟨Expr.add⟩
-
-local instance : Mul (Expr 6) := ⟨Expr.mul⟩
-
-@[local simp] private theorem cost_sub_value {R : Type*} [CommRing R] (a b : Expr 6) (x : Fin 6 → R) :
-    (a - b).value x = a.value x - b.value x := FiveChamberCertificate.sub_value a b x
-
-structure Principal where
-  first : Expr 6
-  second : Expr 6
-  third : Expr 6
-  denominator : Expr 6
-  slack : Expr 6
-
-def principal (p : Fin 4) : Principal :=
-  let a : Expr 6 := coordinate 0
-  let b : Expr 6 := coordinate 1
-  let c : Expr 6 := coordinate 2
-  let one := constant 1
-  let two := constant 2
-  let S := a+b+c
-  let V := one+S
-  match p.val with
-  | 0 => ⟨S,c,b,V,one+S*(two+a)⟩
-  | 1 =>
-    let L := one+a+b
-    ⟨c,S,b,V,L*L+c*(two+a)⟩
-  | 2 =>
-    let L := one+a
-    ⟨b+c,a+c,a+b,V,L*L+two*(b+c)⟩
-  | _ =>
-    let W := one+a+c
-    let B := one+b
-    let K := one+c
-    let V := B*W
-    ⟨a,B*V,c,V,K*K+a+b*(two+b)*W*K⟩
-
-def chartOf (factors : Fin 14 → Expr 6) (top bottom : Fin 6 → List (Fin 14)) :
-    LaurentSection.Chart 6 6 14 :=
-  ⟨factors,fun i j => (top i).count j,fun i j => (bottom i).count j⟩
-
-def chart (p : Fin 4) (q : Fin 3) : LaurentSection.Chart 6 6 14 :=
-  let C := principal p
-  let V := C.denominator
-  let A := C.first
-  let B := C.second
-  let C₀ := C.third
-  let U := C.slack
-  let one := constant 1
-  let x : Expr 6 := coordinate 3
-  let y : Expr 6 := coordinate 4
-  let z : Expr 6 := coordinate 5
-  let X := one+x
-  let Y := one+y
-  let Z := one+z
-  let L := A*Y+V*y
-  let T := L+X*V*Y
-  let R := V*Y+L
-  match q.val with
-  | 0 => chartOf ![V,A,B,C₀,U,y,Y,x,X,z,Z,L,T,R]
-      ![[1],[2],[3],[4,6],[4,5],[4,9]] ![[0],[0],[0],[0,11,8],[0,0,6],[0,0]]
-  | 1 => chartOf ![V,A,B,C₀,U,y,Y,x,X,z,Z,L,T,R]
-      ![[1],[2],[3],[4,6,8],[4,5],[4,9,12,13]]
-      ![[0],[0],[0],[0,11],[0,0,6],[0,0,0,11,6,7,10]]
-  | _ =>
-    let D := Y+x
-    let L := V*Y+A
-    let K := V*(x+y+y*D)+A*D
-    chartOf ![V,A,B,C₀,U,Y,D,L,K,z,Z,one+D,V+L,one]
-      ![[1],[2],[3],[4,6],[4,5],[4,11,12,9]] ![[0],[0],[0],[0,0],[0,0],[0,0,8,10]]
-
-def clearing : Fin 3 → Fin 14 → ℕ := ![
-  ![12,0,0,0,0,0,3,0,3,0,0,3,0,0],
-  ![14,0,0,0,0,0,4,2,0,0,2,4,0,0],
-  ![14,0,0,0,0,0,0,0,2,0,2,0,0,0]]
-
-def numerator (p : Fin 4) (q : Fin 3) : Expr 6 :=
-  LaurentSection.cleared (chart p q) (clearing q) (SixSectionData.terms 2)
-
-def width (p : Fin 4) (q : Fin 3) : ℕ :=
-  if p = 3 then (![52,64,59] : Fin 3 → ℕ) q else (![45,55,50] : Fin 3 → ℕ) q
-
-def degree (p : Fin 4) (q : Fin 3) : Fin 6 → ℕ :=
-  if p = 3 then ![![15,16,15,3,6,2],![18,19,18,5,8,2],![16,17,16,5,10,2]] q
-  else ![![15,15,15,3,6,2],![18,18,18,5,8,2],![16,16,16,5,10,2]] q
-
-set_option maxRecDepth 32000 in
-set_option maxHeartbeats 0 in
-private theorem powers_checked (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
-    let a := t.powers 0; let b := t.powers 1; let c := t.powers 2
-    let d := t.powers 3; let e := t.powers 4; let f := t.powers 5
-    d ≤ 3 ∧ e ≤ 3 ∧ f ≤ 2 ∧ e+f ≤ 4+d ∧ d+f ≤ 4 ∧
-    a+b+c+d+2*e+2*f ≤ 12 ∧ a+b+c+d+2*e+3*f ≤ 14 ∧ a+b+c+2*d+2*e+2*f ≤ 14 := by
-  have h : (SixSectionData.terms 2).all (fun t => decide
-      (t.powers 3 ≤ 3 ∧ t.powers 4 ≤ 3 ∧ t.powers 5 ≤ 2 ∧ t.powers 4+t.powers 5 ≤ 4+t.powers 3 ∧
-        t.powers 3+t.powers 5 ≤ 4 ∧
-        t.powers 0+t.powers 1+t.powers 2+t.powers 3+2*t.powers 4+2*t.powers 5 ≤ 12 ∧
-        t.powers 0+t.powers 1+t.powers 2+t.powers 3+2*t.powers 4+3*t.powers 5 ≤ 14 ∧
-        t.powers 0+t.powers 1+t.powers 2+2*t.powers 3+2*t.powers 4+2*t.powers 5 ≤ 14)) = true := by
-    decide +kernel
-  exact (List.all_eq_true.mp h t ht |> decide_eq_true_eq.mp)
-
-private theorem sum_six (g : Fin 6 → ℕ) : (∑ i, g i) = g 0+(g 1+g 2+g 3+g 4+g 5) := by
-  rw [Fin.sum_univ_succ,Fin.sum_univ_five]
-  rfl
-
-private theorem vector_six {T : Type*} (a b c d e f : T) :
-    let v : Fin 6 → T := ![a,b,c,d,e,f]
-    v 0 = a ∧ v 1 = b ∧ v 2 = c ∧ v 3 = d ∧ v 4 = e ∧ v 5 = f :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
-
-theorem crossed_degree_le_two (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
-    t.powers 5 ≤ 2 := (powers_checked t ht).2.2.1
-
-theorem singleton_degree_le_three (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
-    t.powers 3 ≤ 3 := (powers_checked t ht).1
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-theorem term_bound (p : Fin 4) (q : Fin 3) (t : SectionPolynomial.Term 6) (ht : t ∈ SixSectionData.terms 2) :
-    LaurentSection.termBound (chart p q) (clearing q) t := by
-  have bounds := powers_checked t ht
-  dsimp only at bounds
-  change ∀ j, (∑ i, (chart p q).denominator i j*t.powers i) ≤
-    clearing q j+(∑ i, (chart p q).numerator i j*t.powers i)
-  intro j
-  simp only [sum_six]
-  fin_cases q <;> fin_cases j <;>
-    norm_num [chart,chartOf,clearing,vector_six,List.count_cons,Fin.ext_iff] <;> omega
-
-end OMA.MDO4.SixPrincipalSingletonCcfData
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfData
-
-open scoped BigOperators
-
-open SectionExpression (Expr)
-
-private theorem product_count (s : List (Fin 14)) (g : Fin 14 → ℝ) :
-    (∏ i, g i^s.count i) = (s.map g).prod := by
-  rw [Finset.prod_list_map_count]
-  symm
-  apply Finset.prod_subset (Finset.subset_univ _)
-  intro i _ hi
-  rw [List.count_eq_zero_of_not_mem (fun hm => hi (List.mem_toFinset.mpr hm)),pow_zero]
-
-@[simp] private theorem chartOf_denominator (f : Fin 14 → Expr 6) (top bot : Fin 6 → List (Fin 14))
-    (z : Fin 6 → ℝ) (i : Fin 6) :
-    LaurentSection.scalarProduct (chartOf f top bot) z ((chartOf f top bot).denominator i) =
-      ((bot i).map (fun j => (f j).value z)).prod := by
-  exact product_count (bot i) (fun j => (f j).value z)
-
-@[simp] private theorem chartOf_numerator (f : Fin 14 → Expr 6) (top bot : Fin 6 → List (Fin 14))
-    (z : Fin 6 → ℝ) (i : Fin 6) :
-    LaurentSection.scalarProduct (chartOf f top bot) z ((chartOf f top bot).numerator i) =
-      ((top i).map (fun j => (f j).value z)).prod := by
-  exact product_count (top i) (fun j => (f j).value z)
-
-theorem slack_value (p : Fin 4) (z : Fin 6 → ℝ) :
-    let P := principal p
-    P.slack.value z = (P.denominator.value z)^2-P.first.value z*(P.second.value z+P.third.value z) := by
-  fin_cases p <;> simp [principal] <;> ring
-
-theorem denominator_value (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (i : Fin 6) :
-    LaurentSection.scalarProduct (chart p q) z ((chart p q).denominator i) =
-      let P := principal p
-      let V := P.denominator.value z
-      let A := P.first.value z
-      let x := z 3; let y := z 4; let t := z 5
-      let L := A*(1+y)+V*y
-      match q.val with
-      | 0 => (![V,V,V,V*L*(1+x),V^2*(1+y),V^2] : Fin 6 → ℝ) i
-      | 1 => (![V,V,V,V*L,V^2*(1+y),V^3*L*(1+y)*x*(1+t)] : Fin 6 → ℝ) i
-      | _ =>
-        let D := 1+y+x
-        let K := V*(x+y+y*D)+A*D
-        (![V,V,V,V^2,V^2,V^2*K*(1+t)] : Fin 6 → ℝ) i := by
-  generalize hP : principal p = P
-  fin_cases q <;> fin_cases i <;> simp [chart,hP] <;> ring
-
-theorem numerator_value (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (i : Fin 6) :
-    LaurentSection.scalarProduct (chart p q) z ((chart p q).numerator i) =
-      let P := principal p
-      let V := P.denominator.value z
-      let A := P.first.value z
-      let B := P.second.value z
-      let C := P.third.value z
-      let U := P.slack.value z
-      let x := z 3; let y := z 4; let t := z 5
-      let L := A*(1+y)+V*y
-      match q.val with
-      | 0 => (![A,B,C,U*(1+y),U*y,U*t] : Fin 6 → ℝ) i
-      | 1 => (![A,B,C,U*(1+x)*(1+y),U*y,U*(L+(1+x)*V*(1+y))*(V*(1+y)+L)*t] : Fin 6 → ℝ) i
-      | _ =>
-        let D := 1+y+x
-        let L := V*(1+y)+A
-        (![A,B,C,U*D,U*(1+y),U*(1+D)*(V+L)*t] : Fin 6 → ℝ) i := by
-  generalize hP : principal p = P
-  fin_cases q <;> fin_cases i <;> simp [chart,hP] <;> ring
-
-theorem clearing_value (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) :
-    LaurentSection.scalarProduct (chart p q) z (clearing q) =
-      let P := principal p
-      let V := P.denominator.value z
-      let A := P.first.value z
-      let x := z 3; let y := z 4; let t := z 5
-      let L := A*(1+y)+V*y
-      match q.val with
-      | 0 => V^12*(1+y)^3*(1+x)^3*L^3
-      | 1 => V^14*(1+y)^4*x^2*(1+t)^2*L^4
-      | _ =>
-        let D := 1+y+x
-        let K := V*(x+y+y*D)+A*D
-        V^14*K^2*(1+t)^2 := by
-  generalize hP : principal p = P
-  fin_cases q <;> simp [LaurentSection.scalarProduct,chart,clearing,chartOf,Fin.prod_univ_succ,hP] <;> ring
-
-end OMA.MDO4.SixPrincipalSingletonCcfData
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfParameters
-
-open scoped BigOperators
+namespace OMA.MDO4.Row2Budget
 
 open SpectralOrbit (Unitary4)
 
-open SectionExpression (Expr)
+open BudgetSymmetry (stabilizerUnitary)
 
 open SixPrincipalSingletonCosts (axes Within)
 
-open SixPrincipalSingletonCcfData (principal)
+open Row2Parts (q)
+
+open Row2EndpointData (principal)
+
+open SectionPolynomial (value)
+
+open SectionExpression (Expr)
 
 open FiveChamberCertificate (coordinate constant)
 
-def firstThree : Fin 3 ↪ Fin 6 := ⟨![0,1,2],by decide +kernel⟩
+open scoped BigOperators
 
-def combine {R : Type*} (w z : Fin 3 → R) : Fin 6 → R := ![w 0,w 1,w 2,z 0,z 1,z 2]
+private def firstThree : Fin 3 ↪ Fin 6 := ⟨![0,1,2],by decide⟩
 
-theorem combine_nonneg (w z : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, 0 ≤ z i) (i : Fin 6) :
-    0 ≤ combine w z i := by
-  fin_cases i
-  · exact hw 0
-  · exact hw 1
-  · exact hw 2
-  · exact hz 0
-  · exact hz 1
-  · exact hz 2
-
-private theorem combine_firstThree {R : Type*} (w z : Fin 3 → R) : combine w z ∘ firstThree = w := by
-  funext i
-  fin_cases i <;> rfl
-
-private def lifted : Expr 3 → Expr 6
-  | .table l => .table (SectionEmbedding.liftTable firstThree l)
-  | .add a b => .add (lifted a) (lifted b)
-  | .mul a b => .mul (lifted a) (lifted b)
-  | .neg a => .neg (lifted a)
-
-private theorem lifted_value (e : Expr 3) (z : Fin 6 → ℝ) : (lifted e).value z = e.value (z ∘ firstThree) := by
-  induction e with
-  | table l => exact SectionEmbedding.value_lift firstThree firstThree.injective l z
-  | add a b ha hb => simp only [lifted,Expr.value,ha,hb]
-  | mul a b ha hb => simp only [lifted,Expr.value,ha,hb]
-  | neg a ha => simp only [lifted,Expr.value,ha]
-
-private def oldIndex : Fin 4 → Fin 7 := ![0,1,3,5]
-
-private def entries (p : Fin 4) : Fin 3 → Expr 6 :=
-  ![(principal p).first,(principal p).second,(principal p).third]
-
-private theorem principal_numerator (p : Fin 4) (i : Fin 3) (w z : Fin 3 → ℝ) :
-    (entries p i).value (combine w z) = ((PrincipalCharts.three (oldIndex p)).numerator i).value w := by
-  have hc : ∀ p : Fin 4, ∀ i : Fin 3, SectionExpression.check 2 (entries p i)
-      (lifted ((PrincipalCharts.three (oldIndex p)).numerator i)) = true := by decide +kernel
-  have h := SectionExpression.value_eq_of_check 2 _ _ (hc p i) (combine w z)
-  rwa [lifted_value,combine_firstThree] at h
-
-private theorem principal_denominator (p : Fin 4) (w z : Fin 3 → ℝ) :
-    (principal p).denominator.value (combine w z) = (PrincipalCharts.three (oldIndex p)).denominator.value w := by
-  have hc : ∀ p : Fin 4, SectionExpression.check 2 (principal p).denominator
-      (lifted ((PrincipalCharts.three (oldIndex p)).denominator)) = true := by decide +kernel
-  have h := SectionExpression.value_eq_of_check 2 _ _ (hc p) (combine w z)
-  rwa [lifted_value,combine_firstThree] at h
-
-structure PrincipalRep (p : Fin 4) (x z : Fin 6 → ℝ) : Prop where
-  positive : 0 < (principal p).denominator.value z
-  first : x 0*(principal p).denominator.value z = (principal p).first.value z
-  second : x 1*(principal p).denominator.value z = (principal p).second.value z
-  third : x 2*(principal p).denominator.value z = (principal p).third.value z
-
-theorem PrincipalRep.slack {p : Fin 4} {x z : Fin 6 → ℝ} (h : PrincipalRep p x z) :
-    (principal p).slack.value z = (1-x 0*(x 1+x 2))*((principal p).denominator.value z)^2 := by
-  rw [SixPrincipalSingletonCcfData.slack_value, ← h.first, ← h.second, ← h.third]
-  ring
-
-theorem principal_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Within U x)
+private theorem principal_cover (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Within U x)
     (ha : x 0 < 1) (hcb : x 2 ≤ x 1) : ∃ (p : Fin 4) (w : Fin 3 → ℝ),
-      (∀ i, 0 ≤ w i) ∧ ∀ z, PrincipalRep p x (combine w z) := by
+      (∀ i, 0 ≤ w i) ∧ ProjectiveSection.Represents (principal p) ![x 0,x 1,x 2] w := by
   have hrestrict := SectionEmbedding.restrict_budget U 0 PrincipalCharts.firstThree axes firstThree
     (by decide +kernel) x (fun i => (hx i).le) hc
-  obtain ⟨j,w,hw,hrep⟩ := PrincipalCharts.unitary_three (BudgetSymmetry.stabilizerUnitary 0 U)
+  obtain ⟨j,w,hw,hrep⟩ := PrincipalCharts.unitary_three (stabilizerUnitary 0 U)
     (x ∘ firstThree) (fun i => (hx (firstThree i)).le) hrestrict
-  have hchoose (p : Fin 4) (hj : j = oldIndex p) : ∃ (i : Fin 4) (w : Fin 3 → ℝ),
-      (∀ i, 0 ≤ w i) ∧ ∀ z, PrincipalRep i x (combine w z) := by
-    rw [hj] at hrep
-    refine ⟨p,w,hw,fun z => ⟨?_,?_,?_,?_⟩⟩
-    · simpa only [principal_denominator] using hrep.1
-    · have h := principal_numerator p 0 w z
-      change (principal p).first.value (combine w z) = _ at h
-      rw [principal_denominator,h,hrep.2 0]
-      change x 0*_ = _*x 0
-      exact mul_comm _ _
-    · have h := principal_numerator p 1 w z
-      change (principal p).second.value (combine w z) = _ at h
-      rw [principal_denominator,h,hrep.2 1]
-      change x 1*_ = _*x 1
-      exact mul_comm _ _
-    · have h := principal_numerator p 2 w z
-      change (principal p).third.value (combine w z) = _ at h
-      rw [principal_denominator,h,hrep.2 2]
-      change x 2*_ = _*x 2
-      exact mul_comm _ _
+  have heq : x ∘ firstThree = (![x 0,x 1,x 2] : Fin 3 → ℝ) := by funext i; fin_cases i <;> rfl
+  rw [heq] at hrep
   fin_cases j
-  · exact hchoose 0 rfl
-  · exact hchoose 1 rfl
+  · exact ⟨0,w,hw,hrep⟩
+  · exact ⟨1,w,hw,hrep⟩
   · let p := PrincipalCharts.three 2
     have he : (p.numerator 2).value w = (p.numerator 0).value w+(p.numerator 1).value w+w 0 := by
       simpa [Expr.value] using SectionExpression.value_eq_of_check 1 (p.numerator 2)
@@ -42351,7 +42194,7 @@ theorem principal_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 <
     have hv : 0 < p.denominator.value w := hrep.1
     exfalso
     nlinarith only [he,ha',hb',hc',hw 0,mul_le_mul_of_nonneg_left hcb hv.le,mul_pos hv (hx 0)]
-  · exact hchoose 2 rfl
+  · exact ⟨2,w,hw,hrep⟩
   · let p := PrincipalCharts.three 4
     have he : (p.numerator 0).value w = (1+w 0)*p.denominator.value w := by
       simpa [Expr.value] using SectionExpression.value_eq_of_check 2 (p.numerator 0)
@@ -42360,7 +42203,7 @@ theorem principal_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 <
     have hv : 0 < p.denominator.value w := hrep.1
     exfalso
     nlinarith only [he,ha',mul_nonneg hv.le (hw 0),mul_lt_mul_of_pos_left ha hv]
-  · exact hchoose 3 rfl
+  · exact ⟨3,w,hw,hrep⟩
   · let p := PrincipalCharts.three 6
     have hc' : (p.numerator 2).value w = (1+w 2)*p.denominator.value w := by
       simpa [Expr.value] using SectionExpression.value_eq_of_check 2 (p.numerator 2)
@@ -42378,336 +42221,165 @@ theorem principal_parameters (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 <
     nlinarith only [hb',hc',hv',hb'',hc'',mul_nonneg (hw 2) hv.le,
       mul_le_mul_of_nonneg_left hcb hv.le,hw 0,mul_nonneg (hw 2) (add_nonneg (add_nonneg zero_le_one (hw 0)) (hw 1))]
 
-def Normalized (q : Fin 3) (a D E F : ℝ) (z : Fin 3 → ℝ) : Prop :=
-  match q.val with
-  | 0 => E*(1+z 1) = z 1 ∧ D*(E+a)*(1+z 0) = 1 ∧ F = z 2
-  | 1 => E*(1+z 1) = z 1 ∧ D*(E+a) = 1+z 0 ∧ 0 < z 0 ∧
-      F*z 0*(1+z 2) = (1+D)*(1+E+a)*z 2
-  | _ => E = 1+z 1 ∧ D = 1+z 1+z 0 ∧ 0 < D*(E+a)-1 ∧
-      F*(D*(E+a)-1)*(1+z 2) = (1+D)*(1+E+a)*z 2
+private theorem principal_bounds (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Within U x) :
+    Row5Positivity.PrincipalBounds (x 0) (x 1) (x 2) := by
+  have hn (i : Fin 6) := (hx i).le
+  have hA := PrincipalSectionPositivity.unitary_slack_pos U axes 0 {1,2}
+    (by decide +kernel) (by decide +kernel) (by decide) x hn hc
+  have hB := PrincipalSectionPositivity.unitary_slack_pos U axes 1 {0,2}
+    (by decide +kernel) (by decide +kernel) (by decide) x hn hc
+  have hC := PrincipalSectionPositivity.unitary_slack_pos U axes 2 {0,1}
+    (by decide +kernel) (by decide +kernel) (by decide) x hn hc
+  refine ⟨hx 0,hx 1,hx 2,?_,?_,?_⟩
+  · simpa only [Finset.sum_insert (by decide : (1 : Fin 6) ∉ ({2} : Finset (Fin 6))),
+      Finset.sum_singleton] using sub_pos.mp hA
+  · simpa only [Finset.sum_insert (by decide : (0 : Fin 6) ∉ ({2} : Finset (Fin 6))),
+      Finset.sum_singleton] using sub_pos.mp hB
+  · simpa only [Finset.sum_insert (by decide : (0 : Fin 6) ∉ ({1} : Finset (Fin 6))),
+      Finset.sum_singleton] using sub_pos.mp hC
 
-theorem normalized_face {q : Fin 3} {a D E F : ℝ} {z : Fin 3 → ℝ} (h : Normalized q a D E F z) :
-    Normalized q a D E 0 (Function.update z 2 0) := by
-  fin_cases q <;> simp [Normalized] at h ⊢
-  · exact ⟨h.1,h.2.1⟩
-  · exact ⟨h.1,h.2.1,h.2.2.1⟩
-  · exact ⟨h.1,h.2.1,h.2.2.1⟩
+private theorem principal_const {a b c : ℝ} (h : Row5Positivity.PrincipalBounds a b c) :
+    0 < Row5Polynomial.principal a b c := by
+  have pos := Row5Positivity.positive (d := 0) (e := 0) (f := 0) h le_rfl le_rfl le_rfl
+    (by simp [Row5Polynomial.cost]) (by simp [Row5Polynomial.cost])
+  have factor : 0 < (1+b)*((1+a)*(1+c)) := by
+    have h₀ := h.a_pos.le
+    have h₁ := h.b_pos.le
+    have h₂ := h.c_pos.le
+    positivity
+  apply (mul_pos_iff_of_pos_left factor).mp
+  simpa [Row5Polynomial.value,Row5Polynomial.q0,Row5Polynomial.rest0,mul_assoc] using pos
 
-theorem ccf_parameters {a D E F : ℝ} (ha : 0 < a) (hD : 0 < D) (hE : 0 < E) (hF : 0 < F)
-    (hED : E ≤ D) (h : 0 < (1+D)*(1+E+a)+F*(1-D*(E+a))) :
-    ∃ (q : Fin 3) (z : Fin 3 → ℝ), (∀ i, 0 ≤ z i) ∧ Normalized q a D E F z := by
-  let P := D*(E+a)
-  let M := (1+D)*(1+E+a)
-  have hp : 0 < P := mul_pos hD (add_pos hE ha)
-  have hEeq {y : ℝ} (hy : y = E/(1-E)) (hE₁ : E < 1) : E*(1+y) = y := by
-    rw [hy]
-    field_simp [(sub_pos.mpr hE₁).ne']; ring
-  by_cases hP : P ≤ 1
-  · have hE₁ : E < 1 := by
-      by_contra! h₁
-      have h₂ : 1 ≤ D := h₁.trans hED
-      dsimp only [P] at hP
-      nlinarith only [hP,h₁,mul_le_mul_of_nonneg_right h₂ (add_nonneg hE.le ha.le),ha]
-    let x := 1/P-1
-    let y := E/(1-E)
-    have hx : 0 ≤ x := sub_nonneg.mpr ((le_div_iff₀ hp).2 (by simpa using hP))
-    have hy : 0 ≤ y := div_nonneg hE.le (sub_nonneg.mpr hE₁.le)
-    refine ⟨0,![x,y,F],?_,?_⟩
-    · intro i; fin_cases i
-      · exact hx
-      · exact hy
-      · exact hF.le
-    change E*(1+y) = y ∧ P*(1+x) = 1 ∧ F = F
-    refine ⟨hEeq rfl hE₁,?_,rfl⟩
-    dsimp only [x]
-    field_simp [hp.ne']; ring
-  · have hW : 0 < P-1 := sub_pos.mpr (lt_of_not_ge hP)
-    let W := P-1
-    let z := F*W/(M-F*W)
-    have hgap : 0 < M-F*W := by
-      dsimp only [M,W,P]
-      nlinarith only [h]
-    have hz : 0 ≤ z := div_nonneg (mul_nonneg hF.le hW.le) hgap.le
-    have hzeq : F*W*(1+z) = M*z := by
-      dsimp only [z]
-      field_simp [hgap.ne']; ring
-    by_cases hE₁ : E < 1
-    · let y := E/(1-E)
-      refine ⟨1,![W,y,z],?_,?_⟩
-      · intro i; fin_cases i
-        · exact hW.le
-        · exact div_nonneg hE.le (sub_nonneg.mpr hE₁.le)
-        · exact hz
-      change E*(1+y) = y ∧ P = 1+W ∧ 0 < W ∧ F*W*(1+z) = M*z
-      exact ⟨hEeq rfl hE₁,by dsimp only [W]; ring,hW,hzeq⟩
-    · let x := D-E
-      let y := E-1
-      refine ⟨2,![x,y,z],?_,?_⟩
-      · intro i; fin_cases i
-        · exact sub_nonneg.mpr hED
-        · exact sub_nonneg.mpr (le_of_not_gt hE₁)
-        · exact hz
-      change E = 1+y ∧ D = 1+y+x ∧ 0 < W ∧ F*W*(1+z) = M*z
-      exact ⟨by dsimp only [y]; ring,by dsimp only [x,y]; ring,hW,hzeq⟩
+private theorem leading_bound {a b c d e r : ℝ} (pr : Row5Positivity.PrincipalBounds a b c)
+    (hd : 0 ≤ d) (he : 0 ≤ e) (hr : 1 ≤ r) (h : 0 ≤ q 2 a b c (r*d) (r*e)) : 0 ≤ q 2 a b c d e := by
+  let p := b*c
+  let s := b+c
+  let t := d+e
+  let v := d*e
+  let L := 1+s+p
+  let V₀ := L*(Row5Polynomial.principal a b c+a*(a+1)*(1-p))
+  let V₁ := (a^2+1)*L*t
+  let V₂ := (2*a^2*p+a^2*s-2*a*p+2*a+2*p+s)*v-a*t^2
+  let V₃ := (a^2+1)*t*v
+  let V₄ := (a^2-a+1)*v^2
+  have eqn (z : ℝ) : q 2 a b c (z*d) (z*e) = V₀+z*V₁+z^2*V₂-z^3*V₃-z^4*V₄ := by
+    rw [Row2Parts.leading]
+    dsimp only [Row2Parts.radial,V₀,V₁,V₂,V₃,V₄,Row5Polynomial.principal,Row5Polynomial.pairSum,L,t,v,s,p]
+    ring
+  have ha := pr.a_pos.le
+  have hb := pr.b_pos.le
+  have hc := pr.c_pos.le
+  have hp : p ≤ 1 := by dsimp only [p]; nlinarith only [pr.middle,mul_nonneg ha hb]
+  have hconst := (principal_const pr).le
+  have hp' := sub_nonneg.mpr hp
+  have h₀ : 0 ≤ V₀ := by dsimp only [V₀,L,s]; positivity
+  have h₁ : 0 ≤ V₁ := by dsimp only [V₁,L,s,p,t]; positivity
+  have h₃ : 0 ≤ V₃ := by dsimp only [V₃,t,v]; positivity
+  have hC : 0 ≤ a^2-a+1 := by nlinarith only [sq_nonneg (a-1/2)]
+  have h₄ : 0 ≤ V₄ := by dsimp only [V₄]; positivity
+  have hr' := Row2Quadratic.nonneg_of_radial_boundary hr h₀ h₁ h₃ h₄ (eqn r ▸ h)
+  have hone := eqn 1
+  simp only [one_mul,one_pow] at hone
+  exact hone.symm ▸ hr'
 
-end OMA.MDO4.SixPrincipalSingletonCcfParameters
+private theorem coefficient_continuous (k : ℕ) (a b c e : ℝ) : Continuous (fun d : ℝ => q k a b c d e) := by
+  unfold q
+  generalize Row2Parts.slice k = l
+  induction l with
+  | nil => simpa only [value] using (continuous_const : Continuous (fun _ : ℝ => (0:ℝ)))
+  | cons t l ih =>
+    have ht (i : Fin 5) : Continuous (fun d : ℝ => (![a,b,c,d,e] : Fin 5 → ℝ) i) := by
+      fin_cases i <;> first | exact continuous_const | exact continuous_id
+    have hp : Continuous (fun d : ℝ => ∏ i, (![a,b,c,d,e] : Fin 5 → ℝ) i ^ t.powers i) := by
+      exact continuous_finsetProd _ (fun i _ => (ht i).pow _)
+    exact (continuous_const.mul hp).add ih
 
-namespace OMA.MDO4.SixPrincipalSingletonCcfRepresentation
+private def productGap (a d e : ℝ) : ℝ := d*(e+a)-1
 
-open SixPrincipalSingletonCcfData (principal chart clearing denominator_value numerator_value clearing_value)
+private def head (a d e : ℝ) : ℝ := (1+d)*(1+e+a)
 
-open SixPrincipalSingletonCcfParameters (Normalized PrincipalRep)
+private def endpoint (a b c d e : ℝ) : ℝ :=
+  productGap a d e^2*q 0 a b c d e+productGap a d e*head a d e*q 1 a b c d e+
+    head a d e^2*q 2 a b c d e
 
-open LaurentSection (Represents scalarProduct)
+private theorem endpoint_nonneg (checks : ∀ (j : Fin 4) (high : Bool), Row2EndpointData.checked j high = true)
+    (j : Fin 4) (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e : ℝ}
+    (hp : ProjectiveSection.Represents (principal j) ![a,b,c] w) (ha : 0 < a) (he : 0 ≤ e)
+    (hed : e ≤ d) (hH : 0 ≤ productGap a d e) : 0 ≤ endpoint a b c d e := by
+  have interior (x : ℝ) (hx : e ≤ x) (hg : 0 < productGap a x e) : 0 ≤ endpoint a b c x e := by
+    have h := Row2Endpoint.value_at_endpoint checks j w hw hp ha he hx hg rfl rfl
+    rw [Row2Parts.value_eq] at h
+    let H := productGap a x e
+    let A := head a x e
+    have hzero : H ≠ 0 := hg.ne'
+    calc
+      0 ≤ H^2*(q 0 a b c x e+(A/H)*q 1 a b c x e+(A/H)^2*q 2 a b c x e) := mul_nonneg (sq_nonneg _) h
+      _ = endpoint a b c x e := by
+        dsimp only [endpoint]
+        change _ = H^2*_+H*A*_+A^2*_
+        field_simp [hzero]
+  by_cases hh : 0 < productGap a d e
+  · exact interior d hed hh
+  have h0 : productGap a d e = 0 := le_antisymm (le_of_not_gt hh) hH
+  have hclosed : IsClosed {x : ℝ | 0 ≤ endpoint a b c x e} := by
+    have hcont : Continuous (fun x : ℝ => endpoint a b c x e) := by
+      have h₀ := coefficient_continuous 0 a b c e
+      have h₁ := coefficient_continuous 1 a b c e
+      have h₂ := coefficient_continuous 2 a b c e
+      unfold endpoint head productGap
+      fun_prop
+    exact isClosed_Ici.preimage hcont
+  have hsub : Set.Ioi d ⊆ {x : ℝ | 0 ≤ endpoint a b c x e} := by
+    intro x hx
+    have hx' : d < x := hx
+    have hpos : 0 < productGap a x e := by
+      unfold productGap at h0 ⊢
+      nlinarith only [h0,mul_lt_mul_of_pos_right hx' (add_pos_of_nonneg_of_pos he ha)]
+    exact interior x (hed.trans hx'.le) hpos
+  exact hclosed.closure_subset (closure_mono hsub (by simp [closure_Ioi]))
 
-theorem represents (p : Fin 4) (q : Fin 3) (x z : Fin 6 → ℝ) (h : PrincipalRep p x z)
-    (hz : ∀ i, 0 ≤ z i) (ha : 0 < x 0) {D E F : ℝ}
-    (hn : Normalized q (x 0) D E F ![z 3,z 4,z 5])
-    (hd : x 3 = (1-x 0*(x 1+x 2))*D) (he : x 4 = (1-x 0*(x 1+x 2))*E)
-    (hf : x 5 = (1-x 0*(x 1+x 2))*F) :
-    Represents (chart p q) x z ∧ 0 < scalarProduct (chart p q) z (clearing q) := by
-  let P := principal p
-  let a := x 0
-  let V := P.denominator.value z
-  let U := 1-a*(x 1+x 2)
-  let X := 1+z 3
-  let Y := 1+z 4
-  let Z := 1+z 5
-  have hV : 0 < V := h.positive
-  have hA : P.first.value z = a*V := h.first.symm
-  have hU : P.slack.value z = U*V^2 := h.slack
-  have hx := hz 3
-  have hy := hz 4
-  have hw := hz 5
-  have hX : 0 < X := add_pos_of_pos_of_nonneg zero_lt_one hx
-  have hY : 0 < Y := add_pos_of_pos_of_nonneg zero_lt_one hy
-  have hZ : 0 < Z := add_pos_of_pos_of_nonneg zero_lt_one hw
-  fin_cases q
-  · change E*Y = z 4 ∧ D*(E+a)*X = 1 ∧ F = z 5 at hn
-    obtain ⟨hE,hD,hF⟩ := hn
-    let L := P.first.value z*Y+V*z 4
-    have hL : 0 < L := by
-      dsimp only [L]
-      rw [hA]
-      positivity
-    have hLeq : L = V*Y*(E+a) := by
-      dsimp only [L]
-      rw [hA,← hE]
-      ring
-    refine ⟨⟨fun i => ?_,fun i => ?_⟩,?_⟩
-    · rw [denominator_value]
-      fin_cases i
-      · exact hV
-      · exact hV
-      · exact hV
-      · exact mul_pos (mul_pos hV hL) hX
-      · exact mul_pos (pow_pos hV _) hY
-      · exact pow_pos hV _
-    · rw [denominator_value,numerator_value]
-      fin_cases i
-      · exact h.first
-      · exact h.second
-      · exact h.third
-      · change x 3*(V*L*X) = P.slack.value z*Y
-        rw [hd,hU,hLeq]
-        calc
-          _ = (U*V^2*Y)*(D*(E+a)*X) := by ring
-          _ = _ := by rw [hD,mul_one]
-      · change x 4*(V^2*Y) = P.slack.value z*z 4
-        rw [he,hU,← hE]
-        ring
-      · change x 5*V^2 = P.slack.value z*z 5
-        rw [hf,hU,hF]
-        ring
-    · rw [clearing_value]
-      change 0 < V^12*Y^3*X^3*L^3
-      positivity
-  · change E*Y = z 4 ∧ D*(E+a) = X ∧ 0 < z 3 ∧ F*z 3*Z = (1+D)*(1+E+a)*z 5 at hn
-    obtain ⟨hE,hD,hx',hF⟩ := hn
-    let L := P.first.value z*Y+V*z 4
-    have hL : 0 < L := by
-      dsimp only [L]
-      rw [hA]
-      positivity
-    have hLeq : L = V*Y*(E+a) := by
-      dsimp only [L]
-      rw [hA,← hE]
-      ring
-    have hT : L+X*V*Y = V*Y*(E+a)*(1+D) := by rw [hLeq,← hD]; ring
-    have hR : V*Y+L = V*Y*(1+E+a) := by rw [hLeq]; ring
-    refine ⟨⟨fun i => ?_,fun i => ?_⟩,?_⟩
-    · rw [denominator_value]
-      fin_cases i
-      · exact hV
-      · exact hV
-      · exact hV
-      · exact mul_pos hV hL
-      · exact mul_pos (pow_pos hV _) hY
-      · change 0 < V^3*L*Y*z 3*Z
-        positivity
-    · rw [denominator_value,numerator_value]
-      fin_cases i
-      · exact h.first
-      · exact h.second
-      · exact h.third
-      · change x 3*(V*L) = P.slack.value z*X*Y
-        rw [hd,hU,hLeq,← hD]
-        ring
-      · change x 4*(V^2*Y) = P.slack.value z*z 4
-        rw [he,hU,← hE]
-        ring
-      · change x 5*(V^3*L*Y*z 3*Z) = P.slack.value z*(L+X*V*Y)*(V*Y+L)*z 5
-        rw [hf,hU,hT,hR,hLeq]
-        calc
-          _ = (U*V^4*Y^2*(E+a))*(F*z 3*Z) := by ring
-          _ = _ := by rw [hF]; ring
-    · rw [clearing_value]
-      change 0 < V^14*Y^4*(z 3)^2*Z^2*L^4
-      positivity
-  · change E = Y ∧ D = Y+z 3 ∧ 0 < D*(E+a)-1 ∧
-      F*(D*(E+a)-1)*Z = (1+D)*(1+E+a)*z 5 at hn
-    obtain ⟨hE,hD,hW,hF⟩ := hn
-    let K := V*(z 3+z 4+z 4*(Y+z 3))+P.first.value z*(Y+z 3)
-    let L := V*Y+P.first.value z
-    have hLeq : L = V*(E+a) := by dsimp only [L]; rw [hA,← hE]; ring
-    have hKeq : K = V*(D*(E+a)-1) := by
-      dsimp only [K]
-      rw [hA,hD,hE]
-      dsimp only [Y]
-      ring
-    have hK : 0 < K := hKeq.symm ▸ mul_pos hV hW
-    refine ⟨⟨fun i => ?_,fun i => ?_⟩,?_⟩
-    · rw [denominator_value]
-      fin_cases i
-      · exact hV
-      · exact hV
-      · exact hV
-      · exact pow_pos hV _
-      · exact pow_pos hV _
-      · exact mul_pos (mul_pos (pow_pos hV _) hK) hZ
-    · rw [denominator_value,numerator_value]
-      fin_cases i
-      · exact h.first
-      · exact h.second
-      · exact h.third
-      · change x 3*V^2 = P.slack.value z*(Y+z 3)
-        rw [hd,hU,← hD]
-        ring
-      · change x 4*V^2 = P.slack.value z*Y
-        rw [he,hU,← hE]
-        ring
-      · change x 5*(V^2*K*Z) = P.slack.value z*(1+(Y+z 3))*(V+L)*z 5
-        rw [hf,hU,← hD,hKeq,hLeq]
-        calc
-          _ = (U*V^3)*(F*(D*(E+a)-1)*Z) := by ring
-          _ = _ := by rw [hF]; ring
-    · rw [clearing_value]
-      change 0 < V^14*K^2*Z^2
-      positivity
+private theorem scalar (endChecks : ∀ (j : Fin 4) (b : Bool), Row2EndpointData.checked j b = true)
+    (vertexChecks : ∀ (j : Fin 4) (b : Bool), Row2Vertex.checked j b = true)
+    (j : Fin 4) (w : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) {a b c d e f : ℝ}
+    (hp : ProjectiveSection.Represents (principal j) ![a,b,c] w)
+    (stars : Row5Positivity.PrincipalBounds a b c) (ha : a ≤ 1) (hd : 0 < d) (he : 0 ≤ e)
+    (hed : e ≤ d) (hf : 0 ≤ f) (hccf : 0 < Row2Quadratic.shifted a d e f) :
+    0 < value ![a,b,c,d,e,f] (SixSectionData.terms 2) := by
+  obtain ⟨h₀,h₁⟩ := Row2Vertex.vertex_bound vertexChecks j w hw hp ha hd.le he
+  have hccf' : 0 < head a d e-productGap a d e*f := by
+    unfold head productGap Row2Quadratic.shifted at *
+    nlinarith only [hccf]
+  rw [Row2Parts.value_eq]
+  refine Row2Quadratic.pos_of_endpoint h₀ hf hccf' h₁ ?_ (fun h => endpoint_nonneg endChecks j w hw hp stars.a_pos he hed h.le)
+  intro hs
+  obtain ⟨r,hr,hr'⟩ := Row2Quadratic.exists_radial_boundary stars.a_pos hd he (sub_nonpos.mp hs)
+  have hrn := (zero_le_one : (0:ℝ) ≤ 1).trans hr
+  have hh : productGap a (r*d) (r*e) = 0 := by simp [productGap,hr']
+  have hN := endpoint_nonneg endChecks j w hw hp stars.a_pos (mul_nonneg hrn he)
+    (mul_le_mul_of_nonneg_left hed hrn) hh.ge
+  unfold endpoint at hN
+  rw [hh] at hN
+  simp only [zero_pow (by decide : (2:ℕ) ≠ 0),zero_mul,add_zero,zero_add] at hN
+  have hA : 0 < head a (r*d) (r*e) := by
+    have ha₀ := stars.a_pos.le
+    unfold head
+    positivity
+  exact leading_bound stars hd.le he hr ((mul_nonneg_iff_of_pos_left (pow_pos hA 2)).mp hN)
 
-end OMA.MDO4.SixPrincipalSingletonCcfRepresentation
-
-namespace OMA.MDO4.SixPrincipalSingletonCcf
-
-open scoped BigOperators
-
-open SpectralOrbit (Unitary4)
-
-open BudgetSymmetry (stabilizerUnitary)
-
-open SixPrincipalSingletonCosts (axes Within compressed_ccf)
-
-open SixPrincipalSingletonCcfData (chart clearing numerator term_bound)
-
-open SixPrincipalSingletonCcfParameters (combine PrincipalRep Normalized)
-
-open SectionPolynomial (value)
-
-open SectionExpression (Expr)
-
-private def faceMap : Fin 5 ↪ Fin 6 := ⟨![0,1,2,3,4],by decide +kernel⟩
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-private theorem face_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) (h : Within U x) :
-    0 < value (Function.update x 5 0) (SixSectionData.terms 2) := by
-  let face := Expr.table (SectionEmbedding.liftTable faceMap (FiveSectionData.terms 0))
-  let cut := FiveChamberCoordinates.replace 5 (FiveChamberCertificate.constant 0)
-    (.table (SixSectionData.terms 2))
-  have heq : cut.value x = face.value x :=
-    SectionExpression.value_eq_of_check 3 cut face (by decide +kernel) x
-  have hp := FiveChamberGenerators.lift_pos U 0 (FiveSectionData.axes 0) axes faceMap
-    faceMap.injective (by decide +kernel) _ CompactFiveReuse0.row0_pos x hx h
-  change 0 < face.value x at hp
-  rw [← heq] at hp
-  simpa only [cut,FiveChamberCoordinates.replace_value,FiveChamberCertificate.constant_value,
-    Int.cast_zero,Expr.value] using hp
-
-private theorem tail_combine (w z : Fin 3 → ℝ) :
-    (![combine w z 3,combine w z 4,combine w z 5] : Fin 3 → ℝ) = z := by
-  funext i
-  fin_cases i <;> rfl
-
-def FaceBound : Prop := ∀ (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ), (∀ i, 0 ≤ z i) →
-  (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z
-
-private theorem ordered_pos (hcheck : FaceBound) (U : Unitary4) (x : Fin 6 → ℝ)
-    (hx : ∀ i, 0 < x i) (hc : Within U x) (ha : x 0 < 1) (hpr : x 2 ≤ x 1) (hs : x 4 ≤ x 3) :
-    0 < value x (SixSectionData.terms 2) := by
+private theorem ordered (endChecks : ∀ (j : Fin 4) (b : Bool), Row2EndpointData.checked j b = true)
+    (vertexChecks : ∀ (j : Fin 4) (b : Bool), Row2Vertex.checked j b = true)
+    (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Within U x)
+    (ha : x 0 < 1) (hpr : x 2 ≤ x 1) (hs : x 4 ≤ x 3) : 0 < value x (SixSectionData.terms 2) := by
+  obtain ⟨j,w,hw,hp⟩ := principal_cover U x hx hc ha hpr
   let u := 1-x 0*(x 1+x 2)
-  let D := x 3/u
-  let E := x 4/u
-  let F := x 5/u
-  obtain ⟨hu,ht,_⟩ := compressed_ccf U x (fun i => (hx i).le) hc
+  obtain ⟨hu, ht,_⟩ := SixPrincipalSingletonCosts.compressed_ccf U x (fun i => (hx i).le) hc
   have hu' : 0 < u := hu
-  have ht' : 0 < (1+D)*(1+E+x 0)+F*(1-D*(E+x 0)) := ht
-  obtain ⟨p,w,hw,hprincipal⟩ := SixPrincipalSingletonCcfParameters.principal_parameters U x hx hc ha hpr
-  obtain ⟨q,z,hz,hcoordinates⟩ := SixPrincipalSingletonCcfParameters.ccf_parameters (hx 0)
-    (div_pos (hx 3) hu') (div_pos (hx 4) hu') (div_pos (hx 5) hu')
-    (div_le_div_of_nonneg_right hs hu'.le) ht'
-  let y := combine w z
-  let z₀ := Function.update z 2 0
-  let y₀ := combine w z₀
-  let x₀ := Function.update x 5 0
-  have hy : ∀ i, 0 ≤ y i := SixPrincipalSingletonCcfParameters.combine_nonneg w z hw hz
-  have hz₀ (i : Fin 3) : 0 ≤ z₀ i := by
-    by_cases hi : i = 2
-    · subst i; simp [z₀]
-    · simpa [z₀,hi] using hz i
-  have hy₀ : ∀ i, 0 ≤ y₀ i := SixPrincipalSingletonCcfParameters.combine_nonneg w z₀ hw hz₀
-  have hyface : y₀ = Function.update y 5 0 := by
-    funext i
-    fin_cases i
-    · rfl
-    · rfl
-    · rfl
-    · change z₀ 0 = z 0; simp [z₀]
-    · change z₀ 1 = z 1; simp [z₀]
-    · change z₀ 2 = 0; simp [z₀]
-  have hD : x 3 = u*D := by dsimp only [D]; field_simp [hu'.ne']
-  have hE : x 4 = u*E := by dsimp only [E]; field_simp [hu'.ne']
-  have hF : x 5 = u*F := by dsimp only [F]; field_simp [hu'.ne']
-  have hnorm : Normalized q (x 0) D E F ![y 3,y 4,y 5] := by rwa [show _ = z from tail_combine w z]
-  obtain ⟨hyrep,hclear⟩ := SixPrincipalSingletonCcfRepresentation.represents p q x y
-    (hprincipal z) hy (hx 0) hnorm hD hE hF
-  have hpr₀ : PrincipalRep p x₀ y₀ := by
-    have hp := hprincipal z₀
-    exact ⟨hp.positive,by simpa [x₀] using hp.first,by simpa [x₀] using hp.second,
-      by simpa [x₀] using hp.third⟩
-  have hnorm₀ : Normalized q (x₀ 0) D E 0 ![y₀ 3,y₀ 4,y₀ 5] := by
-    rw [show _ = z₀ from tail_combine w z₀]
-    simpa [x₀,z₀] using SixPrincipalSingletonCcfParameters.normalized_face hcoordinates
-  obtain ⟨hyrep₀,hclear₀⟩ := SixPrincipalSingletonCcfRepresentation.represents p q x₀ y₀ hpr₀ hy₀
-    (by simpa [x₀] using hx 0) hnorm₀ (by simpa [x₀,u] using hD)
-    (by simpa [x₀,u] using hE) (by simp [x₀])
-  have hanchor : 0 < (numerator p q).value y₀ := by
-    rw [numerator,LaurentSection.cleared_value (chart p q) (clearing q) _ x₀ y₀ hyrep₀ (term_bound p q)]
-    exact mul_pos hclear₀ (face_pos U x (fun i => (hx i).le) hc)
-  have hmono := hcheck p q y hy
-  rw [← hyface] at hmono
-  have hpos := hanchor.trans_le hmono
-  rw [numerator,LaurentSection.cleared_value (chart p q) (clearing q) _ x y hyrep (term_bound p q)] at hpos
-  exact (mul_pos_iff_of_pos_left hclear).mp hpos
+  have hu₁ : u ≤ 1 := sub_le_self _ (mul_nonneg (hx 0).le (add_nonneg (hx 1).le (hx 2).le))
+  have ht' : 0 < Row2Quadratic.shifted (x 0) (x 3/u) (x 4/u) (x 5/u) := ht
+  have hcap := Row2Quadratic.shifted_of_scaled (hx 0).le (hx 3).le (hx 4).le (hx 5) hu' hu₁ ht'
+  have proof := scalar endChecks vertexChecks j w hw hp (principal_bounds U x hx hc)
+    ha.le (hx 3) (hx 4).le hs (hx 5).le hcap
+  rwa [show (![x 0,x 1,x 2,x 3,x 4,x 5] : Fin 6 → ℝ) = x by funext i; fin_cases i <;> rfl] at proof
 
 private def principalSwap : Fin 6 ≃ Fin 6 := Equiv.swap 1 2
 
@@ -42724,1553 +42396,202 @@ private theorem permuted (r : Fin 24) (s : Fin 6 ≃ Fin 6) (U : Unitary4) (x : 
   rw [← SectionEmbedding.value_lift s s.injective]
   exact SectionExpression.value_eq_of_check 3 _ _ hsign x
 
-private theorem ordered_singletons (hcheck : FaceBound) (U : Unitary4) (x : Fin 6 → ℝ)
-    (hx : ∀ i, 0 < x i) (hc : Within U x) (ha : x 0 < 1) (hpr : x 2 ≤ x 1) :
-    0 < value x (SixSectionData.terms 2) := by
-  by_cases hs : x 4 ≤ x 3
-  · exact ordered_pos hcheck U x hx hc ha hpr hs
-  · obtain ⟨hc',heq⟩ := permuted 7 singletonSwap U x hx hc (by decide +kernel) (by decide +kernel)
-    rw [← heq]
-    apply ordered_pos hcheck _ _ (fun i => hx (singletonSwap i)) hc'
-    · exact ha
-    · exact hpr
-    · exact le_of_lt (lt_of_not_ge hs)
-
-theorem evaluate_pos (hcheck : FaceBound) (U : Unitary4) (x : Fin 6 → ℝ)
-    (hx : ∀ i, 0 < x i) (hc : Within U x) (ha : x 0 < 1) : 0 < value x (SixSectionData.terms 2) := by
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+theorem evaluate_pos_of_checks
+    (endChecks : ∀ (j : Fin 4) (b : Bool), Row2EndpointData.checked j b = true)
+    (vertexChecks : ∀ (j : Fin 4) (b : Bool), Row2Vertex.checked j b = true)
+    (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Within U x) :
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (SixSectionData.terms 2)) := by
+  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial]
+  by_cases ha : 1 ≤ x 0
+  · exact SixPrincipalSingletonHarmonic.evaluate_pos U x hx hc ha
+  have ha' := lt_of_not_ge ha
+  have second (U₁ : Unitary4) (x₁ : Fin 6 → ℝ) (hn : ∀ i, 0 < x₁ i) (hcost : Within U₁ x₁)
+      (ha₁ : x₁ 0 < 1) (hpr : x₁ 2 ≤ x₁ 1) : 0 < value x₁ (SixSectionData.terms 2) := by
+    by_cases hs : x₁ 4 ≤ x₁ 3
+    · exact ordered endChecks vertexChecks U₁ x₁ hn hcost ha₁ hpr hs
+    · obtain ⟨hc',heq⟩ := permuted 7 singletonSwap U₁ x₁ hn hcost (by decide +kernel) (by decide +kernel)
+      rw [← heq]
+      exact ordered endChecks vertexChecks _ _ (fun i => hn (singletonSwap i)) hc' ha₁ hpr (le_of_lt (lt_of_not_ge hs))
   by_cases hpr : x 2 ≤ x 1
-  · exact ordered_singletons hcheck U x hx hc ha hpr
+  · exact second U x hx hc ha' hpr
   · obtain ⟨hc',heq⟩ := permuted 1 principalSwap U x hx hc (by decide +kernel) (by decide +kernel)
     rw [← heq]
-    exact ordered_singletons hcheck _ _ (fun i => hx (principalSwap i)) hc' ha (le_of_lt (lt_of_not_ge hpr))
-
-end OMA.MDO4.SixPrincipalSingletonCcf
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfSlices
-
-open scoped BigOperators
-
-open SectionExpression (Expr)
-
-open SectionPolynomial (Term)
-
-open SixPrincipalSingletonCcfData (chart chartOf principal clearing degree numerator width crossed_degree_le_two)
-
-open LaurentSection (scalarProduct cleared factors factors_value)
-
-open FiveChamberCertificate (constant scale)
-
-def flat (p : Fin 4) (q : Fin 3) : LaurentSection.Chart 6 6 14 :=
-  { chart p q with factor := fun j => if j = 9 ∨ j = 10 then constant 1 else (chart p q).factor j }
-
-def exponent (c : LaurentSection.Chart 6 6 14) (D : Fin 14 → ℕ) (t : Term 6) (j : Fin 14) : ℕ :=
-  D j+(∑ i : Fin 6, c.numerator i j*t.powers i)-(∑ i : Fin 6, c.denominator i j*t.powers i)
-
-private theorem cleared_cons (c : LaurentSection.Chart 6 6 14) (D : Fin 14 → ℕ) (t : Term 6)
-    (l : List (Term 6)) (z : Fin 6 → ℝ) :
-    (cleared c D (t::l)).value z = (t.coefficient : ℝ)*scalarProduct c z (exponent c D t)+(cleared c D l).value z := by
-  change (constant t.coefficient : Expr 6).value z*(factors c (exponent c D t)).value z+_ = _
-  rw [FiveChamberCertificate.constant_value,factors_value]
-
-private theorem sum_six (g : Fin 6 → ℕ) : (∑ i, g i) = g 0+(g 1+g 2+g 3+g 4+g 5) := by
-  rw [Fin.sum_univ_succ,Fin.sum_univ_five]
-  rfl
-
-private theorem vector_six {T : Type*} (a b c d e f : T) :
-    let v : Fin 6 → T := ![a,b,c,d,e,f]
-    v 0 = a ∧ v 1 = b ∧ v 2 = c ∧ v 3 = d ∧ v 4 = e ∧ v 5 = f :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
-
-private theorem exponent_crossed (p : Fin 4) (q : Fin 3) (t : Term 6) :
-    exponent (chart p q) (clearing q) t 9 = t.powers 5 ∧
-      exponent (chart p q) (clearing q) t 10 = (if q = 0 then 0 else 2-t.powers 5) := by
-  fin_cases q <;> norm_num [exponent,chart,chartOf,clearing,sum_six,vector_six,List.count_cons,Fin.ext_iff]
-  all_goals exact ⟨rfl,rfl⟩
-
-private theorem crossed_values (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) :
-    ((chart p q).factor 9).value z = z 5 ∧ ((chart p q).factor 10).value z = 1+z 5 := by
-  fin_cases q <;> simp [chart,chartOf]
-
-private def other : Finset (Fin 14) := (Finset.univ.erase 9).erase 10
-
-private theorem peel (f : Fin 14 → ℝ) : (∏ j, f j) = f 9*(f 10*∏ j ∈ other, f j) := by
-  rw [← Finset.mul_prod_erase Finset.univ f (Finset.mem_univ 9),
-    ← Finset.mul_prod_erase (Finset.univ.erase 9) f (by simp : (10 : Fin 14) ∈ Finset.univ.erase 9)]
-  rfl
-
-private theorem split_product (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (t : Term 6) :
-    scalarProduct (chart p q) z (exponent (chart p q) (clearing q) t) =
-      z 5^t.powers 5*(1+z 5)^(if q = 0 then 0 else 2-t.powers 5)*
-        scalarProduct (flat p q) z (exponent (flat p q) (clearing q) t) := by
-  let e := exponent (chart p q) (clearing q) t
-  let f (i : Fin 14) := ((chart p q).factor i).value z^e i
-  let g (i : Fin 14) := ((flat p q).factor i).value z^e i
-  change (∏ j, f j) = z 5^t.powers 5*(1+z 5)^(if q = 0 then 0 else 2-t.powers 5)*(∏ j, g j)
-  obtain ⟨h₁,h₂⟩ := crossed_values p q z
-  obtain ⟨h₃,h₄⟩ := exponent_crossed p q t
-  have hg₁ : g 9 = 1 := by simp [g,flat]
-  have hg₂ : g 10 = 1 := by simp [g,flat]
-  have h : (∏ j ∈ other, f j) = (∏ j ∈ other, g j) := by
-    apply Finset.prod_congr rfl
-    intro j hj
-    have h₁ : j ≠ 10 := (Finset.mem_erase.mp hj).1
-    have h₂ : j ≠ 9 := (Finset.mem_erase.mp (Finset.mem_erase.mp hj).2).1
-    simp [f,g,flat,h₁,h₂]
-  rw [peel f,peel g,hg₁,hg₂,one_mul,one_mul,h]
-  dsimp only [f,e]
-  rw [h₁,h₂,h₃,h₄]
-  ring
-
-def group (p : Fin 4) (q : Fin 3) (l : List (Term 6)) (k : ℕ) : Expr 6 :=
-  cleared (flat p q) (clearing q) (l.filter (fun t => decide (t.powers 5 = k)))
-
-private def powerAt (q : Fin 3) (z : Fin 6 → ℝ) (k : ℕ) : ℝ :=
-  z 5^k*(1+z 5)^(if q = 0 then 0 else 2-k)
-
-private theorem grouped (p : Fin 4) (q : Fin 3) (l : List (Term 6)) (z : Fin 6 → ℝ)
-    (hl : ∀ t ∈ l, t.powers 5 ≤ 2) :
-    (cleared (chart p q) (clearing q) l).value z =
-      powerAt q z 0*(group p q l 0).value z+powerAt q z 1*(group p q l 1).value z+
-        powerAt q z 2*(group p q l 2).value z := by
-  induction l with
-  | nil => simp [cleared,group]
-  | cons t l ih =>
-    have hf := hl t List.mem_cons_self
-    have ht := ih (fun a ha => hl a (List.mem_cons_of_mem _ ha))
-    have h := split_product p q z t
-    have hor : t.powers 5 = 0 ∨ t.powers 5 = 1 ∨ t.powers 5 = 2 := by omega
-    have hterm (k : ℕ) (hk : t.powers 5 = k) :
-        scalarProduct (chart p q) z (exponent (chart p q) (clearing q) t) = powerAt q z k*
-          scalarProduct (flat p q) z (exponent (flat p q) (clearing q) t) := by
-      simpa only [powerAt,hk] using h
-    rw [cleared_cons,ht]
-    rcases hor with h0 | h1 | h2
-    · rw [hterm 0 h0]
-      norm_num [group,List.filter_cons,h0,cleared_cons]
-      ring
-    · rw [hterm 1 h1]
-      norm_num [group,List.filter_cons,h1,cleared_cons]
-      ring
-    · rw [hterm 2 h2]
-      norm_num [group,List.filter_cons,h2,cleared_cons]
-      ring
-
-private abbrev terms := SixSectionData.terms 2
-
-def increment (p : Fin 4) (q : Fin 3) (k : Bool) : Expr 6 :=
-  if q = 0 then group p q terms (if k then 2 else 1)
-  else if k then .add (.add (group p q terms 0) (group p q terms 1)) (group p q terms 2)
-  else .add (scale 2 (group p q terms 0)) (group p q terms 1)
-
-def sliceDegree (p : Fin 4) (q : Fin 3) (i : Fin 6) : ℕ := if i = 5 then 0 else degree p q i
-
-private def groupFast (p : Fin 4) (q : Fin 3) (k : ℕ) (z : Fin 6 → ℤ) : ℤ :=
-  LaurentFastValue.evaluate (flat p q) (clearing q) (terms.filter (fun t => decide (t.powers 5 = k))) z
-
-private theorem groupFast_eq (p : Fin 4) (q : Fin 3) (k : ℕ) (z : Fin 6 → ℤ) :
-    groupFast p q k z = (group p q terms k).value z :=
-  LaurentFastValue.evaluate_eq _ _ _ z
-
-def incrementValue (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) : ℤ :=
-  if q = 0 then groupFast p q (if k then 2 else 1) z
-  else if k then groupFast p q 0 z+groupFast p q 1 z+groupFast p q 2 z
-  else 2*groupFast p q 0 z+groupFast p q 1 z
-
-theorem incrementValue_eq (p : Fin 4) (q : Fin 3) (k : Bool) (z : Fin 6 → ℤ) :
-    incrementValue p q k z = (increment p q k).value z := by
-  by_cases hq : q = 0 <;> cases k <;> simp [incrementValue,increment,hq,groupFast_eq,Expr.value]
-
-def sliceCheck (p : Fin 4) (q : Fin 3) (k : Bool) : Bool :=
-  SectionExpression.checkNonnegativeAtWith (sliceDegree p q) (width p q) (increment p q k) (incrementValue p q k)
-
-private theorem numerator_expanded (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) :
-    (numerator p q).value z = (group p q terms 0).value z+z 5*(increment p q false).value z+
-      (z 5)^2*(increment p q true).value z := by
-  rw [numerator,grouped p q terms z crossed_degree_le_two]
-  by_cases hq : q = 0 <;> norm_num [powerAt,increment,hq,Expr.value]
-  all_goals ring
-
-private theorem principal_update (p : Fin 4) (z : Fin 6 → ℝ) (r : ℝ) :
-    let P := principal p
-    let w := Function.update z 5 r
-    P.first.value w = P.first.value z ∧ P.second.value w = P.second.value z ∧
-      P.third.value w = P.third.value z ∧ P.denominator.value w = P.denominator.value z ∧
-      P.slack.value w = P.slack.value z := by
-  fin_cases p <;> norm_num [principal,Fin.ext_iff]
-
-private theorem flat_update (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (r : ℝ) (i : Fin 14) :
-    ((flat p q).factor i).value (Function.update z 5 r) = ((flat p q).factor i).value z := by
-  obtain ⟨ha,hb,hc,hd,hu⟩ := principal_update p z r
-  fin_cases q <;> fin_cases i <;> norm_num [flat,chart,chartOf,ha,hb,hc,hd,hu,Fin.ext_iff]
-
-private theorem group_update (p : Fin 4) (q : Fin 3) (l : List (Term 6)) (i : ℕ) (z : Fin 6 → ℝ) (r : ℝ) :
-    (group p q l i).value (Function.update z 5 r) = (group p q l i).value z := by
-  unfold group
-  induction l.filter (fun t => decide (t.powers 5 = i)) with
-  | nil => simp [cleared]
-  | cons t l ih => simp only [cleared_cons,scalarProduct,flat_update,ih]
-
-theorem face_le_of_increments (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
-    (h : ∀ k : Bool, 0 ≤ (increment p q k).value z) :
-    (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z := by
-  have he : (numerator p q).value (Function.update z 5 0) = (group p q terms 0).value z := by
-    rw [numerator_expanded,Function.update_self,group_update]
-    ring
-  rw [he,numerator_expanded]
-  linarith only [mul_nonneg (hz 5) (h false),mul_nonneg (sq_nonneg (z 5)) (h true)]
-
-theorem face_le (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
-    (h : ∀ k : Bool, SectionExpression.checkNonnegativeAt (sliceDegree p q) (width p q) (increment p q k) = true) :
-    (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z :=
-  face_le_of_increments p q z hz fun k => SectionExpression.nonneg_of_checkNonnegativeAt _ _ _ (h k) z hz
-
-theorem face_le_fast (p : Fin 4) (q : Fin 3) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i)
-    (h : ∀ k : Bool, sliceCheck p q k = true) :
-    (numerator p q).value (Function.update z 5 0) ≤ (numerator p q).value z := by
-  apply face_le p q z hz
-  intro k
-  have h' := h k
-  rw [sliceCheck,funext (incrementValue_eq p q k)] at h'
-  exact h'
-
-end OMA.MDO4.SixPrincipalSingletonCcfSlices
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfCheckLow
-
-open SixPrincipalSingletonCcfSlices (sliceCheck)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check0false : sliceCheck 0 0 false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check0true : sliceCheck 0 0 true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check1false : sliceCheck 1 0 false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check1true : sliceCheck 1 0 true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check2false : sliceCheck 2 0 false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check2true : sliceCheck 2 0 true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check3false : sliceCheck 3 0 false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem check3true : sliceCheck 3 0 true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem checked (p : Fin 4) (k : Bool) : sliceCheck p 0 k = true := by
-  fin_cases p <;> cases k
-  · exact check0false
-  · exact check0true
-  · exact check1false
-  · exact check1true
-  · exact check2false
-  · exact check2true
-  · exact check3false
-  · exact check3true
-
-end OMA.MDO4.SixPrincipalSingletonCcfCheckLow
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfInterpolation
-
-open scoped BigOperators
-
-open SectionPolynomial (Term)
-
-open SectionExpression (Expr)
-
-open SixPrincipalSingletonCcfData (chart chartOf principal clearing width singleton_degree_le_three)
-
-open SixPrincipalSingletonCcfSlices (flat exponent group increment incrementValue incrementValue_eq sliceDegree)
-
-open LaurentSection (cleared)
-
-open FiveChamberCertificate (constant)
-
-open PackedSignSlicing (sample weightedValue weightedValue_eq)
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-def chartType (large : Bool) : Fin 3 := if large then 2 else 1
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-def order : Equiv.Perm (Fin 6) := Equiv.swap 0 3
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def indices (large : Bool) (i : Fin 3) : Fin 14 :=
-  if i = 0 then (if large then 6 else 7) else if i = 1 then 8 else (if large then 11 else 12)
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem indices_injective (large : Bool) : Function.Injective (indices large) := by
-  cases large <;> decide +kernel
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def static (p : Fin 4) (large : Bool) : LaurentSection.Chart 6 6 14 :=
-  { flat p (chartType large) with
-    factor := fun k => if k = indices large 0 ∨ k = indices large 1 ∨ k = indices large 2 then constant 1
-      else (flat p (chartType large)).factor k }
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def dynamic {R : Type*} [CommRing R] (p : Fin 4) (large : Bool) (d f : ℕ) (z : Fin 6 → R) : R :=
-  let c := flat p (chartType large)
-  let i := indices large
-  let a := if large then d else 2-f
-  let b := if large then 2-f else d
-  (c.factor (i 0)).value z^a*((c.factor (i 1)).value z^b*(c.factor (i 2)).value z^f)
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def scalarProduct {R : Type*} [CommRing R] (c : LaurentSection.Chart 6 6 14)
-    (z : Fin 6 → R) (e : Fin 14 → ℕ) : R :=
-  ∏ j, (c.factor j).value z^e j
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem cleared_cons {R : Type*} [CommRing R] (c : LaurentSection.Chart 6 6 14) (D : Fin 14 → ℕ)
-    (t : Term 6) (l : List (Term 6)) (z : Fin 6 → R) :
-    (cleared c D (t::l)).value z = (t.coefficient : R)*scalarProduct c z (exponent c D t)+(cleared c D l).value z := by
-  change (constant t.coefficient : Expr 6).value z*(LaurentSection.factors c (exponent c D t)).value z+_ = _
-  rw [FiveChamberCertificate.constant_value,LaurentFastValue.factors_value_at]
-  rfl
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem sum_six (g : Fin 6 → ℕ) : (∑ i, g i) = g 0+(g 1+g 2+g 3+g 4+g 5) := by
-  rw [Fin.sum_univ_succ,Fin.sum_univ_five]
-  rfl
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem vector_six {T : Type*} (a b c d e f : T) :
-    let v : Fin 6 → T := ![a,b,c,d,e,f]
-    v 0 = a ∧ v 1 = b ∧ v 2 = c ∧ v 3 = d ∧ v 4 = e ∧ v 5 = f :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem factor_exponents (p : Fin 4) (large : Bool) (t : Term 6) :
-    let e := exponent (flat p (chartType large)) (clearing (chartType large)) t
-    e (indices large 0) = (if large then t.powers 3 else 2-t.powers 5) ∧
-      e (indices large 1) = (if large then 2-t.powers 5 else t.powers 3) ∧ e (indices large 2) = t.powers 5 := by
-  cases large <;> norm_num [indices,chartType,flat,exponent,chart,chartOf,clearing,sum_six,vector_six,List.count_cons,Fin.ext_iff]
-  all_goals exact ⟨rfl,rfl,rfl⟩
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def remaining (large : Bool) : Finset (Fin 14) :=
-  ((Finset.univ.erase (indices large 0)).erase (indices large 1)).erase (indices large 2)
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem extract {R : Type*} [CommRing R] (large : Bool) (g : Fin 14 → R) :
-    (∏ j, g j) = g (indices large 0)*(g (indices large 1)*(g (indices large 2)*∏ j ∈ remaining large, g j)) := by
-  have hne {i j : Fin 3} (h : i ≠ j) : indices large i ≠ indices large j := (indices_injective large).ne h
-  have h₁ : indices large 1 ∈ (Finset.univ.erase (indices large 0)) :=
-    Finset.mem_erase.mpr ⟨hne (by decide),Finset.mem_univ _⟩
-  have h₂ : indices large 2 ∈ ((Finset.univ.erase (indices large 0)).erase (indices large 1)) :=
-    Finset.mem_erase.mpr ⟨hne (by decide),Finset.mem_erase.mpr ⟨hne (by decide),Finset.mem_univ _⟩⟩
-  rw [← Finset.mul_prod_erase Finset.univ g (Finset.mem_univ (indices large 0)),
-    ← Finset.mul_prod_erase (Finset.univ.erase (indices large 0)) g h₁,
-    ← Finset.mul_prod_erase ((Finset.univ.erase (indices large 0)).erase (indices large 1)) g h₂]
-  rfl
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem factor_out {R : Type*} [CommRing R] (p : Fin 4) (large : Bool) (t : Term 6) (z : Fin 6 → R) :
-    let l := flat p (chartType large)
-    let r := static p large
-    let D := clearing (chartType large)
-    scalarProduct l z (exponent l D t) =
-      dynamic p large (t.powers 3) (t.powers 5) z*scalarProduct r z (exponent r D t) := by
-  let i := indices large
-  let l := flat p (chartType large)
-  let r := static p large
-  let D := clearing (chartType large)
-  let e := exponent l D t
-  let g (j : Fin 14) := ((l.factor j).value z)^e j
-  let h (j : Fin 14) := ((r.factor j).value z)^e j
-  change (∏ j, g j) = dynamic p large (t.powers 3) (t.powers 5) z*(∏ j, h j)
-  have hi₀ : h (i 0) = 1 := by simp [h,r,static,i,FiveChamberCertificate.constant_value]
-  have hi₁ : h (i 1) = 1 := by simp [h,r,static,i,FiveChamberCertificate.constant_value]
-  have hi₂ : h (i 2) = 1 := by simp [h,r,static,i,FiveChamberCertificate.constant_value]
-  have hr : (∏ j ∈ remaining large, g j) = ∏ j ∈ remaining large, h j := by
-    apply Finset.prod_congr rfl
-    intro j hj
-    simp only [remaining,Finset.mem_erase,Finset.mem_univ,and_true] at hj
-    simp [g,h,r,l,static,hj.1,hj.2.1,hj.2.2]
-  obtain ⟨h₀,h₁,h₂⟩ := factor_exponents p large t
-  change e (i 0) = _ at h₀
-  change e (i 1) = _ at h₁
-  change e (i 2) = _ at h₂
-  rw [extract large g,extract large h,hi₀,hi₁,hi₂,one_mul,one_mul,one_mul,hr]
-  dsimp only [g,dynamic]
-  rw [h₀,h₁,h₂]
-  ring
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private abbrev terms := SixSectionData.terms 2
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def cut (i : Fin 6) (d : ℕ) (l : List (Term 6)) :=
-  l.filter (fun t => decide (t.powers i = d))
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem grouping {R : Type*} [CommRing R] (p : Fin 4) (large : Bool) (f : ℕ) (l : List (Term 6))
-    (hf : ∀ t ∈ l, t.powers 5 = f) (hd : ∀ t ∈ l, t.powers 3 ≤ 3) (z : Fin 6 → R) :
-    (cleared (flat p (chartType large)) (clearing (chartType large)) l).value z =
-      ∑ d : Fin 4, dynamic p large d.val f z*
-        (cleared (static p large) (clearing (chartType large)) (cut 3 d.val l)).value z := by
-  induction l with
-  | nil => simp [cut,cleared,FiveChamberCertificate.constant_value]
-  | cons t l ih =>
-    let b : Fin 4 := ⟨t.powers 3,Nat.lt_succ_of_le (hd t List.mem_cons_self)⟩
-    let S := static p large
-    let D := clearing (chartType large)
-    let T := (t.coefficient : R)*scalarProduct S z (exponent S D t)
-    have hg (d : Fin 4) :
-        (cleared S D (cut 3 d.val (t::l))).value z =
-          (if d = b then T else 0)+(cleared S D (cut 3 d.val l)).value z := by
-      by_cases h : d = b
-      · subst d
-        have hd' : t.powers 3 = b.val := rfl
-        simp [cut,hd',cleared_cons,T]
-      · have hd' : ¬t.powers 3 = d.val := fun u => h (Fin.ext u.symm)
-        simp [cut,hd',h]
-    dsimp only [S,D] at hg
-    rw [cleared_cons,ih (fun u hu => hf u (List.mem_cons_of_mem _ hu)) (fun u hu => hd u (List.mem_cons_of_mem _ hu))]
-    rw [factor_out, hf t List.mem_cons_self]
-    simp only [hg,mul_add,Finset.sum_add_distrib]
-    congr 1
-    rw [Finset.sum_eq_single b]
-    · simp only [T,b,S,D,if_true]
-      ring
-    · intro d _ hb
-      simp [hb]
-    · simp
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def staticGroup (p : Fin 4) (large : Bool) (f d : ℕ) : Expr 6 :=
-  cleared (static p large) (clearing (chartType large)) (cut 3 d (cut 5 f terms))
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem group_eq_sum {R : Type*} [CommRing R] (p : Fin 4) (large : Bool) (f : ℕ) (z : Fin 6 → R) :
-    (group p (chartType large) terms f).value z =
-      ∑ d : Fin 4, dynamic p large d.val f z*(staticGroup p large f d.val).value z := by
-  exact grouping p large f (cut 5 f terms)
-    (fun t ht => of_decide_eq_true (List.mem_filter.mp ht).2)
-    (fun t ht => singleton_degree_le_three t (List.mem_filter.mp ht).1) z
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem principal_update {R : Type*} [CommRing R] (p : Fin 4) (z : Fin 6 → R) (r : R) :
-    let P := principal p
-    let w := Function.update z 3 r
-    P.first.value w = P.first.value z ∧ P.second.value w = P.second.value z ∧
-      P.third.value w = P.third.value z ∧ P.denominator.value w = P.denominator.value z ∧
-      P.slack.value w = P.slack.value z := by
-  fin_cases p <;> norm_num [principal,Fin.ext_iff]
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem fixed_factor {R : Type*} [CommRing R] (p : Fin 4) (large : Bool) (z : Fin 6 → R) (r : R) (i : Fin 14) :
-    ((static p large).factor i).value (Function.update z 3 r) = ((static p large).factor i).value z := by
-  obtain ⟨ha,hb,hc,hd,hu⟩ := principal_update p z r
-  cases large <;> fin_cases i <;> norm_num [static,indices,chartType,flat,chart,chartOf,ha,hb,hc,hd,hu,Fin.ext_iff]
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem static_update (p : Fin 4) (large : Bool) (f d : ℕ) (z : Fin 6 → ℤ) (r : ℤ) :
-    (staticGroup p large f d).value (Function.update z 3 r) = (staticGroup p large f d).value z := by
-  unfold staticGroup
-  induction cut 3 d (cut 5 f terms) with
-  | nil => simp [cleared]
-  | cons t l ih => simp only [cleared_cons, scalarProduct, fixed_factor, ih]
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem sample_update (t : ℤ) (z : Fin 5 → ℤ) : sample order t z = Function.update (sample order 0 z) 3 t := by
-  funext i
-  fin_cases i <;> rfl
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def cacheLimits (large : Bool) (f : Fin 3) : Fin 14 → ℕ :=
-  if large then
-    ![![14,2,2,2,6,3,0,0,0,0,0,0,0,0],![12,2,2,2,7,3,0,0,0,0,0,0,1,0],![10,2,2,2,6,2,0,0,0,0,0,0,2,0]] f
-  else
-    ![![14,2,2,2,6,3,7,0,0,0,0,4,0,0],![11,2,2,2,7,3,6,0,0,0,0,3,0,1],![8,2,2,2,6,2,4,0,0,0,0,2,0,2]] f
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def staticValue (p : Fin 4) (large : Bool) (f : Fin 3) (d : Fin 4) (z : Fin 6 → ℤ) : ℤ :=
-  LaurentFastValue.evaluateWithCaps (static p large) (clearing (chartType large))
-    (cut 3 d.val (cut 5 f.val terms)) (cacheLimits large f) z
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem staticValue_eq (p : Fin 4) (large : Bool) (f : Fin 3) (d : Fin 4) (z : Fin 6 → ℤ) :
-    staticValue p large f d z = (staticGroup p large f.val d.val).value z :=
-  LaurentFastValue.evaluateWithCaps_eq _ _ _ _ z
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def mulUnlessZero (a b : ℤ) : ℤ := if a = 0 then 0 else a*b
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem mulUnlessZero_eq (a b : ℤ) : mulUnlessZero a b = a*b := by
-  by_cases h : a = 0 <;> simp [mulUnlessZero,h]
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private def sliceGroupValue {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (j : Fin (n+1))
-    (p : Fin 4) (large : Bool) (f : Fin 3) (z : Fin 5 → ℤ) : ℤ :=
-  weightedValue (fun _ _ => 1) (0 : Fin (3+1)) fun d =>
-    mulUnlessZero (weightedValue W j (fun t => dynamic p large d.val f.val (sample order (t.val : ℤ) z)))
-      (staticValue p large f d (sample order 0 z))
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-private theorem sliceGroupValue_eq {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (j : Fin (n+1))
-    (p : Fin 4) (large : Bool) (f : Fin 3) (z : Fin 5 → ℤ) :
-    sliceGroupValue W j p large f z =
-      weightedValue W j (fun t => (group p (chartType large) terms f.val).value (sample order (t.val : ℤ) z)) := by
-  simp only [sliceGroupValue,weightedValue_eq,one_mul,mulUnlessZero_eq,staticValue_eq,group_eq_sum]
-  have hs (t : Fin (n+1)) (d : Fin 4) :
-      (staticGroup p large f.val d.val).value (sample order (t.val : ℤ) z) =
-        (staticGroup p large f.val d.val).value (sample order 0 z) := by
-    rw [sample_update,static_update]
-  simp_rw [hs,Finset.sum_mul,Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun d _ => (mul_assoc _ _ _)
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-def slicedValue {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (j : Fin (n+1))
-    (p : Fin 4) (large k : Bool) (z : Fin 5 → ℤ) : ℤ :=
-  let A := sliceGroupValue W j p large 0 z
-  let B := sliceGroupValue W j p large 1 z
-  if k then A+B+sliceGroupValue W j p large 2 z else 2*A+B
-
-set_option maxRecDepth 18000 in
-set_option maxHeartbeats 0 in
-theorem slicedValue_eq {n : ℕ} (W : Fin (n+1) → Fin (n+1) → ℤ) (j : Fin (n+1))
-    (p : Fin 4) (large k : Bool) (z : Fin 5 → ℤ) :
-    slicedValue W j p large k z =
-      weightedValue W j (fun t => incrementValue p (chartType large) k (sample order (t.val : ℤ) z)) := by
-  have ht : chartType large ≠ 0 := by cases large <;> decide
-  cases k <;> simp only [slicedValue,Bool.false_eq_true,if_false,if_true,sliceGroupValue_eq,
-    incrementValue_eq,increment,if_neg ht,Expr.value,FiveChamberCertificate.scale_value,Int.cast_ofNat,weightedValue_eq]
-  · simp_rw [mul_add,mul_left_comm _ (2:ℤ),Finset.sum_add_distrib,← Finset.mul_sum]
-    rfl
-  · simp_rw [mul_add,Finset.sum_add_distrib]
-    rfl
-
-end OMA.MDO4.SixPrincipalSingletonCcfInterpolation
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfProjected
-
-open SixPrincipalSingletonCcfInterpolation (chartType order slicedValue slicedValue_eq)
-
-open SixPrincipalSingletonCcfSlices (sliceDegree increment incrementValue incrementValue_eq)
-
-open SixPrincipalSingletonCcfData (width)
-
-open PackedSignSlicing (Interpolates sample weightedValue)
-
-def weights : Fin 6 → Fin 6 → ℤ :=
-  ![![120,0,0,0,0,0],
-    ![-274,600,-600,400,-150,24],
-    ![225,-770,1070,-780,305,-50],
-    ![-85,355,-590,490,-205,35],
-    ![15,-70,130,-120,55,-10],
-    ![-1,5,-10,10,-5,1]]
-
-private theorem interpolates : Interpolates weights 120 := by
-  unfold Interpolates
-  decide +kernel
-
-private def box (p : Fin 4) (large : Bool) (i : Fin 6) : ℕ :=
-  if i = order.symm 0 then 5 else sliceDegree p (chartType large) i
-
-def metadata (p : Fin 4) (large k : Bool) : Bool :=
-  SectionExpression.checkBounds (box p large) (width p (chartType large)) (increment p (chartType large) k)
-
-def check (p : Fin 4) (large k : Bool) (j : Fin 6) : Bool :=
-  PackedSignCertificate.checkBox (box p large ∘ order.symm ∘ Fin.succ) (width p (chartType large)+7)
-    (slicedValue weights j p large k)
-
-theorem nonneg (p : Fin 4) (large k : Bool) (hm : metadata p large k = true) (hs : ∀ j, check p large k j = true)
-    (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) : 0 ≤ (increment p (chartType large) k).value z := by
-  have hb : (120:ℤ)*(2:ℤ)^width p (chartType large) ≤ (2:ℤ)^(width p (chartType large)+7) := by
-    rw [pow_add,mul_comm ((2:ℤ)^width p (chartType large)) ((2:ℤ)^7)]
-    exact mul_le_mul_of_nonneg_right (by decide) (by positivity)
-  refine SectionExpression.nonneg_of_interpolation_signs (box p large) (width p (chartType large)) _
-    order (increment p (chartType large) k) 120 (by decide) hb
-    (SectionExpression.checkNonnegativeAtWith_zero_of_bounds _ _ _ hm) weights interpolates
-    (incrementValue p (chartType large) k) (incrementValue_eq p (chartType large) k) ?_ z hz
-  intro j
-  have h := hs j
-  change PackedSignCertificate.checkBox _ _ (slicedValue weights j p large k) = true at h
-  rw [funext (slicedValue_eq weights j p large k)] at h
-  exact h
-
-end OMA.MDO4.SixPrincipalSingletonCcfProjected
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfHigh0
-
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
-
-open SixPrincipalSingletonCcfInterpolation (chartType)
-
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 0 false false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 0 false false 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 0 false false 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 0 false false 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 0 false false 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 0 false false 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 0 false false 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 0 false false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 0 false true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 0 false true 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 0 false true 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 0 false true 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 0 false true 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 0 false true 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 0 false true 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 0 false true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 0 (chartType false) k).value z := by
-  cases k
-  · exact nonneg 0 false false readyFalse checkedFalse z hz
-  · exact nonneg 0 false true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfHigh0
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfHigh1
-
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
-
-open SixPrincipalSingletonCcfInterpolation (chartType)
-
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 1 false false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 1 false false 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 1 false false 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 1 false false 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 1 false false 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 1 false false 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 1 false false 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 1 false false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 1 false true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 1 false true 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 1 false true 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 1 false true 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 1 false true 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 1 false true 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 1 false true 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 1 false true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 1 (chartType false) k).value z := by
-  cases k
-  · exact nonneg 1 false false readyFalse checkedFalse z hz
-  · exact nonneg 1 false true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfHigh1
+    exact second _ _ (fun i => hx (principalSwap i)) hc' ha' (le_of_lt (lt_of_not_ge hpr))
 
-namespace OMA.MDO4.SixPrincipalSingletonCcfHigh2
+end OMA.MDO4.Row2Budget
 
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
+namespace OMA.MDO4.Row2EndpointChecks
 
-open SixPrincipalSingletonCcfInterpolation (chartType)
+open Row2EndpointData (box chart checked clearing numerator terms)
 
-open SixPrincipalSingletonCcfSlices (increment)
+private def metadata (j : Fin 4) (high : Bool) : Bool :=
+  SectionExpression.checkBounds (box j high) (if high then 51 else 42) (numerator j high)
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 2 false false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 2 false false 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 2 false false 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 2 false false 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 2 false false 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 2 false false 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 2 false false 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 2 false false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 2 false true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 2 false true 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 2 false true 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 2 false true 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 2 false true 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 2 false true 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 2 false true 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 2 false true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 2 (chartType false) k).value z := by
-  cases k
-  · exact nonneg 2 false false readyFalse checkedFalse z hz
-  · exact nonneg 2 false true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfHigh2
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfHigh3
-
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
-
-open SixPrincipalSingletonCcfInterpolation (chartType)
-
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 3 false false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 3 false false 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 3 false false 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 3 false false 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 3 false false 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 3 false false 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 3 false false 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 3 false false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 3 false true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 3 false true 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 3 false true 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 3 false true 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 3 false true 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 3 false true 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 3 false true 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 3 false true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 3 (chartType false) k).value z := by
-  cases k
-  · exact nonneg 3 false false readyFalse checkedFalse z hz
-  · exact nonneg 3 false true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfHigh3
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfLarge0
-
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
-
-open SixPrincipalSingletonCcfInterpolation (chartType)
-
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 0 true false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 0 true false 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 0 true false 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 0 true false 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 0 true false 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 0 true false 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 0 true false 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 0 true false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 0 true true = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 0 true true 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 0 true true 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 0 true true 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 0 true true 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 0 true true 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 0 true true 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 0 true true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 0 (chartType true) k).value z := by
-  cases k
-  · exact nonneg 0 true false readyFalse checkedFalse z hz
-  · exact nonneg 0 true true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfLarge0
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfLarge1
-
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
-
-open SixPrincipalSingletonCcfInterpolation (chartType)
-
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 1 true false = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 1 true false 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 1 true false 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 1 true false 2 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 1 true false 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 1 true false 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 1 true false 5 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 1 true false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 1 true true = true := by
-  decide +kernel
+private def sign (j : Fin 4) (high : Bool) : Bool :=
+  PackedSignCertificate.checkBox (box j high) (if high then 51 else 42)
+    (LaurentFastValue.evaluate (chart j high) (clearing high) terms)
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 1 true true 0 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 1 true true 1 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 1 true true 2 = true := by
-  decide +kernel
+private theorem combined (j : Fin 4) (high : Bool) (hm : metadata j high = true)
+    (hs : sign j high = true) : checked j high = true := by
+  simp only [metadata,SectionExpression.checkBounds,Bool.and_eq_true] at hm
+  simp only [checked,SectionExpression.checkNonnegativeAtWith,Bool.and_eq_true]
+  exact ⟨hm.1,hm.2,hs⟩
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 1 true true 3 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 1 true true 4 = true := by
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 1 true true 5 = true := by
-  decide +kernel
+section
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 1 true true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 1 (chartType true) k).value z := by
-  cases k
-  · exact nonneg 1 true false readyFalse checkedFalse z hz
-  · exact nonneg 1 true true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfLarge1
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfLarge2
-
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
-
-open SixPrincipalSingletonCcfInterpolation (chartType)
+set_option maxRecDepth 50000 in
+private theorem largeMeta0 : metadata 0 false = true := by decide +kernel
 
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 2 true false = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeMeta1 : metadata 1 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 2 true false 0 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeMeta2 : metadata 2 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 2 true false 1 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeMeta3 : metadata 3 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 2 true false 2 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highMeta0 : metadata 0 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 2 true false 3 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highMeta1 : metadata 1 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 2 true false 4 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highMeta2 : metadata 2 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 2 true false 5 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highMeta3 : metadata 3 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 2 true false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 2 true true = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeSign0 : sign 0 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 2 true true 0 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeSign1 : sign 1 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 2 true true 1 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeSign2 : sign 2 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 2 true true 2 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem largeSign3 : sign 3 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 2 true true 3 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highSign0 : sign 0 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 2 true true 4 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highSign1 : sign 1 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 2 true true 5 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem highSign2 : sign 2 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 2 true true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 2 (chartType true) k).value z := by
-  cases k
-  · exact nonneg 2 true false readyFalse checkedFalse z hz
-  · exact nonneg 2 true true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfLarge2
-
-namespace OMA.MDO4.SixPrincipalSingletonCcfLarge3
+set_option maxRecDepth 50000 in
+private theorem highSign3 : sign 3 true = true := by decide +kernel
 
-open SixPrincipalSingletonCcfProjected (metadata check nonneg)
+end
 
-open SixPrincipalSingletonCcfInterpolation (chartType)
-
-open SixPrincipalSingletonCcfSlices (increment)
-
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem readyFalse : metadata 3 true false = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+theorem all_checked (j : Fin 4) (b : Bool) : checked j b = true := by
+  cases b
+  · fin_cases j
+    · exact combined _ _ largeMeta0 largeSign0
+    · exact combined _ _ largeMeta1 largeSign1
+    · exact combined _ _ largeMeta2 largeSign2
+    · exact combined _ _ largeMeta3 largeSign3
+  · fin_cases j
+    · exact combined _ _ highMeta0 highSign0
+    · exact combined _ _ highMeta1 highSign1
+    · exact combined _ _ highMeta2 highSign2
+    · exact combined _ _ highMeta3 highSign3
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse0 : check 3 true false 0 = true := by
-  decide +kernel
+end OMA.MDO4.Row2EndpointChecks
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse1 : check 3 true false 1 = true := by
-  decide +kernel
+namespace OMA.MDO4.Row2VertexChecks
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse2 : check 3 true false 2 = true := by
-  decide +kernel
+open Row2Vertex (checked)
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse3 : check 3 true false 3 = true := by
-  decide +kernel
+section
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse4 : check 3 true false 4 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem base0 : checked 0 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedFalse5 : check 3 true false 5 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem base1 : checked 1 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedFalse (j : Fin 6) : check 3 true false j = true := by
-  fin_cases j
-  · exact checkedFalse0
-  · exact checkedFalse1
-  · exact checkedFalse2
-  · exact checkedFalse3
-  · exact checkedFalse4
-  · exact checkedFalse5
-
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem readyTrue : metadata 3 true true = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem base2 : checked 2 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue0 : check 3 true true 0 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem base3 : checked 3 false = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue1 : check 3 true true 1 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem vertex0 : checked 0 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue2 : check 3 true true 2 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem vertex1 : checked 1 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue3 : check 3 true true 3 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem vertex2 : checked 2 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue4 : check 3 true true 4 = true := by
-  decide +kernel
+set_option maxRecDepth 50000 in
+private theorem vertex3 : checked 3 true = true := by decide +kernel
 
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private theorem checkedTrue5 : check 3 true true 5 = true := by
-  decide +kernel
+end
 
-set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private theorem checkedTrue (j : Fin 6) : check 3 true true j = true := by
-  fin_cases j
-  · exact checkedTrue0
-  · exact checkedTrue1
-  · exact checkedTrue2
-  · exact checkedTrue3
-  · exact checkedTrue4
-  · exact checkedTrue5
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem nonneg_increment (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment 3 (chartType true) k).value z := by
-  cases k
-  · exact nonneg 3 true false readyFalse checkedFalse z hz
-  · exact nonneg 3 true true readyTrue checkedTrue z hz
-
-end OMA.MDO4.SixPrincipalSingletonCcfLarge3
+set_option maxRecDepth 50000 in
+theorem all_checked (j : Fin 4) (b : Bool) : checked j b = true := by
+  cases b
+  · fin_cases j
+    · exact base0
+    · exact base1
+    · exact base2
+    · exact base3
+  · fin_cases j
+    · exact vertex0
+    · exact vertex1
+    · exact vertex2
+    · exact vertex3
 
-namespace OMA.MDO4.SixPrincipalSingleton
+end OMA.MDO4.Row2VertexChecks
 
-open SpectralOrbit (Unitary4)
+namespace OMA.MDO4.Row2Verified
 
 open SixPrincipalSingletonCosts (Within)
 
-open SixSectionData (axes terms)
+open SpectralOrbit (Unitary4)
 
-open SixPrincipalSingletonCcfSlices (increment face_le_fast face_le_of_increments)
+theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Within U x) :
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (SixSectionData.terms 2)) :=
+  Row2Budget.evaluate_pos_of_checks Row2EndpointChecks.all_checked Row2VertexChecks.all_checked U x hx hc
 
-private theorem high_increments (p : Fin 4) (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment p 1 k).value z := by
-  fin_cases p
-  · exact SixPrincipalSingletonCcfHigh0.nonneg_increment k z hz
-  · exact SixPrincipalSingletonCcfHigh1.nonneg_increment k z hz
-  · exact SixPrincipalSingletonCcfHigh2.nonneg_increment k z hz
-  · exact SixPrincipalSingletonCcfHigh3.nonneg_increment k z hz
-
-private theorem large_increments (p : Fin 4) (k : Bool) (z : Fin 6 → ℝ) (hz : ∀ i, 0 ≤ z i) :
-    0 ≤ (increment p 2 k).value z := by
-  fin_cases p
-  · exact SixPrincipalSingletonCcfLarge0.nonneg_increment k z hz
-  · exact SixPrincipalSingletonCcfLarge1.nonneg_increment k z hz
-  · exact SixPrincipalSingletonCcfLarge2.nonneg_increment k z hz
-  · exact SixPrincipalSingletonCcfLarge3.nonneg_increment k z hz
-
-private theorem faceBound : SixPrincipalSingletonCcf.FaceBound := by
-  intro p q z hz
-  fin_cases q
-  · exact face_le_fast p 0 z hz (SixPrincipalSingletonCcfCheckLow.checked p)
-  · exact face_le_of_increments p 1 z hz fun k => high_increments p k z hz
-  · exact face_le_of_increments p 2 z hz fun k => large_increments p k z hz
-
-theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (h : Within U x) :
-    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 2)) := by
-  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial]
-  by_cases ha : 1 ≤ x 0
-  · exact SixPrincipalSingletonHarmonic.evaluate_pos U x hx h ha
-  · exact SixPrincipalSingletonCcf.evaluate_pos faceBound U x hx h (lt_of_not_ge ha)
-
-end OMA.MDO4.SixPrincipalSingleton
+end OMA.MDO4.Row2Verified
 
 namespace OMA.MDO4.HarmonicSection
 
@@ -44609,7 +42930,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t100
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t92
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -44834,7 +43155,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 161 0x3020106107f000000011c108203107f02000d1c05047f10101a861b064d468403287f1b0d1c0d060602064037826502000006056e000100043308030f01070f802201060101238808031401110904074b0d0205047f06651b1010061003227f00060000100844080131030300010b1985390801120117060406010c001109801e15070c040e0c040706007f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 161 0x302017c0000000120108203107f02000d2005047f10101a861e0646468403287f1e0d200d060602063d378278020000060569000100044008030f01070f80210106010123880803130111090407450d0205047f06781e1010061003227f0006000010085b080134030300010c1985330801160118060406010b001109801b14070b040e0b040706007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -45056,7 +43377,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 137 0x55831b1a1a16831081021b3e8401407f02020206338301107f0002056e000100043305010300070f803d000200001e8805010f0009140407710d02400d0606020601247f160605160500120f0f010317198539050008000b020402030c011d09801e15070c040e0c040706007f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 137 0x55831e191916831081021e3e8401407f0202020633837b00020569000100044005010300070f803c000200001e8805010f000913040706127f0d023d0d0606020601247f170605170500160f0f010318198533050008000c020402030b011c09801b14070b040e0b040706007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -45249,7 +43570,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,4,3] 51 0x68e1c05010109910b05010400030400010a
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,4,3] 51 0x68e2005010109910c05010400030400010a
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -45324,7 +43645,7 @@ private def high (i : Fin 4) := SectionEmbedding.liftTable keep (low i)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-private def pieces : List (Term 6 × Fin 4) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 4) (OMA.MDO4.PackedProofTables.read ![1,1,1,1,4,1,4] 3 0x222222)
+private def pieces : List (Term 6 × Fin 4) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 4) (OMA.MDO4.PackedProofTables.read ![1,1,1,1,4,1,4] 3 0x212121)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -45371,7 +43692,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t100
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t92
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -45567,7 +43888,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 132 0x8002d0500450d0606020601107f01447f0d021b0201107f1b80050101000135010200331b020600452e8265060503107f0d0268080303010353000605100002440800030d01022f2085331b064d06651b1010061003227f010601011008440e813317853d080112011706011b1907098017080307010907010373
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 132 0x8002c05004d0d060602067b01447f0d021e027b1b8005010100013e010200401e0206004d2e8278060503107f0d026a0803030103610006051000025b0800030d0102352085401e064606781e1010061003227f0106010110085b0e814017853c080116011806011e1a07098018080307010907010304007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -45782,7 +44103,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 128 0x16700d02012a7f16400500350b8202247f4b8219822d0005001c160200452b82401601107f0d02680501010001351581160b01020200022f20851c0d021b02400d0606020601227f000200000605160e811c178522050008000b02000d150409800b05010400030400010a
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 128 0x1701127f0d02012a7f173d05003e0b8202247f4b8219822c000500201702004d2b823d177b0d026a05010100013e1581170c0102020002352085200d021e023d0d0606020601227f000200000605170e8120178521050008000c02000d140409800c05010400030400010a
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -45923,7 +44244,7 @@ def generator : Fin 4 → List (Term 5) := ![[⟨1, ![0, 0, 0, 1, 0]⟩,
   [⟨1, ![0, 0, 0, 0, 1]⟩,
   ⟨1, ![0, 0, 1, 0, 0]⟩,
   ⟨-1, ![1, 0, 1, 0, 1]⟩],
-  OMA.MDO4.PackedProofTables.t67,
+  OMA.MDO4.PackedProofTables.t65,
   OMA.MDO4.PackedProofTables.read ![3,1,1,3,3] 25 0x602000d00000509830380000480030100010a]
 
 theorem nonneg (U : SpectralOrbit.Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
@@ -45967,7 +44288,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x51c02030029050d0401061a7f05021229020302060e03270d044d090710187f0201051515021037090432101a0305047f0f030a267f4b1b030c0a7f06060003714b310f22067f1b0407044f32047f06060d001425160c7f12063715044f060732047f0003004c300330300d000f25231d181a067f050612061502141b2506001d020f57251800232300070f48800f110a247f08107f07100e7f010708127f5248142c0a7f1124043a027f40087f041114094c1c0c7f373c15113a047f247b03070321360736365a800c3b47113b621737120432112c047f1424000c11033b3b04471f010703071f1103110c247f2d01040e7f0001351c08010a0a7f030300090e087f338004074b171705033203480101010e110111091b8003090304071e0b17050115031901040680010907000304000480030100010202a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x52002030029050d0401061a7f05021629020302060e03280d0446090710187f020105141402103609043810190305047f0f030a267f451e030c0a7f0606000306127f45340f22067f1e0407044f32047f06060d001324160c7f16063614044f060732047f00030055300330300d000f24261c151a067f050616061402131e2406001c020f66241500262600070f48800f110a247f08107f07100e7f010708127f5f4b132c0a7f1123043a027f40087f04111309551c0c7f363714113a047f2340047f03070322310731315a800b3b43113b5c1836160438112c047f1323000b11033b3b04431d010703071d1103110c247f2c01040e7f00013e2008010a0a7f030300090e087f33800407451818050338034b0101010e110111091b8003090304071b0c18050114031a01040680010907000304000480030100010202a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46002,7 +44323,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f040006207f082008020e0138041b0e07181a7f0b151e06370e0427061a0705047f110714387f4b0d0106247f6f120e2e067f160103251e127f4b27032e067f151d3e043e54067f0101254123212c0c7f08021e292502011e047f011a047f252101412c047f070c0718260c2614367f0a107f030a247f180c7f321f460a7f07090f6a2e127f66430946067f15265004507c047f010407423b1d36400c7f294e310732047f092e047f071d014236043b3001140714183a073a1c367f530104247f521207180a7f0303011110127f3319034908091f011f28047f17800e110324140c7f171708035603320103010e24011156010101090701070802a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f040006207f081f08020e0132041e0e07181a7f0c141b06360e042806190705047f110714387f450d0106247f100c7f160e2e067f170103241e127f4528032e067f141c3f043f54067f0101244126222c0c7f08021b292402011e047f011a047f242201412c047f070b0715270b2714367f0a107f030a247f180c7f381d460a7f07090f632e127f604c0946067f14274a044a7c047f010407493b1c31400c7f2947340732047f092e047f071c014931043b3001130713153a073a1c367f610104247f5f1607180a7f0303011110127f401a034808091d011d28047f17800e110323140c7f181808037203380103010e23011172010101090701070802a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46035,7 +44356,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f122c0b090110207f05131709003c02030d1103144a7f720e0c7f050712247f0e0c7f270e7d05072e0f1824127f1c19003f310718002e790114011f26142614487f04367f180c7f150c20247f180c7f1c047f2450067f051147033b3c127f3351046212113b00473c047f0403041f47034720487f726608030e247f66190762050309001118127f1c12017c05031100094905030700070c02a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f162b0c090110207f05121809003702030d1103144a7f6b7a050712247f7a280e7505072e0f1524127f201a0039340715002e24047f0113011d27132714487f04367f180c7f140b20247f180c7f1c047f2350067f051143033b3c127f4059045c16113b00433c047f0403041d43034320487f6b6008030e247f601a075c05030900117d2016017405031100094805030700070c02a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46068,7 +44389,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f08200b0f000a387f04247f6612070e127f3319037c08031101110a367f08247f120c7f12071a127f5219031a067f050314001412367f04247f5208010c127f3308016708010801a27f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081f0c0f000a387f04247f6016070e127f401a037408031101110a367f08247f120c7f16071a127f5f1a031a067f050313001312367f04247f5f08010c127f4008017908010801a27f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46088,7 +44409,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t369
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t338
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46340,7 +44661,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 315 0x20817051180011900081b030408187f020100061919020607061a1f07431b030b047f110914167f00060408121206283c11035628100f4d070f0c147f1c0d010c0a7f14800912087f17800107520802370d0409020934047f0610000f14035d3e02101a0d0011181c067f05063210510003060f5d10143e01c981305f035f5f0d0009181f242a43020810191a030202114d181a002402091c047f182a001f1f67804f80070e0c127f2d010e0e7f0011160e7f040966170e0a7f011a047f233e0a7f1f26075f52087f0f240c1d4222067f0b14067f16067f191f52047f265f02070c077568027f0c68027f62027f010703233e41233026067f1e3c310f572438047f0c47012323073e3003413a04090f09260e0f0e0e127f2d01060e7f0003060e7f00011c173903190712087f3380040e12087f36801b81291501150927070c1b80031f0e040e0c1b8003090304071e0b17050115031901040680010907000304000480030100010202a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 315 0x20818051180011a00081e030408187f020100061a1a02060706191d074c1e030b047f110914167f00060408161606253711037225100f46070f0c147f200d010c0a7f14800912087f178001075f0802360d0409020934047f0610000f1303563f0210190d0011151c067f05063810590003060f5610133f01c98130570357570d0009151d232d4c0208101a1903020211461519002302091c047f152d001d1d67804f80070e0c127f2c010e0e7f0011160e7f040960180e0a7f011a047f263e0a7f1d27075752087f0f230b1c4922067f0c14067f16067f1a1d52047f275702070b076d68027f0b68027f62027f010703263f41263026067f1b37340f662338047f0b43012626073f3003413a04090f09270e0f0e0e127f2c01060e7f0003060e7f0001201833031a0712087f3380040e12087f36801b81291401140928070b1b80031d0e040e0b1b8003090304071b0c18050114031a01040680010907000304000480030100010202a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46379,7 +44700,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x51c02070037050d07040c1a7f050219370207021a1807580d070b047f260e28187f0204051919022849260728047f2828110b047f2e111e267f4b1b03120a7f061a00070c127f4b120332067f1b0109015d60047f061a0d041d21340c7f12063f08015d060960047f000f003e027f7e027f0f7e027f0194027f0d0414213e186046067f0506191a19021d1b211a043b0214582160043e5e000e240e362a242a1e247f08107f071a0e7f011112127f524814460a7f094c045c027f0188087f041f2e235e027f4a0c7f371a067f15095c047f4c0188047f010c016a027f01a6027f0c01a6027f01ce027f0007072e6c027f56027f416160067f1714067f51041a047f1f5e047f2e4a027f002e41076c027f610756027f2b03231123363a027f113a027f28247f06107f030c0e7f0003714b1907220a7f090e044c32087f0109070f1f160c7f293715092c047f0e32047f03070342300730301b8007262414261a067f0b291501310943071d000714032626042423000304030e0904090a02a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x52002070036050d07040c1a7f05021a360207021915075a0d070b047f270e28187f0204051a1a022548270728047f2525110b047f2e111e267f451e03120a7f061900070c127f45160332067f1e0109015660047f06190d041c22340c7f160639080156060960047f000f003e027f7e027f0f7e027f0194027f0d0413223f155846067f05061a191a021c1e2219043b02135a2258043f64000e230e312d232d1e247f08107f071a0e7f011112127f5f4b13460a7f0955045c027f0188087f041d2e265e027f4a0c7f361a067f14095c047f550188047f010b016a027f01a6027f0b01a6027f01ce027f0007072e6c027f56027f417060067f1814067f59041a047f1d5e047f2e4a027f002e41076c027f700756027f2a03261126313a027f113a027f28247f7c030c0e7f000306127f451a07220a7f090e045532087f0109070f1d160c7f293614092c047f0e32047f03070349300730301b8007272313271a067f0c29140134094c071c000713032727042326000304030e0904090a02a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46414,7 +44735,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f030008207f082008021f0120087f031b2609281a7f0b1229063c260328047f0610114d261128387f4b0d0108247f6f151d3c067f1604031830127f4b57043c067f081156027f0156027f0184067f040118212560500c7f080229291802045801791860042150047f091f0936361f3628367f0a107f030e247f1a0c7f3247620a7f071d0f3e4e127f6622047f0962067f153a74027f0474027f01d2047f0103074c027f56027f2e617c0c7f297c310744047f1d4e047f072e014c027f610356027f7c027f01111111362111213c367f06107f0106247f6f19112e0a7f030701241e127f4b56072e067f150e42044254047f17801f250f182c0c7f171e08031c047f071e047f010f011f1804252c047f0104010e0e040e1402a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f030008207f081f08021d0120087f031e2709281a7f0c16290637270328047f06101146271128387f450d0108247f100c7f141c3c067f1704031530127f4566043c067f081156027f0156027f0184067f040115222458500c7f080229291502045a0124047f1558042250047f091d0931311d3128367f0a107f030e247f1a0c7f3843620a7f071c0f3f4e127f6022047f0962067f143a74027f0474027f01d2047f0103074c027f56027f2e707c0c7f2974340744047f1c4e047f072e014c027f700356027f7c027f01111111312211223c367f7c0106247f100c7f1a112e0a7f030701231e127f4572072e067f140e49044954047f17801d240f152c0c7f181b08031c047f071e047f010f011d1504242c047f0104010e0e040e1402a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46447,7 +44768,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f122c0b110114207f051317110014067f020f0d2e0f1e4a7f720e0c7f050716247f0e0c7f571d3a067f05073a0f2a32127f1c190016067f31072a003a32047f010c01262a0c2a1e487f04367f1a0c7f150c28247f1a0c7f1e047f2e68067f051141033056127f33510428067f121130004156047f040f0426180f1832487f720e0c7f080312247f0e0c7f32097d050311000e24127f1c12013f05030e001124067f05030900091402a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f162b0c110114207f051218110014067f020f0d2e0f1e4a7f6b7a050716247f7a661c3a067f05073a0f2d32127f201a0016067f34072d003a32047f010b01272d0b2d1e487f04367f1a0c7f140b28247f1a0c7f1e047f2e68067f051141033056127f40590428067f161130004156047f040f0427150f1532487f6b7a080312247f7a380975050311000e24127f2016013905030e001124067f05030900091402a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46480,7 +44801,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f08200b07000c387f04247f66120710127f3319033c08030e010e0c367f08247f140c7f12071e127f5219031e067f050309000916367f04247f6608010e127f3308010e0c7f08010a01a27f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081f0c07000c387f04247f60160710127f401a033708030e010e0c367f08247f140c7f16071e127f5f1a031e067f050309000916367f04247f6008010e127f4008017a08010a01a27f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46500,7 +44821,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t369
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t338
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -46577,7 +44898,7 @@ theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (ac
   simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl
   · exact GaleSixBudget.budgetOn_interior 1 SixHarmonicRow1.evaluate_pos
-  · exact GaleSixBudget.budgetOn_interior 2 SixPrincipalSingleton.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 2 Row2Verified.evaluate_pos
   · exact GaleSixBudget.budgetOn_interior 5 Row5Budget.evaluate_pos
   · exact GaleSixBudget.budgetOn_interior 6 SixHarmonicRow6.evaluate_pos
   · exact GaleSixBudget.budgetOn_interior 24 DisjointConeRow24.evaluate_pos

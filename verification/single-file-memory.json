@@ -92,6 +92,19 @@
     ],
     "diagnosis": "The local single-file elaborator recovered from failed chart proofs using sorryAx. The resulting terms failed the axiom audit.",
     "independent_later_pass": "SixChamberProjection.projected_budget",
-    "last_entered_before_exit": "SixPrincipalDFFCapParameters.projected_costs"
+    "last_entered_before_exit": "SixPrincipalDFFCapParameters.projected_costs",
+    "first_chart": {
+      "input_candidate_bytes": 2104294,
+      "line": 11004,
+      "column": 50,
+      "theorem": "PrincipalFiberRows.checked0_0",
+      "diagnostic": "Tactic decide failed (kernel excessive memory consumption)",
+      "complete_verified_prefix_bytes": 510074,
+      "threads": 1,
+      "memory_mb": 6500,
+      "seconds": 410.72,
+      "source_sha256": "7a80eb73805436a42643a81d0403e9765b1c2e1984085341c6371301e3ff9d25",
+      "peak_working_set_bytes": 6842454016
+    }
   }
 }

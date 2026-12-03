@@ -4,8 +4,8 @@ This repository contains Lean proofs for two original Left to Solve statements. 
 
 | Registry target | Modular Lean entry | Standalone source | Bytes | Registry check |
 | --- | --- | --- | ---: | --- |
-| [Remaining H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) | [RemainingH2.lean](research/MDO4/entries/RemainingH2.lean) | [H2 candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean) | 2,089,367 | [512 KiB size limit](verification/remaining-verdict.json) |
-| [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) | [FourDimensionalParent.lean](research/MDO4/entries/FourDimensionalParent.lean) | [Parent candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean) | 2,132,842 | [512 KiB size limit](verification/parent-verdict.json) |
+| [Remaining H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) | [RemainingH2.lean](research/MDO4/entries/RemainingH2.lean) | [H2 candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean) | 2,014,185 | [512 KiB size limit](verification/remaining-verdict.json) |
+| [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) | [FourDimensionalParent.lean](research/MDO4/entries/FourDimensionalParent.lean) | [Parent candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean) | 2,057,660 | [512 KiB size limit](verification/parent-verdict.json) |
 
 Both modular declarations are named `OMA.solution` and are checked in separate Lean invocations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. The same unmodified registry checker accepted the previously merged sibling. The 30-minute registry check for each complete standalone candidate remains unverified. [H2 axiom output](verification/RemainingH2-axioms.log) · [Parent axiom output](verification/FourDimensionalParent-axioms.log) · [Sibling verdict](verification/sibling-verdict.json) · [Paired cycle construction](research/MDO4/PairedPureCycles.md) · [Paired mixed-singleton construction](research/MDO4/PairedMixedSingleton.md)
 
@@ -17,11 +17,15 @@ The compression work now proves the signed numerator identity for every real inp
 
 The current candidates use the recursive sign catalog and paired Plücker inequalities. Sections 38 and 46 combine the constraints from a genuine unitary with one or two paired inequalities to remove their radial height and Hessian arguments. Section 96 now uses one paired discriminant on four regions determined by the unitary budget. Section 5 uses a cubic decomposition and two harmonic cost bounds, saving 72,614 bytes in each source. Using the signed numerator throughout the six-axis proof then saved another 26,572 bytes. Neither full proof reaches any of the six-axis Kronecker determinant checks. [Checked sizes and hashes](verification/compression.json) · [Two-principal case analysis](research/MDO4/GaleTwoPrincipalBudget.md) · [Section 96](research/MDO4/PairedRow96Caps.md) · [Section 5](research/MDO4/Row5Budget.md) · [Six-axis signed identity](research/MDO4/GaleSixBudget.md)
 
+The two original sources now use the quadratic endpoint theorem on section 2 and compact integer residuals on section 22. Together these changes saved 75,182 bytes per original entry. The files take 2,014,185 bytes for H2 and 2,057,660 for its parent. [Endpoint argument](research/MDO4/Row2Quadratic.md) · [Mixed cap](research/MDO4/CompactMixedCap.md)
+
+In a separate local registry checkout, the unmodified checker accepted a 3,985-byte reduction and the 196,668-byte proof of its first step, growth to seven maximizing permutations. The second step has a checked modular proof and a 1,882,488-byte standalone source. The default size limit is 524,288 bytes. [Statements and reproduction](research/MDO4/SevenContactRegistry.md) · [Three local verdicts](verification/seven-contact-registry.json)
+
 A standalone proof with the canonical unitary budget inequality left as an explicit hypothesis takes 213,594 bytes for H2 and 257,208 bytes for the parent. Both implications passed fixed Lean. This leaves 310,694 and 267,080 bytes, respectively, for a proof of that inequality and the additional lemmas it uses if that route can be completed within the cap. [Conditional proof and reproduction command](research/MDO4/OriginalEntries.md)
 
 The finite support reduction takes 273,011 bytes for H2 and 316,640 bytes for the parent. It assumes the budget on 103 six-axis supports and on the subfaces of 18 selected supports. Fixed Lean checked each implication as a single file at a local memory limit of 10,500 MB. The explicit hypotheses leave 251,277 and 207,648 bytes for a proof of the finite inequalities. [Conditional H2](candidates/conditional-sections/ConditionalFiniteH2.lean) · [Conditional parent](candidates/conditional-sections/ConditionalFiniteParent.lean) · [Types, timings and digests](verification/finite-section-bridge.json) · [Reproduce the two files](research/MDO4/ConditionalSectionBridge.md)
 
-On the current complete pair, passing the finite curve parameter forward and recovering five-axis rows 3 and 18 from one six-axis boundary saves another 14,927 source bytes per entry. The complete H2 and parent use 2,089,367 and 2,132,842 bytes respectively. [Face transfer](research/MDO4/CompactFiveSigns.md) · [Original entries](verification/compression.json)
+In the preceding boundary-and-curve build, passing the finite curve parameter forward and recovering five-axis rows 3 and 18 from one six-axis boundary saved 14,927 source bytes per entry. That H2 and parent used 2,089,367 and 2,132,842 bytes respectively. [Face transfer](research/MDO4/CompactFiveSigns.md) · [Original entries](verification/compression.json)
 
 A stronger conditional proof incorporates the fifteen matching rectangles. The remaining assumptions cover fourteen rows including their faces, and seventy-four other six-axis rows at full support. The twenty chosen six-axis supports and the five-cycle argument cover all eighty-one five-axis representatives. Both standalone type, count and axiom checks passed. The four-dimensional parent uses 332,721 bytes, leaving 191,567 bytes for the remaining inequalities. [Conditional H2](candidates/conditional-rectangles/ConditionalFiniteH2WithRectangles.lean) · [Conditional parent](candidates/conditional-rectangles/ConditionalFiniteParentWithRectangles.lean) · [Checked counts, timings and bytes](verification/rectangle-section-bridge.json)
 
@@ -35,7 +39,7 @@ The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209c
 git clone --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents ../mdo4-verifier
 git -C ../mdo4-verifier checkout --detach 11e72b0b3f3c9c92fa6747298d55af665e9067a3
 mkdir -p ../mdo4-verifier/research
-git archive 4062137353900342ad1338fd072549848922954c research/MDO4 | tar -x -C ../mdo4-verifier
+git archive 107104b178b4ea2e816dd6526f5648b27f621728 research/MDO4 | tar -x -C ../mdo4-verifier
 cp candidates/*.lean ../mdo4-verifier/proofs/
 cd ../mdo4-verifier
 git clone https://github.com/google-deepmind/formal-conjectures .oma/formal-conjectures
@@ -54,11 +58,11 @@ tools/check.sh proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `e4135e7a4afe61c529e42c1de93fe788afed9175`. Its 481 research commits were copied from the original working branch through `f1e5703c5ef32c1ed2da5d65330efb028e3ca49d`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `7a7ae4b07e140a19aac3f911281d676939f227ed`. Its 485 research commits were copied from the original working branch through `a91f3c2e67ace46417fbf5c015c1a167cad61637`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
-| H2 | `c521213abd68b5b603924474ad8312d392b8e92cde21e65bd45b2462c18696b2` |
-| Four-dimensional parent | `256988a54aff63322bd7b474c4497741b9c629bccda02d639df323d52f9c15fa` |
+| H2 | `f08eb69dd6445a9e5fb239a076a7c31e4b70649d564422a788889079b16c0ed8` |
+| Four-dimensional parent | `1ac9fb216bb1ac7d0849e2300be65461d1364a4eb80fdee0b0677322e347a000` |
 
 The upstream statements and reductions retain their original attribution. [Apache License 2.0](LICENSE) · [Upstream notices](NOTICE)

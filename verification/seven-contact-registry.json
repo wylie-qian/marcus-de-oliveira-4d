@@ -1,0 +1,98 @@
+{
+  "local_registry": true,
+  "id": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1",
+  "required_public_prerequisite": "The proposed reduction must be merged before either child is submitted.",
+  "upstream_snapshot": "d1e75ff7ede375d241fc48a4e52f8e191b619ffb",
+  "tools_tree": "3e951aefba1a5adc15699d4bc3a97925da514d05",
+  "data_tree": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+  "files": {
+    "reduction": {
+      "role": "reduction",
+      "seconds": 52.28,
+      "bytes": 3985,
+      "sha256": "bc3a5be5948db1ef3547eb035ba51be99bf73ec00db0f2f76e95075bfbf612d4",
+      "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "file": "research/MDO4/registry/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+      "verdict": {
+        "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+        "type": "reduction",
+        "problem": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1",
+        "hypotheses": [
+          "∀ (U : unitary (Matrix (Fin 4) (Fin 4) ℂ)) (p : Equiv.Perm (Fin 4)),\n    let w (σ : Equiv.Perm (Fin 4)) :=\n      (((Equiv.Perm.sign σ : ℤ) : ℂ) * (∏ r, U.val r (σ r)) * (star U.val).det).re\n    let h (c : Fin 4 → ℂ) (f : (ℂ × ℂ) →ₗ[ℝ] ℝ) (σ : Equiv.Perm (Fin 4)) :=\n      let P := c (σ 0) * (1 + c (σ 1))\n      f (P, P * c (σ 2))\n    ∀ c f, (∀ σ, h c f σ ≤ h c f p) → h c f p < ∑ σ, w σ * h c f σ →\n      ∃ d g, (∀ σ, h d g σ ≤ h d g p) ∧ h d g p < ∑ σ, w σ * h d g σ ∧\n        7 ≤ (Finset.univ.filter fun σ => h d g σ = h d g p).card",
+          "∀ (U : unitary (Matrix (Fin 4) (Fin 4) ℂ)) (p : Equiv.Perm (Fin 4))\n    (c : Fin 4 → ℂ) (f : (ℂ × ℂ) →ₗ[ℝ] ℝ),\n    let w (σ : Equiv.Perm (Fin 4)) :=\n      (((Equiv.Perm.sign σ : ℤ) : ℂ) * (∏ r, U.val r (σ r)) * (star U.val).det).re\n    let h (σ : Equiv.Perm (Fin 4)) :=\n      let P := c (σ 0) * (1 + c (σ 1))\n      f (P, P * c (σ 2))\n    (∀ σ, h σ ≤ h p) → 7 ≤ (Finset.univ.filter fun σ => h σ = h p).card →\n      (∑ σ, w σ * h σ) ≤ h p"
+        ],
+        "module": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.main",
+        "imports": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2",
+        "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.lean",
+        "needsReduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_d529bd6065f7022f21a60104cb5fc049\n'OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    "growth": {
+      "role": "growth",
+      "seconds": 114.39,
+      "bytes": 196668,
+      "sha256": "c91b25a17d2224489163b6fa893ace199807bfd372295c2c9f368f135c4953f5",
+      "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "file": "candidates/seven-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+      "verdict": {
+        "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.H1",
+        "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+        "needsReduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMASubmission_1283.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1283.lean:6:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1283.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1283.lean:151:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1283.lean:152:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1283.lean:153:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_1283.lean:154:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMA_AUDIT_4a1f45293dbfc918373d89b4afead3b4\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "modular_type_guard": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "finite": {
+      "role": "finite",
+      "seconds": 2.22,
+      "bytes": 1882488,
+      "sha256": "211a7d0041f60ce864dea40bbdd0e24845fdb8732033a528d930c83943f1621c",
+      "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "file": "candidates/seven-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+      "verdict": {
+        "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+        "type": "step",
+        "problem": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2",
+        "ok": false,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1",
+        "errors": [
+          "file larger than 512 KiB"
+        ],
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.H2",
+        "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+        "needsReduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1",
+        "verdict": "rejected",
+        "reason": "lint: file larger than 512 KiB",
+        "log": ""
+      },
+      "modular_type_guard": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "excess_bytes": 1358200
+    }
+  }
+}
