@@ -59,4 +59,5 @@ four-dimensional parent grew from 2,639,976 to 2,664,817 bytes. The
 reference H2 SHA-256 is
 `4f86f7793930cd2de1fab7d510a626ee64fedddbdfb692ce565edcb9e92ab65f`.
 The generator reproduces the checked replacement through `--dispatcher`.
-The smaller existing proofs remain active in the main dispatcher.
+The main dispatcher uses the shared divisor catalog.
+[Current ordinary sign proof](RecursiveCatalog.md)
