@@ -37,5 +37,17 @@
       "FiveSectionPositivity.mem_coefficientCases_iff"
     ],
     "stopped_after_diagnostic": true
+  },
+  "integrated_coefficient_trees": {
+    "candidate_bytes": 2238952,
+    "sha256": "04a8340c175a5135aed5917e30eec10ceb44e19813ae4468c4d27a5c746bff10",
+    "prefix_through": "FiveSectionDeletion",
+    "prefix_bytes": 455405,
+    "prefix_sha256": "60589cc0baa051c0cd342cd3be2d88839488b7a9c893443fec0e81028c10f38a",
+    "first_failure": "FiveFactorBudget.products",
+    "memory_mb": 6500,
+    "seconds": 399.49,
+    "exit": 1,
+    "peak_working_set_bytes": 6815862784
   }
 }

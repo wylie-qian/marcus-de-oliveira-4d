@@ -3372,96 +3372,86 @@ end OMA.MDO4.SparseTermEncoding
 
 namespace OMA.MDO4.PackedProofTables
 
-private def dictionary : Array (ℤ × ℤ) := #[(1,1), (1,2), (1,-1), (1,4), (1,-2), (1,3), (2,1), (1,6), (2,2), (2,-1), (1,-4), (3,1), (1,8), (0,1), (1,9), (1,12), (2,4), (1,5), (2,-2), (1,10), (4,1), (3,2), (6,1), (3,-1), (1,7), (2,3), (4,2), (1,24), (2,6), (1,-3), (5,1), (1,11), (3,3), (1,16), (6,-1), (3,4), (1,36), (6,2), (1,13), (1,14), (1,18), (4,-1), (9,1), (1,20), (2,12), (1,-6), (8,1), (4,4), (3,-2), (5,2), (2,-4), (18,1), (18,-1), (1,30), (1,48), (1,15), (2,8), (1,32), (2,5), (4,-2), (1,27), (3,6), (1,40), (3,8), (4,12), (5,3), (9,-1), (12,2), (6,-2), (7,1), (8,-1), (1,19), (1,26), (1,34), (3,9), (4,3), (1,21), (5,-1), (1,28), (2,16), (8,2), (12,-2), (14,1), (1,-8), (1,17), (2,7), (3,12), (6,3), (15,1), (1,22), (3,5), (5,4), (6,4), (18,2), (27,1), (0,2), (1,23), (1,42), (2,9), (7,-1), (1,-27), (1,128504894646), (2,10), (2,11), (2,24), (3,-4), (5,-2), (16,1), (17,-1), (-2,1), (-1,1), (1,-12), (1,33), (1,35), (1,41), (1,60), (1,66), (3,16), (3,27), (4,5), (4,6), (6,5), (6,6), (12,1), (1,-36), (1,25), (1,80)]
+private def dictionary : Array (ℤ × ℤ) := #[(1,1), (1,2), (1,-1), (1,4), (1,3), (2,1), (1,-2), (1,6), (2,2), (1,8), (0,1), (3,1), (1,9), (2,-1), (1,12), (1,5), (1,-4), (1,10), (2,4), (4,1), (1,7), (2,3), (3,-1), (3,2), (1,24), (2,6), (1,-3), (2,-2), (6,1), (1,11), (3,3), (1,16), (4,2), (1,36), (5,1), (1,13), (1,14), (1,18), (1,20), (2,12), (1,-6), (3,4), (1,30), (1,48), (4,4), (8,1), (1,15), (4,-1), (1,32), (2,5), (2,8), (6,2), (1,27), (9,1), (1,40), (3,6), (4,12), (5,3), (1,19), (1,26), (3,8), (5,2), (1,34), (3,9), (6,-1), (1,21), (1,28), (2,16), (3,-2), (7,1), (14,1), (1,17), (2,7), (3,12), (4,3), (6,3), (1,22), (2,-4), (3,5), (1,23), (1,42), (2,9), (6,4), (8,2), (1,-27), (1,128504894646), (2,10), (2,11), (2,24), (5,4), (-2,1), (-1,1), (1,-12), (1,33), (1,35), (1,41), (1,60), (1,66), (3,16), (3,27), (4,5), (6,-2), (6,5), (6,6), (7,-1), (1,-36), (1,25), (1,80), (3,36), (4,24), (5,-1), (6,8), (9,-1), (9,3), (27,1), (0,2), (1,-20), (1,50), (1,55), (1,64), (1,70), (2,18), (2,27), (2,32), (3,7), (3,24), (3,14046596)]
 
 def read {s : ℕ} (bases : Fin s → ℕ) (length packed : ℕ) : List (SectionPolynomial.Term s) :=
   SparseTermEncoding.decode dictionary bases length packed
 
-def t0 : List (SectionPolynomial.Term 3) := read ![3,2,2] 11 0x400060183000d
+def t0 : List (SectionPolynomial.Term 3) := read ![3,2,2] 11 0x600050183000a
 
-def t2 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x60200000600000d
+def t2 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x50200000500000a
 
-def t3 : List (SectionPolynomial.Term 3) := read ![2,2,2] 6 0x2060600000d
+def t3 : List (SectionPolynomial.Term 3) := read ![2,2,2] 6 0x2050500000a
 
-def t4 : List (SectionPolynomial.Term 3) := read ![1,3,2] 5 0x1000d
+def t4 : List (SectionPolynomial.Term 3) := read ![1,3,2] 5 0x1000a
 
-def t5 : List (SectionPolynomial.Term 3) := read ![3,3,2] 13 0x608060100030008000001000d
+def t5 : List (SectionPolynomial.Term 3) := read ![3,3,2] 13 0x508050100030008000001000a
 
-def t6 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x2060202000b000d
+def t6 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x2050202000b000a
 
-def t9 : List (SectionPolynomial.Term 3) := read ![2,3,3] 18 0x9830380000480030100010d
+def t9 : List (SectionPolynomial.Term 3) := read ![2,3,3] 18 0x9830380000480030100010a
 
-def t25 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 14 0xb0002068106060180000d
+def t25 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 14 0xb0002068105050180000a
 
-def t26 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 18 0x2000b0002000201058008060180000d
+def t26 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 18 0x2000b0002000201058008050180000a
 
-def t28 : List (SectionPolynomial.Term 4) := read ![2,3,2,2] 13 0x141a0606000280010000000d
+def t28 : List (SectionPolynomial.Term 4) := read ![2,3,2,2] 13 0x13200505000280010000000a
 
-def t31 : List (SectionPolynomial.Term 4) := read ![2,2,2,2] 11 0x6810002060600000d
+def t31 : List (SectionPolynomial.Term 4) := read ![2,2,2,2] 11 0x6810002050500000a
 
-def t32 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 28 0x91700020017061e020209060b020601002e058106000001000d
+def t32 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 28 0xd1600020016052202020d050b020501002d058105000001000a
 
-def t34 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 39 0x1a890608100803010c011001010301080608060100030008000001000d
+def t34 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 39 0x1a8905081208030109011201010301080508050100030008000001000a
 
-def t35 : List (SectionPolynomial.Term 4) := read ![1,3,3,2] 15 0x608078103000100000101000d
+def t35 : List (SectionPolynomial.Term 4) := read ![1,3,3,2] 15 0x508078103000100000101000a
 
-def t36 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 37 0x602000604000200140481020200000c841e000b01010480000101000d
+def t36 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 37 0x502000506000200130481020200000c8422000b01010480000101000a
 
-def t38 : List (SectionPolynomial.Term 4) := read ![1,2,1,2] 4 0xd
+def t38 : List (SectionPolynomial.Term 4) := read ![1,2,1,2] 4 0xa
 
-def t39 : List (SectionPolynomial.Term 4) := read ![3,3,3,3] 43 0x20b160600160211810006050200080200020012800602060215060201020010011506010100010d
+def t39 : List (SectionPolynomial.Term 4) := read ![3,3,3,3] 43 0x20b1c05001c0211810005040200080200020012800502050217050201020012011705010100010a
 
-def t41 : List (SectionPolynomial.Term 4) := read ![1,2,2,1] 4 0xd
+def t41 : List (SectionPolynomial.Term 4) := read ![1,2,2,1] 4 0xa
 
-def t55 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 13 0x1414060614140b0181000d
+def t55 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 13 0x1313050513130b0181000a
 
-def t58 : List (SectionPolynomial.Term 5) := read ![1,2,2,2,2] 8 0x1406060180000d
+def t58 : List (SectionPolynomial.Term 5) := read ![1,2,2,2,2] 8 0x1305050180000a
 
-def t62 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 56 0x142e0b00160609080906060102000003091b880b02000602010b000200020808030a800806000280010000000d
+def t62 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 56 0x132d0b001c050d080d050501020000030d1b880b02000502010b000200020808030a800805000280010000000a
 
-def t63 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 72 0xb02150214080002030200021a060608060609011f80030602080200100000380823068001118001000809000009010b0002020015010304801500058001010000000d
+def t63 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 72 0xb02170213080002030200022005050805050d011f8003050208020012000032082906800111800100080d00000d010b0002020017010304801700058001010000000a
 
-def t66 : List (SectionPolynomial.Term 5) := read ![3,1,1,2,2] 11 0x400060183000d
+def t66 : List (SectionPolynomial.Term 5) := read ![3,1,1,2,2] 11 0x600050183000a
 
-def t67 : List (SectionPolynomial.Term 5) := read ![2,1,1,2,2] 6 0x170180000d
+def t67 : List (SectionPolynomial.Term 5) := read ![2,1,1,2,2] 6 0x160180000a
 
-def t68 : List (SectionPolynomial.Term 5) := read ![3,2,2,2,2] 23 0x450782000203880600000d
+def t68 : List (SectionPolynomial.Term 5) := read ![3,2,2,2,2] 23 0x450782000203880500000a
 
-def t69 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 20 0x6060480020603860600000d
+def t69 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 20 0x5050480020503860500000a
 
-def t76 : List (SectionPolynomial.Term 5) := read ![1,3,3,3,2] 45 0xa82148c03030c03100a86060101030108000001000d
+def t76 : List (SectionPolynomial.Term 5) := read ![1,3,3,3,2] 45 0xa82148c03030903120a86050101030108000001000a
 
-def t78 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,2] 91 0x2088004802e060200060400020002147f020222830881000b05050a821504811a81248304810681108102020101020200000323068031000b01010480000101000d
+def t78 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,2] 91 0x2088004802d050200050600020002147f020222830881000b04040a821704811a8124830481068110810202010102020000032906803d000b01010480000101000a
 
-def t79 : List (SectionPolynomial.Term 5) := read ![3,1,3,3,2] 37 0x602000604000200140481020200000c841e000b01010480000101000d
+def t79 : List (SectionPolynomial.Term 5) := read ![3,1,3,3,2] 37 0x502000506000200130481020200000c8422000b01010480000101000a
 
-def t82 : List (SectionPolynomial.Term 5) := read ![3,3,1,3,2] 37 0x602000604000200140481020200000c841e000b01010480000101000d
+def t82 : List (SectionPolynomial.Term 5) := read ![3,3,1,3,2] 37 0x502000506000200130481020200000c8422000b01010480000101000a
 
-def t85 : List (SectionPolynomial.Term 5) := read ![1,2,2,1,2] 8 0x183000d
+def t85 : List (SectionPolynomial.Term 5) := read ![1,2,2,1,2] 8 0x183000a
 
-def t91 : List (SectionPolynomial.Term 5) := read ![3,4,3,3,3] 145 0x22a5202080231000800437480007280003302802e021400020100022f0202010941318001060000001c0011090002051005308108020030810103020042862e021e0b0231141e040804190602000309070006000508011902060410020502000104030c020507128107030003200b1506010803100101000480030100010d
+def t91 : List (SectionPolynomial.Term 5) := read ![3,4,3,3,3] 145 0x235460208023d00080004187f74800072800002247f02802d021300020100022c0202010d393180010500000019000f0d0002041204308108020030810103020042862d02220b023d132206080615050200030d07000500040801150205061202040200010603090204071281070300031e0b1705010803120101000480030100010a
 
-def t100 : List (SectionPolynomial.Term 5) := read ![3,3,3,4,3] 137 0x5020050000049800d8246188a368701287f508027804229822202063406010100012e209116090212022209040402046c000200000406170e811617851e060008000b020009190509800b06010500030500010d
+def t100 : List (SectionPolynomial.Term 5) := read ![3,3,3,4,3] 137 0x4020053000049800d8201107f188a368701287f5080278070298240020501247f05010100012d20911c0d021b02400d0606020601227f000200000605160e811c178522050008000b02000d150409800b05010400030400010a
 
-def t106 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2060002060600000d
+def t106 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2050002050500000a
 
-def t107 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2140002060600000d
+def t107 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2130002050500000a
 
-def t109 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,1] 43 0x20b160600160211810006050200080200020012800602060215060201020010011506010100010d
+def t109 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,1] 43 0x20b1c05001c0211810005040200080200020012800502050217050201020012011705010100010a
 
-def t164 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,3] 137 0x502005009811381464080160206460c831f8012024d0002000004064d1682000025810242228402340b812a20840008001e020009190505188006822206823409040402041706010100011609855809850b06010500030500010d
+def t236 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 5 0xd68050000
 
-def t180 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,1] 66 0x515002680170d841c82630006021712812200010b10860602040902042202040200010604801e0480000005050d
-
-def t190 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,2] 112 0x7005b08800f816a02081a126a0a8119800a023000040032300608160001218002441e8302510a81251b83000300150208070507011a05813b05815104040a0412010103011a078304147f0783080101070307015f
-
-def t223 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,2,1] 46 0x16062512440880441180031c7f46461203287f08250b8325092212510616061608101a06080629191a081001
-
-def t248 : List (SectionPolynomial.Term 6) := read ![3,3,3,3,3,1] 25 0x422a4201803422332a058033011e7f0b580b160b0b22160b06
-
-def t257 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 5 0x963060000
-
-def t390 : List (SectionPolynomial.Term 5) := read ![5,2,2,2,2] 15 0x2a140601012e1a0800005014146b
+def t369 : List (SectionPolynomial.Term 5) := read ![5,2,2,2,2] 15 0x35130501012d2008000053131302207f
 
 end OMA.MDO4.PackedProofTables
 
@@ -7484,22 +7474,22 @@ private theorem axisOrder_injective : ∀ j, Function.Injective (axisOrder j) :=
 def axes (j : Fin 16) : Fin 3 ↪ Fin 13 := ⟨axisOrder j, axisOrder_injective j⟩
 
 def terms : Fin 16 → List (SectionPolynomial.Term 3) := ![
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 17 0x10002060202090629090002090906000d,
-  OMA.MDO4.PackedProofTables.read ![3,3,4] 24 0x2040902042202040200010604801e0480000005050d,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x20402038002042900011400010000010d,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x2020602000602042900011400010000010d,
-  OMA.MDO4.PackedProofTables.read ![2,4,4] 31 0x1000011180501180c0504810c80000481050e0e050005050d,
-  OMA.MDO4.PackedProofTables.read ![2,4,4] 32 0x108904810c80000481050e0e050005050d,
-  OMA.MDO4.PackedProofTables.read ![2,4,3] 18 0x9850b06010500030500010d,
-  OMA.MDO4.PackedProofTables.read ![2,4,3] 24 0xc860380000100038005070500010d,
-  OMA.MDO4.PackedProofTables.read ![3,4,3] 23 0x60008000b020009190509800b06010500030500010d,
-  OMA.MDO4.PackedProofTables.read ![3,4,3] 30 0x6010800060c860380000100038005070500010d,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 17 0x100020502020d052f0d00020d0d05000a,
+  OMA.MDO4.PackedProofTables.read ![3,3,4] 24 0x2060d0206400206020001050480220480000004040a,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x20602038002062f00011300010000010a,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x2020502000502062f00011300010000010a,
+  OMA.MDO4.PackedProofTables.read ![2,4,4] 31 0x100000f14040114090404810c80000481040c0c040004040a,
+  OMA.MDO4.PackedProofTables.read ![2,4,4] 32 0x108904810c80000481040c0c040004040a,
+  OMA.MDO4.PackedProofTables.read ![2,4,3] 18 0x9850b05010400030400010a,
+  OMA.MDO4.PackedProofTables.read ![2,4,3] 24 0xc860380000100038004070400010a,
+  OMA.MDO4.PackedProofTables.read ![3,4,3] 23 0x50008000b02000d150409800b05010400030400010a,
+  OMA.MDO4.PackedProofTables.read ![3,4,3] 30 0x5010800050c860380000100038004070400010a,
   OMA.MDO4.PackedProofTables.t9,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 24 0x60108000609830380000480030100010d,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 24 0x50108000509830380000480030100010a,
   OMA.MDO4.PackedProofTables.t9,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 25 0x402000900000609830380000480030100010d,
-  OMA.MDO4.PackedProofTables.read ![4,4,4] 64 0xc8524851089188504810e3c3c0e0c84000481050e0e050005050d,
-  OMA.MDO4.PackedProofTables.read ![4,4,3] 36 0x2060419022006040502040e078001190205020162180e00032006010500030500010d
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 25 0x602000d00000509830380000480030100010a,
+  OMA.MDO4.PackedProofTables.read ![4,4,4] 64 0xc8524851089188504810c34340c0c84000481040c0c040004040a,
+  OMA.MDO4.PackedProofTables.read ![4,4,3] 36 0x2050615021e05060402060c078001150204020151140c00031e05010400030400010a
   ]
 
 end OMA.MDO4.TripleSectionData
@@ -8625,7 +8615,7 @@ private theorem scalar_budget (U : Unitary4) (x : Fin 5 → ℝ)
   simp only [Fin.sum_univ_five, axes_row] at h
   exact h
 
-private def table2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 6 0x2060600000d
+private def table2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 6 0x2050500000a
 
 private def costMap37_2 : Fin 3 ↪ Fin 5 := ⟨![3, 1, 2], by decide +kernel⟩
 
@@ -8719,7 +8709,7 @@ private theorem generator82_value (x : Fin 5 → ℝ) :
     value x table82 = generator82.value x :=
   SectionExpression.value_eq_of_check 2 (.table table82) generator82 (by decide +kernel) x
 
-private def table83 : List (Term 5) := OMA.MDO4.PackedProofTables.t257
+private def table83 : List (Term 5) := OMA.MDO4.PackedProofTables.t236
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8805,7 +8795,7 @@ private theorem generator89_value (x : Fin 5 → ℝ) :
     value x table89 = generator89.value x :=
   SectionExpression.value_eq_of_check 2 (.table table89) generator89 (by decide +kernel) x
 
-private def table90 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 26 0x6307f19230c7f0b207f2d6423047f36047f041d027f0b047f24067f3006127f28283c760f0f2824067f0101054b
+private def table90 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 26 0x6307f15230c7f0b207f285423047f7a061d027f0b047f24067f4471252534630e0e2524067f0101044a
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8820,7 +8810,7 @@ private theorem scalar90_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table91 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 40 0x7230a7f0a17227f077c64760a7c6f48087f530318127f2d11027f643c36047f326f0c8218127f0e0e3c760f0f2448067f03030f40
+private def table91 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 40 0x7230a7f1017227f0769546310695c48087f0f027f0318127f2811027f54347a4d5c0c8218127f0c0c34630e0e216c03030e38
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8835,7 +8825,7 @@ private theorem scalar91_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table92 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 26 0x6307f19230c7f0b207f2d6423047f36047f041d027f0b047f24067f3006127f28283c760f0f2824067f0101054b
+private def table92 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 26 0x6307f15230c7f0b207f285423047f7a061d027f0b047f24067f4471252534630e0e2524067f0101044a
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8850,7 +8840,7 @@ private theorem scalar92_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table93 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 40 0x7230a7f0a17227f077c64760a7c6f48087f530318127f2d11027f643c36047f326f0c8218127f0e0e3c760f0f2448067f03030f40
+private def table93 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 40 0x7230a7f1017227f0769546310695c48087f0f027f0318127f2811027f54347a4d5c0c8218127f0c0c34630e0e216c03030e38
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8865,7 +8855,7 @@ private theorem scalar93_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table94 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 57 0x4207f08207f04507f080f1c7f101f0c7f07107f080f0c7f07407f0c8010187f0a1f027f1f047f4f0880100c7f04530f047f38022d323f1704327f0880101a7f0c0c21750480100e7f048103030c3f0000011a
+private def table94 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 57 0x4207f08207f04507f080f1c7f121f0c7f07107f080f0c7f07407f0c8010187f101f027f1f047f4308806f060f027f0f047f3202284d3c1604327f0880101a7f09091f620480100e7f04810303093c00000120
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8880,7 +8870,7 @@ private theorem scalar94_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table95 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 84 0x7231e7f0f470a7f0a17127f07230a7f0a17427f0c80361a7f0f018f027f6b027f6c067f0880480e7f077c64760a7c6f48087f530318327f0e8136187f6f23027f6b027f6c027f6c047f0980480c7f2d11027f643c36047f326f188218327f0c80361a7f28286c027f6c067f0880480e7f0e0e3c760f0f2448067f03030f40
+private def table95 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 84 0x7231e7f0e470a7f1017127f07230a7f1017427f0c80361a7f0e018f027f6b027f6c067f0880480e7f0769546310695c48087f0f027f0318327f0e8136187f5c23027f6b027f6c027f6c047f0980480c7f2811027f54347a4d5c188218327f0c80361a7f25256c027f6c067f0880480e7f0c0c34630e0e216c03030e38
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8895,7 +8885,7 @@ private theorem scalar95_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table96 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,3,3,3,1] 22 0x206041902080405020118020310020102030305115f
+private def table96 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,3,3,3,1] 22 0x2050615020806040201140203120201020303040f73
 
 private def generator96 : Expr 5 := replace 0 (constant 1) generator6
 
@@ -8903,7 +8893,7 @@ private theorem generator96_value (x : Fin 5 → ℝ) :
     value x table96 = generator96.value x :=
   SectionExpression.value_eq_of_check 3 (.table table96) generator96 (by decide +kernel) x
 
-private def table97 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x200020800005f
+private def table97 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x2000208000073
 
 private def generator97 : Expr 5 := replace 0 (constant 1) generator84
 
@@ -8911,7 +8901,7 @@ private theorem generator97_value (x : Fin 5 → ℝ) :
     value x table97 = generator97.value x :=
   SectionExpression.value_eq_of_check 2 (.table table97) generator97 (by decide +kernel) x
 
-private def table98 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x206000201005f
+private def table98 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x2050002010073
 
 private def generator98 : Expr 5 := replace 0 (constant 1) generator85
 
@@ -9255,11 +9245,11 @@ open SectionPolynomial (Term)
 
 def rowIndex : Fin 4 → Fin 73 := ![10, 40, 63, 64]
 
-private def termList0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x60600000d
+private def termList0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x50500000a
 
-private def termList1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 5 0x420000000d
+private def termList1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 5 0x700000000a
 
-private def termList2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 20 0x5850606810002060600000d
+private def termList2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 20 0x5850506810002050500000a
 
 private def termList3 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 1, 0, 0]⟩]
 
@@ -9269,11 +9259,11 @@ private def termList5 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 
 
 private def termList6 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 0, 1, 0]⟩, ⟨1, ![0, 1, 0, 0, 0]⟩]
 
-private def termList7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,1,2] 14 0xb0000000203820600000d
+private def termList7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,1,2] 14 0xb0000000203820500000a
 
-private def termList8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 15 0x18a000d
+private def termList8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 15 0x18a000a
 
-private def termList9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 19 0x18303860600000d
+private def termList9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 19 0x18303860500000a
 
 private def termList10 : List (Term 5) := OMA.MDO4.PackedProofTables.t69
 
@@ -9285,9 +9275,9 @@ private def termList13 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0,
 
 private def termList14 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 0, 1, 0]⟩, ⟨1, ![1, 0, 0, 0, 0]⟩]
 
-private def termList15 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,1,2] 5 0x60600000d
+private def termList15 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,1,2] 5 0x50500000a
 
-private def termList16 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2] 11 0x6810002060600000d
+private def termList16 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2] 11 0x6810002050500000a
 
 def factor : Fin 17 → List (Term 5) := ![termList0, termList1, termList2, termList3, termList4, termList5, termList6, termList7, termList8, termList9, termList10, termList11, termList12, termList13, termList14, termList15, termList16]
 
@@ -9808,10 +9798,10 @@ private def factor (a b c d f : R) : R :=
   (1+f)*(base a c d f u+b*tailWeight c d f u)
 
 private def remainderTerms : Fin 4 → List (Term 4) := ![
-  OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xf180a7f2c1b1b40680f0f30087f4018007f,
-  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x1b30067f2c61540e7f30087f36730190047f1b2801b4027f019c027f540c7f60087f36360288047f0f357461019c0c7f30087f1b0f78087f1b0f48007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xf562c7378067f6836600e7f400f21800f01f0027f02a0027f0288047f362401c0027f01a8027f600c7f30087f247302a0047f0f7302a0027f01f0027f03b0047f0f2401a8027f3601a80c7f401b1b78047f0f1b0190027f3601a8047f0f1b361b48007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2b28067f24047f5a027f5a067f2c28240c7f0f300a7f0188027f01b8067f2701ae027f01d2027f01ba047f21136135240a7f1b30067f1b1b01a8027f01f0067f7401d8027f01ba027f0282047f001349283c0a7f0f5621214e38067f24702448047f0021210f18007f
+  OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xe180a7f27181838580e0e6d3818007f,
+  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x187d2750540e7f6d2b600190047f182501b4027f019c027f540c7f60087f2b2b0288047f0e2a6150019c0c7f6d180e78087f180e48007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xe49276078067f582b600e7f380e21800e01f0027f02a0027f0288047f2b2101c0027f01a8027f600c7f6d216002a0047f0e6002a0027f01f0027f03b0047f0e2101a8027f2b01a80c7f38181878047f0e180190027f2b01a8047f0e182b1848007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2628067f795a027f5a067f2725240c7f0e300a7f0188027f01b8067f2401ae027f01d2027f01ba047f1f11502a240a7f187d181801a8027f01f0067f6101d8027f01ba027f0282047f00113e253c0a7f0e491f1f4238067f215d2148047f001f1f0e18007f
 ]
 
 def bernsteinRow (j : Fin 5) (a c d f : R) : R :=
@@ -11425,39 +11415,39 @@ namespace OMA.MDO4.SixPrincipalDFFCapData
 
 open SectionPolynomial (Term)
 
-def quotient : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 273 0x2192681041e7f10847b2484011e7f00018181170202167f00020e80011e7f168a01187f17000904060009425f810213800104020b00630380060200040108040002006b01814a8312826c448b02020201467f168602227f408b1480150000002a020200000217052001800530830c8801167f0c8801467f021704040480020404024d000b018001128202167f128e023a7f128e1e000b010106810303050500000101000d
+def quotient : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 273 0x2152681041e7f108402187f2484011e7f00018181160202167f00020e80011e7f168a01187f16000d0605000d705f810213800106020b006803800502000601080600020002207f01814a83128201227f448b02020201467f168602227f408b14801700000035020200000216041e01800430830c8801167f0c8801467f021606060480020606026e000b018001128202167f128e023a7f128e22000b010106810303040400000101000a
 
-def boundaryFour : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,4,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b010106810303050500000101000d
+def boundaryFour : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,4,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b010106810303040400000101000a
 
-def boundaryThree : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 17 0x10002060202090629090002090906000d
+def boundaryThree : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 17 0x100020502020d052f0d00020d0d05000a
 
 private def cost0 : List (Term 6) := [⟨1, ![0, 0, 0, 0, 1, 0]⟩,
     ⟨1, ![0, 0, 0, 1, 0, 0]⟩,
     ⟨-1, ![1, 0, 0, 1, 1, 0]⟩]
 
-private def cost1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,1,2,2] 6 0x170180000d
+private def cost1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,1,2,2] 6 0x160180000a
 
-private def cost2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,2,2] 11 0x400060183000d
+private def cost2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,2,2] 11 0x600050183000a
 
-private def cost3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,2] 9 0x171706060180000d
+private def cost3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,2] 9 0x161605050180000a
 
-private def cost4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,2] 17 0x120004000b068206060180000d
+private def cost4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,2] 17 0x1b0006000b068205050180000a
 
-private def cost5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 16 0x142f782f522f404008247f78400c2c7f2f081c7f01187f0d
+private def cost5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 16 0x132c0c087f2c462c383808247f0c087f380c2c7f2c081c7f01187f0a
 
-private def cost6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 35 0x142f782f2a1403230756035600081a7f4b0e3d0e56050c167f29121909072305081c7f02290914000d
+private def cost6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 35 0x132c0c087f2c351303290749034900081a7f4a0c370c49040c167f2f1b150d072904081c7f022f0d13000a
 
-private def cost7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,3,2] 96 0x188202267f0c832a830c83428202019e7f2a830683128318820801ce7f0c820c267f0f0f1b1b0f18267f07070f0f070c01fe7f068208267f03030c0c0308019e7f02020404020101867f00000101000d
+private def cost7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,3,2] 96 0x188202267f0c832a830c83428202019e7f2a830683128318820801ce7f0c820c267f0e0e18180e18267f07070e0e070c01fe7f068208267f030309090308019e7f02020606020101867f00000101000a
 
-private def cost8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,1] 5 0x10006170d
+private def cost8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,1] 5 0x10005160a
 
-private def cost9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,3,2] 17 0x40002000606810180000101000d
+private def cost9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,3,2] 17 0x60002000506810180000101000a
 
-private def cost10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 7 0x6082e0825290d
+private def cost10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 7 0x5082d08332f0a
 
-private def cost11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,2,3,1,1,1] 6 0x61e0615290d
+private def cost11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,2,3,1,1,1] 6 0x52205172f0a
 
-private def cost12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,2,1,1,1] 6 0x450114170d
+private def cost12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,2,1,1,1] 6 0x450113160a
 
 def costs : Fin 13 → List (Term 6) := ![cost0, cost1, cost2, cost3, cost4, cost5, cost6, cost7, cost8, cost9, cost10, cost11, cost12]
 
@@ -11940,9 +11930,9 @@ open SixSectionData (axes terms)
 
 open SixChamberProjection (projected projected_budget)
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 9 0x60182000d
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 9 0x50182000a
 
-private def quotientTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2,2] 93 0x2929011c7f0382090002011a7f02800b0002227f038109020063000609800900003b46020200000402000b1685580180062e0680128610831e0006078201080182000d
+private def quotientTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2,2] 93 0x2f2f011c7f03820d0002011a7f02800b0002227f03810d020068000509800d000003087f01107f020200000602000b1685021e7f0180052d068012861083220005078201080182000a
 
 private def dcfMap : Fin 3 ↪ Fin 6 := ⟨![0,2,4], by decide +kernel⟩
 
@@ -12225,7 +12215,7 @@ theorem divisor42_pos : PositiveOnBudget (FourSectionData.axes 17) divisor42 :=
 
 def divisor44 : List (Term 4) := OMA.MDO4.PackedProofTables.t31
 
-private def quotient44 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,3,3,2] 13 0x608060100030008000001000d
+private def quotient44 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,3,3,2] 13 0x508050100030008000001000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -12233,9 +12223,9 @@ theorem divisor44_pos : PositiveOnBudget (FourSectionData.axes 18) divisor44 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 18) _ quotient44
     (fun U => NineMaximizers.evaluate_pos_table U 18) (by decide +kernel) (by decide +kernel)
 
-def divisor46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 22 0x60614020002060105810b000480010000000d
+def divisor46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 22 0x50513020002050105810b000480010000000a
 
-private def quotient46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 5 0x180000d
+private def quotient46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 5 0x180000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -12806,9 +12796,9 @@ theorem divisor159_pos : PositiveOnBudget (TripleSectionData.axes 3) divisor159 
   SectionFactorBudget.positive_factor _ (TripleSectionData.terms 3) _ quotient159
     (fun U => ThreeAxisBudget.evaluate_pos U 3) (by decide +kernel) (by decide +kernel)
 
-def divisor160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 17 0xb0204000601800204801e0000000d
+def divisor160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 17 0xb020600050180020480220000000a
 
-private def quotient160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 8 0x183000d
+private def quotient160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 8 0x183000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -12816,7 +12806,7 @@ theorem divisor160_pos : PositiveOnBudget (FourSectionData.axes 10) divisor160 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 10) _ quotient160
     (fun U => NineMaximizers.evaluate_pos_table U 10) (by decide +kernel) (by decide +kernel)
 
-def divisor161 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,3,3,3] 118 0x20902020006000212040400060609021706000f801d020102000101080402000900000606800c840480530a068104800a04020402050306800c8103070107131b8902387f06800c8404800c0306810480030100010d
+def divisor161 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,3,3,3] 118 0x20d0202000500021b06060005050d021605000f801a020102000101080602000d00000506800c8404800f027f10068104801006020602040306800c8103070107111b8902387f06800c840480090306810480030100010a
 
 def divisor168 : List (Term 5) := OMA.MDO4.PackedProofTables.t91
 
@@ -12870,7 +12860,7 @@ private def certificate14 : Certificate 6 7 :=
   ⟨terms 14,
    constTable 6,
    ![[⟨6, ![0, 0, 1, 2, 1, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![3,1,3,3,2,1] 5 0x1c4b1c7a044e7f,
+   OMA.MDO4.PackedProofTables.read ![3,1,3,3,2,1] 5 0x194a1967044e7f,
    [⟨6, ![0, 0, 1, 1, 1, 1]⟩],
    [⟨6, ![0, 0, 0, 1, 1, 1]⟩],
    [⟨6, ![0, 0, 0, 0, 0, 0]⟩,
@@ -13052,10 +13042,10 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 20 :=
   ⟨slope1, constTable 12,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 14 0x1f0067f302c7f305c7f3601c0047f36602c7f305a7f1b361b1b3630127f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 14 0x1f0067f302c7f305c7f2b01c0047f2b602c7f305a7f182b18182b30127f,
    [⟨8, ![1, 0, 0, 1, 0]⟩,
     ⟨48, ![2, 1, 0, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 11 0xc707f2c28366a7f78682448727f2c2b2c,
+   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 11 0xc707f2725366a7f0c087f582148727f272627,
    [⟨24, ![1, 0, 0, 0, 1]⟩],
    [⟨12, ![1, 1, 0, 0, 1]⟩,
     ⟨27, ![2, 2, 0, 0, 1]⟩,
@@ -13098,7 +13088,7 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate2 : Certificate 5 20 :=
   ⟨slope2, constTable 1,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x5a0601887f0710070601867f00010000012a,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x4e0601887f0712070601867f000100000135,
    [],
    [],
    [],
@@ -13239,18 +13229,18 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 21 :=
   ⟨slope1, constTable 24,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,2,2,3] 4 0x245e7f01905e7f1b60147f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,2,2,3] 4 0x245e7f01905e7f1860147f,
    [⟨24, ![0, 0, 2, 1, 1]⟩,
     ⟨72, ![3, 2, 0, 1, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 10 0xf18487f562448487f30067f284a7f2c3e68,
-   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 7 0xc1a7f01c0267f3c187f2160247f1b300c7f,
-   OMA.MDO4.PackedProofTables.read ![3,4,2,2,2] 6 0x184e7f0f18127f0190027f68027f30527f,
+   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 10 0xe18487f492148487f7d284a7f273658,
+   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 7 0xc1a7f01c0267f3c187f1f60247f18300c7f,
+   OMA.MDO4.PackedProofTables.read ![3,4,2,2,2] 6 0x184e7f0e18127f0190027f68027f30527f,
    [],
-   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 5 0x303e7f1b483e7f1b180c7f,
+   OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 5 0x303e7f18483e7f18180c7f,
    [],
    [⟨45, ![1, 1, 1, 2, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,2,3,2] 5 0x18767f0e48787f7c787f28147f,
-   OMA.MDO4.PackedProofTables.read ![2,2,2,2,3] 5 0x1b18447f1b1b18127f,
+   OMA.MDO4.PackedProofTables.read ![4,4,2,3,2] 5 0x18767f0c48787f7c787f28147f,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,2,3] 5 0x1818447f181818127f,
    [⟨18, ![1, 1, 2, 0, 0]⟩,
     ⟨6, ![1, 1, 2, 0, 1]⟩,
     ⟨18, ![2, 2, 2, 0, 0]⟩],
@@ -13262,7 +13252,7 @@ private def certificate1 : Certificate 5 21 :=
    [],
    [⟨8, ![2, 0, 0, 0, 2]⟩],
    [],
-   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 7 0x30727f24647f366001d47f363630247f],
+   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 7 0x30727f24647f2b6001d47f2b2b30247f],
    List.replicate 1 denominatorTable, 1, ![8, 7, 3, 2, 2], 18⟩
 
 set_option maxRecDepth 180000 in
@@ -13298,7 +13288,7 @@ private def certificate2 : Certificate 5 21 :=
    [],
    [],
    [],
-   OMA.MDO4.PackedProofTables.read ![4,4,1,3,3] 14 0x4587f030c527f0300010c0c507f010500010315,
+   OMA.MDO4.PackedProofTables.read ![4,4,1,3,3] 14 0x4587f030c527f030001090c507f010400010317,
    [⟨2, ![0, 0, 1, 0, 2]⟩,
     ⟨2, ![1, 1, 1, 0, 2]⟩],
    [],
@@ -13309,7 +13299,7 @@ private def certificate2 : Certificate 5 21 :=
    [],
    [],
    [],
-   OMA.MDO4.PackedProofTables.read ![5,4,2,3,3] 19 0x4667f044e7f04607f08033d0401a67f0303010c3d0201a47f010301010304127f],
+   OMA.MDO4.PackedProofTables.read ![5,4,2,3,3] 19 0x4667f044e7f04607f0803370401a67f03030109370201a47f010301010304127f],
    List.replicate 0 denominatorTable, 1, ![7, 6, 2, 2, 2], 12⟩
 
 set_option maxRecDepth 180000 in
@@ -13680,39 +13670,39 @@ private def p0 : List (Term 6) := [⟨1, ![0, 0, 0, 1, 0, 0]⟩,
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,1] 6 0x170180000d
+private def p1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,1] 6 0x160180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,1] 11 0x400060183000d
+private def p2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,1] 11 0x600050183000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x171706060180000d
+private def p3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x161605050180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2,1] 17 0x120004000b068206060180000d
+private def p4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2,1] 17 0x1b0006000b068205050180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,1,2] 6 0x170180000d
+private def p5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,1,2] 6 0x160180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,2,1,2] 11 0x400060183000d
+private def p6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,2,1,2] 11 0x600050183000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,1,2] 9 0x290600170180000d
+private def p7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,1,2] 9 0x2f0500160180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,2,1,2] 17 0x12018006000400060183000d
+private def p8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,2,1,2] 17 0x1b018005000600050183000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1,2] 15 0x98202167f290000170180000d
+private def p9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1,2] 15 0x98202167f2f0000160180000a
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
@@ -14620,10 +14610,10 @@ set_option maxHeartbeats 160000000 in
 private def certificate43 : Certificate 6 5 :=
   ⟨terms 43,
    constTable 48,
-   ![OMA.MDO4.PackedProofTables.read ![2,1,3,3,3,3] 22 0x600c7f40047f40207f40047f400c7f01c0027f0180047f01801e7f1e067f300c7f354f40267f60387f21200a7f40067f401a7f060e7f190c0e7f0c147f,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,3] 17 0x600a7f0180027f0180047f2120107f0180027f0180047f757e60147f077030067f194828067f7a,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,2] 16 0x60087f0180047f0180147f0180047f36757e397e400e7f685a047f24047f2c44047f200e7f,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,2] 19 0x60047f393901a00c7f39397e01c0027f01e0027f01e0027f02c00a7f371b355a027f019c027f0198027f7e01b4087f,
+   ![OMA.MDO4.PackedProofTables.read ![2,1,3,3,3,3] 22 0x600c7f7b40207f7b400c7f01c0027f0180047f01801e7f1e067f300c7f2a4340267f60387f1f200a7f40067f401a7f060e7f150c0e7f0c147f,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,3] 17 0x600a7f770180047f1f20107f770180047f626b60147f075d7d153b28067f67,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,2] 16 0x60087f0180047f0180147f0180047f2b626b306b400e7f585a047f792744047f200e7f,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,2] 19 0x60047f303001a00c7f30306b01c0027f01e0027f01e0027f02c00a7f2e182a5a027f019c027f0198027f6b01b4087f,
    [⟨48, ![0, 0, 0, 0, 0, 0]⟩]],
    [[⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 0, 0, 0, 0]⟩]],
@@ -14711,7 +14701,7 @@ private def certificate62 : Certificate 6 11 :=
     ⟨1, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨1, ![0, 1, 0, 0, 1, 1]⟩,
     ⟨1, ![0, 1, 0, 1, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 14 0x1e2e068215030c1a0c100a7f31,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 14 0x222d06821703092009100a7f3d,
    [⟨2, ![1, 0, 0, 2, 2, 0]⟩],
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩],
    [⟨2, ![1, 0, 0, 0, 2, 2]⟩],
@@ -14877,7 +14867,7 @@ private def certificate91 : Certificate 6 2 :=
    [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 0, 0, 1, 0, 0]⟩,
     ⟨1, ![1, 0, 0, 0, 0, 0]⟩]],
-   [OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,2] 21 0x2e2e16060180140b000b0185000d],
+   [OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,2] 21 0x2d2d1c050180130b000b0185000a],
    0, ![4, 3, 3, 2, 2, 2], 14⟩
 
 set_option maxRecDepth 140000 in
@@ -24173,9 +24163,9 @@ open SectionPolynomial (Term)
 
 open SectionFactorBudget (PositiveOnBudget)
 
-def divisor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 9 0x460900001e0000000d
+def divisor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 9 0x1107f0d0000220000000a
 
-private def quotient3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,3,3] 18 0x9830380000480030100010d
+private def quotient3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,3,3] 18 0x9830380000480030100010a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -24240,9 +24230,9 @@ theorem divisor81_pos : PositiveOnBudget (FourSectionData.axes 37) divisor81 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 37) _ quotient81
     (fun U => NineMaximizers.evaluate_pos_table U 37) (by decide +kernel) (by decide +kernel)
 
-def divisor124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 24 0x9000202001402000229068106060183000d
+def divisor124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 24 0xd00020200130200022f068105050183000a
 
-private def quotient124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,1,2,2] 4 0xd
+private def quotient124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,1,2,2] 4 0xa
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -24250,9 +24240,9 @@ theorem divisor124_pos : PositiveOnBudget (FourSectionData.axes 11) divisor124 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 11) _ quotient124
     (fun U => NineMaximizers.evaluate_pos_table U 11) (by decide +kernel) (by decide +kernel)
 
-def divisor142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2] 49 0x90963001180006306062a018002290580450200020609816b0a8205810b000480010000000d
+def divisor142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2] 49 0xd0d6800118000680505350180022f05804502000205098102207f0a8205810b000480010000000a
 
-private def quotient142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x180000d
+private def quotient142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x180000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -24279,9 +24269,9 @@ theorem divisor161_pos : PositiveOnBudget (FiveSectionData.axes 23) divisor161 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 23) _ quotient161
     (CompactFiveSigns.evaluate_pos 23) (by decide +kernel) (by decide +kernel)
 
-def divisor163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 45 0x29038009000202000b00140200090200023b4d000a8406060b0783060182000d
+def divisor163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 45 0x2f03800d000202000b001302000d02000203087f6e000a8405050b0783050182000a
 
-private def quotient163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 7 0x182000d
+private def quotient163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 7 0x182000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -24319,9 +24309,9 @@ theorem divisor172_pos : PositiveOnBudget (FiveSectionData.axes 33) divisor172 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 33) _ quotient172
     (CompactFiveSigns.evaluate_pos 33) (by decide +kernel) (by decide +kernel)
 
-def divisor173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 49 0x20b0602000201060b060b02000602010206080803000a83010b000b000484010183000d
+def divisor173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 49 0x20b0502000201050b050b02000502010205080803000a83010b000b000484010183000a
 
-private def quotient173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 13 0x160614140184000d
+private def quotient173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 13 0x1c0513130184000a
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -24329,7 +24319,7 @@ theorem divisor173_pos : PositiveOnBudget (FiveSectionData.axes 68) divisor173 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 68) _ quotient173
     (CompactFiveSigns.evaluate_pos 68) (by decide +kernel) (by decide +kernel)
 
-def divisor194 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 163 0x128100061382000614801406000000061d02010e80010808800900001e0c804b8015804b801883128005031281040a0403074e810204021883050306800c810307010713368703800001450103040e7f0001140c821a1880030c2f038006830c8404800c0306810480030100010d
+def divisor194 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 163 0x128100051382000514801305000000051a02010e80010808800d0000220c804b8015804b80188312800403128106100603074e810206021883040306800c810307010711368703800001450103040e7f0001130c8220188003092c038006830c840480090306810480030100010a
 
 private def quotient194 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 0, 0, 0]⟩]
@@ -24608,9 +24598,9 @@ set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
 private def certificate58 : Certificate 6 23 :=
   ⟨terms 58,
-   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,2] 5 0x1abb1e0d980087f05d5cffeb6b8047f05d5cffeb6b8027f656ec685bbaea0007f,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,2] 5 0x1abb1e0d980087f05d5cffeb6b8047f05d5cffeb6b8027f556ec685bbaea0007f,
    ![OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,3] 12 0x11a68ba6b0067f2589f0d9ade00c7f05adc782e4801e7f51dd87cbd03c7f11a68ba6b0067f05adc782e4800c7f08b3f3a39fc4287f05adc782e4800c7f05adc782e4801e7f06d0d3b7f2c42c7f51dd87cbd0347f06d0d3b7f2c4647f,
-   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 26 0x1abb1e0d980247f01abb1e0d980487f01abb1e0d980247f01abb1e0d980487f05d5cffeb6b8207f0190f1c3d1f0047f05d5cffeb6b8247f05d5cffeb6b8187f048295a28b80087f048295a28b80027f07bdb7e8d2ec1e7f02b6b3db9bc0027f028ff0e5eeec027f07eb87ddacf4027f07bdb7e8d2ec1a7f0190f1c3d1f00c7f05d5cffeb6b80c7f02b6b3db9bc00a7f028ff0e5eeec027f07eb87ddacf40a7f07bdb7e8d2ec0e7f02b6b3db9bc00a7f02e9f39984f8067f02b6b3db9bc0027f02e9f39984f8047f65,
+   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 26 0x1abb1e0d980247f01abb1e0d980487f01abb1e0d980247f01abb1e0d980487f05d5cffeb6b8207f0190f1c3d1f0047f05d5cffeb6b8247f05d5cffeb6b8187f048295a28b80087f048295a28b80027f07bdb7e8d2ec1e7f02b6b3db9bc0027f028ff0e5eeec027f07eb87ddacf4027f07bdb7e8d2ec1a7f0190f1c3d1f00c7f05d5cffeb6b80c7f02b6b3db9bc00a7f028ff0e5eeec027f07eb87ddacf40a7f07bdb7e8d2ec0e7f02b6b3db9bc00a7f02e9f39984f8067f02b6b3db9bc0027f02e9f39984f8047f55,
    OMA.MDO4.PackedProofTables.read ![1,2,4,3,3,4] 15 0x2d6e3c1b28001ae7f0198ac9d8880087f01f3eac2c1f8087f02958f8eeedc107f0dfbf0af88dc087f0d9387e789a4327f55d8f0acc0187f018cfcbdc7d0667f0391f280d5b8467f03dedbf4a9b6027f26efb9ce93b6067f03dedbf4a9b6027f3ad5faeed3c4087f189180bfa3ec087f06f6b0e58be82c7f,
    OMA.MDO4.PackedProofTables.read ![2,3,2,3,3,2] 11 0x1e7e7ea9cb4087f04ece7b6b780047f5a82b3968c107f03dedbf4a9b62c7f04fff78e89f8287f078181df8fb81c7f06e0d1f8f8f8047f05d5cffeb6b8087f01e4edc0d49e047f46f2dbc394107f01dcdf828e906a7f,
    OMA.MDO4.PackedProofTables.read ![3,3,2,2,3,3] 7 0x1abb1e0d98003807f05d5cffeb6b80e7f3b98d3a5b0387f06e3b5b5bce0027f0ee7dff9d2e0067f18bea7e3f694067f12f4b1edddc0507f,
@@ -24619,14 +24609,14 @@ private def certificate58 : Certificate 6 23 :=
    OMA.MDO4.PackedProofTables.read ![2,2,3,3,3,2] 12 0x4ece7b6b780087f01e7e7ea9cb4047f5a82b3968c507f03dedbf4a9b6047f07bdb7e8d2ec387f04fff78e89f8187f06e0d1f8f8f8047f01e4edc0d49e087f05d5cffeb6b8047f46f2dbc394307f078181df8fb8207f01dcdf828e90467f,
    OMA.MDO4.PackedProofTables.read ![1,2,2,2,3,3] 5 0x3f8f0fca8a8147f03ede8949a841c7f10e2d7bbc28c027f04a0b2ebed98147f6ce4b0e0a8227f,
    OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,4] 10 0x5d5cffeb6b801967f06d4cfa0d3b4027f108adfd5deee3e7f0d9387e789a43a7f05d5cffeb6b8467f0d9387e789a43e7f02f1f7c3c98e027f2796afa7c9e2067f3cb689c3b4107f3cb689c3b42e7f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,3] 21 0x5d5cffeb6b8067f06beb8c6b5f05a7f03c1b5d5de800c7f03c1b5d5de80247f03a6e190d380107f654e969a9aeda4047f6545fbb5b6b2fc047f5a82b3968c207f05d5cffeb6b8127f06beb8c6b5f01e7f03a6e190d380047f654e969a9aeda4107f653fcdc7c79284107f5a82b3968c0e7f06fdb8dab8a00a7f01e7e7ea9cb4187f01e7e7ea9cb4107f,
-   OMA.MDO4.PackedProofTables.read ![1,4,3,3,3,3] 22 0x5adc782e480307f05d5cffeb6b8067f05adc782e480587f04ece7b6b780127f05d5cffeb6b8027f1b94f3cbf9802e7f0d9387e789a4027f33b59ac9bd8c047f0adb8e85c880027f1da5cdaba6c0227f57c2bcd988347f07bdb7e8d2ec127f028ff0e5eeec027f1eefe3e1efa01e7f05c1a2f0c5bc107f6517a7a3918e90047f05adc782e480027f0884aac49680127f018b81fac2c0367f0385d0ecaa8c3a7f05d5cffeb6b8287f,
-   OMA.MDO4.PackedProofTables.read ![1,3,4,3,3,3] 22 0x57c2bcd988307f018b81fac2c0447f05adc782e4802e7f04ece7b6b780067f05d5cffeb6b8027f1b94f3cbf9802c7f07bdb7e8d2ec067f028ff0e5eeec027f1eefe3e1efa02a7f0385d0ecaa8c327f05d5cffeb6b8127f05adc782e480227f0d9387e789a4027f33b59ac9bd8c107f0adb8e85c880027f1da5cdaba6c01c7f05c1a2f0c5bc047f6517a7a3918e90107f05adc782e480027f0884aac496803a7f05d5cffeb6b8107f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,3] 21 0x5d5cffeb6b8067f06beb8c6b5f05a7f03c1b5d5de800c7f03c1b5d5de80247f03a6e190d380107f554e969a9aeda4047f5545fbb5b6b2fc047f5a82b3968c207f05d5cffeb6b8127f06beb8c6b5f01e7f03a6e190d380047f554e969a9aeda4107f553fcdc7c79284107f5a82b3968c0e7f06fdb8dab8a00a7f01e7e7ea9cb4187f01e7e7ea9cb4107f,
+   OMA.MDO4.PackedProofTables.read ![1,4,3,3,3,3] 22 0x5adc782e480307f05d5cffeb6b8067f05adc782e480587f04ece7b6b780127f05d5cffeb6b8027f1b94f3cbf9802e7f0d9387e789a4027f33b59ac9bd8c047f0adb8e85c880027f1da5cdaba6c0227f57c2bcd988347f07bdb7e8d2ec127f028ff0e5eeec027f1eefe3e1efa01e7f05c1a2f0c5bc107f5517a7a3918e90047f05adc782e480027f0884aac49680127f018b81fac2c0367f0385d0ecaa8c3a7f05d5cffeb6b8287f,
+   OMA.MDO4.PackedProofTables.read ![1,3,4,3,3,3] 22 0x57c2bcd988307f018b81fac2c0447f05adc782e4802e7f04ece7b6b780067f05d5cffeb6b8027f1b94f3cbf9802c7f07bdb7e8d2ec067f028ff0e5eeec027f1eefe3e1efa02a7f0385d0ecaa8c327f05d5cffeb6b8127f05adc782e480227f0d9387e789a4027f33b59ac9bd8c107f0adb8e85c880027f1da5cdaba6c01c7f05c1a2f0c5bc047f5517a7a3918e90107f05adc782e480027f0884aac496803a7f05d5cffeb6b8107f,
    OMA.MDO4.PackedProofTables.read ![1,3,3,3,3,2] 6 0x3e8a19b92b4047f05d5cffeb6b8587f02b6b3db9bc0347f06ff9892e2f00c7f05d5cffeb6b8087f02b6b3db9bc0467f,
    OMA.MDO4.PackedProofTables.read ![2,3,3,1,3,3] 8 0x18ba885c9e201887f66fefbd2f0067f26cae7f494e40c7f0be7d686b0a4027f0abade9fb1c0047f0884aac49680487f04aa9e9dddb80c7f02958f8eeedc227f,
-   OMA.MDO4.PackedProofTables.read ![1,2,2,1,3,2] 7 0x4ece7b6b7800c7f04aa9e9dddb8047f3cf8d2dc8dc8047f039f9ca39af8027f6544e7b2dc94c8047f37a382ddd790007f,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,1,3,2] 7 0x4ece7b6b7800c7f04aa9e9dddb8047f3cf8d2dc8dc8047f039f9ca39af8027f5544e7b2dc94c8047f37a382ddd790007f,
    OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 5 0x10e2d7bbc28c027f04a0b2ebed980a7f03f8f0fca8a8087f03ede8949a841a7f6ce4b0e0a8227f,
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,1,2] 7 0x4aa9e9dddb8047f3cf8d2dc8dc8087f04ece7b6b780087f039f9ca39af8027f6544e7b2dc94c8047f37a382ddd790007f,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,1,2] 7 0x4aa9e9dddb8047f3cf8d2dc8dc8087f04ece7b6b780087f039f9ca39af8027f5544e7b2dc94c8047f37a382ddd790007f,
    [⟨157599940614, ![0, 0, 0, 1, 1, 1]⟩],
    OMA.MDO4.PackedProofTables.read ![2,3,3,3,1,3] 7 0x2d6e3c1b280587f04aa9e9dddb80c7f66fefbd2f0067f26cae7f494e41e7f02958f8eeedc127f0be7d686b0a4067f0884aac496802e7f,
    OMA.MDO4.PackedProofTables.read ![2,2,3,3,1,4] 6 0x1ad9bad85c8507f26f1d8c3ca94407f11bda684e6dc027f149ef1ada0da147f02bdc0dac8f4027f0ad189a1d2f42c7f,
@@ -25698,7 +25688,7 @@ set_option maxHeartbeats 160000000 in
 private def certificate45 : Certificate 6 21 :=
   ⟨terms 45,
    OMA.MDO4.PackedProofTables.read ![2,2,1,1,1,1] 3 0x52d9f2c0027f0db2d688027f02e5ccf690007f,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 65 0xdb2d688127f1ae5ac90247f27de9294127f1ae5ac901e7f5f8ec188187f03d787801e7f01c0999190067f0db2d688347f4492a5b00c7f14d6bcd02a7f0db2d6880c7f0db2d6882c7f02a9ee90127f21bed7941e7f0db2d688067f1ae5ac900c7f26fffddc067f38b79eda1e7f0db2d688067f0db2d6880c7f1af0e3f4127f52d9f2c0127f6b95b0c0067f1ae5ac90187f0394cffcb0067f66f7ccd00c7f16accc88247f01a4c38bac127f5585cd800c7f38b194902a7f01a5b3e580047f01a5b3e580147f0287ea9bd8067f02add8afe00a7f1d8f9aa00c7f01a5b3e5801e7f26a2fef4027f04f6caf6bc0a7f52d9f2c02a7f26cea0a4027f01b6c0eca80c7f0db2d688127f02a9ee90067f02a9ee90187f1ae5ac90067f0db2d688067f1ae5ac90067f25b196d0067f4096c2e0067f1ae5ac90067f0fd193c8067f0acbeac00c7f0db2d688067f71cb81f8067f0db2d688067f0db2d6880c7f0db2d688067f0db2d688067f0db2d688127f45a79cb8367f02a7e0a1c0307f04da87f7c4067f02eb81e1b00c7f03f2b3c594067f17d3aa8801bc7f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 65 0xdb2d688127f1ae5ac90247f27de9294127f1ae5ac901e7f5f8ec188187f03d787801e7f01c0999190067f0db2d688347f4492a5b00c7f14d6bcd02a7f0db2d6880c7f0db2d6882c7f02a9ee90127f21bed7941e7f7e1ae5ac900c7f26fffddc067f38b79eda1e7f7e0db2d6880c7f1af0e3f4127f52d9f2c0127f6b95b0c0067f1ae5ac90187f0394cffcb0067f66f7ccd00c7f16accc88247f01a4c38bac127f5585cd800c7f38b194902a7f01a5b3e580047f01a5b3e580147f0287ea9bd8067f02add8afe00a7f1d8f9aa00c7f01a5b3e5801e7f26a2fef4027f04f6caf6bc0a7f52d9f2c02a7f26cea0a4027f01b6c0eca80c7f0db2d688127f02a9ee90067f02a9ee90187f1ae5ac90067f7e1ae5ac90067f25b196d0067f4096c2e0067f1ae5ac90067f0fd193c8067f0acbeac00c7f7e71cb81f8067f7e0db2d6880c7f7e7e0db2d688127f45a79cb8367f02a7e0a1c0307f04da87f7c4067f02eb81e1b00c7f03f2b3c594067f17d3aa8801bc7f,
    OMA.MDO4.PackedProofTables.read ![3,2,3,2,3,3] 19 0x1cb4939c127f119594ec0c7f119594ec067f0dbe8dec01a27f358ddae8247f47d18ac8227f0db2d6880e7f37f4c6b0047f1ae5ac90127f37f4c6b00e7f3096efe4167f45a79cb83e7f4af4f3c8067f78c886c81e7f08a5eec4067f02b8f0e2ac287f45a79cb8307f07a3e6c8247f0db2d6880a7f,
    OMA.MDO4.PackedProofTables.read ![3,2,3,3,3,3] 35 0x1cb4939c367f0dbe8dec02887f0585a988187f6498abf0487f01f5e3e9b00c7f52d9f2c0047f1ae5ac90267f51e3a7f40a7f14d6bcd0027f0aab9ea82e7f0de9ade23e7f0db2d688047f0db2d688147f35cad8a00c7f35cad8a0107f0db2d6881a7f1ae5ac90067f0db2d6880c7f35cad8a02a7f1a98ae80067f02cae7ca80047f17a1c1e0067f3086a4a4087f02e5ccf690047f42fdaea8027f02a1bad0e0167f0ec7cd90027f38b3f4c8127f0194f788047f228992d8027f0293bdbf94047f43fcd4d8027f0cc1feac287f40fed2c6087f25f4e2a20e7f,
    OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,3] 5 0x148c818c0c7f1dd1f2ca127f26dfb1c4527f228aa0b6067f6bca9bac587f,
@@ -25804,7 +25794,7 @@ theorem divisor5_pos : PositiveOnBudget (FourSectionData.axes 36) divisor5 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,4,4,3,3] 224 0x602160802250b5808023100235b0680041e7f0b1e00080031000600021a7f0a82238115058150833a041300043a13842683200804100408011802001c047f02550738134f030c1484201d8106010502010709056a81181c0565860b060208020d8222823b800b19041c0419010e092802046213846227822019021c0219030e02072802010e000c0e003724047f180e1285200b15060119031c01050680010c07000305000480030100010d
+def divisor6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,4,4,3,3] 224 0x5021c0802330b021e7f08023d0029590680041e7f0b220008003d000500021a7f0a8223811705815083310611000631138426831e0806120608011402001c047f024807321143030914841e1d810501040201070d046a8114190465860b050208020d8222823b800b1506190615010c0d2502065113845127821e1502190215030c02072502010c00090c002e79140c12851e0b17050115031901040680010907000304000480030100010a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -25823,7 +25813,7 @@ def divisor7 : List (Term 5) := OMA.MDO4.PackedProofTables.t69
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2] 111 0x140811810808081c10068104801008060814010a821484010007011007052703380a8703010c0110010003000a83148c03030c03100a86060101030108000001000d
+private def cofactor7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2] 111 0x130811810808081912068104801208050813010a821484010007011207042403320a870301090112010003000a83148c03030903120a86050101030108000001000a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -25875,7 +25865,7 @@ theorem divisor11_pos : PositiveOnBudget (FourSectionData.axes 37) divisor11 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,3] 183 0x175806160017041e7f06161452048031041201411381022f80000011100202000b033d0604800b00000007050005010006000508014b0c804b80158001072f1883128005034e81040a0439810f0c020402000305010c070503068030810304800f070680248107030003060e7f0001450103040e7f0001140c821a1880030c2f038006830c8404800c0306810480030100010d
+def divisor12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,3] 183 0x16021e7f051c0016041e7f051c134604803d061b01391381022f8000000f120202000b03370504800b00000007040004010005000408014a0c804b80158001072c1883128004034e8106100639810e090206020003040109070403068030810304800e070680248107030003060e7f0001450103040e7f0001130c8220188003092c038006830c840480090306810480030100010a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -25890,11 +25880,11 @@ theorem divisor12_pos : PositiveOnBudget (FiveSectionData.axes 70) divisor12 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 32 0xb0214000b0606010200020481010780080606060184000d
+def divisor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 32 0xb0213000b0505010200020481010780080505050184000a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,3,3,2,2] 39 0x1404802f1a141a0606060808060f800d800301030280010007800180010000000d
+private def cofactor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,3,3,2,2] 39 0x1304802c2013200505050808050f800d800301030280010007800180010000000a
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -26049,15 +26039,15 @@ set_option maxHeartbeats 160000000 in
 private def certificate48 : Certificate 6 23 :=
   ⟨terms 48,
    constTable 126,
-   ![OMA.MDO4.PackedProofTables.read ![1,3,2,3,3,2] 13 0x30087f02b4047f2c40047f200e7f01b4087f64267f018c047f40200c7f01b4087f644c7f1c127f,
-   OMA.MDO4.PackedProofTables.read ![1,2,3,3,3,2] 12 0x30087f02b4047f2c40047f20187f01a83e7f019c087f7c1a7f019c087f7c2c7f4075,
-   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 34 0xc0a7f48067f0c60367f0c0a7f30067f0c5c1c7f48087f7c0c7f30087f24107f1c307f48087f28087f30087f401c7f60087f019c1c7f36087f480e7f058120327f60087f2401c4047f40200c7f0190087f6c047f7001a27f,
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,3,1] 7 0x1c01fc047f100a7f1c01fc047f100e7f01c4087f,
+   ![OMA.MDO4.PackedProofTables.read ![1,3,2,3,3,2] 13 0x6d02b4047f277b200e7f01b4087f64267f018c047f38200c7f01b4087f644c7f1c127f,
+   OMA.MDO4.PackedProofTables.read ![1,2,3,3,3,2] 12 0x6d02b4047f277b20187f01a83e7f019c087f7c1a7f019c087f7c2c7f3862,
+   OMA.MDO4.PackedProofTables.read ![2,3,3,3,3,2] 34 0xc0a7f6c0960367f0c0a7f7d095c1c7f48087f7c0c7f6d24107f1c307f48087f28087f6d401c7f60087f019c1c7f36087f480e7f058120327f60087f2101c4047f38200c7f0190087f6c047f7001a27f,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,3,1] 7 0x1901fc047f100a7f1901fc047f100e7f01c4087f,
    OMA.MDO4.PackedProofTables.read ![1,1,1,2,2,1] 3 0x1a8027f01ec027f019c007f,
-   OMA.MDO4.PackedProofTables.read ![1,1,1,2,2,1] 3 0x19c027f018c027f60007f,
+   OMA.MDO4.PackedProofTables.read ![1,1,1,2,2,1] 3 0x19c027f7860007f,
    [⟨112, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨112, ![0, 0, 1, 1, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,1] 4 0x2460067f0f582a7f,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,1] 4 0x2160067f0e582a7f,
    [⟨32, ![0, 1, 0, 0, 2, 0]⟩],
    [⟨14, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨24, ![0, 1, 0, 2, 0, 0]⟩],
@@ -26073,7 +26063,7 @@ private def certificate48 : Certificate 6 23 :=
     ⟨12, ![0, 1, 0, 1, 0, 0]⟩],
    [⟨16, ![0, 0, 1, 0, 1, 0]⟩,
     ⟨12, ![0, 0, 1, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,1] 6 0x3c48067f0f750f200a7f],
+   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,1] 6 0x346c0e620e200a7f],
    [],
    0, ![2, 3, 3, 3, 3, 2], 21⟩
 
@@ -26190,21 +26180,21 @@ set_option maxHeartbeats 160000000 in
 private def certificate93 : Certificate 6 19 :=
   ⟨terms 93,
    constTable 6,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 25 0x4267f0401e87f010601b07f06467f0c227f1f18207f030c2f0106367f0f0e0a7f08167f030c23000120190104747f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0x580c107f5a0331030a2c7f25,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 25 0x4267f0401e87f010601b07f06467f0c227f1d18207f03092c0106367f0e0e0a7f08167f03092900011e150104747f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0x21e7f0c107f4e033d030a2c7f33,
    [⟨1, ![0, 2, 1, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 25 0x4707f0402d27f06287f0806627f0c687f67181e7f2c0e087f083a7f1038100806127f1038030008052008042a7f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0xc1e7f2a3a1004267f100a0e7f31,
+   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 25 0x4707f0402d27f06287f0806627f0c687f57181e7f270e087f083a7f12321208711232030008041e08042a7f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0xc1e7f35311204267f120a0e7f3d,
    [⟨1, ![0, 1, 2, 1, 0, 0]⟩],
    [⟨2, ![0, 1, 0, 0, 0, 0]⟩],
    [⟨2, ![0, 0, 1, 0, 0, 0]⟩],
    [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,2] 5 0x41c7f79770101,
+   OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,2] 5 0x41c7f66640101,
    [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,2] 5 0x41a7f0a0e7f5a0101,
+   OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,2] 5 0x41a7f0a0e7f4e0101,
    [⟨3, ![0, 1, 0, 1, 0, 0]⟩,
     ⟨2, ![0, 1, 0, 1, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 7 0x140e7f02817815,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 7 0x140e7f02810c087f17,
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 1, 0, 0, 0]⟩],
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩],
@@ -26332,12 +26322,12 @@ set_option maxHeartbeats 160000000 in
 private def certificate61 : Certificate 6 7 :=
   ⟨terms 61,
    constTable 2,
-   ![OMA.MDO4.PackedProofTables.read ![1,2,1,2,1,2] 6 0x1010303015f,
+   ![OMA.MDO4.PackedProofTables.read ![1,2,1,2,1,2] 6 0x10103030173,
    [⟨1, ![0, 0, 0, 2, 2, 0]⟩],
    [⟨1, ![1, 0, 0, 2, 2, 0]⟩],
    [⟨1, ![0, 1, 0, 2, 1, 0]⟩],
    OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,3] 5 0x104167f0103022a7f,
-   OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,3] 4 0x430101022a7f,
+   OMA.MDO4.PackedProofTables.read ![2,2,1,2,2,3] 4 0x4187f0101022a7f,
    OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 8 0x1021a7f0103041a7f0103041e7f],
    [[⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 0, 1, 0, 0, 0]⟩]],
@@ -26422,12 +26412,12 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 20 :=
   ⟨slope1, constTable 12,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 13 0x1f0067f3001887f3601c0047f36602c7f305a7f1b361b1b3630127f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 13 0x1f0067f3001887f2b01c0047f2b602c7f305a7f182b18182b30127f,
    [⟨24, ![1, 0, 0, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 9 0xc707f56066a7f1c403548727f2c28067f,
+   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 9 0xc707f49066a7f19382a48727f2728067f,
    [⟨8, ![1, 0, 0, 0, 1]⟩,
     ⟨48, ![2, 1, 0, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 8 0xc4e7f281b36487f3c047f1c18507f0f,
+   OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 8 0xc4e7f251836487f3c047f1918507f0e,
    [],
    [],
    [],
@@ -26465,7 +26455,7 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate2 : Certificate 5 20 :=
   ⟨slope2, constTable 1,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x5a0201887f0710050401867f00010000012a,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x4e0201887f0712040401867f000100000135,
    [],
    [],
    [],
@@ -26639,27 +26629,27 @@ namespace OMA.MDO4.SixTwoSingletonData
 
 open SectionPolynomial (Term)
 
-def stripped : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3,2] 363 0x224401187f300009690009511700090406000901447f010017088030148042020501042f8003030a0a8203127f01ab81022d800104020b0001407f021a8000021a8011802e000204011a0a031009815003800602000401080400020002487f024d046a0201167f043004040a69068003167f021701800401bc810201167f001e01311a801e03230a811480311281115a010103230a801e000b42801512805808811a836e810180000404115a0c80181881040401150202180e067f03030c3f0c80204c80000217052005053a840201ca7f06804122801e05204a8103034682410520030306810c0c48960b02020a811a812a810404148104040e0e0e831a802002020505020201010e4a18180e0e0c8241000b010106810303050500000101000d
+def stripped : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3,2] 363 0x406501187f44000d07067f000d03187f16000d0605000d01447f010016088044148070020401062f800303100a8203127f01ab81022d800106020b0001407f021a8000021a8011802d000206012010031209815303800502000601080600020002487f026e06030a7f0201167f064406061007067f068003167f021601800601bc810201167f0022013d1a802203290a8114803d12810f4e010103290a8022000b4280171280021e7f08811a836e8101800006060f4e0c80141881060601170202147c0303093c0c801e4c80000216041e04043a840201ca7f068039228022041e4a810303468239041e03030681090948960b02020a811a812a810606148106060c0c0e831a801e02020404020201010c3f14140c0c0c8239000b010106810303040400000101000a
 
-private def row0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,2,2,2,2] 15 0x2a140601012e1a0800005014140d
+private def row0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,2,2,2,2] 15 0x35130501012d200800005313130a
 
-private def row1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,2] 48 0x104167f01150002180e267f432f0311120c7f1a031162010127260e247f08187f12087f0303220c7f2f030322047f00050e181a247f43770100100c7f1a010010087f01000c007f
+private def row1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,2] 48 0x104167f01170002140e267f04187f2c030f120c7f20030f51010124230e247f08187f12087f0303220c7f2c030322047f00040c141a247f04187f6401006f20010010087f01000c007f
 
-private def row2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 104 0x2227f0323068018167f000b00040f2c04072d4c2a327f337700031a187f770c0f38047f0981420c7f1400031a047f0001604e42047f1f0f61242a307f5d40051130187f400c2674047f0981740c7f1a05116800077d6074027f010721394c48307f330e087f010116187f0e087f07113a047f0981320c7f1401016700010f1832047f000113111e007f
+private def row2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 104 0x2227f0329068018167f000b00060e27060728412a327f02247f6400031a187f64090e38047f0981420c7f1300031a047f00014f4242047f1d0e50212a307f04247f38040f30187f38092374047f0981740c7f20040f5800076a4f74027f01071f304148307f02247f0e087f010116187f0e087f070f3a047f0981320c7f1301015700010e1432047f0001110f1e007f
 
-private def row3 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 163 0x11a02110a167f011a0a2b28047f08813c147f02113a021113027f353c047f13027f371d027f7146267f1a02000a187f2f09801781460c7f1a010e36047f00012470027f7e0e820182087f02003a020203477102031f6e027f0182027f0182027f007d35018c027f6e027f46247f0a0a7f0112187f4008801480760c7f77052776067f133e7a027f02ae027f0c8201d20a7f014a05276076027f00113c0180027f6e027f01d2027f0c372473716e247f410008187f10087f03183c067f1580300c7f4b03183c047f0007481b740c82500a7f0023010c0e1b0003134e283e00030c2b1328007f
+private def row3 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 163 0x120020f0a167f0120102628047f08813c147f020f31020f13027f2a3c047f13027f2e1d027f5e46267f2002000a187f2c09801781460c7f20010c7a00012170027f6b0e820182087f0200310202033a5e02031d760182027f0182027f006a2a787646247f0a0a7f0112187f3808801480760c7f64042476067f11367a027f02ae027f0c8201d20a7f013f04244f76027f000f34777601d2027f092e21605e6e247f390008187f10087f03143c067f1580300c7f4a03143c047f00073b18610c82500a7f002901090c18000311422536000309261128007f
 
-private def row4 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 206 0xb088038108014127f02040c10087f1f027f3e50047f098150107f060a13660a1327027f3e50047f27027f2b27027f71461a7f1414802480140c7f1e0722067f0d811d8264087f04013f04114974027f0205130180027f01d0027f01f0027f10820196067f020a0313020a1d072464027f1d071b018c027f7e0196027f03353e018c027f64027f46187f2f0211240a7f18200c7f2f04265c047f0c8218800198087f021124047f02051f66027f01e4067f24019e027f01e4027f0398027f0c8201dc0a7f18751f48610198027f031362027f01ac027f018c027f01dc027f262b58027f0182027f7164187f4105120a7f057a4b010c32067f0a8060067f1880340a7f054a030f603600052b61610194027f0c82460a7f053d070f374805072839597105070f2b131e007f
+private def row4 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 206 0xb088032108014127f02060910087f1f027f3650047f098150107f051011561011743650047f7426745e461a7f1314802480140c7f220722067f0d811d8264087f06013c060f3e74027f0204117701d0027f01f0027f10820196067f0210031102101a0721751a0718786b0196027f032a36787546187f2c020f240a7f14200c7f2c06235c047f0c8218800198087f020f7902041d66027f01e4067f21019e027f01e4027f0398027f0c8201dc0a7f14621d3b500198027f031162027f01ac027f7801dc027f232658027f0182027f5e64187f3904120a7f04674a010932067f0a8060067f1880340a7f043f030e4f2b00042650500194027f0c82460a7f0437070e2e3b040725304c5e04070e26111e007f
 
-private def row5 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 234 0x202051909812c118014107f001d2d0f402f027f3e50047f09813c107f192d13662d1327027f353c047f27027f371d027f4c2a167f0200201a812a8014087f02001900040454760e811e8250067f042d075609027f05367c027f04052870027f01c0027f01c8027f108266067f1d2d07131d2d1d03493e1d034864027f6e027f66027f072b35613c2a0c7f14040316067f1880300a7f0e1c087f04036702042d710182027f0e831a806c067f021d261b021d0c37018a027f01d8067f62027f019a027f01d4027f02ae027f0c8201860a7f0e1c067f371b4c027f6c027f07135a027f0180027f64027f0186027f1f373e027f724c360c7f1e050c0a7f07120a7f055b053d01035434067f0a8044067f18801c0a7f074a0c0f7d490105593539720c82200a7f0523070c1f2705032728262105030c13110c007f
+private def row5 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 234 0x2020415098127118014107f001a280e382f027f3650047f09813c107f152811562811742a3c047f742e1d027f412a167f02001e1a812a8014087f02001500060647630e811e8250067f0628074909027f042b7c027f06042570027f01c0027f01c8027f108266067f1a2807111a281a033e361a033b757666027f07262a50342a0c7f13060316067f1880300a7f0c1c087f0603570206285e0182027f0e831a806c067f021a2318021a092e018a027f01d8067f62027f019a027f01d4027f02ae027f0c8201860a7f0c1c067f2e184c027f6c027f07115a027f77750186027f1d2e3e027f5f41360c7f22040c0a7f07120a7f0459043701034734067f0a8044067f18801c0a7f073f090e6a3e01044c2a305f0c82200a7f042907091d2404032425231f040309110f0c007f
 
-private def row6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 243 0x404051909813811800a107f011d2d0c10087f1f027f2b28047f098118107f190a113a0a1113027f0f2c13027f072d180e147f0c80201c812c805a0204010500010a0a2126067f0e811e8222067f0a2d073f0a02357006801b58027f58027f108226067f1d0a03111d0a02002154020027472b4703180f270c0e087f0200150a8014067f1a801c0a7f113d040a181302040a2d3e027f3e0e831a8028067f041d1f27041d180e7264067f354a027f62027f74027f0c822c0a7f113d0e1f542b03114c7d475911070f2718100a7f06804122801e052001010e4a0a804a1880410520030306810c0c0e0e0c8241000b010106810303050500000101000d
+private def row6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 243 0x606041509813211800a107f011a280910087f1f027f2628047f098118107f15100f31100f13027f0e2713027f0728140e147f0c801e1c812c804e02060104000110101f26067f0e811e8222067f1028073c10022a5d06801858027f58027f108226067f1a10030f1a1002001f470200243a263a03140e24090e087f0200170a8014067f1a801c0a7f0f3706101411020610283e027f360e831a8028067f061a1d24061a140c5f64067f2a4a027f62027f74027f0c822c0a7f0f370c1d4726030f416a3a4c0f070e2414100a7f068039228022041e01010c3f0a803f188039041e0303068109090c0c0c8239000b010106810303040400000101000a
 
-private def row7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 176 0x21a8000021a8011802e000204011a0a031009815003800602000401080400020002147f08811a8334810180000404115a0c80181881040401150202180e067f03030c3f0c802012800002170520050548840b02020a811a812a810404148104040e0e0e831a802002020505020201010e4a18180e0e0c8241000b010106810303050500000101000201c07f
+private def row7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 176 0x21a8000021a8011802d000206012010031209815303800502000601080600020002147f08811a83348101800006060f4e0c80141881060601170202147c0303093c0c801e1280000216041e040448840b02020a811a812a810606148106060c0c0e831a801e02020404020201010c3f14140c0c0c8239000b010106810303040400000101000201c07f
 
 def row : Fin 8 → List (Term 5) := ![row0,row1,row2,row3,row4,row5,row6,row7]
 
-private def gen0 : List (Term 5) := OMA.MDO4.PackedProofTables.t257
+private def gen0 : List (Term 5) := OMA.MDO4.PackedProofTables.t236
 
 private def gen1 : List (Term 5) := OMA.MDO4.PackedProofTables.t106
 
@@ -26682,19 +26672,19 @@ private def gen5 : List (Term 5) := [
 
 private def gen6 : List (Term 5) := OMA.MDO4.PackedProofTables.t67
 
-private def gen7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,1,2,2] 9 0x171706060180000d
+private def gen7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,1,2,2] 9 0x161605050180000a
 
-private def gen8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x171706060180000d
+private def gen8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x161605050180000a
 
-private def gen9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 12 0x291717160606060180000d
+private def gen9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 12 0x2f16161c0505050180000a
 
 private def gen10 : List (Term 5) := OMA.MDO4.PackedProofTables.t66
 
-private def gen11 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2] 17 0x120004000b068206060180000d
+private def gen11 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2] 17 0x1b0006000b068205050180000a
 
-private def gen12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 23 0x120612000400450884160606060180000d
+private def gen12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 23 0x1b051b0006004508841c0505050180000a
 
-private def gen13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,1,2,1] 8 0x60200000600000d
+private def gen13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,1,2,1] 8 0x50200000500000a
 
 private def gen14 : List (Term 5) := OMA.MDO4.PackedProofTables.t82
 
@@ -26704,17 +26694,17 @@ private def gen16 : List (Term 5) := OMA.MDO4.PackedProofTables.t109
 
 private def gen17 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
 
-private def gen18 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 54 0xb0004071c04051d070c0e7f140022811f262c11070f0e7a1a05112c0007261f470105181f07120c7f1401013a00010703550001030106007f
+private def gen18 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 54 0xb0006071906041a070c0e7f130022811d23270f070e0c6720040f270007231d3a0104141d07120c7f1301013100010703480001030106007f
 
-private def gen19 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 69 0x2010802010a071c0a051d035b020008020200180c020011131f130003070c115b012005110c1f00010e2613260105070c030a0a7f000b010106810303050500000101000d
+private def gen19 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 69 0x20108020110071910041a0359020008020200140902000f111d11000307090f59011e040f091d00010c23112301040709030a0a7f000b010106810303040400000101000a
 
-private def gen20 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b0101068103030505000001010002307f
+private def gen20 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b0101068103030404000001010002307f
 
-private def gen21 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 54 0xb0004071c04051d070c0e7f140022811f262c11070f0e7a1a05112c0007261f470105181f07120c7f1401013a00010703550001030106007f
+private def gen21 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 54 0xb0006071906041a070c0e7f130022811d23270f070e0c6720040f270007231d3a0104141d07120c7f1301013100010703480001030106007f
 
-private def gen22 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 69 0x2010802010a071c0a051d035b020008020200180c020011131f130003070c115b012005110c1f00010e2613260105070c030a0a7f000b010106810303050500000101000d
+private def gen22 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 69 0x20108020110071910041a0359020008020200140902000f111d11000307090f59011e040f091d00010c23112301040709030a0a7f000b010106810303040400000101000a
 
-private def gen23 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b0101068103030505000001010002307f
+private def gen23 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b0101068103030404000001010002307f
 
 def generatorTerms : Fin 24 → List (Term 5) := ![
   gen0, gen1, gen2, gen3, gen4, gen5, gen6, gen7,
@@ -26737,11 +26727,11 @@ def divisor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
 
 def cofactor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
 
-def donor2 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 54 0xb0004071c04051d070c0e7f140022811f262c11070f0e7a1a05112c0007261f470105181f07120c7f1401013a00010703550001030106007f
+def donor2 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 54 0xb0006071906041a070c0e7f130022811d23270f070e0c6720040f270007231d3a0104141d07120c7f1301013100010703480001030106007f
 
-def donor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 69 0x2010802010a071c0a051d035b020008020200180c020011131f130003070c115b012005110c1f00010e2613260105070c030a0a7f000b010106810303050500000101000d
+def donor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 69 0x20108020110071910041a0359020008020200140902000f111d11000307090f59011e040f091d00010c23112301040709030a0a7f000b010106810303040400000101000a
 
-def donor4 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b0101068103030505000001010002307f
+def donor4 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0x3800502000601080600020013020200000216041e0404128422000b0101068103030404000001010002307f
 
 end OMA.MDO4.SixTwoSingletonData
 
@@ -27000,7 +26990,7 @@ set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
 private def certificate3 : Certificate 5 24 :=
   ⟨row 3, constTable 8,
-   ![OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 4 0x3f7b10347f,
+   ![OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 4 0x3c02187f10347f,
    [],
    [],
    [],
@@ -27010,7 +27000,7 @@ private def certificate3 : Certificate 5 24 :=
    [],
    [⟨4, ![0, 1, 0, 1, 0]⟩],
    [⟨4, ![1, 2, 0, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1] 4 0xc700040,
+   OMA.MDO4.PackedProofTables.read ![2,2,2,1,1] 4 0x95d0038,
    [],
    [],
    [⟨4, ![1, 2, 0, 0, 0]⟩],
@@ -28027,7 +28017,7 @@ private def g : Fin 13 → List (Term 6) := Fin.cons anchor (fun j => SectionEmb
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-private def pieces : List (Term 6 × Fin 13) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 13) (OMA.MDO4.PackedProofTables.read ![1,1,1,3,3,3,13] 18 0x682022a7f0680023a7f52022e7f02805e5252)
+private def pieces : List (Term 6 × Fin 13) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 13) (OMA.MDO4.PackedProofTables.read ![1,1,1,3,3,3,13] 18 0x682022a7f0680023a7f46022e7f0280724646)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -28190,7 +28180,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 147 0x45800218800409025d802e8012046a13862d804d020957814a8602094880060051804380238501387f00060609128402091e851e020902020204800a04020401147f091406020108013118820f810906000000060503000307010380000480030100010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 147 0x4580021880060d025d802e801b06030a7f13862d806e020d57814a86020d4880050051804380238501387f0005050d1284020d1e8522020d02020204801006020601147f0d1305020108013d18820f810d05000000050403000307010380000480030100010a
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
@@ -28213,7 +28203,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 118 0x4d2f803401147f0d85520e805a8616060006004c803e80208501427f09128402091d851e020902020204800a04020401187f1406020108013117850b06000000060503000307010380000480030100010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 118 0x6e2f8001247f01147f0d85460e805a861c050005004c803e80208501427f0d1284020d1d8522020d02020204801006020601187f1305020108013d17850b05000000050403000307010380000480030100010a
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
@@ -28532,7 +28522,7 @@ private theorem psi_identity (a f g u b t : ℝ) (h : u*b=t) :
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g0 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2140002060600000d
+private def g0 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2130002050500000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28543,7 +28533,7 @@ private theorem value0 (p : Fin 6 → ℝ) : value p g0 = crossed (p 4) (p 2) ((
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x4001404800401830006000d
+private def g1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6001304800601830005000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28554,7 +28544,7 @@ private theorem value1 (p : Fin 6 → ℝ) : value p g1 = spectralDff (p 4) (p 2
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x400450201040e7f0000140a010102011a040310032f01010111800406800b8202010803030001010180000108000d
+private def g2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x600450201040e7f000013100101020120060312032c01010111800606800b8202010803030001010180000108000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28565,7 +28555,7 @@ private theorem value2 (p : Fin 6 → ℝ) : value p g2 = (1+(p 2))*(1+((p 3)+(p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2060002060600000d
+private def g3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2050002050500000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28576,7 +28566,7 @@ private theorem value3 (p : Fin 6 → ℝ) : value p g3 = crossed (p 4) (p 3) ((
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6830401830006000d
+private def g4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6830601830005000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28587,7 +28577,7 @@ private theorem value4 (p : Fin 6 → ℝ) : value p g4 = spectralDff (p 4) (p 3
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x1a8502147f0a0e80030301010111850406800b8202010803030001010180000108000d
+private def g5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x1a8502147f100e80030301010111850606800b8202010803030001010180000108000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28598,7 +28588,7 @@ private theorem value5 (p : Fin 6 → ℝ) : value p g5 = (1+(p 3))*(1+((p 2)+(p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,1] 6 0x2060600000d
+private def g6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,1] 6 0x2050500000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28609,7 +28599,7 @@ private theorem value6 (p : Fin 6 → ℝ) : value p g6 = crossed (p 4) (p 2) (p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,3,1] 11 0x401830006000d
+private def g7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,3,1] 11 0x601830005000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28620,7 +28610,7 @@ private theorem value7 (p : Fin 6 → ℝ) : value p g7 = spectralDff (p 4) (p 2
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,1] 25 0x406800b8202010803030001010180000108000d
+private def g8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,1] 25 0x606800b8202010803030001010180000108000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28631,7 +28621,7 @@ private theorem value8 (p : Fin 6 → ℝ) : value p g8 = (1+(p 2))*(1+(p 3))*sp
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,1,2,2] 9 0x290600170180000d
+private def g9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,1,2,2] 9 0x2f0500160180000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28642,7 +28632,7 @@ private theorem value9 (p : Fin 6 → ℝ) : value p g9 = crossed (p 2) (p 4) ((
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,1,2,2] 17 0x12018006000400060183000d
+private def g10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,1,2,2] 17 0x1b018005000600050183000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28653,7 +28643,7 @@ private theorem value10 (p : Fin 6 → ℝ) : value p g10 = spectralDff (p 2) (p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2,2] 15 0x98202167f290000170180000d
+private def g11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2,2] 15 0x98202167f2f0000160180000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28664,7 +28654,7 @@ private theorem value11 (p : Fin 6 → ℝ) : value p g11 = deltaForm (p 2) (p 5
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,3,1,2,2] 28 0x118758040b000b00000400060183000d
+private def g12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,3,1,2,2] 28 0x1187021e7f060b000b00000600050183000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28675,7 +28665,7 @@ private theorem value12 (p : Fin 6 → ℝ) : value p g12 = psiForm (p 2) (p 5) 
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g13 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,1,2,2] 6 0x170180000d
+private def g13 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,1,2,2] 6 0x160180000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28686,7 +28676,7 @@ private theorem value13 (p : Fin 6 → ℝ) : value p g13 = crossed (p 2) (p 4) 
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g14 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,2,2] 11 0x400060183000d
+private def g14 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,2,2] 11 0x600050183000a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -28697,7 +28687,7 @@ private theorem value14 (p : Fin 6 → ℝ) : value p g14 = spectralDff (p 2) (p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g15 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,3,3] 25 0x402000900000609830380000480030100010d
+private def g15 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,3,3] 25 0x602000d00000509830380000480030100010a
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29015,20 +29005,20 @@ open FiveFractionalBudget (spectralDff)
 
 open MixedCapCosts (FirstSigns spectral_nonneg weighted_spectral_nonneg)
 
-def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2140002060600000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x4001404800401830006000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2060002060600000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6830401830006000d,
-  OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 6 0x2060600000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,3,1,2] 11 0x400000480060000000d,
-  OMA.MDO4.PackedProofTables.read ![3,1,3,1,3] 25 0x40203810d8009000380010301000600010000010d,
+def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2130002050500000a,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6001304800601830005000a,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2050002050500000a,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6830601830005000a,
+  OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 6 0x2050500000a,
+  OMA.MDO4.PackedProofTables.read ![2,1,3,1,2] 11 0x600000480050000000a,
+  OMA.MDO4.PackedProofTables.read ![3,1,3,1,3] 25 0x60203810d800d000380010301000500010000010a,
   [⟨1, ![0, 0, 0, 0, 1]⟩,
   ⟨1, ![0, 0, 1, 0, 0]⟩,
   ⟨-1, ![1, 0, 1, 0, 1]⟩],
   [⟨1, ![0, 0, 0, 0, 1]⟩,
   ⟨1, ![0, 0, 0, 1, 0]⟩,
   ⟨-1, ![1, 0, 0, 1, 1]⟩],
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 5 0x963060000,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 5 0xd68050000,
   [⟨1, ![0, 0, 0, 0, 0]⟩,
   ⟨-1, ![0, 1, 1, 0, 0]⟩,
   ⟨1, ![1, 1, 0, 0, 0]⟩],
@@ -29053,9 +29043,9 @@ def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![
   [⟨1, ![0, 0, 0, 0, 2]⟩,
   ⟨-2, ![0, 0, 0, 1, 1]⟩,
   ⟨1, ![0, 0, 0, 2, 0]⟩],
-  OMA.MDO4.PackedProofTables.read ![3,3,3,1,1] 6 0x2147f1250061206,
-  OMA.MDO4.PackedProofTables.read ![3,3,1,1,3] 6 0x2147f1250061206,
-  OMA.MDO4.PackedProofTables.read ![3,3,1,1,1] 6 0xb040800040d]
+  OMA.MDO4.PackedProofTables.read ![3,3,3,1,1] 6 0x2147f1b53051b05,
+  OMA.MDO4.PackedProofTables.read ![3,3,1,1,3] 6 0x2147f1b53051b05,
+  OMA.MDO4.PackedProofTables.read ![3,3,1,1,1] 6 0xb060800060a]
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 22000000 in
@@ -29267,11 +29257,11 @@ open MixedCapLowGenerators (generator)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3] 154 0x17302209021202013a7f011201696a0004060a000203387f02151000253e8104267f36800b152e090234040604150b08043a04230b0800030901026c00024b80020208040100023803130205100401121c0726805d0b151608011001250601010001161730171510020829100367186605202085310b150b040102021c0307000508040304012c130f010723080307010c0701035f
+def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3] 154 0x1644400d021b02013a7f011b0107067f030a7f00060510000203387f02171200333e8104267f36800b172d0d0201247f060506170b08063106290b0800030d010201227f00024b800202080601000232031102041206011b1907268004247f0b171c080112013305010100011c164416171202082f1203571456041e20853d0b170b060102021903070004080603060127110e010729080307010907010373
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![8,7,4,4,3] 392 0x404c27f02487f04127f080504467f04127f10011403e27f04487f08127f1c0110307f04127f1c05180c7f100727052114407f1000100c7f08014f0c2803827f02487f08127f1c0514307f06127f1c047f072a0c7f6218390026302a7f100256804e020f38067f080028001b241f49283a7f152c05180c7f1c07680f2802ea7f04127f080108307f2a2c051e0c7f1c181b0026282a7f3805160c7f4f0c70027f011b56067f101149003574113e027f48247f08040f021d56080028047f21361d2840047f0407040135012458027f372428387f02232c05100c7f1c074f0c1402d27f2a10017a06010700070c187f421002252c1844047f0e2a067f080328015924034c28167f45550159000e1e067f3d5a047f4801a4027f072456067f66275e027f035e027f740e713a227f02100a0f041d380403062c047f27241d0f24047f0a070a0059001b480e4714387f021510002564810402cc7f1525080138037a72810708127f30443a021c040b10032e047f2740047f0e1a067f100c2803601b113714107f151a081d1a047f072b010e620413040152047f4e68027f071b2a067f38264e113939184718207f00024b80020208040100023803130205100401121c0726800403a47f0b151608011001250601010001161730171510020829100367186605202085310b150b040102021c0307000508040304012c130f010723080307010c0701035f
+private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![8,7,4,4,3] 392 0x404c27f02487f04127f080404467f04127f12011403e27f04487f08127f190110307f04127f1904180c7f120724041f14407f12006f080143092803827f02487f08127f190414307f711c047f072a0c7f5114300023302a7f1202568042020e38067f0800250018211d3e283a7f172704180c7f1907580e2802ea7f04127f080108307f3527041e0c7f1914180023282a7f3204160c7f430970027f011856067f120f3e002a610f3e027f48247f08060e021a49080028047f1f2b1a257b060706012a012158027f2e2128387f022927046f190743091402d27f3512016705010700070c187f70120233271444047f0c2a067f080325014c21034128167f4548014c000c1e067f375a047f3b01a4027f072156067f56245e027f035e027f610c5e3a227f0212100e061a320603052c047f24211a0e79100710004c00183b0c3a14387f021712003364810402cc7f1733080132036772810708127f4465310219060b12032e047f247b0c1a067f120925034f180f2e14107f1720081a1a047f0726010c510611060152047f4268027f07182a067f3223420f3030143a18207f00024b800202080601000232031102041206011b190726800403a47f0b171c080112013305010100011c164416171202082f1203571456041e20853d0b170b060102021903070004080603060127110e010729080307010907010373
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
@@ -29417,11 +29407,11 @@ open MixedCapLowGenerators (generator)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 96 0x3481013a7f088102267f0b15161c8102227f30030e7f25836c060b0109062e853320811606010100011609021202170b01020200022917851e060008000b020009190509800b06010500030500010d
+def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 96 0x3481013a7f088102267f0b171c1c8102227f44030e7f258301227f050b010d052e8502247f20811c05010100011c0d021b02160b01020200022f178522050008000b02000d150409800b05010400030400010a
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![7,6,3,4,3] 219 0x202ea7f02307f2a060002407f08000802a27f04307f2a10000a2a7f155c08010700114c801c050c01da7f02307f2a3a050e2a7f19015c3a051e047f1114247f0b07093d0b55180f050e0c3a7f08011c050801c27f2a080106187f42190225101126000c12167f4519000e00073d08011a047f134c000e14247f15071210020109380c130518083a7f42810201bc7f080025060103000306127f1202441902030204598018000e1f01180a107f08001a06041c030e01072319031f001f2601180a207f060b0109062e850201fc7f20811606010100011609021202170b01020200022917851e060008000b020009190509800b06010500030500010d
+private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![7,6,3,4,3] 219 0x202ea7f02307f35050002407f08000802a27f04307f3512000a2a7f1752080107000f4c8019040c01da7f02307f3531040e2a7f15015231041e047f0f14247f0b070d370b48140e040c0c3a7f080119040801c27f35080106187f70150233120f23000912167f4515000c00073708011a047f1141000c14247f17071b1202010d3209110414083a7f42810201bc7f0800330501030003711b02651502030206598014000c1d01140a107f080020050619030c01072915031d001d2301140a207f050b010d052e850201fc7f20811c05010100011c0d021b02160b01020200022f178522050008000b02000d150409800b05010400030400010a
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
@@ -29646,19 +29636,19 @@ private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t58
 
 private def faceMap : Fin 5 → Fin 6 := ![0, 2, 3, 5, 4]
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 8 0x140b0181000d
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 8 0x130b0181000a
 
-private def row1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 78 0x1a06107f19195b0b0223042000030201011f0405000e067f0105010518180305112f0609110b1002003a0103270003054a05030503180e05030377141a0b00010a800304801500058001010000000d
+private def row1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 78 0x2006107f1515590b0229061e00030201011d0604007c01040104141403040f2c050d0f0b120200310103240003043f04030403140c0403036413200b00010a800304801700058001010000000a
 
-private def row2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 65 0x1406107f19190c127f15024b080000130205014a000500050c0e11050e0c107f4b771901014f11051c067f011101110c2705110712107f1a1a080001180a805a00010001051100010106487f
+private def row2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 65 0x1306107f15150c127f17024a080000110204013f00040004090c0f040c0c107f4a64150101430f041c067f010f010f0924040f0712107f2020080001140a804e00010001040f00010106487f
 
-private def row3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![6,1,3,3,2,2] 42 0x2e0606081a7f1a81770600051101001808187f501c010012087f0801050e0001030e187f2e1900002f0600001000000601907f
+private def row3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![6,1,3,3,2,2] 42 0x2d0505081a7f1a81640500040f01001408187f5319010012087f0801040c0001030e187f2d1500002c0500001200000601907f
 
-private def row4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![7,1,2,2,1,2] 12 0x1e060001140801001a060602307f
+private def row4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![7,1,2,2,1,2] 12 0x220500011308010020050502307f
 
-private def remainder1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 71 0x1a06107f19085b142f20001001016705000e067f011681180305112f144b0b001000050f0005003f05050105180c05030377141a0b00010a800304801500058001010000000d
+private def remainder1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 71 0x2006107f150859132c1e001201015704007c0116811403040f2c134a0b001200040e0004003c0404010414090403036413200b00010a800304801700058001010000000a
 
-private def remainder2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 63 0x1406107f19190c127f1a4b0800006605014a000500050c0e11050e0c107f4b2f1901014f03011c067f011101110c2701110712107f1a1a080001180a805a00010001051100010106487f
+private def remainder2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 63 0x1306107f15150c127f204a0800005604013f00040004090c0f040c0c107f4a2c1501014303011c067f010f010f0924010f0712107f2020080001140a804e00010001040f00010106487f
 
 private def rows : Fin 5 → List (Term 6) := ![liftTable faceMap faceDivisor, row1, row2, row3, row4]
 
@@ -29914,9 +29904,9 @@ private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t58
 
 private def faceMap : Fin 5 → Fin 6 := ![0, 2, 1, 4, 5]
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 12 0x16061414060182000d
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 12 0x1c051313050182000a
 
-private def slopeTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,2] 38 0xb00331c800101000006090012138145060614020004060880000b0600000800000d
+private def slopeTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,2] 38 0xb0002247f1c8001010000050d001b138145050513020006050880000b0500000800000a
 
 private def dcfMap : Fin 3 ↪ Fin 6 := ⟨![0,2,4], by decide +kernel⟩
 
@@ -34401,7 +34391,7 @@ theorem coeffAt_eq_powerTerms {R : Type*} [CommRing R] (n : ℕ) (u : Fin 5 → 
     coeffAt n u = value u (powerTerms n terms) := rfl
 
 private def pTerms : List (Term 5) :=
-  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 24 0x2077f02057f020d7f068102327f6d6e02057f6e6d02097f0480022e7f6e6d02077f020f7f6b0d
+  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 24 0x2077f02057f020d7f068102327f5a5b02057f5b5a02097f0480022e7f5b5a02077f020f7f02207f0a
 
 private def eTerms : List (Term 5) := [⟨1, fun _ => 1⟩]
 
@@ -35197,30 +35187,30 @@ open SectionPolynomial (Term)
 
 def coefficients : Fin 3 → Fin 3 → List (Term 6) :=
   ![
-    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 83 0x1380151e0215100025060008001602060d8006020000043a021809190408025503380519020009190524800602060419022006040502040e078001190205020162180e00032006010500030500010d),
-     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x21504127f100108107f00080104127f1b801a00020100020c120c0a7f041003660778020201020520803104080423080602020704012c031c15031c130f010c1c0600050101070301035f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 42 0x2e0050002a02140600095708054b0917801e020b06060919010500150505000305000600010000010d)],
-    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x2151000250801100104227f00022580020208040100023803130205100401121c072080310b150b040102021c0307000508040304012c130f010723080307010c0701035f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 59 0x2100008107f00100508287f000a03020a2f000a10040f1d0110087f020a031d011c8008107f152509027f10020c01031015020c041121010c3808010303010c0c010708007f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 33 0x50005d1d31040104022f0404080150161d0100000808040210010300150108015f)],
-    ![(OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 42 0x138102227f060b0109060e851e060008000b020009190509800b06010500030500010d),
-     (OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 33 0x800042a7f04010404310a83500800251d010402100108060000080110015f),
-     (OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,1] 13 0x7b040b04061e140406000b060d)]]
+    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 83 0x138017220217120033050008001c02050d8005020000063102140d15060802480332041502000d150424800502050615021e05060402060c078001150204020151140c00031e05010400030400010a),
+     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x21704127f120108107f00080104127f1b80200002010002091b0c0a7f06120356070c087f020201020420803d0608062908050202070601270319170319110e01091905000401010703010373),
+     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 42 0x2d00530035021305000d4b08044a0d178022020b05050d15010400170404000304000500010000010a)],
+    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x2171200330801120104227f000225800202080601000232031102041206011b190720803d0b170b060102021903070004080603060127110e010729080307010907010373),
+     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 59 0x2120008107f00120408287f00100302102c001012060e1a0110087f0210031a011c8008107f173309027f120209010312170209060f1f01093208010303010909010708007f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 33 0x530004247f1a3d060106022c06060801531c1a01000008080602120103001701080173)],
+    ![(OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 42 0x138102227f050b010d050e8522050008000b02000d150409800b05010400030400010a),
+     (OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 33 0x800042a7f060106063d0a83530800331a0106021201080500000801120173),
+     (OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,1] 13 0x2187f060b060522130605000b050a)]]
 
 def remainder01 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 22 0x7b432a007b152a0600160b1516153a0057060008001a
+  OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 22 0x2187f04187f350002187f173505001c0b171c1731004b0500080020
 
 def remainder11 : List (Term 6) :=
   OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 39 0x1f0067f07c0027f02ac0a7f07c0027f02ac067f14d00a7f07c0047f14d0067f14d0027f07c0047f0cb0067f35d0047f05d0027f29a0067f14d0047f05d0027f138014d0067f0cb0067f1ae8027f03a4027f16c0027f14d0067f1ae8047f04a8027f4aa0027f07c0027f29a0027f29a0047f16c0027f14d0027f07c0027f29a0027f29a0027f05d0027f1aa0027f14d0007f
 
 def remainder12 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,1] 14 0x5c41102f068023102303030308007f
+  OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,1] 14 0x5239122c068029122903030308007f
 
 def small02 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 54 0x2e0550012a001401010001074b010301070e41011d801e00000001000006010705110c050508070e050c1305010603030003030d
+  OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 54 0x2d04530135001301010001074a010301070c39011d8022000000010000050107040f09040408070c04091104010503030003030a
 
 def largeRemainder02 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 37 0x3080e7f032118107f0310087f030c3f5c380c200e7f03214f0323230303212c0c4f0c2105130c032121032120007f
+  OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 37 0x3080e7f031f18107f0310087f03093c523209200e7f031f4303292903031f270943091f041109031f1f031f20007f
 
 end OMA.MDO4.SixChamberTriangleData
 
@@ -36824,7 +36814,7 @@ def k₀ {R : Type*} [CommRing R] (u : Fin 5 → R) : R :=
 private def crossSumTable : List (Term 5) := [⟨1, ![0,0,1,0,0]⟩, ⟨1, ![0,0,0,1,0]⟩]
 
 private def kTable : List (Term 5) :=
-  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 14 0x6d02077f6e6d02097f6e6d02267f6e6d02077f020f7f6b0d
+  OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 14 0x5a02077f5b5a02097f5b5a02267f5b5a02077f020f7f02207f0a
 
 private theorem value_cross_sum (u : Fin 5 → ℝ) : value u crossSumTable = crossSum u := by
   norm_num [crossSumTable, crossSum, value, Fin.prod_univ_succ, finThree]
@@ -41733,184 +41723,538 @@ theorem no_matching_of_root (hroot : Paired96Budget.MatchingRoot) (U : Unitary4)
 
 end OMA.MDO4.Paired96Certified
 
-namespace OMA.MDO4.RationalSectionExpression
+namespace OMA.MDO4.Row5Polynomial
+
+section Formulas
+
+variable {R : Type*} [Add R] [Sub R] [Mul R] [Pow R ℕ]
+  [OfNat R 1] [OfNat R 2] [OfNat R 3] [OfNat R 4] [OfNat R 6]
+
+def pairSum (a b c : R) : R := a*b+a*c+b*c
+
+def principal (a b c : R) : R := 1-pairSum a b c+2*a*b*c
+
+def slack (a b c : R) : R := 1-a*(b+c)
+
+def cost (a b c d f : R) : R := slack a b c*(d+f)-a*d*f
+
+def side (a b c : R) : R := a^2*(1-b)*(1-c)+2*(a-a*b*c)
+
+def center0 (a b c : R) : R :=
+  let s := a+c
+  let p := a*c
+  let w := a^2+c^2
+  4*(1-b*s)+(4*s-2*b*w-p*s)+(2*w-p*(1+p))+(p+s+1)*a*b*c
+
+def top0 (a b c : R) : R := a^2+c^2+a+c+principal a b c-a*b*c
+
+def rest0 (a b c e f : R) : R :=
+  let P := principal a b c
+  let u := a*b*c
+  let A := 2*P+side a b c
+  let C := 2*P+side c b a
+  (1+b)*((1+a)*(1+c)*P+(1+a)*C*e+(1+c)*A*f+
+    (1+a)*(P+(1+c)*(c-u))*e^2+(1+c)*(P+(1+a)*(a-u))*f^2+
+    center0 a b c*e*f+(A+c*(1+c)*(2+a-a*b))*e^2*f+(C+a*(1+a)*(2+c-b*c))*e*f^2)
+
+def q0 (a b c e f : R) : R := rest0 a b c e f+(1+b)*top0 a b c*e^2*f^2
+
+def side1 (a b c : R) : R := 2*a^2-a^2*(b+c)+a*b*c-2*pairSum a b c+3*a+4
+
+def center1 (a b c : R) : R :=
+  2*(a^2+c^2)+3*(a+c)+6-b*(a^2+c^2+2*(a+c))
+
+def base1 (a b c e : R) : R :=
+  (1+a)*((1+c)*(3-2*pairSum a b c+3*a*b*c)+e*side1 c b a+e^2*(c^2+1))
+
+def middle1 (a b c e : R) : R := (1+c)*side1 a b c+e*center1 a b c+e^2*(c^2-c+2)
+
+def lead1 (a c e : R) : R := (1-(a+c))*e^2+(a^2-a+2)*e+(a^2+1)*(1+c)
+
+def q1 (a b c e f : R) : R := (1+b)*(base1 a b c e+f*middle1 a b c e+f^2*lead1 a c e)
+
+def head (a b c : R) : R := 1+a+b+c+a*b+b*c
+
+def crossed (a c e f : R) : R := (e-a)*(f-c)
+
+def q3 (a b c e f : R) : R := head a b c+crossed a c e f
+
+def base2 (a b c : R) : R :=
+  let S := pairSum a b c
+  let u := a*b*c
+  (a+b+c)*(2-S+u)+2+S-S^2+3*u
+
+def side2 (a b c : R) : R := (1+b)*(1+c)+a^2*(1+b+c)
+
+def center2 (a b c : R) : R := 1+b-(a+c)-pairSum a b c
+
+def q2 (a b c e f : R) : R :=
+  (1+e)*(1+f)*q3 a b c e f+base2 a b c+side2 c b a*e+side2 a b c*f+center2 a b c*e*f
+
+def value (a b c d e f : R) : R :=
+  q0 a b c e f+d*q1 a b c e f+d^2*q2 a b c e f+d^3*q3 a b c e f
+
+end Formulas
 
 open SectionExpression (Expr)
 
-open FiveChamberCertificate (constant coordinate sub)
+open FiveChamberCertificate (constant coordinate constant_value coordinate_value)
 
-structure Fraction (n : ℕ) where
-  num : Expr n
-  den : Expr n
+open FiveChamberCoordinates (power power_value)
 
-namespace Fraction
+section Certificate
 
-variable {n : ℕ}
+private abbrev SixExpr := Expr 6
 
-instance (a : ℕ) : OfNat (Fraction n) a := ⟨⟨constant a,constant 1⟩⟩
+local instance : Add SixExpr := ⟨Expr.add⟩
 
-def var (i : Fin n) : Fraction n := ⟨coordinate i,constant 1⟩
+local instance : Mul SixExpr := ⟨Expr.mul⟩
 
-instance : Add (Fraction n) := ⟨fun a b => ⟨.add (.mul a.num b.den) (.mul b.num a.den),.mul a.den b.den⟩⟩
+local instance : Sub SixExpr := ⟨fun a b => .add a (.neg b)⟩
 
-instance : Sub (Fraction n) := ⟨fun a b => ⟨sub (.mul a.num b.den) (.mul b.num a.den),.mul a.den b.den⟩⟩
+local instance : Pow SixExpr ℕ := ⟨power⟩
 
-instance : Mul (Fraction n) := ⟨fun a b => ⟨.mul a.num b.num,.mul a.den b.den⟩⟩
+local instance (n : ℕ) : OfNat SixExpr n := ⟨constant n⟩
 
-instance : Div (Fraction n) := ⟨fun a b => ⟨.mul a.num b.den,.mul a.den b.num⟩⟩
+variable {R : Type*} [CommRing R]
 
-structure Represents (q : Fraction n) (z : Fin n → ℝ) (a : ℝ) : Prop where
-  regular : q.den.value z ≠ 0
-  identity : q.num.value z = a*q.den.value z
+@[simp] private theorem eval_sub (x : Fin 6 → R) (a b : SixExpr) :
+    (a-b).value x = a.value x-b.value x := by
+  change a.value x + -(b.value x) = _
+  rw [sub_eq_add_neg]
 
-theorem represents_nat (k : ℕ) (z : Fin n → ℝ) : Represents (OfNat.ofNat k) z (k : ℝ) := by
-  constructor
-  · change (constant (1 : ℤ) : Expr n).value z ≠ 0
-    simp
-  · change (constant (k : ℤ) : Expr n).value z = (k : ℝ)*(constant (1 : ℤ) : Expr n).value z
-    simp
+@[simp] private theorem eval_pow (x : Fin 6 → R) (a : SixExpr) (n : ℕ) :
+    (a^n).value x = a.value x^n := power_value a n x
 
-theorem represents_var (i : Fin n) (z : Fin n → ℝ) : Represents (var i) z (z i) := by
-  constructor <;> simp [var]
+private theorem eval_nat (x : Fin 6 → R) (n : ℕ) :
+    (OfNat.ofNat n : SixExpr).value x = (n : R) := by
+  change (constant (n : ℤ) : SixExpr).value x = _
+  simp [constant_value]
 
-variable {p q : Fraction n} {z : Fin n → ℝ} {a b : ℝ}
+@[simp] private theorem eval_one (x : Fin 6 → R) : (1 : SixExpr).value x = 1 := by simpa using eval_nat x 1
 
-theorem Represents.add (hp : Represents p z a) (hq : Represents q z b) :
-    Represents (p+q) z (a+b) := by
-  refine ⟨mul_ne_zero hp.regular hq.regular,?_⟩
-  change p.num.value z*q.den.value z+q.num.value z*p.den.value z = _
-  change _ = (a+b)*(p.den.value z*q.den.value z)
-  rw [hp.identity,hq.identity]
-  ring
+@[simp] private theorem eval_two (x : Fin 6 → R) : (2 : SixExpr).value x = 2 := by simpa using eval_nat x 2
 
-theorem Represents.sub (hp : Represents p z a) (hq : Represents q z b) :
-    Represents (p-q) z (a-b) := by
-  refine ⟨mul_ne_zero hp.regular hq.regular,?_⟩
-  change (FiveChamberCertificate.sub _ _ : Expr n).value z = (a-b)*(p.den.value z*q.den.value z)
-  simp only [FiveChamberCertificate.sub_value,Expr.value,hp.identity,hq.identity]
-  ring
+@[simp] private theorem eval_three (x : Fin 6 → R) : (3 : SixExpr).value x = 3 := by simpa using eval_nat x 3
 
-theorem Represents.mul (hp : Represents p z a) (hq : Represents q z b) :
-    Represents (p*q) z (a*b) := by
-  refine ⟨mul_ne_zero hp.regular hq.regular,?_⟩
-  change p.num.value z*q.num.value z = a*b*(p.den.value z*q.den.value z)
-  rw [hp.identity,hq.identity]
-  ring
+@[simp] private theorem eval_four (x : Fin 6 → R) : (4 : SixExpr).value x = 4 := by simpa using eval_nat x 4
 
-theorem Represents.div (hp : Represents p z a) (hq : Represents q z b) (hb : b ≠ 0) :
-    Represents (p/q) z (a/b) := by
-  have hn : q.num.value z ≠ 0 := hq.identity ▸ mul_ne_zero hb hq.regular
-  refine ⟨mul_ne_zero hp.regular hn,?_⟩
-  change p.num.value z*q.den.value z = (a/b)*(p.den.value z*q.num.value z)
-  rw [hp.identity,hq.identity]
-  field_simp [hb]
+@[simp] private theorem eval_six (x : Fin 6 → R) : (6 : SixExpr).value x = 6 := by simpa using eval_nat x 6
 
-theorem Represents.cross (h : Represents p z a) (u v : Expr n)
-    (he : p.num.value z * v.value z = p.den.value z * u.value z) :
-    a*v.value z = u.value z := by
-  rw [h.identity] at he
-  apply mul_left_cancel₀ h.regular
+private def formula : SixExpr := value (coordinate 0) (coordinate 1) (coordinate 2)
+  (coordinate 3) (coordinate 4) (coordinate 5)
+
+private def exchanged : SixExpr := value (coordinate 2) (coordinate 1) (coordinate 0)
+  (coordinate 3) (coordinate 5) (coordinate 4)
+
+private theorem formula_value (x : Fin 6 → R) :
+    formula.value x = value (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
+  simp [formula,value,q0,q1,q2,q3,rest0,top0,center0,base1,middle1,lead1,side1,center1,
+    base2,side2,center2,head,crossed,pairSum,principal,side]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+private theorem checked : SectionExpression.check 3 (.table (SixSectionData.terms 5)) formula = true := by
+  decide +kernel
+
+theorem value_eq (x : Fin 6 → R) : SectionPolynomial.value x (SixSectionData.terms 5) =
+    value (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) :=
+  (SectionExpression.value_eq_of_check 3 _ _ checked x).trans (formula_value x)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+theorem exchange (x : Fin 6 → R) :
+    value (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) =
+      value (x 2) (x 1) (x 0) (x 3) (x 5) (x 4) := by
+  have h := SectionExpression.value_eq_of_check 3 formula exchanged (by decide +kernel) x
+  rw [formula_value] at h
+  simpa [exchanged,value,q0,q1,q2,q3,rest0,top0,center0,base1,middle1,lead1,side1,center1,
+    base2,side2,center2,head,crossed,pairSum,principal,side] using h
+
+end Certificate
+
+end OMA.MDO4.Row5Polynomial
+
+namespace OMA.MDO4.Row5Positivity
+
+open Row5Polynomial
+
+structure PrincipalBounds (a b c : ℝ) : Prop where
+  a_pos : 0 < a
+  b_pos : 0 < b
+  c_pos : 0 < c
+  first : a*(b+c) < 1
+  middle : b*(a+c) < 1
+  third : c*(a+b) < 1
+
+variable {a b c d e f : ℝ}
+
+private theorem PrincipalBounds.swap (h : PrincipalBounds a b c) : PrincipalBounds c b a :=
+  ⟨h.c_pos,h.b_pos,h.a_pos,by simpa [add_comm] using h.third,
+    by simpa [add_comm] using h.middle,by simpa [add_comm] using h.first⟩
+
+private theorem PrincipalBounds.pairs (h : PrincipalBounds a b c) : a*b < 1 ∧ a*c < 1 ∧ b*c < 1 := by
+  exact ⟨by nlinarith only [h.first,mul_nonneg h.a_pos.le h.c_pos.le],
+    by nlinarith only [h.first,mul_nonneg h.a_pos.le h.b_pos.le],
+    by nlinarith only [h.middle,mul_nonneg h.a_pos.le h.b_pos.le]⟩
+
+private theorem PrincipalBounds.sum_pairs (h : PrincipalBounds a b c) : pairSum a b c < 3/2 := by
+  unfold pairSum
+  nlinarith only [h.first,h.middle,h.third]
+
+private theorem principal_pos (h : PrincipalBounds a b c) : 0 < principal a b c := by
+  by_cases ha : (1/2:ℝ) ≤ a
+  · unfold principal pairSum
+    nlinarith only [h.first,mul_nonneg (mul_nonneg h.b_pos.le h.c_pos.le) (show 0 ≤ 2*a-1 by linarith only [ha])]
+  by_cases hb : (1/2:ℝ) ≤ b
+  · unfold principal pairSum
+    nlinarith only [h.middle,mul_nonneg (mul_nonneg h.a_pos.le h.c_pos.le) (show 0 ≤ 2*b-1 by linarith only [hb])]
+  by_cases hc : (1/2:ℝ) ≤ c
+  · unfold principal pairSum
+    nlinarith only [h.third,mul_nonneg (mul_nonneg h.a_pos.le h.b_pos.le) (show 0 ≤ 2*c-1 by linarith only [hc])]
+  have hprod {x y : ℝ} (hy : 0 ≤ y) (hx' : x ≤ 1/2) (hy' : y ≤ 1/2) : x*y ≤ 1/4 := by
+    calc
+      _ ≤ (1/2:ℝ)*y := mul_le_mul_of_nonneg_right hx' hy
+      _ ≤ (1/2:ℝ)*(1/2) := mul_le_mul_of_nonneg_left hy' (by norm_num)
+      _ = _ := by norm_num
+  unfold principal pairSum
+  nlinarith only [hprod h.b_pos.le (le_of_lt (lt_of_not_ge ha)) (le_of_lt (lt_of_not_ge hb)),
+    hprod h.c_pos.le (le_of_lt (lt_of_not_ge ha)) (le_of_lt (lt_of_not_ge hc)),
+    hprod h.c_pos.le (le_of_lt (lt_of_not_ge hb)) (le_of_lt (lt_of_not_ge hc)),
+    mul_nonneg (mul_nonneg h.a_pos.le h.b_pos.le) h.c_pos.le]
+
+private theorem side_pos (h : PrincipalBounds a b c) : 0 ≤ side a b c := by
+  have hB := sub_nonneg.mpr h.middle.le
+  have hC := sub_nonneg.mpr h.third.le
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
   calc
-    _ = (a*p.den.value z)*v.value z := by ring
-    _ = _ := he
+    _ = a^2*(1+b*c)+a*((1-b*(a+c))+(1-c*(a+b))) := by unfold side; ring
+    _ ≥ 0 := by positivity
 
-end Fraction
+private theorem center0_pos (h : PrincipalBounds a b c) : 0 ≤ center0 a b c := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have hAC := h.pairs.2.1.le
+  have hw : a^2+c^2 ≤ (a+c)^2 := by nlinarith only [mul_nonneg ha hc]
+  have h0 : 0 ≤ 1-b*(a+c) := sub_nonneg.mpr h.middle.le
+  have h1 : 0 ≤ 4*(a+c)-2*b*(a^2+c^2)-(a*c)*(a+c) := by
+    have hg := mul_le_mul_of_nonneg_left hw hb
+    have hB := mul_le_mul_of_nonneg_left h.middle.le (add_nonneg ha hc)
+    have hC := mul_le_mul_of_nonneg_right hAC (add_nonneg ha hc)
+    nlinarith only [hg,hB,hC,add_nonneg ha hc]
+  have h2 : 0 ≤ 2*(a^2+c^2)-(a*c)*(1+a*c) := by
+    have hg := mul_le_mul_of_nonneg_left (show 1+a*c ≤ 2 by linarith only [hAC]) (mul_nonneg ha hc)
+    nlinarith only [hg,sq_nonneg (a-c),mul_nonneg ha hc]
+  unfold center0
+  dsimp only
+  positivity
 
-end OMA.MDO4.RationalSectionExpression
+private theorem top0_ge (h : PrincipalBounds a b c) : a^2+c^2 ≤ top0 a b c := by
+  have ha := mul_nonneg h.a_pos.le (sub_nonneg.mpr h.pairs.2.2.le)
+  unfold top0
+  nlinarith only [ha,principal_pos h,h.c_pos]
 
-namespace OMA.MDO4.SharedPrincipal
+private theorem rest0_pos (h : PrincipalBounds a b c) (he : 0 ≤ e) (hf : 0 ≤ f) :
+    0 < rest0 a b c e f := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have hp := principal_pos h
+  have ha' : 0 ≤ a-a*b*c := by nlinarith only [mul_nonneg ha (sub_nonneg.mpr h.pairs.2.2.le)]
+  have hc' : 0 ≤ c-a*b*c := by nlinarith only [mul_nonneg hc (sub_nonneg.mpr h.pairs.1.le)]
+  have hA : 0 ≤ 2+a-a*b := by linarith only [h.pairs.1,ha]
+  have hC : 0 ≤ 2+c-b*c := by linarith only [h.pairs.2.2,hc]
+  have hs := side_pos h
+  have hs' := side_pos h.swap
+  have hm := center0_pos h
+  unfold rest0
+  dsimp only
+  positivity
 
-inductive Shape
-  | large | smallOne | smallTwo
-  deriving DecidableEq
+private theorem q0_pos (h : PrincipalBounds a b c) (he : 0 ≤ e) (hf : 0 ≤ f) : 0 < q0 a b c e f := by
+  have h0 := rest0_pos h he hf
+  have hL := (add_nonneg (sq_nonneg a) (sq_nonneg c)).trans (top0_ge h)
+  have hb := h.b_pos.le
+  unfold q0
+  positivity
 
-noncomputable def point (shape : Shape) (z : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  let x := z 0
-  let y := z 1
-  let w := z 2
-  let den := 1+x+y+w
-  match shape with
-  | .large => ![1+x,(y+w)/((1+x)*(1+y+2*w)),w/((1+x)*(1+y+2*w))]
-  | .smallOne => ![(x+y+w)/den,(y+w/2)/den,(w/2)/den]
-  | .smallTwo => ![(x+y+2*w/3)/den,(x+y/2+2*w/3)/den,(y/2+2*w/3)/den]
+private theorem side1_pos (h : PrincipalBounds a b c) : 0 ≤ side1 a b c := by
+  have hz := mul_le_mul_of_nonneg_left h.first.le h.a_pos.le
+  unfold side1
+  nlinarith only [hz,h.sum_pairs,sq_nonneg a,h.a_pos,
+    mul_nonneg (mul_nonneg h.a_pos.le h.b_pos.le) h.c_pos.le]
 
-private theorem simplex_den {x y z S : ℝ} (h : x+y+z=S) (hS : S<1) :
-    1+x/(1-S)+y/(1-S)+z/(1-S)=1/(1-S) := by
-  field_simp [(sub_pos.mpr hS).ne']
-  linarith only [h]
+private theorem center1_pos (h : PrincipalBounds a b c) : 0 ≤ center1 a b c := by
+  have hu : a^2+c^2 ≤ (a+c)^2 := by nlinarith only [mul_nonneg h.a_pos.le h.c_pos.le]
+  have hv := mul_le_mul_of_nonneg_left hu h.b_pos.le
+  have hs := add_nonneg h.a_pos.le h.c_pos.le
+  have hw := mul_le_mul_of_nonneg_left h.middle.le hs
+  unfold center1
+  nlinarith only [hv,hw,h.middle,sq_nonneg a,sq_nonneg c,hs]
 
-theorem cover (a b c : ℝ) (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a)
-    (hstar : a*(b+c) < 1) (hsum : a < 1 → a+b+c < 2) :
-    ∃ shape z, (∀ i, 0 ≤ z i) ∧ 0 < z 2 ∧ point shape z = ![a,b,c] := by
-  have ha : 0 < a := hc.trans_le (hcb.trans hba)
-  by_cases large : 1 ≤ a
-  · let u := 1-a*(b+c)
-    have hu : 0 < u := sub_pos.mpr hstar
-    let y := a*(b-c)/u
-    let w := a*c/u
-    have hy : 0 ≤ y := div_nonneg (mul_nonneg ha.le (sub_nonneg.mpr hcb)) hu.le
-    have hw : 0 < w := div_pos (mul_pos ha hc) hu
-    have den : (1+(a-1))*(1+y+2*w)=a/u := by
-      dsimp only [y,w]
-      field_simp [hu.ne']
-      dsimp only [u]
-      ring
-    refine ⟨.large,![a-1,y,w],?_,hw,?_⟩
-    · intro i
-      fin_cases i <;> first | exact sub_nonneg.mpr large | exact hy | exact hw.le
-    · funext i
-      fin_cases i
-      · change 1+(a-1)=a
-        ring
-      · change (y+w)/((1+(a-1))*(1+y+2*w))=b
-        rw [den]
-        dsimp only [y,w]
-        field_simp [hu.ne',ha.ne']
-        ring
-      · change w/((1+(a-1))*(1+y+2*w))=c
-        rw [den]
-        dsimp only [w]
-        field_simp [hu.ne',ha.ne']
-  have small : a<1 := lt_of_not_ge large
-  by_cases first : b+c ≤ a
-  · let x := a-b-c
-    let y := b-c
-    let w := 2*c
-    have hx : 0 ≤ x := by dsimp only [x]; linarith only [first]
-    have hy : 0 ≤ y := sub_nonneg.mpr hcb
-    have hw : 0 < w := by dsimp only [w]; positivity
-    have hu := sub_pos.mpr small
-    have den := simplex_den (show x+y+w=a by dsimp only [x,y,w]; ring) small
-    refine ⟨.smallOne,![x/(1-a),y/(1-a),w/(1-a)],?_,div_pos hw hu,?_⟩
-    · intro i
-      fin_cases i <;> exact div_nonneg (by first | assumption | exact hw.le) hu.le
-    · funext i
-      fin_cases i <;> change _/(1+x/(1-a)+y/(1-a)+w/(1-a))=_ <;> rw [den]
-      all_goals
-        dsimp [point,x,y,w]
-        field_simp [hu.ne']
-        all_goals ring
-  · let S := (a+b+c)/2
-    let x := b-c
-    let y := 2*(a-b)
-    let w := 3*(b+c-a)/2
-    have hx : 0 ≤ x := sub_nonneg.mpr hcb
-    have hy : 0 ≤ y := mul_nonneg (by norm_num) (sub_nonneg.mpr hba)
-    have hw : 0 < w := by dsimp only [w]; linarith only [lt_of_not_ge first]
-    have hS : S < 1 := by dsimp only [S]; linarith only [hsum small]
-    have hu := sub_pos.mpr hS
-    have den := simplex_den (show x+y+w=S by dsimp only [x,y,w,S]; ring) hS
-    refine ⟨.smallTwo,![x/(1-S),y/(1-S),w/(1-S)],?_,div_pos hw hu,?_⟩
-    · intro i
-      fin_cases i <;> exact div_nonneg (by first | assumption | exact hw.le) hu.le
-    · funext i
-      fin_cases i <;> change _/(1+x/(1-S)+y/(1-S)+w/(1-S))=_ <;> rw [den]
-      all_goals
-        dsimp [point,x,y,w]
-        field_simp [hu.ne']
-        ring
+private theorem base1_nonneg (h : PrincipalBounds a b c) (he : 0 ≤ e) : 0 ≤ base1 a b c e := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have hS : 0 ≤ 3-2*pairSum a b c := by linarith only [h.sum_pairs]
+  have h0 : 0 ≤ 3-2*pairSum a b c+3*a*b*c := by positivity
+  have h1 := side1_pos h.swap
+  unfold base1
+  positivity
 
-end OMA.MDO4.SharedPrincipal
+private theorem middle1_nonneg (h : PrincipalBounds a b c) (he : 0 ≤ e) : 0 ≤ middle1 a b c e := by
+  have hc := h.c_pos.le
+  have h0 := side1_pos h
+  have h1 := center1_pos h
+  have h2 : 0 ≤ c^2-c+2 := by nlinarith only [sq_nonneg (c-1/2)]
+  unfold middle1
+  positivity
+
+private theorem lead1_ge (h : PrincipalBounds a b c) (he : 0 ≤ e) (hea : e ≤ a) :
+    1+e ≤ lead1 a c e := by
+  have h0 : 0 ≤ (a^2+1)*(1+c)-1 := by
+    nlinarith only [h.c_pos,sq_nonneg a,mul_nonneg (sq_nonneg a) h.c_pos.le]
+  by_cases hsc : a+c ≤ 1
+  · have h1 : 0 ≤ a^2-a+1 := by nlinarith only [sq_nonneg (a-1/2)]
+    unfold lead1
+    nlinarith only [h0,mul_nonneg h1 he,mul_nonneg (sub_nonneg.mpr hsc) (sq_nonneg e)]
+  · have h1 := mul_nonneg (mul_nonneg (sub_nonneg.mpr (le_of_not_ge hsc)) he) (sub_nonneg.mpr hea)
+    have h2 := mul_nonneg (sub_nonneg.mpr h.pairs.2.1.le) he
+    unfold lead1
+    nlinarith only [h0,h1,h2]
+
+private theorem q1_capped (h : PrincipalBounds a b c) (he : 0 ≤ e) (hf : 0 ≤ f) (hea : e ≤ a) :
+    0 ≤ q1 a b c e f-slack a b c*(1+e)*f^2 := by
+  have h0 := base1_nonneg h he
+  have h1 := mul_nonneg hf (middle1_nonneg h he)
+  have hL := lead1_ge h he hea
+  have hL0 : 0 ≤ lead1 a c e := by linarith only [hL,he]
+  have h2 := mul_le_mul_of_nonneg_left hL (sq_nonneg f)
+  have h3 : 0 ≤ b*(base1 a b c e+f*middle1 a b c e+f^2*lead1 a c e) := by
+    have hb := h.b_pos.le
+    positivity
+  have hu : slack a b c ≤ 1 := by
+    unfold slack
+    exact sub_le_self _ (mul_nonneg h.a_pos.le (add_nonneg h.b_pos.le h.c_pos.le))
+  have h4 := mul_le_mul_of_nonneg_right hu (show 0 ≤ (1+e)*f^2 by positivity)
+  unfold q1
+  nlinarith only [h0,h1,h2,h3,h4]
+
+private theorem q1_small (h : PrincipalBounds a b c) (he : 0 ≤ e) (hf : 0 ≤ f) (hs : a+c ≤ 1) :
+    0 ≤ q1 a b c e f := by
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have h0 := base1_nonneg h he
+  have h1 := middle1_nonneg h he
+  have hz := sub_nonneg.mpr hs
+  have h2 : 0 ≤ a^2-a+2 := by nlinarith only [sq_nonneg (a-1/2)]
+  unfold q1 lead1
+  positivity
+
+private theorem q1_upper (h : PrincipalBounds a b c) (he : 0 ≤ e) (hf : 0 ≤ f) (hs : 1 ≤ a+c) :
+    0 ≤ q1 a b c e f+(1+b)*(a+c-1)*(e*f*crossed a c e f) := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have h0 := base1_nonneg h he
+  have h1 := side1_pos h
+  have h2 := center1_pos h
+  have hs' := sub_nonneg.mpr hs
+  have hp : 0 ≤ 2-a*c := by linarith only [h.pairs.2.1]
+  calc
+    _ = (1+b)*(base1 a b c e+
+        f*((1+c)*side1 a b c+e*(center1 a b c+(a+c-1)*a*c)+e^2*(2-a*c))+
+        f^2*((1+c)*(a^2+1)+e*(2-a*c))) := by
+          unfold q1 middle1 lead1 crossed
+          ring
+    _ ≥ 0 := by positivity
+
+private theorem base2_pos (h : PrincipalBounds a b c) : 0 ≤ base2 a b c := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  let S := pairSum a b c
+  have hS : 0 ≤ S := by unfold S pairSum; positivity
+  have h0 : 0 ≤ 2-S := by linarith only [h.sum_pairs]
+  have h1 : 0 ≤ 2+S-S^2 := by
+    have ht := mul_nonneg hS (sub_nonneg.mpr h.sum_pairs.le)
+    nlinarith only [ht,h.sum_pairs]
+  have h2 : 0 ≤ (a+b+c)*(2-S+a*b*c) := by positivity
+  have h3 : 0 ≤ 3*(a*b*c) := by positivity
+  unfold base2
+  change 0 ≤ (a+b+c)*(2-S+a*b*c)+2+S-S^2+3*(a*b*c)
+  linarith only [h1,h2,h3]
+
+private theorem side2_pos (h : PrincipalBounds a b c) : 0 ≤ side2 a b c := by
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  unfold side2
+  positivity
+
+private theorem q2_common (h : PrincipalBounds a b c) (he : 0 ≤ e) (hf : 0 ≤ f)
+    (hR : 0 ≤ crossed a c e f) : e*f*crossed a c e f ≤ q2 a b c e f := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have h0 := base2_pos h
+  have h1 := side2_pos h
+  have h2 := side2_pos h.swap
+  have h3 : 0 ≤ head a b c := by unfold head; positivity
+  have h4 : 0 ≤ head a b c+center2 a b c := by
+    unfold head center2 pairSum
+    nlinarith only [h.pairs.2.1,hb]
+  apply sub_nonneg.mp
+  calc
+    _ = (1+e+f)*head a b c+e*f*(head a b c+center2 a b c)+(1+e+f)*crossed a c e f+
+        base2 a b c+side2 c b a*e+side2 a b c*f := by
+          unfold q2 q3
+          ring
+    _ ≥ 0 := by positivity
+
+private theorem q3_common (h : PrincipalBounds a b c) (hR : 0 ≤ crossed a c e f) :
+    0 ≤ q3 a b c e f := by
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  unfold q3 head
+  positivity
+
+private theorem mixed_pos (h : PrincipalBounds a b c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f)
+    (hea : e ≤ a) (hcf : c ≤ f) (hcost : 0 ≤ cost a b c d f) :
+    0 < value a b c d e f := by
+  let A := 2*a*b+c^2*(1+a+b)+c*(a+b)+2*(1+a+b)
+  let H := a^2*(1+b+c)+3*a*(b+c)+2*b*c+2*b+2*c
+  let N := a*(b+c)-a+2*b-c+2
+  let r2 := base2 a b c+head a b c+a*c+e*A+e^2*(f+1)*(f-c)+f*(H+e*N+e*f)
+  let r3 := head a b c+a*c-slack a b c-c*e+e*f
+  have ha := h.a_pos.le
+  have hb := h.b_pos.le
+  have hc := h.c_pos.le
+  have h2eq : q2 a b c e f-slack a b c*(2+e)*f+a*(1+e)*f^2 = r2 := by
+    dsimp only [r2,A,H,N]
+    unfold q2 q3 head side2 center2 pairSum crossed slack
+    ring
+  have h3eq : q3 a b c e f-slack a b c+a*f = r3 := by
+    dsimp only [r3]
+    unfold q3 crossed
+    ring
+  have hH : 0 ≤ H := by dsimp [H]; positivity
+  have hHN : 0 ≤ H+a*N := by
+    calc
+      _ = 2*a^2*(b+c)+5*a*b+2*a*c+2*b*c+2*b+2*c+2*a := by dsimp [H,N]; ring
+      _ ≥ 0 := by positivity
+  have hHE : 0 ≤ H+e*N := by
+    rcases le_total 0 N with hn | hn
+    · exact add_nonneg hH (mul_nonneg he hn)
+    · exact hHN.trans (by
+        have hp := mul_le_mul_of_nonpos_right hea hn
+        linarith only [hp])
+  have hr2 : 0 ≤ r2 := by
+    have h0 := base2_pos h
+    have h1 : 0 ≤ head a b c := by unfold head; positivity
+    have h2 : 0 ≤ f-c := sub_nonneg.mpr hcf
+    have h3 : 0 ≤ A := by dsimp [A]; positivity
+    dsimp only [r2]
+    positivity
+  have hr3 : 0 ≤ r3 := by
+    have h0 := mul_le_mul_of_nonneg_left hea hc
+    have h1 : 0 ≤ head a b c-slack a b c := by
+      calc
+        _ = a+b+c+a*b+b*c+a*(b+c) := by unfold head slack; ring
+        _ ≥ 0 := by positivity
+    dsimp only [r3]
+    nlinarith only [h0,h1,mul_nonneg he hf]
+  have hEq : value a b c d e f = q0 a b c e f+d*(q1 a b c e f-slack a b c*(1+e)*f^2)+
+      d^2*r2+d^3*r3+d*(d+(1+e)*f)*cost a b c d f := by
+    rw [← h2eq, ← h3eq]
+    unfold value cost
+    ring
+  rw [hEq]
+  have hQ0 := q0_pos h he hf
+  have hQ1 := q1_capped h he hf hea
+  positivity
+
+private theorem lower_pos (h : PrincipalBounds a b c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f)
+    (hea : e ≤ a) (hfc : f ≤ c) : 0 < value a b c d e f := by
+  have hR : 0 ≤ crossed a c e f :=
+    mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hea) (sub_nonpos.mpr hfc)
+  have hQ0 := q0_pos h he hf
+  have hQ1 : 0 ≤ q1 a b c e f := by
+    have hu : 0 ≤ slack a b c := sub_nonneg.mpr h.first.le
+    have ht : 0 ≤ slack a b c*(1+e)*f^2 := by positivity
+    linarith only [q1_capped h he hf hea,ht]
+  have hQ2 := (mul_nonneg (mul_nonneg he hf) hR).trans (q2_common h he hf hR)
+  have hQ3 := q3_common h hR
+  unfold value
+  positivity
+
+private theorem upper_pos (h : PrincipalBounds a b c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f)
+    (hae : a ≤ e) (hcf : c ≤ f) : 0 < value a b c d e f := by
+  have hR : 0 ≤ crossed a c e f := mul_nonneg (sub_nonneg.mpr hae) (sub_nonneg.mpr hcf)
+  have hRle : crossed a c e f ≤ e*f :=
+    mul_le_mul (sub_le_self _ h.a_pos.le) (sub_le_self _ h.c_pos.le) (sub_nonneg.mpr hcf) he
+  have hQ2 := q2_common h he hf hR
+  have hQ3 := q3_common h hR
+  let X := e*f*crossed a c e f
+  let B := 1+b
+  let L := top0 a b c
+  let s := a+c
+  have hX : 0 ≤ X := mul_nonneg (mul_nonneg he hf) hR
+  by_cases hs : s ≤ 1
+  · have hQ0 := q0_pos h he hf
+    have hQ1 := q1_small h he hf hs
+    have hQ2' := hX.trans hQ2
+    unfold value
+    positivity
+  have hs' : 1 < s := lt_of_not_ge hs
+  have hBpos : 0 ≤ B := by
+    dsimp [B]
+    exact add_nonneg zero_le_one h.b_pos.le
+  have hLle : a^2+c^2 ≤ L := top0_ge h
+  have hLpos := (add_nonneg (sq_nonneg a) (sq_nonneg c)).trans hLle
+  have hb1 : b ≤ 1 := by
+    have hh := mul_le_mul_of_nonneg_left hs'.le h.b_pos.le
+    linarith only [hh,h.middle]
+  have hB : B ≤ 2 := by dsimp [B]; linarith only [hb1]
+  have hdisc : 0 ≤ 4*L-B*(s-1)^2 := by
+    have hss : (s-1)^2 ≤ s^2 := by nlinarith only [hs']
+    have hBss := mul_le_mul_of_nonneg_left hss hBpos
+    have hBs := mul_le_mul_of_nonneg_right hB (sq_nonneg s)
+    have hcauchy : s^2 ≤ 2*(a^2+c^2) := by dsimp [s]; nlinarith only [sq_nonneg (a-c)]
+    nlinarith only [hBss,hBs,hcauchy,hLle]
+  have hsquares : 0 ≤ d^2-B*(s-1)*d+B*L := by
+    nlinarith only [sq_nonneg (2*d-B*(s-1)),mul_nonneg hBpos hdisc]
+  have h0 : B*L*X ≤ (1+b)*top0 a b c*e^2*f^2 := by
+    have hr := mul_le_mul_of_nonneg_left hRle (mul_nonneg he hf)
+    have ht := mul_le_mul_of_nonneg_left hr (mul_nonneg hBpos hLpos)
+    dsimp only [B,L,X] at ht ⊢
+    nlinarith only [ht]
+  have h1 : -(B*(s-1)*X) ≤ q1 a b c e f := by
+    have hr := q1_upper h he hf hs'.le
+    dsimp only [B,s,X]
+    linarith only [hr]
+  have heq1 := mul_le_mul_of_nonneg_left h1 hd
+  have heq2 := mul_le_mul_of_nonneg_left hQ2 (sq_nonneg d)
+  have hterm := mul_nonneg hX hsquares
+  unfold value q0
+  nlinarith only [rest0_pos h he hf,h0,heq1,heq2,hterm,mul_nonneg (pow_nonneg hd 3) hQ3]
+
+theorem positive (h : PrincipalBounds a b c) (hd : 0 ≤ d) (he : 0 ≤ e) (hf : 0 ≤ f)
+    (first : 0 ≤ cost a b c d f) (third : 0 ≤ cost c b a d e) : 0 < value a b c d e f := by
+  rcases le_total e a with hea | hae
+  · rcases le_total f c with hfc | hcf
+    · exact lower_pos h hd he hf hea hfc
+    · exact mixed_pos h hd he hf hea hcf first
+  · rcases le_total c f with hcf | hfc
+    · exact upper_pos h hd he hf hae hcf
+    · have hex : value a b c d e f = value c b a d f e := Row5Polynomial.exchange ![a,b,c,d,e,f]
+      rw [hex]
+      exact mixed_pos h.swap hd hf he hfc hae third
+
+end OMA.MDO4.Row5Positivity
 
 namespace OMA.MDO4.HarmonicPrincipalBudget
 
@@ -41984,2124 +42328,68 @@ theorem parameters {a b c y f : ℝ} (ha : 0 < a) (hy : 0 < y) (hf : 0 < f)
 
 end OMA.MDO4.HarmonicPrincipalBudget
 
-namespace OMA.MDO4.SharedReciprocal
-
-inductive Branch
-  | low | middle | high
-  deriving DecidableEq
-
-def Represents (branch : Branch) (k l p d e : ℝ) (z : Fin 3 → ℝ) : Prop :=
-  let r := z 0
-  let s := z 1
-  let t := z 2
-  match branch with
-  | .low => p = k+r ∧ e=s ∧ d=t
-  | .middle => 0 < k-l ∧ p*(1+r) = l+k*r ∧ e*((k-l)*(1+s)) = (1+r)*s ∧ d=t
-  | .high => 0 < r ∧ 0 < k-l+k*r ∧ p*(1+r) = l ∧
-      e*((k-l+k*r)*(1+s)) = (1+r)*s ∧ d*(l*r*(1+t)) = (1+r)*t
-
-theorem cap_of_harmonic {a b c y e : ℝ} (ha : 0 < a) (hy : 0 < y) (he : 0 < e)
-    (h : a*(b+c+y*e/(y+e)) < 1) :
-    0 < 1-a*(b+c) ∧ a/(1-a*(b+c)) < 1/y+1/e := by
-  have hs : 0 < y+e := add_pos hy he
-  have ht := mul_pos ha (div_pos (mul_pos hy he) hs)
-  have hu : 0 < 1-a*(b+c) := by nlinarith only [ht,h]
-  refine ⟨hu,(div_lt_iff₀ hu).2 ?_⟩
-  have hv : a*y*e < (1-a*(b+c))*(y+e) := by
-    have heq : (y*e/(y+e))*(y+e)=y*e := div_mul_cancel₀ _ hs.ne'
-    nlinarith only [mul_lt_mul_of_pos_right h hs,congrArg (a*·) heq]
-  apply (mul_lt_mul_iff_of_pos_right (mul_pos hy he)).1
-  field_simp [hy.ne',he.ne'] at *
-  nlinarith only [hv]
-
-theorem threshold_order {a b c : ℝ} (hac : c ≤ a) (hp : a*c < 1)
-    (ha : 0 < 1-a*(b+c)) (hc : 0 < 1-c*(a+b)) :
-    c/(1-c*(a+b)) ≤ a/(1-a*(b+c)) := by
-  apply (div_le_div_iff₀ hc ha).2
-  nlinarith only [mul_nonneg (sub_nonneg.mpr hac) (sub_nonneg.mpr hp.le)]
-
-private theorem compact (w : ℝ) (hw : 0 < w) (hb : w < 1) :
-    ∃ s : ℝ, 0 < s ∧ w*(1+s)=s := by
-  have h := sub_pos.mpr hb
-  refine ⟨w/(1-w),div_pos hw h,?_⟩
-  field_simp [h.ne']
-  ring
-
-private theorem compact_at {v q p : ℝ} (hv : 0 < v) (h : p < q) (hcap : q < p+1/v) :
-    ∃ s : ℝ, 0 < s ∧ (v*(q-p))*(1+s)=s := by
-  apply compact _ (mul_pos hv (sub_pos.mpr h))
-  have hh : q-p < 1/v := by linarith only [hcap]
-  simpa only [mul_comm v (q-p)] using (lt_div_iff₀ hv).1 hh
-
-theorem cover {k l p d e : ℝ} (hp : 0 < p) (hd : 0 < d) (he : 0 < e)
-    (hE : k < p+1/e) (hD : l < p+1/d) :
-    ∃ branch z, (∀ i, 0 ≤ z i) ∧ Represents branch k l p d e z := by
-  by_cases low : k ≤ p
-  · refine ⟨.low,![p-k,e,d],?_,?_,rfl,rfl⟩
-    · intro i
-      fin_cases i <;> first | exact (sub_nonneg.mpr low) | exact he.le | exact hd.le
-    · change p=k+(p-k)
-      ring
-  have hk : p < k := lt_of_not_ge low
-  obtain ⟨s,hs,hseq⟩ := compact_at he hk hE
-  by_cases mid : l ≤ p
-  · let r := (p-l)/(k-p)
-    have hr : 0 ≤ r := div_nonneg (sub_nonneg.mpr mid) (sub_pos.mpr hk).le
-    have hrk : r*(k-p)=p-l := div_mul_cancel₀ _ (sub_pos.mpr hk).ne'
-    have heq : (k-p)*(1+r)=k-l := by nlinarith only [hrk]
-    refine ⟨.middle,![r,s,d],?_,sub_pos.mpr (mid.trans_lt hk),?_,?_,rfl⟩
-    · intro i
-      fin_cases i <;> first | exact hr | exact hs.le | exact hd.le
-    · change p*(1+r)=l+k*r
-      nlinarith only [hrk]
-    · change e*((k-l)*(1+s))=(1+r)*s
-      rw [← heq]
-      nlinarith only [congrArg ((1+r)*·) hseq]
-  have hl : p < l := lt_of_not_ge mid
-  obtain ⟨t,ht,hteq⟩ := compact_at hd hl hD
-  let r := (l-p)/p
-  have hr : 0 < r := div_pos (sub_pos.mpr hl) hp
-  have hrp : r*p=l-p := div_mul_cancel₀ _ hp.ne'
-  have heq : (k-p)*(1+r)=k-l+k*r := by nlinarith only [hrp]
-  have heq' : (l-p)*(1+r)=l*r := by nlinarith only [hrp]
-  have hk' : 0 < k-l+k*r := heq ▸ mul_pos (sub_pos.mpr hk) (add_pos zero_lt_one hr)
-  refine ⟨.high,![r,s,t],?_,hr,hk',?_,?_,?_⟩
-  · intro i
-    fin_cases i <;> first | exact hr.le | exact hs.le | exact ht.le
-  · change p*(1+r)=l
-    nlinarith only [hrp]
-  · change e*((k-l+k*r)*(1+s))=(1+r)*s
-    rw [← heq]
-    nlinarith only [congrArg ((1+r)*·) hseq]
-  · change d*(l*r*(1+t))=(1+r)*t
-    rw [← heq']
-    nlinarith only [congrArg ((1+r)*·) hteq]
-
-end OMA.MDO4.SharedReciprocal
-
-namespace OMA.MDO4.SharedSingletonBudget
-
-open SpectralOrbit (Unitary4)
+namespace OMA.MDO4.Row5Budget
 
 open BlockGapCoordinates (ordinaryCost expectation exceptional)
 
-open SectionPolynomial (value)
+open scoped BigOperators
 
-open BudgetSymmetry (stabilizerUnitary)
+open SpectralOrbit (Unitary4)
 
-def axes := SixSectionData.axes 5
+open Row5Positivity (PrincipalBounds)
 
-abbrev Budget (U : Unitary4) (x : Fin 6 → ℝ) :=
-  (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional
-
-def main : Fin 3 ↪ Fin 6 := ⟨![0,1,2],by decide +kernel⟩
-
-def head : Fin 4 ↪ Fin 6 := ⟨![0,1,2,3],by decide +kernel⟩
+private abbrev axes := SixSectionData.axes 5
 
 private def leftStar : Fin 5 ↪ Fin 6 := ⟨![1,2,0,3,5],by decide +kernel⟩
 
 private def rightStar : Fin 5 ↪ Fin 6 := ⟨![0,1,2,3,4],by decide +kernel⟩
 
-structure Bounds (x : Fin 6 → ℝ) : Prop where
-  first : x 0*(x 1+x 2+x 3*x 5/(x 3+x 5)) < 1
-  third : x 2*(x 0+x 1+x 3*x 4/(x 3+x 4)) < 1
-  stars : ∀ j : Fin 3, x (main j)*(∑ i ∈ Finset.univ.erase j, x (main i)) < 1
-  small : (∀ i : Fin 3, x (main i)<1) → x 0+x 1+x 2<2
-  anchor : 0 < value (x ∘ head) (FourSectionData.terms 0)
-
-theorem bounds (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Budget U x) : Bounds x := by
-  have hn (i : Fin 6) := (hx i).le
-  have h₀ := SectionEmbedding.restrict_budget U 3 HarmonicPrincipalBudget.axes axes leftStar
-    (by decide +kernel) x hn hc
-  have h₂ := SectionEmbedding.restrict_budget U 0 HarmonicPrincipalBudget.axes axes rightStar
-    (by decide +kernel) x hn hc
-  have h₃ := SectionEmbedding.restrict_budget U 0 PrincipalCharts.firstThree axes main
-    (by decide +kernel) x hn hc
-  have h₄ := SectionEmbedding.restrict_budget U 0 (FourSectionData.axes 0) axes head
-    (by decide +kernel) x hn hc
-  refine ⟨HarmonicPrincipalBudget.reserve (stabilizerUnitary 3 U) (x ∘ leftStar) (fun i => hx _) h₀,
-    HarmonicPrincipalBudget.reserve (stabilizerUnitary 0 U) (x ∘ rightStar) (fun i => hx _) h₂,?_,?_,?_⟩
-  · intro j
-    exact sub_pos.mp (PrincipalSectionPositivity.unitary_slack_pos (stabilizerUnitary 0 U)
-      PrincipalCharts.firstThree j (Finset.univ.erase j) (by fin_cases j <;> decide +kernel)
-      (fun i _ => by fin_cases i <;> decide +kernel) (Finset.notMem_erase j _) (x ∘ main) (fun i => hn _) h₃)
-  · intro h
-    change (x (main 0)+x (main 1)+x (main 2) < 2)
-    simpa only [Fin.sum_univ_three,Function.comp_apply] using
-      PrincipalCharts.unitary_three_sum (stabilizerUnitary 0 U) (x ∘ main) (fun i => hn _) h₃ h
-  · simpa only [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial] using
-      NineMaximizers.evaluate_pos_table (stabilizerUnitary 0 U) 0 (x ∘ head) (fun i => hn _) h₄
-
-def exchange : Equiv.Perm (Fin 6) where
-  toFun := ![2,1,0,3,5,4]
-  invFun := ![2,1,0,3,5,4]
-  left_inv := by decide +kernel
-  right_inv := by decide +kernel
-
-theorem exchange_budget (U : Unitary4) (x : Fin 6 → ℝ) (hc : Budget U x) :
-    Budget (stabilizerUnitary 5 U) (x ∘ exchange) := by
-  have h : ∀ i, ContactOrbitData.axis 5 (axes i) = axes (exchange i) := by decide +kernel
-  unfold Budget
-  simp only [BudgetSymmetry.exceptional_stabilizer,BudgetSymmetry.ordinaryCost_stabilizer,h,Function.comp_apply]
-  exact (Equiv.sum_comp exchange (fun i => x i*ordinaryCost (weight U) (axes i))).trans_lt hc
-
-set_option maxRecDepth 22000 in
-set_option maxHeartbeats 12000000 in
-theorem exchange_value (x : Fin 6 → ℝ) :
-    value x (SixSectionData.terms 5) = value (x ∘ exchange) (SixSectionData.terms 5) := by
-  have he := SectionExpression.value_eq_of_checkSlices 3 (.table (SixSectionData.terms 5))
-    (.table (SectionEmbedding.liftTable exchange (SixSectionData.terms 5))) (by decide +kernel) x
-  simpa only [SectionExpression.Expr.value,SectionEmbedding.value_lift exchange exchange.injective] using he
-
-theorem of_ordered (h : ∀ (U : Unitary4) (x : Fin 6 → ℝ), (∀ i, 0 < x i) → Budget U x →
-    x 2 ≤ x 0 → 0 < value x (SixSectionData.terms 5)) (U : Unitary4) (x : Fin 6 → ℝ)
-    (hx : ∀ i, 0 < x i) (hc : Budget U x) : 0 < value x (SixSectionData.terms 5) := by
-  rcases le_total (x 2) (x 0) with ho | ho
-  · exact h U x hx hc ho
-  · rw [exchange_value x]
-    exact h (stabilizerUnitary 5 U) (x ∘ exchange) (fun i => hx _) (exchange_budget U x hc) ho
-
-end OMA.MDO4.SharedSingletonBudget
-
-namespace OMA.MDO4.SharedSingletonCoordinates
-
-open SharedSingletonBudget (Bounds main)
-
-open SharedPrincipal (Shape point)
-
-open SharedReciprocal (Branch)
-
-inductive Order
-  | abc | acb | bac
-  deriving DecidableEq
-
-def index : Order → Fin 3 → Fin 3
-  | .abc => ![0,1,2]
-  | .acb => ![0,2,1]
-  | .bac => ![1,0,2]
-
-def sortedPoint (o : Order) (x : Fin 6 → ℝ) : Fin 3 → ℝ := x ∘ main ∘ index o
-
-private theorem descending {x : Fin 6 → ℝ} (h : x 2 ≤ x 0) :
-    ∃ o, sortedPoint o x 1 ≤ sortedPoint o x 0 ∧ sortedPoint o x 2 ≤ sortedPoint o x 1 := by
-  by_cases hb : x 1 ≤ x 0
-  · rcases le_total (x 2) (x 1) with hc | hc
-    · exact ⟨.abc,hb,hc⟩
-    · exact ⟨.acb,h,hc⟩
-  · exact ⟨.bac,(lt_of_not_ge hb).le,h⟩
-
-noncomputable def upper (x : Fin 6 → ℝ) := x 0/(1-x 0*(x 1+x 2))
-
-noncomputable def lower (x : Fin 6 → ℝ) := x 2/(1-x 2*(x 0+x 1))
-
-structure Parameters (o : Order) (shape : Shape) (branch : Branch) (x : Fin 6 → ℝ)
-    (y z : Fin 3 → ℝ) : Prop where
-  principalNonneg : ∀ i, 0 ≤ y i
-  lastPositive : 0 < y 2
-  reciprocalNonneg : ∀ i, 0 ≤ z i
-  principal : point shape y = sortedPoint o x
-  reciprocal : SharedReciprocal.Represents branch (upper x) (lower x) (1/x 3) (x 4) (x 5) z
-  upperSlack : 0 < 1-x 0*(x 1+x 2)
-  lowerSlack : 0 < 1-x 2*(x 0+x 1)
-  above : lower x ≤ upper x
-
-theorem parameters {x : Fin 6 → ℝ} (hx : ∀ i, 0 < x i) (h : Bounds x) (horder : x 2 ≤ x 0) :
-    ∃ o shape branch y z, Parameters o shape branch x y z := by
-  obtain ⟨o,h₀,h₁⟩ := descending horder
-  let a := sortedPoint o x
-  have ha (i : Fin 3) : 0 < a i := hx _
-  have hs : a 0*(a 1+a 2)<1 := by
-    cases o
-    · have H := h.stars 0
-      rw [show Finset.univ.erase (0 : Fin 3) = {1,2} by decide +kernel] at H
-      simpa [a,sortedPoint,index,main] using H
-    · have H := h.stars 0
-      simpa [a,sortedPoint,index,main,Finset.sum_erase_eq_sub (Finset.mem_univ _),Fin.sum_univ_three,add_comm,add_left_comm,add_assoc] using H
-    · have H := h.stars 1
-      rw [show Finset.univ.erase (1 : Fin 3) = {0,2} by decide +kernel] at H
-      simpa [a,sortedPoint,index,main] using H
-  have sum (hm : a 0<1) : a 0+a 1+a 2 < 2 := by
-    have hmid : a 1 < 1 := h₀.trans_lt hm
-    have hmin : a 2 < 1 := h₁.trans_lt hmid
-    have hs : ∀ i, x (main i) < 1 := by
-      intro i
-      cases o <;> fin_cases i <;> first | exact hm | exact hmid | exact hmin
-    have H := h.small hs
-    cases o <;> dsimp [a,sortedPoint,index,main] <;> linarith only [H]
-  obtain ⟨shape,y,hy,hy₂,hrep⟩ := SharedPrincipal.cover (a 0) (a 1) (a 2) (ha 2) h₁ h₀ hs sum
-  have hv : (![a 0,a 1,a 2] : Fin 3 → ℝ) = a := by funext i; fin_cases i <;> rfl
-  rw [hv] at hrep
-  obtain ⟨hu,hk⟩ := SharedReciprocal.cap_of_harmonic (hx 0) (hx 3) (hx 5) h.first
-  obtain ⟨hl,hc⟩ := SharedReciprocal.cap_of_harmonic (hx 2) (hx 3) (hx 4) h.third
-  have hp : x 0*x 2 < 1 := by nlinarith only [hu,mul_pos (hx 0) (hx 1)]
-  have ho := SharedReciprocal.threshold_order horder hp hu hl
-  obtain ⟨branch,z,hz,hr⟩ := SharedReciprocal.cover (one_div_pos.mpr (hx 3)) (hx 4) (hx 5) hk hc
-  exact ⟨o,shape,branch,y,z,hy,hy₂,hz,hrep,hr,hu,hl,ho⟩
-
-end OMA.MDO4.SharedSingletonCoordinates
-
-namespace OMA.MDO4.QuadraticParameter
-
-open SectionPolynomial (Term value)
-
-open scoped BigOperators
-
-variable {n : ℕ}
-
-def scale (bounded : Bool) (t : ℝ) : ℝ := if bounded then 1+t else 1
-
-def weight (bounded : Bool) (m : ℕ) (i : Fin 3) : ℕ :=
-  if bounded then
-    if m ≤ i.val then (2-m).choose (i.val-m) else 0
-  else if m = i.val then 1 else 0
-
-private theorem quadratic (bounded : Bool) (m : ℕ) (hm : m ≤ 2) (x v t : ℝ)
-    (h : x*scale bounded t = v*t) :
-    scale bounded t^2*x^m = v^m * ∑ i : Fin 3, (weight bounded m i : ℝ)*t^i.val := by
-  have h₂ := congrArg (fun q : ℝ => q^2) h
-  interval_cases m <;> cases bounded <;>
-    norm_num [weight,scale,Fin.sum_univ_three,Nat.choose] at h h₂ ⊢
-  all_goals nlinarith only [h,h₂,congrArg (fun q : ℝ => t*q) h]
-
-def part (bounded : Bool) (j : Fin n) (i : Fin 3) : List (Term n) → List (Term n)
-  | [] => []
-  | u :: l =>
-    let w := weight bounded (u.powers j) i
-    if w = 0 then part bounded j i l
-    else ⟨u.coefficient*(w : ℤ),u.powers⟩ :: part bounded j i l
-
-private theorem part_cons (bounded : Bool) (j : Fin n) (i : Fin 3) (u : Term n)
-    (l : List (Term n)) (v : Fin n → ℝ) :
-    value v (part bounded j i (u::l)) =
-      (u.coefficient : ℝ)*(weight bounded (u.powers j) i : ℝ)*(∏ k, v k^u.powers k) +
-      value v (part bounded j i l) := by
-  by_cases h : weight bounded (u.powers j) i = 0 <;> simp [part,h,value]
-
-private theorem monomial (bounded : Bool) (j : Fin n) (x v : Fin n → ℝ) (t : ℝ)
-    (h : x j * scale bounded t = v j*t) (ho : ∀ k, k ≠ j → x k = v k)
-    (e : Fin n → ℕ) (he : e j ≤ 2) :
-    scale bounded t^2*(∏ k, x k^e k) =
-      (∏ k, v k^e k)*(∑ i : Fin 3, (weight bounded (e j) i : ℝ)*t^i.val) := by
-  have ht : (∏ k ∈ Finset.univ.erase j, x k^e k) = (∏ k ∈ Finset.univ.erase j, v k^e k) := by
-    apply Finset.prod_congr rfl
-    intro k hk
-    rw [ho k (Finset.mem_erase.mp hk).1]
-  rw [← Finset.mul_prod_erase Finset.univ (fun k => x k^e k) (Finset.mem_univ j),
-    ← Finset.mul_prod_erase Finset.univ (fun k => v k^e k) (Finset.mem_univ j),ht]
-  linear_combination (∏ k ∈ Finset.univ.erase j, v k^e k) * quadratic bounded (e j) he (x j) (v j) t h
-
-theorem expand (bounded : Bool) (j : Fin n) (x v : Fin n → ℝ) (t : ℝ)
-    (h : x j * scale bounded t = v j*t) (ho : ∀ k, k ≠ j → x k = v k)
-    (l : List (Term n)) (hl : ∀ u ∈ l, u.powers j ≤ 2) :
-    scale bounded t^2*value x l = ∑ i : Fin 3, value v (part bounded j i l)*t^i.val := by
-  induction l with
-  | nil => simp [part,value]
-  | cons u l ih =>
-    have h₁ := ih (fun a ha => hl a (List.mem_cons_of_mem _ ha))
-    have h₂ := monomial bounded j x v t h ho u.powers (hl u List.mem_cons_self)
-    simp only [value,part_cons,add_mul,Finset.sum_add_distrib]
-    rw [← h₁, mul_add]
-    congr 1
-    calc
-      _ = (u.coefficient : ℝ)*(scale bounded t^2*(∏ k, x k^u.powers k)) := by ring
-      _ = _ := by
-        rw [h₂,← mul_assoc,Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro i _
-        ring
-
-end OMA.MDO4.QuadraticParameter
-
-namespace OMA.MDO4.SharedSingletonTail
-
-open SharedReciprocal (Branch)
-
-open SharedSingletonCoordinates (upper lower Parameters)
-
-open SectionPolynomial (Term value)
-
-open QuadraticParameter (part scale)
-
-open scoped BigOperators
-
-def boundedD : Branch → Bool
-  | .high => true
-  | _ => false
-
-def boundedE : Branch → Bool
-  | .low => false
-  | _ => true
-
-noncomputable def singleton (b : Branch) (k l r : ℝ) : ℝ :=
-  match b with
-  | .low => 1/(k+r)
-  | .middle => (1+r)/(l+k*r)
-  | .high => (1+r)/l
-
-noncomputable def amplitudeD (b : Branch) (l r : ℝ) : ℝ :=
-  match b with
-  | .high => (1+r)/(l*r)
-  | _ => 1
-
-noncomputable def amplitudeE (b : Branch) (k l r : ℝ) : ℝ :=
-  match b with
-  | .low => 1
-  | .middle => (1+r)/(k-l)
-  | .high => (1+r)/(k-l+k*r)
-
-noncomputable def amplitudes (b : Branch) (x : Fin 6 → ℝ) (r : ℝ) : Fin 6 → ℝ :=
-  ![x 0,x 1,x 2,x 3,amplitudeD b (lower x) r,amplitudeE b (upper x) (lower x) r]
-
-theorem scalar {b : Branch} {k l y d e : ℝ} {z : Fin 3 → ℝ}
-    (hk : 0 < k) (hl : 0 < l) (hy : 0 < y) (hz : ∀ i, 0 ≤ z i)
-    (hr : SharedReciprocal.Represents b k l (1/y) d e z) :
-    y = singleton b k l (z 0) ∧ 0 < amplitudeD b l (z 0) ∧ 0 < amplitudeE b k l (z 0) ∧
-    d*scale (boundedD b) (z 2) = amplitudeD b l (z 0)*z 2 ∧
-    e*scale (boundedE b) (z 1) = amplitudeE b k l (z 0)*z 1 := by
-  have h₀ := hz 0
-  have h₁ : 0 < 1+z 0 := by linarith only [h₀]
-  cases b with
-  | low =>
-    obtain ⟨hp,he,hd⟩ := hr
-    refine ⟨?_,zero_lt_one,zero_lt_one,?_,?_⟩
-    · change y = 1/(k+z 0)
-      rw [← hp]
-      simp
-    · simpa [boundedD,amplitudeD,scale] using hd
-    · simpa [boundedE,amplitudeE,scale] using he
-  | middle =>
-    obtain ⟨hgap,hp,he,hd⟩ := hr
-    have hden := add_pos_of_pos_of_nonneg hl (mul_nonneg hk.le h₀)
-    refine ⟨?_,zero_lt_one,div_pos h₁ hgap,?_,?_⟩
-    · change y=(1+z 0)/(l+k*z 0)
-      apply (eq_div_iff hden.ne').2
-      field_simp [hy.ne'] at hp
-      nlinarith only [hp]
-    · simpa [boundedD,amplitudeD,scale] using hd
-    · change e*(1+z 1)=(1+z 0)/(k-l)*z 1
-      field_simp [hgap.ne']
-      nlinarith only [he]
-  | high =>
-    obtain ⟨hr,hgap,hp,he,hd⟩ := hr
-    refine ⟨?_,div_pos h₁ (mul_pos hl hr),div_pos h₁ hgap,?_,?_⟩
-    · change y=(1+z 0)/l
-      apply (eq_div_iff hl.ne').2
-      field_simp [hy.ne'] at hp
-      nlinarith only [hp]
-    · change d*(1+z 2)=(1+z 0)/(l*z 0)*z 2
-      field_simp [hl.ne',hr.ne']
-      nlinarith only [hd]
-    · change e*(1+z 1)=(1+z 0)/(k-l+k*z 0)*z 1
-      rw [div_mul_eq_mul_div]
-      apply (eq_div_iff hgap.ne').2
-      linear_combination he
-
-def coefficient (b : Branch) (i j : Fin 3) : List (Term 6) :=
-  part (boundedE b) 5 j (part (boundedD b) 4 i (SixSectionData.terms 5))
-
-set_option maxRecDepth 20000 in
-private theorem degree : ∀ u ∈ SixSectionData.terms 5, u.powers 4 ≤ 2 := by decide +kernel
-
-set_option maxRecDepth 20000 in
-private theorem sliceDegree (b : Branch) (i : Fin 3) :
-    ∀ u ∈ part (boundedD b) 4 i (SixSectionData.terms 5), u.powers 5 ≤ 2 := by
-  cases b <;> fin_cases i <;> decide +kernel
-
-set_option maxRecDepth 20000 in
-private theorem anchor (b : Branch) (v : Fin 6 → ℝ) :
-    value v (coefficient b 0 0) = value (v ∘ SharedSingletonBudget.head) (FourSectionData.terms 0) := by
-  have eqn : SectionExpression.checkSlices 3 (.table (coefficient b 0 0))
-      (.table (SectionEmbedding.liftTable SharedSingletonBudget.head (FourSectionData.terms 0))) = true := by
-    cases b <;> decide +kernel
-  simpa only [SectionExpression.Expr.value,SectionEmbedding.value_lift _ SharedSingletonBudget.head.injective] using
-    SectionExpression.value_eq_of_checkSlices 3 _ _ eqn v
-
-theorem positive {o sh b x y z} (h : Parameters o sh b x y z) (hx : ∀ i, 0 < x i)
-    (h₀ : 0 < value (x ∘ SharedSingletonBudget.head) (FourSectionData.terms 0))
-    (hs : ∀ i j : Fin 3, (i,j) ≠ (0,0) → 0 ≤ value (amplitudes b x (z 0)) (coefficient b i j)) :
-    0 < value x (SixSectionData.terms 5) := by
-  let v := amplitudes b x (z 0)
-  let u : Fin 6 → ℝ := ![x 0,x 1,x 2,x 3,v 4,x 5]
-  obtain ⟨_,_,_,hd,he⟩ := scalar (div_pos (hx 0) h.upperSlack) (div_pos (hx 2) h.lowerSlack)
-    (hx 3) h.reciprocalNonneg h.reciprocal
-  have first := QuadraticParameter.expand (boundedD b) 4 x u (z 2) hd
-    (by intro k hk; fin_cases k <;> first | rfl | exact (hk rfl).elim) _ degree
-  have next (i : Fin 3) := QuadraticParameter.expand (boundedE b) 5 u v (z 1) he
-    (by intro k hk; fin_cases k <;> first | rfl | exact (hk rfl).elim) _ (sliceDegree b i)
-  have sum : scale (boundedE b) (z 1)^2*(scale (boundedD b) (z 2)^2*value x (SixSectionData.terms 5)) =
-      ∑ i : Fin 3, ∑ j : Fin 3, value v (coefficient b i j)*(z 1)^j.val*(z 2)^i.val := by
-    rw [first,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [← mul_assoc,next i,Finset.sum_mul]
-    rfl
-  have hva : v ∘ SharedSingletonBudget.head = x ∘ SharedSingletonBudget.head := by
-    funext k
-    fin_cases k <;> rfl
-  have hc : 0 < value v (coefficient b 0 0) := by rw [anchor,hva]; exact h₀
-  have hn (i j : Fin 3) : 0 ≤ value v (coefficient b i j)*(z 1)^j.val*(z 2)^i.val := by
-    have hq : 0 ≤ value v (coefficient b i j) := by
-      by_cases hpair : (i,j) = (0,0)
-      · have hi : i = 0 := congrArg Prod.fst hpair
-        have hj : j = 0 := congrArg Prod.snd hpair
-        subst i
-        subst j
-        exact hc.le
-      · exact hs i j hpair
-    exact mul_nonneg (mul_nonneg hq (pow_nonneg (h.reciprocalNonneg 1) _)) (pow_nonneg (h.reciprocalNonneg 2) _)
-  have hpos : 0 < ∑ i : Fin 3, ∑ j : Fin 3, value v (coefficient b i j)*(z 1)^j.val*(z 2)^i.val := by
-    apply Finset.sum_pos' (fun i _ => Finset.sum_nonneg (fun j _ => hn i j))
-    refine ⟨0,Finset.mem_univ _,Finset.sum_pos' (fun j _ => hn 0 j) ⟨0,Finset.mem_univ _,?_⟩⟩
-    simpa using hc
-  rw [← sum] at hpos
-  exact pos_of_mul_pos_right (pos_of_mul_pos_right hpos (sq_nonneg _)) (sq_nonneg _)
-
-end OMA.MDO4.SharedSingletonTail
-
-namespace OMA.MDO4.SharedParameterSupport
-
-open SharedSingletonCoordinates (Order Parameters index sortedPoint upper lower)
-
-open SharedPrincipal (Shape point)
-
-open SharedReciprocal (Branch)
-
-open SectionPolynomial (Term value)
-
-def joined (y z : Fin 3 → ℝ) : Fin 4 → ℝ := ![y 0,y 1,y 2,z 0]
-
-def gap (o : Order) (sh : Shape) (s : Finset (Fin 4)) : Prop :=
-  match o,sh with
-  | .bac,.smallTwo => 0 ∈ s
-  | .bac,_ => 1 ∈ s
-  | .acb,.smallTwo => 1 ∈ s
-  | .abc,.smallTwo => 0 ∈ s ∨ 1 ∈ s
-  | _,_ => True
-
-instance (o : Order) (sh : Shape) (s : Finset (Fin 4)) : Decidable (gap o sh s) := by
-  cases o <;> cases sh <;> unfold gap <;> infer_instance
-
-def Valid (o : Order) (sh : Shape) (b : Branch) (s : Finset (Fin 4)) : Prop :=
-  2 ∈ s ∧ (b = .high → 3 ∈ s) ∧ (b = .middle → gap o sh s)
-
-instance (o : Order) (sh : Shape) (b : Branch) (s : Finset (Fin 4)) : Decidable (Valid o sh b s) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
-
-theorem joined_nonneg {o sh b x y z} (h : Parameters o sh b x y z) (i : Fin 4) :
-    0 ≤ joined y z i := by
-  fin_cases i <;> first | exact h.principalNonneg _ | exact h.reciprocalNonneg _
-
-private theorem gap_of_middle {o sh x y z} (h : Parameters o sh .middle x y z) :
-    gap o sh (Finset.univ.filter (fun i => 0 < joined y z i)) := by
-  have hgap := h.reciprocal.1
-  have hne : x 0 ≠ x 2 := by
-    intro he
-    have eqn : upper x = lower x := by simp [upper,lower,he,add_comm]
-    rw [eqn,sub_self] at hgap
-    exact lt_irrefl _ hgap
-  have eqn (i : Fin 3) := congrFun h.principal i
-  have hx := h.principalNonneg 0
-  have hy := h.principalNonneg 1
-  cases o <;> cases sh <;> simp only [gap,Finset.mem_filter,Finset.mem_univ,true_and]
-  all_goals
-    by_contra! hz
-    apply hne
-    have c0 := eqn 0
-    have c1 := eqn 1
-    have c2 := eqn 2
-    simp only [sortedPoint,Function.comp_apply,index,SharedSingletonBudget.main,
-      Function.Embedding.coeFn_mk,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two] at c0 c1 c2
-    dsimp [point,joined] at hz c0 c1 c2
-    first
-    | obtain ⟨h₀,h₁⟩ := hz
-      have ex := le_antisymm h₀ hx
-      have ey := le_antisymm h₁ hy
-      simp [ex,ey] at c0 c1 c2
-      linarith only [c0,c1,c2]
-    | have ex := le_antisymm hz hx
-      simp [ex] at c0 c1 c2
-      linarith only [c0,c1,c2]
-    | have ey := le_antisymm hz hy
-      simp [ey] at c0 c1 c2
-      linarith only [c0,c1,c2]
-
-theorem valid {o sh b x y z} (h : Parameters o sh b x y z) :
-    Valid o sh b (Finset.univ.filter (fun i => 0 < joined y z i)) := by
-  refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,h.lastPositive⟩,?_,?_⟩
-  · rintro rfl
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,h.reciprocal.1⟩
-  · rintro rfl
-    exact gap_of_middle h
-
-variable {n : ℕ}
-
-def survives (l : List (Term n)) (s : Finset (Fin n)) : Bool :=
-  l.all (fun t => decide (0 ≤ t.coefficient)) &&
-    l.any (fun t => decide (0 < t.coefficient ∧ ∀ i : Fin n, t.powers i ≠ 0 → i ∈ s))
-
-theorem positive {v : Fin n → ℝ} (hv : ∀ i, 0 ≤ v i) (s : Finset (Fin n)) (hs : ∀ i ∈ s, 0 < v i)
-    (l : List (Term n)) (h : survives l s = true) : 0 < value v l := by
-  simp only [survives,Bool.and_eq_true,List.all_eq_true,List.any_eq_true,decide_eq_true_eq] at h
-  obtain ⟨hn,t,ht,hc,hp⟩ := h
-  induction l with
-  | nil => simp at ht
-  | cons u l ih =>
-    have hl (a : Term n) (ha : a ∈ l) := hn a (List.mem_cons_of_mem _ ha)
-    rcases List.mem_cons.mp ht with eqn | hmem
-    · subst u
-      have hprod : 0 < ∏ i, v i^t.powers i := by
-        apply Finset.prod_pos
-        intro i _
-        by_cases hzero : t.powers i = 0
-        · simp [hzero]
-        · exact pow_pos (hs i (hp i hzero)) _
-      exact add_pos_of_pos_of_nonneg (mul_pos (by exact_mod_cast hc) hprod) (SectionPolynomial.value_nonneg v hv l hl)
-    · have hcons := hn u List.mem_cons_self
-      exact add_pos_of_nonneg_of_pos
-        (mul_nonneg (by exact_mod_cast hcons) (Finset.prod_nonneg fun i _ => pow_nonneg (hv i) _))
-        (ih hl hmem)
-
-end OMA.MDO4.SharedParameterSupport
-
-namespace OMA.MDO4.SharedSingletonFormulas
-
-open RationalSectionExpression (Fraction)
-
-open SharedSingletonCoordinates (Order Parameters sortedPoint index upper lower)
-
-open SharedPrincipal (Shape point)
-
-open SharedReciprocal (Branch)
-
-open SharedSingletonTail (amplitudes singleton amplitudeD amplitudeE)
-
-open SharedParameterSupport (joined)
-
-private abbrev F := Fraction 4
-
-def sorted (sh : Shape) : Fin 3 → F :=
-  let x := Fraction.var 0
-  let y := Fraction.var 1
-  let w := Fraction.var 2
-  let den := 1+x+y+w
-  match sh with
-  | .large => ![1+x,(y+w)/((1+x)*(1+y+2*w)),w/((1+x)*(1+y+2*w))]
-  | .smallOne => ![(x+y+w)/den,(y+w/2)/den,(w/2)/den]
-  | .smallTwo => ![(x+y+2*w/3)/den,(x+y/2+2*w/3)/den,(y/2+2*w/3)/den]
-
-def formulas (o : Order) (sh : Shape) (b : Branch) : Fin 6 → F :=
-  let a := sorted sh (index o 0)
-  let b' := sorted sh (index o 1)
-  let c := sorted sh (index o 2)
-  let r := Fraction.var 3
-  let k := a/(1-a*(b'+c))
-  let l := c/(1-c*(a+b'))
-  match b with
-  | .low => ![a,b',c,1/(k+r),1,1]
-  | .middle => ![a,b',c,(1+r)/(l+k*r),1,(1+r)/(k-l)]
-  | .high => ![a,b',c,(1+r)/l,(1+r)/(l*r),(1+r)/(k-l+k*r)]
-
-private theorem sorted_rep (sh : Shape) (y z : Fin 3 → ℝ) (hy : ∀ i, 0 ≤ y i) (i : Fin 3) :
-    (sorted sh i).Represents (joined y z) (point sh y i) := by
-  have h₀ : (Fraction.var 0).Represents (joined y z) (y 0) := Fraction.represents_var _ _
-  have h₁ : (Fraction.var 1).Represents (joined y z) (y 1) := Fraction.represents_var _ _
-  have h₂ : (Fraction.var 2).Represents (joined y z) (y 2) := Fraction.represents_var _ _
-  have hy₀ := hy 0
-  have hy₁ := hy 1
-  have hy₂ := hy 2
-  have one : (1 : F).Represents (joined y z) (1 : ℝ) := by
-    simpa only [Nat.cast_one] using Fraction.represents_nat 1 (joined y z)
-  cases sh <;> fin_cases i <;> dsimp only [sorted,point] <;>
-    repeat' first | assumption | apply Fraction.represents_nat | apply Fraction.Represents.add |
-      apply Fraction.Represents.mul | apply Fraction.Represents.div | positivity
-
-private theorem involution (o : Order) (i : Fin 3) : index o (index o i) = i := by
-  cases o <;> fin_cases i <;> rfl
-
-theorem represents {o sh b x y z} (h : Parameters o sh b x y z) (hx : ∀ i, 0 < x i) (i : Fin 6) :
-    (formulas o sh b i).Represents (joined y z) (amplitudes b x (z 0) i) := by
-  have p (j : Fin 3) : (sorted sh (index o j)).Represents (joined y z) (x (SharedSingletonBudget.main j)) := by
-    have hp := sorted_rep sh y z h.principalNonneg (index o j)
-    rw [h.principal] at hp
-    simpa only [sortedPoint,Function.comp_apply,involution] using hp
-  have ha : (sorted sh (index o 0)).Represents (joined y z) (x 0) := p 0
-  have hb : (sorted sh (index o 1)).Represents (joined y z) (x 1) := p 1
-  have hc : (sorted sh (index o 2)).Represents (joined y z) (x 2) := p 2
-  have one : (1 : F).Represents (joined y z) (1 : ℝ) := by
-    simpa only [Nat.cast_one] using Fraction.represents_nat 1 (joined y z)
-  have hK : (sorted sh (index o 0)/(1-sorted sh (index o 0)*(sorted sh (index o 1)+sorted sh (index o 2)))).Represents
-      (joined y z) (upper x) := ha.div (one.sub (ha.mul (hb.add hc))) h.upperSlack.ne'
-  have hL : (sorted sh (index o 2)/(1-sorted sh (index o 2)*(sorted sh (index o 0)+sorted sh (index o 1)))).Represents
-      (joined y z) (lower x) := hc.div (one.sub (hc.mul (ha.add hb))) h.lowerSlack.ne'
-  have hr : (Fraction.var 3).Represents (joined y z) (z 0) := Fraction.represents_var _ _
-  have hk : 0 < upper x := div_pos (hx 0) h.upperSlack
-  have hl : 0 < lower x := div_pos (hx 2) h.lowerSlack
-  have hz := h.reciprocalNonneg 0
-  have hs := (SharedSingletonTail.scalar hk hl (hx 3) h.reciprocalNonneg h.reciprocal).1
-  cases b with
-  | low =>
-    have hy := one.div (hK.add hr) (add_pos_of_pos_of_nonneg hk hz).ne'
-    change x 3 = 1/(upper x+z 0) at hs
-    rw [← hs] at hy
-    fin_cases i <;> first | exact ha | exact hb | exact hc | exact hy | exact one
-  | middle =>
-    have hg := h.reciprocal.1
-    have hy := (one.add hr).div (hL.add (hK.mul hr))
-      (add_pos_of_pos_of_nonneg hl (mul_nonneg hk.le hz)).ne'
-    have he := (one.add hr).div (hK.sub hL) hg.ne'
-    change x 3 = (1+z 0)/(lower x+upper x*z 0) at hs
-    rw [← hs] at hy
-    fin_cases i <;> first | exact ha | exact hb | exact hc | exact hy | exact one | exact he
-  | high =>
-    have hr₀ := h.reciprocal.1
-    have hg := h.reciprocal.2.1
-    have hy := (one.add hr).div hL hl.ne'
-    have hd := (one.add hr).div (hL.mul hr) (mul_pos hl hr₀).ne'
-    have he := (one.add hr).div ((hK.sub hL).add (hK.mul hr)) hg.ne'
-    change x 3 = (1+z 0)/(lower x) at hs
-    rw [← hs] at hy
-    fin_cases i <;> first | exact ha | exact hb | exact hc | exact hy | exact hd | exact he
-
-end OMA.MDO4.SharedSingletonFormulas
-
-namespace OMA.MDO4.SharedSingletonChart
-
-open SectionPolynomial (Term value)
-
-open SectionExpression (Expr)
-
-open LaurentSection (Chart factors scalarProduct Represents cleared)
-
-open SharedSingletonFormulas (formulas)
-
-open SharedSingletonCoordinates (Order Parameters)
-
-open SharedParameterSupport (joined Valid survives)
-
-open SharedSingletonTail (amplitudes coefficient)
-
-open SharedPrincipal (Shape)
-
-open SharedReciprocal (Branch)
-
-variable {m : ℕ}
-
-def make (row : Fin m → List (Term 4)) (num den : Fin 6 → Fin m → ℕ) : Chart 6 4 m :=
-  ⟨fun j => .table (row j),num,den⟩
-
-theorem positive_factors {o sh b x y z} (h : Parameters o sh b x y z) (row : Fin m → List (Term 4))
-    (test : ∀ s, Valid o sh b s → ∀ j, survives (row j) s = true) (j : Fin m) :
-    0 < value (joined y z) (row j) := by
-  let s := Finset.univ.filter (fun i => 0 < joined y z i)
-  exact SharedParameterSupport.positive (SharedParameterSupport.joined_nonneg h) s
-    (fun _ hi => (Finset.mem_filter.mp hi).2) _ (test s (SharedParameterSupport.valid h) j)
-
-def checkCoordinate (o : Order) (sh : Shape) (b : Branch) (c : Chart 6 4 m) (i : Fin 6)
-    (box : Fin 4 → ℕ) (width : ℕ) : Bool :=
-  let q := formulas o sh b i
-  SectionExpression.checkMixedSlices box width
-    (.mul q.num (factors c (c.denominator i))) (.mul q.den (factors c (c.numerator i)))
-
-theorem represents {o sh b x y z} (h : Parameters o sh b x y z) (hx : ∀ i, 0 < x i)
-    (c : Chart 6 4 m) (hf : ∀ j, 0 < (c.factor j).value (joined y z))
-    (box : Fin 6 → Fin 4 → ℕ) (width : Fin 6 → ℕ)
-    (test : ∀ i, checkCoordinate o sh b c i (box i) (width i) = true) :
-    Represents c (amplitudes b x (z 0)) (joined y z) := by
-  refine ⟨fun i => Finset.prod_pos (fun j _ => pow_pos (hf j) (c.denominator i j)),?_⟩
-  intro i
-  have hq := SharedSingletonFormulas.represents h hx i
-  have he := SectionExpression.value_eq_of_checkMixedSlices (box i) (width i) _ _ (test i) (joined y z)
-  simpa only [LaurentSection.factors_value] using hq.cross (factors c (c.numerator i))
-    (factors c (c.denominator i)) he
-
-def checkSection (c : Chart 6 4 m) (d : Fin m → ℕ) (q : List (Term 6))
-    (box : Fin 4 → ℕ) (width : ℕ) : Bool :=
-  q.all (fun t => decide (LaurentSection.termBound c d t)) &&
-    SectionExpression.checkNonnegativeAtWith box width (cleared c d q) (LaurentFastValue.evaluate c d q)
-
-theorem nonneg (c : Chart 6 4 m) (d : Fin m → ℕ) (q : List (Term 6)) (box : Fin 4 → ℕ) (width : ℕ)
-    (test : checkSection c d q box width = true) {v : Fin 6 → ℝ} {z : Fin 4 → ℝ}
-    (hz : ∀ i, 0 ≤ z i) (hf : ∀ j, 0 < (c.factor j).value z) (h : Represents c v z) :
-    0 ≤ value v q := by
-  simp only [checkSection,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at test
-  have hp := SectionExpression.nonneg_of_checkNonnegativeAtWith box width _ _ (LaurentFastValue.evaluate_eq c d q) test.2 z hz
-  rw [LaurentSection.cleared_value c d q v z h test.1] at hp
-  exact nonneg_of_mul_nonneg_right hp (Finset.prod_pos fun j _ => pow_pos (hf j) (d j))
-
-def powers : Fin 8 → Fin 3 × Fin 3 := ![(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)]
-
-theorem covers (i j : Fin 3) (h : (i,j) ≠ (0,0)) : ∃ k, powers k = (i,j) :=
-  (by decide +kernel : ∀ a b : Fin 3, (a,b) ≠ (0,0) → ∃ k, powers k = (a,b)) i j h
-
-def Signs (o : Order) (sh : Shape) (b : Branch) : Prop :=
-  ∀ {x y z}, Parameters o sh b x y z → (∀ i, 0 < x i) →
-  ∀ k, 0 ≤ value (amplitudes b x (z 0)) (coefficient b (powers k).1 (powers k).2)
-
-end OMA.MDO4.SharedSingletonChart
-
-namespace OMA.MDO4.SharedSingletonSection
-
-open SharedSingletonChart (Signs)
-
-open SharedSingletonBudget (Budget bounds)
-
-open SectionPolynomial (value)
-
-theorem evaluate_pos_of_charts (charts : ∀ o sh b, Signs o sh b) (U : SpectralOrbit.Unitary4)
-    (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (hc : Budget U x) :
+private theorem harmonic_cost {a b c d f : ℝ} (hd : 0 < d) (hf : 0 < f)
+    (h : a*(b+c+d*f/(d+f)) < 1) : 0 ≤ Row5Polynomial.cost a b c d f := by
+  have hden := add_pos hd hf
+  have heq : (b+c+d*f/(d+f))*(d+f) = (b+c)*(d+f)+d*f := by
+    field_simp [hden.ne']
+  have hh := mul_lt_mul_of_pos_right h hden
+  rw [mul_assoc,heq] at hh
+  unfold Row5Polynomial.cost Row5Polynomial.slack
+  nlinarith only [hh]
+
+theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i)
+    (hc : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional) :
     0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (SixSectionData.terms 5)) := by
-  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial]
-  apply SharedSingletonBudget.of_ordered _ U x hx hc
-  intro V v hv hcost hord
-  have h := bounds V v hv hcost
-  obtain ⟨o,sh,b,y,z,hparam⟩ := SharedSingletonCoordinates.parameters hv h hord
-  apply SharedSingletonTail.positive hparam hv h.anchor
-  intro i j hij
-  obtain ⟨k,hk⟩ := SharedSingletonChart.covers i j hij
-  simpa only [hk] using charts o sh b hparam hv k
-
-end OMA.MDO4.SharedSingletonSection
-
-namespace OMA.MDO4.LaurentHorner
-
-open SectionExpression (Expr)
-
-open SectionPolynomial (Term value)
-
-open LaurentSection (Chart factors cleared scalarProduct)
-
-open FiveChamberCertificate (constant)
-
-open FiveChamberCoordinates (power)
-
-variable {s n m : ℕ}
-
-inductive Tree (m : ℕ)
-  | leaf (c : ℤ)
-  | add (left right : Tree m)
-  | factor (j : Fin m) (degree : ℕ) (child : Tree m)
-
-def Tree.expression (c : Chart s n m) : Tree m → Expr n
-  | .leaf a => constant a
-  | .add l r => .add (l.expression c) (r.expression c)
-  | .factor j k t => .mul (power (c.factor j) k) (t.expression c)
-
-def Tree.integerValue (v : Fin m → ℤ) : Tree m → ℤ
-  | .leaf a => a
-  | .add l r => l.integerValue v + r.integerValue v
-  | .factor j k t => v j^k*t.integerValue v
-
-theorem Tree.integerValue_eq (c : Chart s n m) (z : Fin n → ℤ) (t : Tree m) :
-    t.integerValue (fun j => (c.factor j).value z) = (t.expression c).value z := by
-  induction t with
-  | leaf a => simp [Tree.integerValue,Tree.expression]
-  | add l r hl hr => simp only [Tree.integerValue,Tree.expression,Expr.value,hl,hr]
-  | factor j k t ih =>
-    simp only [Tree.integerValue,Tree.expression,Expr.value,FiveChamberCoordinates.power_value,ih]
-
-private def grow (e : Fin m → ℕ) (j : Fin m) (k : ℕ) : Fin m → ℕ :=
-  fun i => if i = j then e i+k else e i
-
-private def Tree.flatten : Tree m → (Fin m → ℕ) → List (Term m)
-  | .leaf a, e => [⟨a,e⟩]
-  | .add l r, e => l.flatten e ++ r.flatten e
-  | .factor j k t, e => t.flatten (grow e j k)
-
-private theorem value_append (v : Fin m → ℝ) (l r : List (Term m)) :
-    value v (l++r) = value v l+value v r := by
-  induction l with
-  | nil => simp [value]
-  | cons a l ih => simp only [List.cons_append,value,ih,add_assoc]
-
-private theorem prod_grow (v : Fin m → ℝ) (e : Fin m → ℕ) (j : Fin m) (k : ℕ) :
-    (∏ i, v i^grow e j k i) = (∏ i, v i^e i)*v j^k := by
-  have hz (i : Fin m) : v i^grow e j k i = v i^e i*(if i=j then v j^k else 1) := by
-    by_cases hi : i=j <;> simp [grow,hi,pow_add]
-  simp only [hz,Finset.prod_mul_distrib]
-  simp
-
-private theorem flatten_value (c : Chart s n m) (z : Fin n → ℝ) (t : Tree m) (e : Fin m → ℕ) :
-    value (fun j => (c.factor j).value z) (t.flatten e) = scalarProduct c z e*(t.expression c).value z := by
-  induction t generalizing e with
-  | leaf a => simp [Tree.flatten,Tree.expression,value,scalarProduct,mul_comm]
-  | add l r hl hr => simp only [Tree.flatten,value_append,hl,hr,Tree.expression,Expr.value,mul_add]
-  | factor j k t ih =>
-    simp only [Tree.flatten,ih,Tree.expression,Expr.value,FiveChamberCoordinates.power_value,
-      scalarProduct,prod_grow,mul_assoc]
-
-private def mono (c : Chart s n m) (d : Fin m → ℕ) (a : Term s) : Term m :=
-  ⟨a.coefficient,fun j => d j+(∑ i, c.numerator i j*a.powers i)-(∑ i, c.denominator i j*a.powers i)⟩
-
-private theorem value_monomials (c : Chart s n m) (d : Fin m → ℕ) (q : List (Term s)) (z : Fin n → ℝ) :
-    value (fun j => (c.factor j).value z) (q.map (mono c d)) = (cleared c d q).value z := by
-  induction q with
-  | nil => simp [value,cleared]
-  | cons a l ih =>
-    let e := (mono c d a).powers
-    change (a.coefficient : ℝ)*(∏ j, (c.factor j).value z^e j)+_ =
-      (constant a.coefficient : Expr n).value z*(factors c e).value z+_
-    rw [FiveChamberCertificate.constant_value,LaurentSection.factors_value,ih]
-    rfl
-
-private def same : List (Term m) → List (Term m) → Bool
-  | [], [] => true
-  | a::l, b::r => decide (a.coefficient=b.coefficient) &&
-      (decide (∀ j, a.powers j=b.powers j) && same l r)
-  | _, _ => false
-
-private theorem equal_of_same (l r : List (Term m)) (h : same l r = true) : l=r := by
-  induction l generalizing r with
-  | nil => cases r <;> simp_all [same]
-  | cons a l ih =>
-    cases r with
-    | nil => simp [same] at h
-    | cons b r =>
-      simp only [same,Bool.and_eq_true,decide_eq_true_eq] at h
-      obtain ⟨hc,he,hr⟩ := h
-      have ht : a=b := by
-        cases a
-        cases b
-        congr 1
-        exact funext he
-      rw [ht,ih r hr]
-
-def checkTree (c : Chart s n m) (d : Fin m → ℕ) (q : List (Term s)) (t : Tree m) : Bool :=
-  same (t.flatten (fun _ => 0)) (q.map (mono c d))
-
-theorem equality (c : Chart s n m) (d : Fin m → ℕ) (q : List (Term s)) (t : Tree m)
-    (h : checkTree c d q t = true) (z : Fin n → ℝ) : (t.expression c).value z = (cleared c d q).value z := by
-  have he := congrArg (value (fun j => (c.factor j).value z)) (equal_of_same _ _ h)
-  simpa only [flatten_value,value_monomials,scalarProduct,pow_zero,Finset.prod_const_one,one_mul] using he
-
-private def wrap (ds : List ℕ) (t : Tree m) : Tree m :=
-  ((List.finRange m).zip ds).foldl (fun v p => if p.2=0 then v else .factor p.1 p.2 v) t
-
-private abbrev Node (m : ℕ) := List ℕ × Tree m
-
-private def join (l r : Node m) : Node m :=
-  let common := List.zipWith min l.1 r.1
-  (common,.add (wrap (List.zipWith (·-·) l.1 common) l.2)
-    (wrap (List.zipWith (·-·) r.1 common) r.2))
-
-private def assemble (c : Chart s n m) (d : Fin m → ℕ) :
-    ℕ → ℕ → List (Term s) → List (Node m) → Tree m
-  | 0, _, _, [node] => wrap node.1 node.2
-  | fuel+1, code, terms, stack =>
-    if code%2=0 then
-      match terms with
-      | [] => .leaf 0
-      | t::ts => assemble c d fuel (code/2) ts
-          ((List.ofFn (mono c d t).powers,.leaf t.coefficient)::stack)
-    else
-      match stack with
-      | r::l::rest => assemble c d fuel (code/2) terms (join l r::rest)
-      | _ => .leaf 0
-  | _, _, _, _ => .leaf 0
-
-def build (c : Chart s n m) (d : Fin m → ℕ) (q : List (Term s)) (shape : ℕ) : Tree m :=
-  assemble c d (2*q.length-1) shape q []
-
-def checkSign (c : Chart s n m) (d : Fin m → ℕ) (q : List (Term s)) (t : Tree m)
-    (box : Fin n → ℕ) (width : ℕ) : Bool :=
-  q.all (fun a => decide (LaurentSection.termBound c d a)) && (checkTree c d q t &&
-    SectionExpression.checkNonnegativeAtWith box width (t.expression c)
-      (fun z => t.integerValue fun j => (c.factor j).value z))
-
-theorem nonneg (c : Chart s n m) (d : Fin m → ℕ) (q : List (Term s)) (t : Tree m)
-    (box : Fin n → ℕ) (width : ℕ) (h : checkSign c d q t box width = true)
-    {v : Fin s → ℝ} {z : Fin n → ℝ} (hz : ∀ i, 0 ≤ z i)
-    (hf : ∀ j, 0 < (c.factor j).value z) (hr : LaurentSection.Represents c v z) : 0 ≤ value v q := by
-  simp only [checkSign,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at h
-  have hp := SectionExpression.nonneg_of_checkNonnegativeAtWith box width _ _
-    (fun w => t.integerValue_eq c w) h.2.2 z hz
-  rw [equality c d q t h.2.1, LaurentSection.cleared_value c d q v z hr h.1] at hp
-  exact nonneg_of_mul_nonneg_right hp (Finset.prod_pos fun j _ => pow_pos (hf j) (d j))
-
-end OMA.MDO4.LaurentHorner
-
-namespace OMA.MDO4.SharedTailTables
-
-open SectionPolynomial (Term)
-
-open SharedReciprocal (Branch)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low00 : List (Term 6) := OMA.MDO4.PackedProofTables.t180
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low01 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,1,2] 46 0x164609220f80092906160608160625461244011c7f062e123b0614291925124412031c7f123b082508104308101a081001
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low02 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,1,3] 25 0xf862a3301487f01187f222a4234222a0b580b160b06
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low10 : List (Term 6) := OMA.MDO4.PackedProofTables.t223
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 37 0x6b7b2903587f02287f01207f01187f1a04207f6b7b3b07587f02287f01207f46294b08187f29513b07387f6b7b1a7808187f1a50294b2f144b7823
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 24 0x101847f1604487f7b165d333303607f01307f342222225d340301847f255d3325162531
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low20 : List (Term 6) := OMA.MDO4.PackedProofTables.t248
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 24 0x330101b47f343334330301907f333404487f033c7f16433425431625222225162531
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def low22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 19 0x201a27f026c7f5e0101907f017e7f3442026c7f016c7f3301367f2a5e33422a2a2a2e
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid00 : List (Term 6) := OMA.MDO4.PackedProofTables.t180
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid01 : List (Term 6) := OMA.MDO4.PackedProofTables.t190
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid02 : List (Term 6) := OMA.MDO4.PackedProofTables.t164
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid10 : List (Term 6) := OMA.MDO4.PackedProofTables.t223
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 83 0x368108167f02690407187f03207f031e7f0007087f07187f300251690207167f1a041a7f30021a7f307b178007507f230008187f1a15421a15460223053f0308167f02300403167f04690a07307f150043150004167f01128108107f150123011a3029053d0323140523073f0310
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,3] 107 0x3314020004227f026a0403247f01307f012c7f00003b0803247f4d02343b000203207f00310104267f290002267f2900331f8103787f1a02005d0480011a7f16140201167f02021a0205188004227f022902046c043b040a03487f1e00331e0002227f011783431e011a0001164d22054b0103311e00051a01072f010315
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid20 : List (Term 6) := OMA.MDO4.PackedProofTables.t248
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 49 0x3227f0004227f0203247f03487f03467f03800203227f33045104487f5d310004227f011a7f310104467f04033a7f000580340e8004167f00310131026a220131160131011a
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def mid22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 68 0x1347f0d8001367f01687f06016a7f04805e0201327f0002347f02043402687f095e2e0002327f026c09088002687f020401587f0d816b0201347f148202227f000f802e0263024605812e000145000116
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high00 : List (Term 6) := OMA.MDO4.PackedProofTables.t180
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high01 : List (Term 6) := OMA.MDO4.PackedProofTables.t190
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high02 : List (Term 6) := OMA.MDO4.PackedProofTables.t164
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,1] 112 0x7005b0001011a0b816a15882d86031a7f020820804422813b125101010301311b8d1a04020a023b04040a0403167f0004003212010003001a118315060806020807050701080101070307015f
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 195 0xf00010110147f010403001069800a0453040a0407147f04042f08107f321207167f010a000a010f047f3207107f1b8053020404070e7f01320a01530232070e7f0808100804167f040103060308107f323a8002167f3a8507107f690407307f1003010c00030108147f0832010a53092f81013801010322040302100f050c072f8108107f0a02040a5304040a07107f0a040a0a530a0a0a072c7f080a00010a0f067f0a07087f1001030c00010308107f030120875c150123011a120309030f05070e800d800b030503030f070c0c0f03030308007f
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,3] 244 0x1c2181081e7f067980000112431202120432041204031e7f09041a124330020803227f01040000128108040851248032428003167f01300401010a0002040803167f0829801001080104207f0901010006428030090404006b47853c806a0403487f1508010302000801041e7f0b30062580093a82012306010102420401020201120702051007398128801202090a0a020402040a511204120a0a040a04040a03427f0b1200060a07087f040a441506031000000103430801298b04127f1e011a000116170817031c050513850814010005080307010703010c0701030101035f
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high20 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,1] 137 0x5020050000049800d8246188a368701287f508027804229822202063406010100012e209116090212022209040402046c000200000406170e811617851e060008000b020009190509800b06010500030500010d
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 244 0x1c01a08108207f01026f800010433002800a0241800203207f0402083b433b1203227f0030000a0032123251208069098003167f003b0a000a0204023203167f140808060802227f5f80078001433b040204065845875112150203487f1a0300100100030004207f0812083a800a803981002f2c800946021502101c01050c053a83433002040469040404513002800a04040a0a0403447f080400010001040a011504441a13800916804315012e8b04147f150001012301010125120102040901070905071384150b01060503010680070c030701010303015f
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def high22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,3] 312 0x2009088104307f0602018b816d80334d028012020904120201307f09020b29093322020601347f002900001480040602080406342a806a53806c00220400001215800204066c1e000833800601080002327f788009815480220902026b80022c7f57884980171e02016c7f16080001268000080002307f0b170b0604120c814982002506000002090201187f02140202010905090002051005498432804d0209043b0b800204344d041204040204800a04020401667f0b095280060404000114020442160601010217002280331e013d91581e0006011a148000012a17060209170105021705051b881e140000060005080109820703000305000480030100010d
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-def table (b : Branch) (i j : Fin 3) : List (Term 6) :=
-  match b with
-  | .low => ![![low00, low01, low02], ![low10, low11, low12], ![low20, low21, low22]] i j
-  | .middle => ![![mid00, mid01, mid02], ![mid10, mid11, mid12], ![mid20, mid21, mid22]] i j
-  | .high => ![![high00, high01, high02], ![high10, high11, high12], ![high20, high21, high22]] i j
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem table_eq (b : Branch) (i j : Fin 3) : table b i j = SharedSingletonTail.coefficient b i j := by
-  cases b <;> fin_cases i <;> fin_cases j <;> rfl
-
-end OMA.MDO4.SharedTailTables
-
-namespace OMA.MDO4.CompactSharedCharts
-
-open SectionPolynomial (Term)
-
-open SharedSingletonChart (make powers)
-
-open SharedSingletonCoordinates (Order)
-
-open SharedPrincipal (Shape)
-
-open SharedReciprocal (Branch)
-
-def digits {r c : ℕ} (bits code : ℕ) (i : Fin r) (j : Fin c) : ℕ :=
-  (code >>> (bits*(c*i.val+j.val))) % 2^bits
-
-def factor (count bits code : ℕ) : List (Term 4) :=
-  List.ofFn fun j : Fin count =>
-    let word := (code >>> (bits*j.val)) % 2^bits
-    ⟨(word/256 : ℕ),fun i => (word >>> (2*i.val)) % 4⟩
-
-structure Data (m : ℕ) where
-  row : Fin m → List (Term 4)
-  numerator : Fin 6 → Fin m → ℕ
-  denominator : Fin 6 → Fin m → ℕ
-  coordinateBox : Fin 6 → Fin 4 → ℕ
-  coordinateWidth : Fin 6 → ℕ
-  clearing : Fin 8 → Fin m → ℕ
-  box : Fin 8 → Fin 4 → ℕ
-  width : Fin 8 → ℕ
-  shape : Fin 8 → ℕ
-
-variable {m : ℕ}
-
-def chart (a : Data m) := make a.row a.numerator a.denominator
-
-private def q (b : Branch) (k : Fin 8) := SharedTailTables.table b (powers k).1 (powers k).2
-
-private def tree (a : Data m) (b : Branch) (k : Fin 8) :=
-  LaurentHorner.build (chart a) (a.clearing k) (q b k) (a.shape k)
-
-def plain (a : Data m) (b : Branch) (k : Fin 8) : Bool :=
-  SharedSingletonChart.checkSection (chart a) (a.clearing k) (q b k) (a.box k) (a.width k)
-
-def horner (a : Data m) (b : Branch) (k : Fin 8) : Bool :=
-  LaurentHorner.checkSign (chart a) (a.clearing k) (q b k) (tree a b k) (a.box k) (a.width k)
-
-theorem plain_checked (a : Data m) (b : Branch) (k : Fin 8)
-    (h₁ : (q b k).all (fun t => decide (LaurentSection.termBound (chart a) (a.clearing k) t)) = true)
-    (hb : SectionExpression.checkBounds (a.box k) (a.width k)
-      (LaurentSection.cleared (chart a) (a.clearing k) (q b k)) = true)
-    (h₄ : PackedSignCertificate.checkBox (a.box k) (a.width k)
-      (LaurentFastValue.evaluate (chart a) (a.clearing k) (q b k)) = true) : plain a b k = true := by
-  simp only [SectionExpression.checkBounds, Bool.and_eq_true] at hb
-  simp only [plain, SharedSingletonChart.checkSection, SectionExpression.checkNonnegativeAtWith,
-    Bool.and_eq_true]
-  exact ⟨h₁, hb.1, hb.2, h₄⟩
-
-theorem horner_checked (a : Data m) (b : Branch) (k : Fin 8)
-    (h₁ : (q b k).all (fun t => decide (LaurentSection.termBound (chart a) (a.clearing k) t)) = true)
-    (h₂ : LaurentHorner.checkTree (chart a) (a.clearing k) (q b k) (tree a b k) = true)
-    (hb : SectionExpression.checkBounds (a.box k) (a.width k) ((tree a b k).expression (chart a)) = true)
-    (h₅ : PackedSignCertificate.checkBox (a.box k) (a.width k)
-      (fun z => (tree a b k).integerValue fun j => ((chart a).factor j).value z) = true) :
-    horner a b k = true := by
-  simp only [SectionExpression.checkBounds, Bool.and_eq_true] at hb
-  simp only [horner, LaurentHorner.checkSign, SectionExpression.checkNonnegativeAtWith, Bool.and_eq_true]
-  exact ⟨h₁, h₂, hb.1, hb.2, h₅⟩
-
-def signTest (a : Data m) (b : Branch) (k : Fin 8) : Bool :=
-  match b with
-  | .low => plain a .low k
-  | .middle => horner a .middle k
-  | .high => plain a .high k
-
-theorem signs {o : Order} {sh : Shape} {b : Branch} (a : Data m)
-    (hs : ∀ s, SharedParameterSupport.Valid o sh b s → ∀ j, SharedParameterSupport.survives (a.row j) s = true)
-    (hc : ∀ i, SharedSingletonChart.checkCoordinate o sh b (chart a) i (a.coordinateBox i) (a.coordinateWidth i) = true)
-    (ht : ∀ k, signTest a b k = true) : SharedSingletonChart.Signs o sh b := by
-  intro x y z h hx k
-  have hp := SharedSingletonChart.positive_factors h a.row hs
-  have hr := SharedSingletonChart.represents h hx (chart a) hp a.coordinateBox a.coordinateWidth hc
-  have hz := SharedParameterSupport.joined_nonneg h
-  rw [← SharedTailTables.table_eq]
-  cases b with
-  | low => exact SharedSingletonChart.nonneg _ _ _ _ _ (ht k) hz hp hr
-  | middle => exact LaurentHorner.nonneg _ _ _ _ _ _ (ht k) hz hp hr
-  | high => exact SharedSingletonChart.nonneg _ _ _ _ _ (ht k) hz hp hr
-
-end OMA.MDO4.CompactSharedCharts
-
-namespace OMA.MDO4.CompactSharedFactors
-
-open CompactSharedCharts
-
-open SectionPolynomial (Term)
-
-def f0 : List (Term 4) := factor 3 9 0x4060910
-
-def f1 : List (Term 4) := factor 4 9 0x80c122100
-
-def f2 : List (Term 4) := factor 2 10 0x81110
-
-def f3 : List (Term 4) := factor 1 10 0x200
-
-def f4 : List (Term 4) := factor 1 9 0x110
-
-def f5 : List (Term 4) := factor 7 10 0x102415118060484100
-
-def f6 : List (Term 4) := factor 16 10 0x5090251605546119050142214911044825044140
-
-def f7 : List (Term 4) := factor 2 9 0x28100
-
-def f8 : List (Term 4) := factor 10 12 0x402805611801408414804120810400
-
-def f9 : List (Term 4) := factor 26 13 0x886c465290849084c4992a885608a761110c144822441226216109056482a105088817043010808a0210
-
-def f10 : List (Term 4) := factor 3 10 0x20181110
-
-def f11 : List (Term 4) := factor 10 11 0x1014056230050431480848208200
-
-def f12 : List (Term 4) := factor 1 9 0x140
-
-def f13 : List (Term 4) := factor 38 13 0x88640362330194a48124212009892c0992ac05608b0053b094860a2c11220900489840c42c20610908082b214920a8c1422210102e013043010808a0210
-
-def f14 : List (Term 4) := factor 3 10 0x301c1210
-
-def f15 : List (Term 4) := factor 1 10 0x300
-
-def f16 : List (Term 4) := factor 3 11 0x180582410
-
-def f17 : List (Term 4) := factor 1 11 0x600
-
-def f18 : List (Term 4) := factor 2 11 0x182410
-
-def f19 : List (Term 4) := factor 5 13 0x12019020482420900
-
-def f20 : List (Term 4) := factor 14 13 0x1205205788c90520290878a49112081603104940c20940
-
-def f21 : List (Term 4) := factor 10 15 0x12012405302320044840c14900810824082400
-
-def f22 : List (Term 4) := factor 28 17 0x3621b611920a4d84243a4ad157608a6c051e30da14520226c410da60d961b0906c08123201892d0a8fc1436220d81010e0083048302408090a04810
-
-def f23 : List (Term 4) := factor 2 10 0x80504
-
-def f24 : List (Term 4) := factor 10 14 0x4809b05604640124212149010a209041200
-
-def f25 : List (Term 4) := factor 1 12 0x900
-
-def f26 : List (Term 4) := factor 35 17 0x1b10cd806d8466c03241492024d8426c0121d250e12b4555a0aec116880a3c611e10da145b0226c41360086d30361836581b0c36120d81024640f125a150d8286c441b02021c120c04850
-
-def f27 : List (Term 4) := factor 2 9 0x20300
-
-def f28 : List (Term 4) := factor 2 9 0x20910
-
-def f29 : List (Term 4) := factor 3 10 0x10484100
-
-def f30 : List (Term 4) := factor 7 10 0x105845014121050100
-
-def f31 : List (Term 4) := factor 18 11 0x8531640c8898910241385602c21c228048421440848188100
-
-def f32 : List (Term 4) := factor 19 11 0x529ab2464c4d48a1249cab11630e514825212a2442c0d4088140
-
-def f33 : List (Term 4) := factor 3 9 0x4122100
-
-def f34 : List (Term 4) := factor 9 11 0x10642440902c1140241088100
-
-def f35 : List (Term 4) := factor 36 11 0x294429ab31648c819312226a4c48a11024928272ae1588b01630c21ca384520a012904212a214488810b01206a0840a0100
-
-def f36 : List (Term 4) := factor 8 12 0x402405611801804120810400
-
-def f37 : List (Term 4) := factor 29 13 0x44342310194a42124211124812a5530ac11500a761110c14482244142420202c905460a111080817043010808a0210
-
-def f38 : List (Term 4) := factor 2 10 0x80510
-
-def f39 : List (Term 4) := factor 9 11 0x20240ac460091480848208200
-
-def f40 : List (Term 4) := factor 31 13 0x110c806846203294902484240111254aa415822a014ec2521828b044882401424059024905420a11102e013043010808a0210
-
-def f41 : List (Term 4) := factor 7 15 0x120044840c14900810824082400
-
-def f42 : List (Term 4) := factor 28 17 0x6c213600836922455d822d101418c20c21b428da044d8826c010da60d961b0906c08123201892d0a8fc1436220d81010e0083048302408090a04810
-
-def f43 : List (Term 4) := factor 1 9 0x104
-
-def f44 : List (Term 4) := factor 9 14 0x905304640124212149010a209041200
-
-def f45 : List (Term 4) := factor 25 17 0xd8420da486c2448aa2415d8229b01418c36851362086d30361836581b0c36120d81024640f125a150d8286c441b02021c120c04850
-
-def f46 : List (Term 4) := factor 14 11 0x8b106444c488121540b08708a0120848188100
-
-def f47 : List (Term 4) := factor 16 11 0x2ac5193135228495522c61ca2904a21042c0d4088140
-
-def f48 : List (Term 4) := factor 2 9 0x22100
-
-def f49 : List (Term 4) := factor 8 11 0x20c8488120582280488100
-
-def f50 : List (Term 4) := factor 27 11 0x5588b14620c989113526245088125542a91502c6184394708a41402510b01206a0840a0100
-
-def f51 : List (Term 4) := factor 15 12 0x442445405651211841408614844404160220850210440
-
-def f52 : List (Term 4) := factor 24 13 0x4231148825049a2a905608a661310a14502284c62c4120cc985440a21102e013043020808a0410
-
-def f53 : List (Term 4) := factor 10 12 0x402805811801408614804320810400
-
-def f54 : List (Term 4) := factor 1 11 0x400
-
-def f55 : List (Term 4) := factor 26 13 0x108c806229412601345580ac11600a661428a131018c5860c4122010664312615202884440205c10c0450
-
-def f56 : List (Term 4) := factor 16 15 0x4804d815e08c841480225209040c5454292110902046030412140c082440
-
-def f57 : List (Term 4) := factor 30 18 0x3610d444648149b042289252055a2114d8051e186d05148044d84106d301b0c12160481836120d8080f1903c247e151f8141b1106c04041c01030481812020241409010
-
-def f58 : List (Term 4) := factor 1 9 0x101
-
-def f59 : List (Term 4) := factor 10 15 0x1201360560232004d843014900850824082400
-
-def f60 : List (Term 4) := factor 1 14 0x2400
-
-def f61 : List (Term 4) := factor 29 18 0xd8433600d444651019205248049b0426c008a2492882520554805688456c01478611e086d0516c044d841360041b4c12160d8480f191f8541b1101070481809050
-
-def f62 : List (Term 4) := factor 24 11 0x2ac519313522844252ab1548a41630a21ca24452090862851082160440d4088140
-
-def f63 : List (Term 4) := factor 41 12 0x14e45a24a56612655611614627223236232215211224d859449a65225a5521524547143166162125121114c358248364554114144170130360320150110
-
-def f64 : List (Term 4) := factor 18 12 0x10a416206422412102209815405821811201108314204320410100
-
-def f65 : List (Term 4) := factor 45 12 0x14e10e45a41a24a20a56642655641614610627236215224d20d859819449409a65825a5581524520547166125114c10c358318248208364324554414144104170360150
-
-end OMA.MDO4.CompactSharedFactors
-
-namespace OMA.MDO4.CompactShared00
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 7 where
-  row := ![f0,f1,f2,f3,f4,f5,f6]
-  numerator := digits 1 0x4040201
-  denominator := digits 1 0x8028502
-  coordinateBox := digits 3 0x3b6089091092
-  coordinateWidth := ![5,6,5,16,2,2]
-  clearing := digits 3 0x403102020a10106080828604183020c101060c0830
-  box := digits 4 0x288829992aaa29993ccc3ccc2aaa3ccc
-  width := ![33,28,33,34,27,27,26,23]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .smallOne .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared00
-
-namespace OMA.MDO4.CompactShared01
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 11 where
-  row := ![f0,f1,f2,f3,f4,f7,f5,f8,f9,f10,f11]
-  numerator := digits 1 0x700001c004002001
-  denominator := digits 1 0x30100020402805002
-  coordinateBox := digits 4 0x1ccc00002ccc021102210222
-  coordinateWidth := ![5,6,5,33,2,33]
-  clearing := digits 4 0x2220000406011200004060002000040602230000407011300004070003000040602230000408011300004070
-  box := digits 5 0x24a521bdef1318c2dad624e731bdef2def724e73
-  width := ![55,65,44,55,63,34,44,52]
-  shape := ![0x7f18e4c9cd1cd27263a3c64b1f9329b92998e63c99a331c9f1c98998,0x1e9a4f98e49d327cd139198f13c992c7e4c9e398c718f18f29b18e31e4c9d8e527264,0x7e98e3264f264d327934998,0x1f3c5274c9c4f329d8c78a63a6631e4c9e68e52698,0x1fd31d18f27263474a713d34ccc725371392c7c4ca79c4e64a7264,0x1e632794a7314,0x1f4c64e27c998cd1e4cc69c68,0x7d31a93931f98d3499a64e94d31ca729c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .smallOne .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared01
-
-namespace OMA.MDO4.CompactShared02
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 10 where
-  row := ![f0,f1,f2,f3,f4,f7,f8,f12,f5,f13]
-  numerator := digits 1 0x580601801001001
-  denominator := digits 1 0x8089a0680a02802
-  coordinateBox := digits 5 0x14210118a5098a5008210084100842
-  coordinateWidth := ![5,6,5,17,17,45]
-  clearing := digits 4 0x20200460801020046080002003608020100460801010046080001003607020000360801000036070
-  box := digits 5 0x3ca3233dcf2ad6b34a322bdcf2294a2c631235ad
-  width := ![43,53,36,48,56,38,48,56]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .smallOne .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared02
-
-namespace OMA.MDO4.CompactShared03
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 8 where
-  row := ![f14,f1,f15,f16,f17,f18,f19,f20]
-  numerator := digits 1 0x40200801
-  denominator := digits 1 0x80121206
-  coordinateBox := digits 3 0x3b6091092092
-  coordinateWidth := ![8,10,9,25,2,2]
-  clearing := digits 3 0x4030a04040a84040b04040a86040b06040b04040b06040b0
-  box := digits 4 0x288829992aaa29993ccc3ccc2aaa3ccc
-  width := ![52,43,52,52,42,43,42,36]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .smallTwo .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared03
-
-namespace OMA.MDO4.CompactShared04
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 13 where
-  row := ![f14,f1,f15,f16,f17,f18,f7,f19,f21,f22,f23,f24,f25]
-  numerator := digits 1 0x3800000e00080010001
-  denominator := digits 1 0x38040001030048024006
-  coordinateBox := digits 4 0x1ccc00002ccc022102220222
-  coordinateWidth := ![8,10,9,52,2,52]
-  clearing := digits 4 0x22220000402601112000040260000200004026022230000403701113000040370000300004036022230000404801113000040470
-  box := digits 5 0x24a521bdef1318c2dad624e731bdef2def724e73
-  width := ![86,101,68,85,98,53,68,81]
-  shape := ![0x7f24e4c9cc9cd2726393c94c9f26539c9331f31c999331e4f1c98c64,0x1e9a4f98e49d32799274998f13c99327e4c9d398c9c4f8a789c94e29f194ec724c724,0x7e98e3264f264d927939198,0x1f3c5274c9c4f329ce638993a6931f129e64e52698,0x1fd29c98f27253274a713f27264a653a698cc7c4ca79c4e4d27264,0x1e632794a7314,0x1f4a64e27a718cc9e4cc69c64,0x7d29a93929f98d349a724e94d29ca729c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .smallTwo .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared04
-
-namespace OMA.MDO4.CompactShared05
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 11 where
-  row := ![f14,f1,f15,f16,f17,f18,f7,f21,f12,f19,f26]
-  numerator := digits 1 0x1600c018008004001
-  denominator := digits 1 0x20313206404809006
-  coordinateBox := digits 5 0x14210118c5098c5008410084200842
-  coordinateWidth := ![8,10,9,27,27,70]
-  clearing := digits 4 0x2020046048010200460380002003602802010046048010100460380001003602702000036048010000360370
-  box := digits 5 0x3ca5133dee2ad6b34a512bdee2294a2c631235ad
-  width := ![66,81,53,73,86,54,73,86]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .smallTwo .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared05
-
-namespace OMA.MDO4.CompactShared06
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 5 where
-  row := ![f27,f28,f29,f4,f30]
-  numerator := digits 1 0x2041
-  denominator := digits 1 0x814a0
-  coordinateBox := digits 2 0x7f252901
-  coordinateWidth := ![3,6,5,11,2,2]
-  clearing := digits 3 0x4186840d081a1046208c4110823104
-  box := digits 4 0x25572667266626683779377826683779
-  width := ![26,22,26,27,23,20,21,19]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .large .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared06
-
-namespace OMA.MDO4.CompactShared07
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 9 where
-  row := ![f27,f28,f29,f4,f7,f31,f32,f33,f34]
-  numerator := digits 1 0x6000180200401
-  denominator := digits 1 0x30a00228140a00
-  coordinateBox := digits 4 0x188800002888021102210001
-  coordinateWidth := ![3,6,5,26,2,26]
-  clearing := digits 3 0x490028a4a0051404008224c0186258030c03005152600c312c0186
-  box := digits 5 0x235ae1ad6c121092c211239cf1ad6c2c211239cf
-  width := ![45,50,36,46,51,26,36,41]
-  shape := ![0x7e49c93e4d2724e4a7d3a7189f4c64ce4998e4f4c6627c4c9a798998,0x1e9e4d31c93a64f32639331f93a64d27a631d398c714f13e4a714c9e6329cc7c4c9c4,0x7c63931e9d299361e6349c4,0x1f9e293c93924f9264f894c74e62798c9f99264998,0x1fa53931e3a4c98f31c4f3a78d231c4e4e949f24ca7e71271331c4,0x1e63c9949d318,0x1f1a64f4c7198c7c99349e498,0x7cc6693e4d271d2934e49e29e9d31929c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .large .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared07
-
-namespace OMA.MDO4.CompactShared08
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 8 where
-  row := ![f27,f28,f29,f4,f7,f31,f12,f35]
-  numerator := digits 1 0x303030080201
-  denominator := digits 1 0x854d0d050500
-  coordinateBox := digits 4 0x2aaa25441544021102210001
-  coordinateWidth := ![3,6,5,15,15,34]
-  clearing := digits 3 0x4809c72809c70807864409c72409c7040786400786200786
-  box := digits 4 0x7fef6dcd599a6fef5dcd499a5dde4bbc
-  width := ![39,45,34,44,50,34,44,50]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .abc .large .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared08
-
-namespace OMA.MDO4.CompactShared09
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 7 where
-  row := ![f0,f1,f4,f3,f2,f5,f6]
-  numerator := digits 1 0x4040201
-  denominator := digits 1 0x8028502
-  coordinateBox := digits 3 0x3b6091089092
-  coordinateWidth := ![5,5,6,16,2,2]
-  clearing := digits 3 0x403102020a10106080828604183020c101060c0830
-  box := digits 4 0x288829992aaa29993ccc3ccc2aaa3ccc
-  width := ![33,28,33,34,27,27,26,23]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .smallOne .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared09
-
-namespace OMA.MDO4.CompactShared10
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 11 where
-  row := ![f0,f1,f4,f3,f2,f7,f5,f36,f37,f38,f39]
-  numerator := digits 1 0x700001c004002001
-  denominator := digits 1 0x30100020402805002
-  coordinateBox := digits 4 0x1cac00002cbc022102110222
-  coordinateWidth := ![5,5,6,33,2,33]
-  clearing := digits 4 0x2220000406011200004060002000040602230000407011300004070003000040602230000408011300004070
-  box := digits 5 0x249921bd6f1314c2d9f624dd31bd8f2de1724dd3
-  width := ![54,63,44,54,61,34,43,51]
-  shape := ![0x7f18e4c9cd1cd27263a3c64b1f9329b92998e63c99a331c9f1c98998,0x1e9a4f98e49d327cd139198f13c992c7e4c9e398c718f18f29b18e31e4c9d8e527264,0x7e98e3264f264d327934998,0x1f3c5274c9c4f329d8c78a63a6631e4c9e68e52698,0x1fd31d18f27263474a713d34ccc725371392c7c4ca79c4e64a7264,0x1e632794a7314,0x1f4c64e27c998cd1e4cc69c68,0x7d31a93931f98d3499a64e94d31ca729c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .smallOne .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared10
-
-namespace OMA.MDO4.CompactShared11
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 10 where
-  row := ![f0,f1,f4,f3,f2,f7,f36,f12,f5,f40]
-  numerator := digits 1 0x580601801001001
-  denominator := digits 1 0x8089a0680a02802
-  coordinateBox := digits 5 0x141f0118c5098c5008410082100842
-  coordinateWidth := ![5,5,6,18,18,44]
-  clearing := digits 4 0x20200460801020046080002003608020100460801010046080001003607020000360801000036070
-  box := digits 5 0x3ca1233dcf2ad6b34a122bdcf2294a2c5f12358d
-  width := ![42,51,35,48,55,37,48,55]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .smallOne .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared11
-
-namespace OMA.MDO4.CompactShared12
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 8 where
-  row := ![f14,f1,f15,f18,f17,f16,f19,f20]
-  numerator := digits 1 0x40200801
-  denominator := digits 1 0x80121206
-  coordinateBox := digits 3 0x3b6092091092
-  coordinateWidth := ![8,9,10,25,2,2]
-  clearing := digits 3 0x4030a04040a84040b04040a86040b06040b04040b06040b0
-  box := digits 4 0x288829992aaa29993ccc3ccc2aaa3ccc
-  width := ![52,43,52,52,42,43,42,36]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .smallTwo .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared12
-
-namespace OMA.MDO4.CompactShared13
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 13 where
-  row := ![f14,f1,f15,f18,f17,f16,f7,f19,f41,f42,f43,f44,f25]
-  numerator := digits 1 0x3800000e00080010001
-  denominator := digits 1 0x38040001030048024006
-  coordinateBox := digits 4 0x1cca00002ccb022202210222
-  coordinateWidth := ![8,9,10,52,2,51]
-  clearing := digits 4 0x22220000402601112000040260000200004026022230000403701113000040370000300004036022230000404801113000040470
-  box := digits 5 0x24a4c1bdeb1318a2dacf24e6e1bdec2def024e6e
-  width := ![85,99,68,84,96,52,67,79]
-  shape := ![0x7f24e4c9cc9cd2726393c94c9f26539c9331f31c999331e4f1c98c64,0x1e9a4f98e49d32799274998f13c99327e4c9d398c9c4f8a789c94e29f194ec724c724,0x7e98e3264f264d927939198,0x1f3c5274c9c4f329ce638993a6931f129e64e52698,0x1fd29c98f27253274a713f27264a653a698cc7c4ca79c4e4d27264,0x1e632794a7314,0x1f4a64e27a718cc9e4cc69c64,0x7d29a93929f98d349a724e94d29ca729c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .smallTwo .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared13
-
-namespace OMA.MDO4.CompactShared14
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 11 where
-  row := ![f14,f1,f15,f18,f17,f16,f7,f41,f12,f19,f45]
-  numerator := digits 1 0x1600c018008004001
-  denominator := digits 1 0x20313206404809006
-  coordinateBox := digits 5 0x1420f118c6098c6008420084100842
-  coordinateWidth := ![8,9,10,28,28,69]
-  clearing := digits 4 0x2020046048010200460380002003602802010046048010100460380001003602702000036048010000360370
-  box := digits 5 0x3ca5033dee2ad6b34a502bdee2294a2c62f235ac
-  width := ![65,79,52,72,85,54,72,85]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .smallTwo .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared14
-
-namespace OMA.MDO4.CompactShared15
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 5 where
-  row := ![f27,f4,f29,f28,f30]
-  numerator := digits 1 0x2041
-  denominator := digits 1 0x814a0
-  coordinateBox := digits 2 0x7f292501
-  coordinateWidth := ![3,5,6,11,2,2]
-  clearing := digits 3 0x4186840d081a1046208c4110823104
-  box := digits 4 0x25572667266626683779377826683779
-  width := ![26,22,26,27,23,20,22,19]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .large .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared15
-
-namespace OMA.MDO4.CompactShared16
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 9 where
-  row := ![f27,f4,f29,f28,f7,f46,f47,f48,f49]
-  numerator := digits 1 0x6000180200401
-  denominator := digits 1 0x30a00228140a00
-  coordinateBox := digits 4 0x187800002878022102110001
-  coordinateWidth := ![3,5,6,26,2,26]
-  clearing := digits 3 0x490028a4a0051404008224c0186258030c03005152600c312c0186
-  box := digits 5 0x2352e1ad0c120c92c1712394f1ad0c2c1712394f
-  width := ![43,47,34,44,48,25,34,38]
-  shape := ![0x7e49c93e4d2724e4a7d3a7189f4c64ce4998e4f4c6627c4c9a798998,0x1e9e4d31c93a64f32639331f93a64d27a631d398c714f13e4a714c9e6329cc7c4c9c4,0x7c63931e9d299361e6349c4,0x1f9e293c93924f9264f894c74e62798c9f99264998,0x1fa53931e3a4c98f31c4f3a78d231c4e4e949f24ca7e71271331c4,0x1e63c9949d318,0x1f1a64f4c7198c7c99349e498,0x7cc6693e4d271d2934e49e29e9d31929c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .large .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared16
-
-namespace OMA.MDO4.CompactShared17
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 8 where
-  row := ![f27,f4,f29,f28,f7,f46,f12,f50]
-  numerator := digits 1 0x303030080201
-  denominator := digits 1 0x854d0d050500
-  coordinateBox := digits 4 0x2a9a25541554022102110001
-  coordinateWidth := ![3,5,6,16,16,34]
-  clearing := digits 3 0x4809c72809c70807864409c72409c7040786400786200786
-  box := digits 4 0x7fdf6dcd599a6fdf5dcd499a5dbe4bac
-  width := ![37,42,32,43,48,32,43,48]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .acb .large .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared17
-
-namespace OMA.MDO4.CompactShared18
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 7 where
-  row := ![f2,f1,f3,f0,f4,f36,f51]
-  numerator := digits 1 0x4040401
-  denominator := digits 1 0x8018106
-  coordinateBox := digits 3 0x3b6089092091
-  coordinateWidth := ![6,5,5,19,2,2]
-  clearing := digits 3 0x400502003a100260800e8600983004c100260c0130
-  box := digits 4 0x288829992aaa29993ccc3ccc2aaa3ccc
-  width := ![38,31,39,39,29,31,29,25]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .smallOne .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared18
-
-namespace OMA.MDO4.CompactShared19
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 12 where
-  row := ![f2,f1,f3,f0,f4,f7,f36,f8,f52,f43,f53,f54]
-  numerator := digits 1 0xe00000e0010008001
-  denominator := digits 1 0xe02000106006002006
-  coordinateBox := digits 4 0x1ccb00002ccb021102220221
-  coordinateWidth := ![6,5,5,35,2,35]
-  clearing := digits 4 0x222200000460111200000460000200000460222300000570111300000570000300000560222300000680111300000670
-  box := digits 5 0x24a521bdef1318b2dad524e731bdee2def524e72
-  width := ![61,71,47,60,69,35,47,57]
-  shape := ![0x7e64e4e63527275263e49c931f26539c94c9e4f3266331e29a798c64,0x1f4d2727a4ca693e4a69398c7f332531e4c9d398c9c4c9f31a714e29e329ec724c724,0x7f3192c64cb1f1d8a64c9c4,0x1f4e49e4d3927264e4f129e3a69273929f99264c64,0x1fc9c9399394d327327134d39929f24f26949f24ca7e7127132724,0x1e634c74c9c98,0x1f931c4f19331cd269f313264,0x7e49d4993d298e5274e4a729e9d3252724]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .smallOne .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared19
-
-namespace OMA.MDO4.CompactShared20
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 10 where
-  row := ![f2,f1,f3,f0,f4,f7,f8,f12,f36,f55]
-  numerator := digits 1 0x580601801002001
-  denominator := digits 1 0x818960580600806
-  coordinateBox := digits 5 0x1420f118a5098a5008210084200841
-  coordinateWidth := ![6,5,5,17,17,47]
-  clearing := digits 4 0x20200406801020040680002003068020100406801010040680001003067020000306801000030670
-  box := digits 5 0x3ca3233dcf2ad6b34a312bdcf2294a2c62f235ac
-  width := ![43,53,36,48,56,38,49,58]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .smallOne .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared20
-
-namespace OMA.MDO4.CompactShared21
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 8 where
-  row := ![f16,f1,f17,f14,f15,f18,f41,f56]
-  numerator := digits 1 0x40200801
-  denominator := digits 1 0x80061206
-  coordinateBox := digits 3 0x3b6091092092
-  coordinateWidth := ![10,8,9,28,2,2]
-  clearing := digits 3 0x4020a04020e84021304020e8602130602130402130602130
-  box := digits 4 0x288829992aaa29993ccc3ccc2aaa3ccc
-  width := ![57,47,57,58,43,47,43,38]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .smallTwo .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared21
-
-namespace OMA.MDO4.CompactShared22
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 13 where
-  row := ![f16,f1,f17,f14,f15,f18,f7,f41,f21,f57,f58,f59,f60]
-  numerator := digits 1 0x3800000e00080010001
-  denominator := digits 1 0x38040001030018024006
-  coordinateBox := digits 4 0x1ccc00002ccc022102220222
-  coordinateWidth := ![10,8,9,55,2,54]
-  clearing := digits 4 0x22220000204601112000020460000200002046022230000205701113000020570000300002056022230000206801113000020670
-  box := digits 5 0x24a521bdef1318c2dad624e731bdef2def724e73
-  width := ![93,109,72,90,105,54,71,87]
-  shape := ![0x7f3266393527275263e49c931f31939c94c9f2664e627c629a798c64,0x1f4d2731e49a693e4a69398c7f332533327c5398c9c4f13929fc53266392789e4c724,0x7f3192c64cb1e3b14c9c9c4,0x1f4e49e4a724f8c9d27c4a63a69273929cd3392698,0x1fc9c9399394d32732713e4cc74a653a698c9f24ca763d27127264,0x1e934c74d2718,0x1fc9327138f18c79327927264,0x7f24e64e4a749b2534e49e927c9a692724]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .smallTwo .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared22
-
-namespace OMA.MDO4.CompactShared23
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 11 where
-  row := ![f16,f1,f17,f14,f15,f18,f7,f21,f12,f41,f61]
-  numerator := digits 1 0x1600c018008004001
-  denominator := digits 1 0x20312604c01809006
-  coordinateBox := digits 5 0x14210118c5098c5008410084200842
-  coordinateWidth := ![10,8,9,27,27,73]
-  clearing := digits 4 0x2020042068010200420680002003206802010042068010100420680001003206702000032068010000320670
-  box := digits 5 0x3ca5133dee2ad6b34a512bdee2294a2c631235ad
-  width := ![65,79,53,72,84,54,72,85]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .smallTwo .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared23
-
-namespace OMA.MDO4.CompactShared24
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 6 where
-  row := ![f28,f29,f27,f4,f46,f62]
-  numerator := digits 1 0x408101
-  denominator := digits 1 0x806006
-  coordinateBox := digits 3 0x36d089001091
-  coordinateWidth := ![6,3,5,16,2,2]
-  clearing := digits 3 0x4024100d84038100d8604818120403818120
-  box := digits 4 0x26672778288827783aab3aab28883aab
-  width := ![34,25,34,34,24,26,24,21]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .large .low := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .low <;> decide +kernel
-
-end OMA.MDO4.CompactShared24
-
-namespace OMA.MDO4.CompactShared25
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 10 where
-  row := ![f28,f29,f27,f4,f7,f31,f46,f63,f43,f64]
-  numerator := digits 1 0x1c0001c00801001
-  denominator := digits 1 0xc18002180600006
-  coordinateBox := digits 4 0x1aa900002aa9021100010221
-  coordinateWidth := ![6,3,5,31,2,30]
-  clearing := digits 3 0x490004809400120010004812600168258005a00600168498006c096001b0
-  box := digits 5 0x242101b5ad1294a2d293246311b9ce2d6b424a52
-  width := ![55,62,43,52,59,30,40,48]
-  shape := ![0x7e4998f3a52724e4c7a69c93cd3193349e53d3c4c7989e3262726c64,0x1e9a4e4fd2718c9c9b19331f2749c4f34c634e631f24e53c94e49e539329b272731c4,0x7e634cc64cb1f3314c9c9c4,0x1f9c98e4d3927318e4f129f272639c94c7c9b18998,0x1fc9c63993d2529f18e134d39929e53ec72527c9324e49f19331c4,0x1e94ce278a718,0x1f3194e939331f1932749e498,0x7c93e49c64f137127a724f127c9b1929c4]
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .large .middle := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply horner_checked a .middle <;> decide +kernel
-
-end OMA.MDO4.CompactShared25
-
-namespace OMA.MDO4.CompactShared26
-
-open CompactSharedCharts CompactSharedFactors
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-private def a : Data 9 where
-  row := ![f28,f29,f27,f4,f7,f31,f12,f46,f65]
-  numerator := digits 1 0x16030180200801
-  denominator := digits 1 0x20c4e070180006
-  coordinateBox := digits 4 0x2ddc25441544021100010221
-  coordinateWidth := ![6,3,5,15,15,41]
-  clearing := digits 3 0x410136042026c00403d820409b020813600101ec10003d810007b0
-  box := digits 5 0x3c1f03358d2a52a341ef2b58d2252a2bdee2318c
-  width := ![40,47,34,43,50,34,43,51]
-  shape := fun _ => 0
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 0 in
-theorem signs : SharedSingletonChart.Signs .bac .large .high := by
-  apply CompactSharedCharts.signs a
-  · decide +kernel
-  · intro i
-    fin_cases i <;> decide +kernel
-  · intro k
-    fin_cases k <;> apply plain_checked a .high <;> decide +kernel
-
-end OMA.MDO4.CompactShared26
-
-namespace OMA.MDO4.CompactSharedSection
-
-private theorem charts (o sh b) : SharedSingletonChart.Signs o sh b :=
-  match o,sh,b with
-  | .abc,.smallOne,.low => CompactShared00.signs
-  | .abc,.smallOne,.middle => CompactShared01.signs
-  | .abc,.smallOne,.high => CompactShared02.signs
-  | .abc,.smallTwo,.low => CompactShared03.signs
-  | .abc,.smallTwo,.middle => CompactShared04.signs
-  | .abc,.smallTwo,.high => CompactShared05.signs
-  | .abc,.large,.low => CompactShared06.signs
-  | .abc,.large,.middle => CompactShared07.signs
-  | .abc,.large,.high => CompactShared08.signs
-  | .acb,.smallOne,.low => CompactShared09.signs
-  | .acb,.smallOne,.middle => CompactShared10.signs
-  | .acb,.smallOne,.high => CompactShared11.signs
-  | .acb,.smallTwo,.low => CompactShared12.signs
-  | .acb,.smallTwo,.middle => CompactShared13.signs
-  | .acb,.smallTwo,.high => CompactShared14.signs
-  | .acb,.large,.low => CompactShared15.signs
-  | .acb,.large,.middle => CompactShared16.signs
-  | .acb,.large,.high => CompactShared17.signs
-  | .bac,.smallOne,.low => CompactShared18.signs
-  | .bac,.smallOne,.middle => CompactShared19.signs
-  | .bac,.smallOne,.high => CompactShared20.signs
-  | .bac,.smallTwo,.low => CompactShared21.signs
-  | .bac,.smallTwo,.middle => CompactShared22.signs
-  | .bac,.smallTwo,.high => CompactShared23.signs
-  | .bac,.large,.low => CompactShared24.signs
-  | .bac,.large,.middle => CompactShared25.signs
-  | .bac,.large,.high => CompactShared26.signs
-
-theorem evaluate_pos (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i)
-    (hc : SharedSingletonBudget.Budget U x) :
-    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (SixSectionData.terms 5)) :=
-  SharedSingletonSection.evaluate_pos_of_charts charts U x hx hc
+  have hn (i : Fin 6) := (hx i).le
+  have hA := PrincipalSectionPositivity.unitary_slack_pos U axes 0 {1,2}
+    (by decide +kernel) (by decide +kernel) (by decide) x hn hc
+  have hB := PrincipalSectionPositivity.unitary_slack_pos U axes 1 {0,2}
+    (by decide +kernel) (by decide +kernel) (by decide) x hn hc
+  have hC := PrincipalSectionPositivity.unitary_slack_pos U axes 2 {0,1}
+    (by decide +kernel) (by decide +kernel) (by decide) x hn hc
+  have hstars : PrincipalBounds (x 0) (x 1) (x 2) := by
+    refine ⟨hx 0,hx 1,hx 2,?_,?_,?_⟩
+    · simpa only [Finset.sum_insert (by decide : (1 : Fin 6) ∉ ({2} : Finset (Fin 6))),
+        Finset.sum_singleton] using sub_pos.mp hA
+    · simpa only [Finset.sum_insert (by decide : (0 : Fin 6) ∉ ({2} : Finset (Fin 6))),
+        Finset.sum_singleton] using sub_pos.mp hB
+    · simpa only [Finset.sum_insert (by decide : (0 : Fin 6) ∉ ({1} : Finset (Fin 6))),
+        Finset.sum_singleton] using sub_pos.mp hC
+  have hleft := SectionEmbedding.restrict_budget U 3 HarmonicPrincipalBudget.axes axes leftStar
+    (by decide +kernel) x hn hc
+  have hright := SectionEmbedding.restrict_budget U 0 HarmonicPrincipalBudget.axes axes rightStar
+    (by decide +kernel) x hn hc
+  have left : x 0*(x 1+x 2+x 3*x 5/(x 3+x 5)) < 1 :=
+    HarmonicPrincipalBudget.reserve (BudgetSymmetry.stabilizerUnitary 3 U) (x ∘ leftStar) (fun i => hx _) hleft
+  have right : x 2*(x 1+x 0+x 3*x 4/(x 3+x 4)) < 1 := by
+    have hh : x 2*(x 0+x 1+x 3*x 4/(x 3+x 4)) < 1 :=
+      HarmonicPrincipalBudget.reserve (BudgetSymmetry.stabilizerUnitary 0 U) (x ∘ rightStar) (fun i => hx _) hright
+    simpa only [add_comm (x 0) (x 1)] using hh
+  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial, Row5Polynomial.value_eq]
+  exact Row5Positivity.positive hstars (hx 3).le (hx 4).le (hx 5).le
+    (harmonic_cost (hx 3) (hx 5) left) (harmonic_cost (hx 3) (hx 4) right)
 
 theorem budgetOn : BudgetSymmetry.BudgetOn (SectionSupportTable.activeSet (SixSectionData.axes 5)) :=
-  SectionBudget.budgetOn_of_interior_square (SixSectionData.axes 5) _ (SixKroneckerValue.square 5) evaluate_pos
+  SectionBudget.budgetOn_of_interior_square axes _ (SixKroneckerValue.square 5) evaluate_pos
 
-end OMA.MDO4.CompactSharedSection
+end OMA.MDO4.Row5Budget
 
 namespace OMA.MDO4.SixPrincipalSingletonHarmonicData
 
@@ -47297,7 +45585,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 161 0x3020106107f0000000116108203107f0200091605047f0a0a1a86120432468403287f12091609040402042237824402000004064d000100052508031101070f801e01040101238808031801130c050757090205047f0444120a0a040a03227f000400000a083008013a030300010b1985410801100115040504010e001309802019070e050f0e050706007f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 161 0x3020106107f000000011c108203107f02000d1c05047f10101a861b064d468403287f1b0d1c0d060602064037826502000006056e000100043308030f01070f802201060101238808031401110904074b0d0205047f06651b1010061003227f00060000100844080131030300010b1985390801120117060406010c001109801e15070c040e0c040706007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -47519,7 +45807,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 137 0x5583121d1d1683108102123e8401407f020202043383460002064d000100052506010300070f8031000200001e88060111000c18050706127f090222090404020434170406170600101111010315198541060008000b020502030e011f09802019070e050f0e050706007f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 137 0x55831b1a1a16831081021b3e8401407f02020206338301107f0002056e000100043305010300070f803d000200001e8805010f0009140407710d02400d0606020601247f160605160500120f0f010317198539050008000b020402030c011d09801e15070c040e0c040706007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -47712,7 +46000,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,4,3] 51 0x68e1606010109910b06010500030500010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,4,3] 51 0x68e1c05010109910b05010400030400010a
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -47787,7 +46075,7 @@ private def high (i : Fin 4) := SectionEmbedding.liftTable keep (low i)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-private def pieces : List (Term 6 × Fin 4) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 4) (OMA.MDO4.PackedProofTables.read ![1,1,1,1,4,1,4] 3 0x1e1e1e)
+private def pieces : List (Term 6 × Fin 4) := OMA.MDO4.SparseTermEncoding.tagged (s := 6) (n := 4) (OMA.MDO4.PackedProofTables.read ![1,1,1,1,4,1,4] 3 0x222222)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48030,7 +46318,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 132 0x8002e06004509040402044601447f09021202461b8006010100012a0102002512020400452e8244040603107f0902630803030103500004060a000230080003090102292085251204320444120a0a040a03227f010401010a08300e812517853108011001150401121c07098015080307010c0701035f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 132 0x8002d0500450d0606020601107f01447f0d021b0201107f1b80050101000135010200331b020600452e8265060503107f0d0268080303010353000605100002440800030d01022f2085331b064d06651b1010061003227f010601011008440e813317853d080112011706011b1907098017080307010907010373
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -48245,7 +46533,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 128 0x17420902012a7f172206002a0b82334b8219822e00060016170200452b8222174609026306010100012a1581170b010202000229208516090212022209040402046c000200000406170e811617851e060008000b020009190509800b06010500030500010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 128 0x16700d02012a7f16400500350b8202247f4b8219822d0005001c160200452b82401601107f0d02680501010001351581160b01020200022f20851c0d021b02400d0606020601227f000200000605160e811c178522050008000b02000d150409800b05010400030400010a
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -48387,7 +46675,7 @@ def generator : Fin 4 → List (Term 5) := ![[⟨1, ![0, 0, 0, 1, 0]⟩,
   ⟨1, ![0, 0, 1, 0, 0]⟩,
   ⟨-1, ![1, 0, 1, 0, 1]⟩],
   OMA.MDO4.PackedProofTables.t67,
-  OMA.MDO4.PackedProofTables.read ![3,1,1,3,3] 25 0x402000900000609830380000480030100010d]
+  OMA.MDO4.PackedProofTables.read ![3,1,1,3,3] 25 0x602000d00000509830380000480030100010a]
 
 theorem nonneg (U : SpectralOrbit.Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
     (hc : (∑ i, x i*ordinaryCost (weight U) ((![0,3,5,9,10] : Fin 5 → Fin 13) i)) <
@@ -48430,7 +46718,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x6160203002306090501061a7f06021023020302040f032c0905320c0710187f0201061919020a3d0c05380a1d0305047f11030a267f5712030c0a7f0404000306127f573a1122067f120507056032047f040409001828160c7f10043d190560040732047f000300593903393909001128261f1b1a067f06041004190218122804001f021167281b002626000711488011130a247f08107f07100e7f010708127f5c55182c0a7f1327053a027f40087f0513180c591c0c7f3d3f19133a047f2740047f030703243e073e3e5a800e4854134875153d100538132c047f1827000e1303484805542101070307211303130c247f2e01040e7f00012a1608010a0a7f0303000c0e087f3380050757151506033803550101010f1301130c1b80030c030507200b15060119031c01050680010c07000305000480030100010202a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x51c02030029050d0401061a7f05021229020302060e03270d044d090710187f0201051515021037090432101a0305047f0f030a267f4b1b030c0a7f06060003714b310f22067f1b0407044f32047f06060d001425160c7f12063715044f060732047f0003004c300330300d000f25231d181a067f050612061502141b2506001d020f57251800232300070f48800f110a247f08107f07100e7f010708127f5248142c0a7f1124043a027f40087f041114094c1c0c7f373c15113a047f247b03070321360736365a800c3b47113b621737120432112c047f1424000c11033b3b04471f010703071f1103110c247f2d01040e7f0001351c08010a0a7f030300090e087f338004074b171705033203480101010e110111091b8003090304071e0b17050115031901040680010907000304000480030100010202a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48465,7 +46753,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f050006207f081a08020f014005120f07181a7f0b1920043d0f052c041d0705047f130714387f57090106247f100c7f100f2e067f170103281e127f572c032e067f191f49054954067f0101284c26242c0c7f080220232802011e047f011a047f2824014c2c047f070e071b2b0e2b14367f0a107f030a247f180c7f3821460a7f070c117d2e127f794f0c46067f192b6105617c047f0105074e481f3e400c7f235a3a0732047f0c2e047f071f014e3e054839011807181b4707471c367f50015d5c1007180a7f0303011310127f251c0356080c21012128047f17800f130327140c7f151508036603380103010f270113660101010c0701070802a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f040006207f082008020e0138041b0e07181a7f0b151e06370e0427061a0705047f110714387f4b0d0106247f6f120e2e067f160103251e127f4b27032e067f151d3e043e54067f0101254123212c0c7f08021e292502011e047f011a047f252101412c047f070c0718260c2614367f0a107f030a247f180c7f321f460a7f07090f6a2e127f66430946067f15265004507c047f010407423b1d36400c7f294e310732047f092e047f071d014236043b3001140714183a073a1c367f530104247f521207180a7f0303011110127f3319034908091f011f28047f17800e110324140c7f171708035603320103010e24011156010101090701070802a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48498,7 +46786,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x602327f102f0b0c0110207f0614150c003f0203091303144a7f5e0e0c7f060712247f0e0c7f2c0f30067f060737111b24127f161c004a3a071b003724047f011801212b182b14487f04367f180c7f190e20247f180c7f1c047f2750067f06135403483c127f2562057510134800543c047f0503052154035420487f5e7908030e247f791c077506030c001318127f1610010e067f060313000c5606030700070c02a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f122c0b090110207f05131709003c02030d1103144a7f720e0c7f050712247f0e0c7f270e7d05072e0f1824127f1c19003f310718002e790114011f26142614487f04367f180c7f150c20247f180c7f1c047f2450067f051147033b3c127f3351046212113b00473c047f0403041f47034720487f726608030e247f66190762050309001118127f1c12017c05031100094905030700070c02a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48531,7 +46819,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081a0b11000a387f5d7910070e127f251c030e067f08031301130a367f08247f120c7f10071a127f5c1c031a067f060318001812367f5d5c08010c127f2508017a08010801a27f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f08200b0f000a387f04247f6612070e127f3319037c08031101110a367f08247f120c7f12071a127f5219031a067f050314001412367f04247f5208010c127f3308016708010801a27f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48551,7 +46839,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t390
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t369
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48803,7 +47091,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 315 0x20815061180011c000812030508187f020100041c1c020407041d21074f12030b047f130c14167f000405081010042d3f1303662d0a113207110c147f1609010c0a7f14800c12087f178001075c08023d09050c020c34047f040a001118037049020a1d0900131b1c067f0604380a6200030411700a184901c981397203727209000c1b2127354f02080a1c1d03020213321b1d0027020c1c047f1b3500212167804f80070f0c127f2e010e0e7f0013160e7f050c79150e0a7f011a047f263e0a7f212b077252087f11270e1f4e22067f0b14067f16067f1c2152047f2b7202070e0764027f68027f0e68027f62027f01070326494c263926067f203f3a11672738047f0e54012626074939034c47050c110c2b0f110f0e127f2e01060e7f0003060e7f0001161541031c0712087f3380050f12087f36801b81231901190c2c070e1b8003210f050f0e1b80030c030507200b15060119031c01050680010c07000305000480030100010202a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 315 0x20817051180011900081b030408187f020100061919020607061a1f07431b030b047f110914167f00060408121206283c11035628100f4d070f0c147f1c0d010c0a7f14800912087f17800107520802370d0409020934047f0610000f14035d3e02101a0d0011181c067f05063210510003060f5d10143e01c981305f035f5f0d0009181f242a43020810191a030202114d181a002402091c047f182a001f1f67804f80070e0c127f2d010e0e7f0011160e7f040966170e0a7f011a047f233e0a7f1f26075f52087f0f240c1d4222067f0b14067f16067f191f52047f265f02070c077568027f0c68027f62027f010703233e41233026067f1e3c310f572438047f0c47012323073e3003413a04090f09260e0f0e0e127f2d01060e7f0003060e7f00011c173903190712087f3380040e12087f36801b81291501150927070c1b80031f0e040e0c1b8003090304071e0b17050115031901040680010907000304000480030100010202a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48842,7 +47130,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x6160207003d060907050c1a7f06021c3d0207021d1b076809070b047f2b0f28187f0205061c1c022d562b0728047f2d2d130b047f37131e267f571203120a7f041d00070c127f57100332067f12010c017060047f041d09051f24340c7f10044a080170040c60047f0011003e027f7e027f117e027f0194027f09051824491b7346067f06041c1d1c021f12241d05480218682473054971000f270f3e3527351e247f08107f071a0e7f011312127f5c5518460a7f0c59055c027f0188087f052137265e027f4a0c7f3d1a067f190c5c047f590188047f010e016a027f01a6027f0e01a6027f01ce027f000707376c027f56027f4c7460067f1514067f62051a047f215e047f374a027f00374c076c027f740756027f36032613263e3a027f133a027f28247f06107f030c0e7f000306127f571c07220a7f0c0f055932087f010c071121160c7f233d190c2c047f0f32047f0307034e390739391b80072b27182b1a067f0b2319013a0c4f071f000718032b2b052726000305030f0c050c0a02a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x51c02070037050d07040c1a7f050219370207021a1807580d070b047f260e28187f0204051919022849260728047f2828110b047f2e111e267f4b1b03120a7f061a00070c127f4b120332067f1b0109015d60047f061a0d041d21340c7f12063f08015d060960047f000f003e027f7e027f0f7e027f0194027f0d0414213e186046067f0506191a19021d1b211a043b0214582160043e5e000e240e362a242a1e247f08107f071a0e7f011112127f524814460a7f094c045c027f0188087f041f2e235e027f4a0c7f371a067f15095c047f4c0188047f010c016a027f01a6027f0c01a6027f01ce027f0007072e6c027f56027f416160067f1714067f51041a047f1f5e047f2e4a027f002e41076c027f610756027f2b03231123363a027f113a027f28247f06107f030c0e7f0003714b1907220a7f090e044c32087f0109070f1f160c7f293715092c047f0e32047f03070342300730301b8007262414261a067f0b291501310943071d000714032626042423000304030e0904090a02a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48877,7 +47165,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f030008207f081a0802210120087f03122b0c281a7f0b1023043f2b0328047f040a13322b1328387f57090108247f100c7f191f3c067f1705031b30127f5767053c067f081356027f0156027f0184067f05011b242873500c7f080223231b0205680124047f1b73052450047f0c210c3e3e213e28367f0a107f030e247f1a0c7f3854620a7f071f11494e127f7922047f0c62067f194774027f0574027f01d2047f0103074c027f56027f37747c0c7f230e067f3a0744047f1f4e047f0737014c027f740356027f7c027f011313133e2413243c367f06107f0106247f100c7f1c132e0a7f030701271e127f5766072e067f190f4e054e54047f17802128111b2c0c7f152008031c047f071e047f011101211b05282c047f0105010f0f050f1402a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f030008207f082008021f0120087f031b2609281a7f0b1229063c260328047f0610114d261128387f4b0d0108247f6f151d3c067f1604031830127f4b57043c067f081156027f0156027f0184067f040118212560500c7f080229291802045801791860042150047f091f0936361f3628367f0a107f030e247f1a0c7f3247620a7f071d0f3e4e127f6622047f0962067f153a74027f0474027f01d2047f0103074c027f56027f2e617c0c7f297c310744047f1d4e047f072e014c027f610356027f7c027f01111111362111213c367f06107f0106247f6f19112e0a7f030701241e127f4b56072e067f150e42044254047f17801f250f182c0c7f171e08031c047f071e047f010f011f1804252c047f0104010e0e040e1402a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48910,7 +47198,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x602327f102f0b130114207f061415130014067f02110937111e4a7f5e0e0c7f060716247f0e0c7f671f3a067f060747113532127f161c0016067f3a0735004732047f010e012b350e351e487f04367f1a0c7f190e28247f1a0c7f1e047f3768067f06134c033956127f25620528067f101339004c56047f0511052b1b111b32487f5e0e0c7f080312247f0e0c7f380c30067f060313000f24127f1610014a06030f001324067f06030c000c1402a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f122c0b110114207f051317110014067f020f0d2e0f1e4a7f720e0c7f050716247f0e0c7f571d3a067f05073a0f2a32127f1c190016067f31072a003a32047f010c01262a0c2a1e487f04367f1a0c7f150c28247f1a0c7f1e047f2e68067f051141033056127f33510428067f121130004156047f040f0426180f1832487f720e0c7f080312247f0e0c7f32097d050311000e24127f1c12013f05030e001124067f05030900091402a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48943,7 +47231,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081a0b07000c387f5d79100710127f251c033f08030f010f0c367f08247f140c7f10071e127f5c1c031e067f06030c000c16367f5d7908010e127f2508010e0c7f08010a01a27f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f08200b07000c387f04247f66120710127f3319033c08030e010e0c367f08247f140c7f12071e127f5219031e067f050309000916367f04247f6608010e127f3308010e0c7f08010a01a27f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -48963,7 +47251,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t390
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t369
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -49042,7 +47330,7 @@ theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (ac
   · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
       (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
   · exact SixPrincipalSingleton.budgetOn
-  · exact CompactSharedSection.budgetOn
+  · exact Row5Budget.budgetOn
   · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
       (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
   · exact SectionBudget.budgetOn_of_interior_square (axes 24) _

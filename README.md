@@ -4,8 +4,8 @@ This repository contains Lean proofs for two original Left to Solve statements. 
 
 | Registry target | Modular Lean entry | Standalone source | Bytes | Registry check |
 | --- | --- | --- | ---: | --- |
-| [Remaining H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) | [RemainingH2.lean](research/MDO4/entries/RemainingH2.lean) | [H2 candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean) | 2,203,480 | [512 KiB size limit](verification/remaining-verdict.json) |
-| [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) | [FourDimensionalParent.lean](research/MDO4/entries/FourDimensionalParent.lean) | [Parent candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean) | 2,246,955 | [512 KiB size limit](verification/parent-verdict.json) |
+| [Remaining H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) | [RemainingH2.lean](research/MDO4/entries/RemainingH2.lean) | [H2 candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean) | 2,130,866 | [512 KiB size limit](verification/remaining-verdict.json) |
+| [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) | [FourDimensionalParent.lean](research/MDO4/entries/FourDimensionalParent.lean) | [Parent candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean) | 2,174,341 | [512 KiB size limit](verification/parent-verdict.json) |
 
 Both modular declarations are named `OMA.solution` and are checked in separate Lean invocations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. The same unmodified registry checker accepted the previously merged sibling. The 30-minute registry check for each complete standalone candidate remains unverified. [H2 axiom output](verification/RemainingH2-axioms.log) · [Parent axiom output](verification/FourDimensionalParent-axioms.log) · [Sibling verdict](verification/sibling-verdict.json) · [Paired cycle construction](research/MDO4/PairedPureCycles.md) · [Paired mixed-singleton construction](research/MDO4/PairedMixedSingleton.md)
 
@@ -15,9 +15,11 @@ The request asks the registry maintainers to allow 2,560 KiB for each step. The 
 
 The compression work now proves the signed numerator identity for every real input on each of the 103 six-axis sections. Lean checked 206 integer comparisons and proved that the two short projections distinguish the coefficients among all 8,008 degree-ten monomials. The resulting theorem has no additional hypotheses. An integrated comparison increased H2 by 138,259 bytes while the special sections still required the previous eliminant. [Proof and byte comparison](research/MDO4/GaleSixBudget.md) [All-real identity](research/MDO4/GaleNumeratorSectionSixVerified.lean) · [Finite coefficient check](research/MDO4/GalePeelingCheck.lean) · [All 206 comparisons](research/MDO4/GaleNumeratorSectionSixPeelingComparisons.lean)
 
-The current candidates use the recursive sign catalog and paired Plücker inequalities. Sections 38 and 46 combine the constraints from a genuine unitary with one or two paired inequalities to remove their radial height and Hessian arguments. Section 96 now uses one paired discriminant on four regions determined by the unitary budget. [Checked sizes and hashes](verification/compression.json) · [Two-principal case analysis](research/MDO4/GaleTwoPrincipalBudget.md) · [Section 96](research/MDO4/PairedRow96Caps.md)
+The current candidates use the recursive sign catalog and paired Plücker inequalities. Sections 38 and 46 combine the constraints from a genuine unitary with one or two paired inequalities to remove their radial height and Hessian arguments. Section 96 now uses one paired discriminant on four regions determined by the unitary budget. Section 5 uses a cubic decomposition and two harmonic cost bounds, saving 72,614 bytes in each source. [Checked sizes and hashes](verification/compression.json) · [Two-principal case analysis](research/MDO4/GaleTwoPrincipalBudget.md) · [Section 96](research/MDO4/PairedRow96Caps.md) · [Section 5](research/MDO4/Row5Budget.md)
 
-A local whole-file check of an earlier 2,412,333-byte H2 candidate reached its 6,500 MB Lean memory limit during the four-axis factor calculation. The replacement constructs fourteen tables from their factorizations. Lean checked their complete ordered coefficients against the original tables. A complete rerun of the 2,412,547-byte variant still reached the same memory limit. A subsequent complete run at 10,000 MB located further expensive decisions in the four- and five-axis cases. The contiguous 374,025-byte H2 prefix through the four-axis positivity argument passed in 173.31 seconds with a shared lookup table and the symbolic factor certificate. Isolated checks also passed for the five-axis classification on all 73 rows, its four factor products and its exceptional rows 7, 18 and 71. The whole-file check on the current sources is still open. [Standalone memory trials](verification/single-file-memory.json) · [Factor proof](research/MDO4/FourFactoredTable.md) · [Five-axis generator](research/MDO4/GaleCachedFiveRows.py)
+A standalone proof with the canonical unitary budget inequality left as an explicit hypothesis takes 213,594 bytes for H2 and 257,208 bytes for the parent. Both implications passed fixed Lean. This leaves 310,694 and 267,080 bytes, respectively, for a proof of that inequality and the additional lemmas it uses if that route can be completed within the cap. [Conditional proof and reproduction command](research/MDO4/OriginalEntries.md)
+
+A local whole-file check of an earlier 2,412,333-byte H2 candidate reached its 6,500 MB Lean memory limit during the four-axis factor calculation. The replacement constructs fourteen tables from their factorizations. Lean checked their complete ordered coefficients against the original tables. A complete rerun of the 2,412,547-byte variant still reached the same memory limit. A subsequent complete run at 10,000 MB located further expensive decisions in the four- and five-axis cases. The contiguous 374,025-byte H2 prefix through the four-axis positivity argument passed in 173.31 seconds with a shared lookup table and the symbolic factor certificate. Isolated checks also passed for the five-axis classification on all 73 rows, its four factor products and its exceptional rows 7, 18 and 71. An integrated test of the three coefficient-table changes on the preceding section-96 source passed through the 455,405-byte prefix ending in the five-axis deletion theorem. At 6,500 MB it then reached the memory limit during the combined four-product check. The whole-file check on the current sources is still open. [Standalone memory trials](verification/single-file-memory.json) · [Factor proof](research/MDO4/FourFactoredTable.md) · [Five-axis generator](research/MDO4/GaleCachedFiveRows.py)
 
 ## Reproduce the checks
 
@@ -27,7 +29,7 @@ The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209c
 git clone --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents ../mdo4-verifier
 git -C ../mdo4-verifier checkout --detach 11e72b0b3f3c9c92fa6747298d55af665e9067a3
 mkdir -p ../mdo4-verifier/research
-git archive fda993e5a9d8d29a8be0f819944d1a73ebf0ea2d research/MDO4 | tar -x -C ../mdo4-verifier
+git archive bbe9409aa9d34d2116052811f1b1bdb95512aed8 research/MDO4 | tar -x -C ../mdo4-verifier
 cp candidates/*.lean ../mdo4-verifier/proofs/
 cd ../mdo4-verifier
 git clone https://github.com/google-deepmind/formal-conjectures .oma/formal-conjectures
@@ -46,11 +48,11 @@ tools/check.sh proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `ebc4bad39c1b48a01044f15b12a5ec563546299c`. Its 468 research commits were copied from the original working branch through `3d6d54dfc8161cd4141aa547c4176ec663847cdc`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `b5c32f96e33d5273b320d50305c43a716089f878`. Its 470 research commits were copied from the original working branch through `b6f946e9fa6f7e59b1925dcf97dfc21265bea2ce`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
-| H2 | `ef6b82e2f50e1a7f4981bc57c13ab9f63d9b067c27c303e3f42ea8dbb03e5370` |
-| Four-dimensional parent | `826cbd53599e454c12a40db59cd8b88b32abec79024f7bd2ac6e816ca689687a` |
+| H2 | `677bbfd33f8a242898d65be9dd90d69652cb840ef602336abb5a92c6e2241264` |
+| Four-dimensional parent | `2f3758b32b5f3af2b151c75d174192e9fbd7501eaf80a8a10d50c4c438c0f69e` |
 
 The upstream statements and reductions retain their original attribution. [Apache License 2.0](LICENSE) · [Upstream notices](NOTICE)
