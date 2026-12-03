@@ -1,0 +1,4 @@
+OMA.MDO4.TwoValueRetained.retained_product {n : Type} [Fintype n] [DecidableEq n] (U : ↥(unitary (Matrix n n ℂ)))
+  (R : Finset n) (a b : n → ℂ) (u v : ℂ) (hb : ∀ (j : n), b j = u ∨ b j = v) :
+  ∃ s, (∑ σ, OMA.MDO4.weight U σ • ∏ i ∈ R, (a i + b (σ i))).re ≤ (∏ i ∈ R, (a i + b (s i))).re
+'OMA.MDO4.TwoValueRetained.retained_product' depends on axioms: [propext, Classical.choice, Quot.sound]

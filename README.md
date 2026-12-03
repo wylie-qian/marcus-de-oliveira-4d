@@ -81,6 +81,8 @@ The branch with one positive principal coefficient now closes through 18 proofs 
 
 The final composition applies the six checked method reductions and the principal-count reduction, then combines the resulting H2 with the previously merged H1. Lean checked the exact H2 entry in 26.59 seconds and the four-dimensional parent in 27.33 seconds. Both entries use only the three standard axioms. [Composition at the two original statements](verification/registered-principal-methods/MDO4/RegisteredOriginalComposition.lean) · [H2 type and axioms](verification/registered-principal-methods/Remaining.log) · [Four-dimensional type and axioms](verification/registered-principal-methods/FourDimensional.log)
 
+The same unitary minor identity gives a dimension-independent case. If the column nodes take at most two values, the retained-product bound holds for every finite dimension, every row spectrum and every set of retained rows. Grouping permutations by the preimage of one column class gives nonnegative masses that sum to one. A five-dimensional reflection with three column values has a joint class of mass `−1/27`, illustrating the additional difficulty for general spectra. [Proof and example](research/MDO4/TwoValueRetained.md) · [Lean theorem](research/MDO4/TwoValueRetained.lean) · [Kernel audit](verification/two-value-retained/lean.log)
+
 ## Reproduce the checks
 
 The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The commands select the modular snapshot used for the archived candidates. They start in this repository and use a new sibling directory. Git, Python 3 and elan are required. The full modular build can take several hours. [Registry verification guide](https://github.com/lefttosolve2/open-math-agents/blob/11e72b0b3f3c9c92fa6747298d55af665e9067a3/VERIFY.md)
@@ -118,7 +120,7 @@ For the expanded composition, compile `ExpandedCrossedBudgets` and `AllThreePrin
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `acf55efe89c65c7c7efbe9524b7af63c1f32edfd`. Its 504 research commits were copied from the original working branch through `a2b646c39ed512998181bb9b80199465e0a089f8`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `80f82cdd8735abe7d0421afb4602be7b43bc1981`. Its 506 research commits were copied from the original working branch through `9b279e045fba5a8665664b53bbd0d1fd2d27c6f6`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |

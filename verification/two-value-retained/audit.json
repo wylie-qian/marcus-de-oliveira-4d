@@ -1,0 +1,20 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "seconds": 25.14,
+  "exit": 0,
+  "flags": [
+    "-j1",
+    "--memory=4000",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "source_sha256": "a38d7c6b7ea096bfbd0cdeb0eb042ccf39c9ac6ff3e26aa3d7cc7406b6e46dd0",
+  "kernel_sha256": "c2eca1597866c372564f4b5dca92c6aa2272e320e83aa0ad7208ab992f461c3e",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "theorem": "OMA.MDO4.TwoValueRetained.retained_product",
+  "source": "research/MDO4/TwoValueRetained.lean",
+  "kernel": "verification/two-value-retained/lean.log"
+}
