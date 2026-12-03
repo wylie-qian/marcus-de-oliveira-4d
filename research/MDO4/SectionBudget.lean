@@ -144,6 +144,47 @@ theorem budgetOn_of_nonneg_section_square {s : ℕ} (axes : Fin s ↪ Fin 13) {S
   budgetOn_of_section_square axes hS q hsquare
     (fun _ y hy _ => evaluate_pos_of_nonneg_coeff q hc hconstant y hy)
 
+/-- A square certificate gives a signed root on every actual rank-two lift. A section
+can exclude this root using any of its 24 products and the cost of the same unitary. -/
+theorem budgetOn_of_square_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+    (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
+    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ)*q^2)
+    (hn : ∀ (U : Unitary4) (B : Mat) (m : ℝ) (y : Fin s → ℝ), B.rank ≤ 2 →
+      (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
+      (∑ a, y a*ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      (∀ p, (products B p).re = m-(exceptional p+∑ a, y a*ordinary (axes a) p)) →
+      evaluate y q = 0 → False) : BudgetOn S := by
+  intro U A M μ x hA hμ hx hg hs _
+  apply le_of_not_gt
+  intro hc
+  let y : Fin s → ℝ := x ∘ axes
+  let B := scaleFirstRow μ⁻¹ A
+  have hB : B.rank ≤ 2 := (Matrix.rank_mul_le_right _ _).trans hA
+  have hsum (f : Fin 13 → ℝ) : (∑ i, x i*f i) = ∑ a, y a*f (axes a) :=
+    sum_over_axes axes x hx (hs.symm ▸ hS) f
+  rw [hsum] at hc
+  have hm (p : Fin 24) : (products B p).re = M/μ-(exceptional p+∑ a, y a*ordinary (axes a) p) := by
+    have hp := hg p
+    change M-(products A p).re = _ at hp
+    rw [hsum] at hp
+    rw [products_scaleFirstRow]
+    simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
+    field_simp [hμ.ne']
+    linarith only [hp]
+  apply hn U B (M/μ) y hB (fun a => hx _) (fun a ha =>
+    (Finset.mem_filter.mp (hs.symm ▸ ha : axes a ∈ positiveSupport x)).2) hc hm
+  let g := evaluate y ∘ sectionGap axes
+  have hz : eliminant g = 0 := by
+    apply SpectralEliminant.eliminant_zero_of_every_rank_two (M/μ) B hB
+    funext i
+    simpa only [coordinates,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,ones,mul_one,g,
+      Function.comp_apply,evaluate_sectionGap] using hm (basisIndex i)
+  have he := SpectralEliminant.map_eliminant (evaluate y) (sectionGap axes)
+  change evaluate y (eliminant (sectionGap axes)) = eliminant g at he
+  rw [hsquare,hz,map_mul,map_neg,map_ofNat,map_pow] at he
+  by_contra h
+  exact (mul_ne_zero (by norm_num : -(432 : ℝ) ≠ 0) (pow_ne_zero 2 h)) he
+
 end
 
 end OMA.MDO4.SectionBudget

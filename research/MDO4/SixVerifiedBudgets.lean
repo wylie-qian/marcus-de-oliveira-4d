@@ -4,7 +4,7 @@ import MDO4.PairedMixedSingleton
 import MDO4.PairedPrincipalCycle
 import MDO4.PairedPureCycles
 import MDO4.TwoPrincipalCycles
-import MDO4.PairedPrincipalBudget
+import MDO4.PairedSectionBudget
 import MDO4.TwoPrincipalTriangle
 import MDO4.PairedSingletonBudget
 import MDO4.CompactTail96
@@ -49,16 +49,13 @@ def spectralRows : Finset (Fin 103) := {10,38,46,63,87,96,101,102}
 theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (activeSet (axes j)) := by
   simp only [spectralRows,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have he : activeSet (axes 10) = ({0,1,2,7,9,12} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ PairedPrincipalBudget.budgetOn
+  · exact PairedSectionBudget.principal (Finset.Subset.refl _)
   · have he : activeSet (axes 38) = ({0,1,3,8,9,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ TwoPrincipalTriangle.budgetOn
   · have he : activeSet (axes 46) = ({0,1,9,10,11,12} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ TwoPrincipalCycles.budgetOn
-  · have he : activeSet (axes 63) = ({0,3,4,7,9,12} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ PairedSingletonBudget.budgetOn
-  · have he : activeSet (axes 87) = ({0,7,8,9,10,11} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ PairedPrincipalCycle.budgetOn
+  · exact PairedSectionBudget.singleton
+  · exact PairedSectionBudget.cycle
   · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ CompactTail96.budgetOn
   · have he : activeSet (axes 101) = PairedMixedSingleton.support := by decide +kernel

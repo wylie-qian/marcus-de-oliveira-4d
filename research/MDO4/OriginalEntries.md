@@ -12,6 +12,16 @@ SHA-256 digests are `a70f026ea985313fe66d0c59af8ccf83442faddd9d5d515a56f6aa8e8c5
 and `d30f72b544436ba0e6ed55643f8ba81372b58f52316dec84a1b057cedf991dab`.
 [Shared signs](RecursiveCatalog.md) · [Section 75](RecursiveCatalogOrder75.md) · [Section 87](PairedPrincipalCycle.lean) · [Section 88](PairedRow88Cycle.md) · [Source-size rule](../../tools/lint.py)
 
+Sections 10, 63 and 87 now use the same normalized rank-two matrix and the same
+section-square argument to obtain a real root. The full matrix supplies all 24 scores
+to each section's paired inequality. Sharing that step removes another 5,982 bytes per
+file. The current H2 and parent sources occupy 2,412,333 and 2,455,808 bytes, with
+SHA-256 digests `5c7837086b2f7739e0a21584b80214f336452061d510ddbfe3c06891cff60ac7`
+and `321c22c268381cbaa03b6881d74cd020c506c7593ab72b7b4ea0deee5ddcbcb4`.
+Both original entries passed the type and three-axiom audit. Their proof terms reach
+11,960 and 12,011 local constants. The same registry checker again stopped at its
+512 KiB limit. [Shared root equation](SectionBudget.lean) · [Three applications](PairedSectionBudget.lean) · [Signed-numerator comparison](GaleSixBudget.md)
+
 | Check | H2 | Four-dimensional parent |
 | --- | --- | --- |
 | `lake env lean` with the local proof modules | exit 0 | exit 0 |
