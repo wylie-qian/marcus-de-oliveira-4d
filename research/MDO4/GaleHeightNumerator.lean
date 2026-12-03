@@ -224,4 +224,46 @@ theorem numerator_zero_of_rank_two (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank
   numerator_zero_of_equations g t (GaleQuarticHeight.height_of_rank_two A hA g t hs)
     (hs ▸ GaleIndexedGap.zero_on_scores A hA)
 
+section Map
+
+variable {K : Type*} [CommRing K]
+
+private theorem map_rectangle (f : R →+* K) (g : Fin 14 → R) :
+    f ∘ rectangleValues g = rectangleValues (f ∘ g) := by
+  funext i
+  simp [rectangleValues, extend]
+
+private theorem map_chart (f : R →+* K) (u : Fin 13 → R) : f ∘ chart u = chart (f ∘ u) := by
+  funext i
+  simp [chart]
+
+private theorem map_slopes (f : R →+* K) (a b c d : R) :
+    f ∘ slopes a b c d = slopes (f a) (f b) (f c) (f d) := by
+  funext i
+  fin_cases i <;> simp [slopes, map_ofNat]
+
+private theorem map_lowerCoefficient (f : R →+* K) (u : Fin 13 → R) (i : Fin 5)
+    (hi : i=0 ∨ i=1) : f (chartCoefficient u i) = chartCoefficient (f ∘ u) i := by
+  have h (x y : Fin 35 → R) :
+      f (heightCoefficient x y i) = heightCoefficient (f ∘ x) (f ∘ y) i := by
+    rcases hi with rfl | rfl <;> simp [coefficient_zero, coefficient_one, constantTerm,
+      linearTerm, Function.comp_def, map_ofNat]
+  simp only [chartCoefficient, h, map_rectangle, map_chart, map_slopes, Function.comp_apply]
+
+theorem chartNumerator_map (f : R →+* K) (u : Fin 13 → R) :
+    f (chartNumerator u) = chartNumerator (f ∘ u) := by
+  have h₀ := map_lowerCoefficient f u 0 (Or.inl rfl)
+  have h₁ := map_lowerCoefficient f u 1 (Or.inr rfl)
+  simp only [chartNumerator, halfQuadratic, height, middle, leading, matchingFactor, κ, S, T,
+    Function.comp_apply, map_add, map_sub, map_mul, map_pow, map_ofNat, map_neg, h₀, h₁]
+
+/-- The integral numerator gives the same value after casting the score to a larger ring. -/
+theorem numerator_map (f : R →+* K) (g : Fin 14 → R) : f (numerator g) = numerator (f ∘ g) := by
+  have h : f ∘ parametersTimesTwelve g = parametersTimesTwelve (f ∘ g) := by
+    funext i
+    simp [GaleFourierChart.parametersTimesTwelve_apply, Function.comp_def]
+  simp only [numerator, chartNumerator_map, h]
+
+end Map
+
 end OMA.MDO4.GaleHeightNumerator
