@@ -1,0 +1,56 @@
+{
+  "research_commit": "e9d9ac74a5e960a11a495eda5e30138a2a14d29d",
+  "checker_commit": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+  "files": [
+    {
+      "file": "candidates/row88/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean",
+      "size_bytes": 2486095,
+      "sha256": "d4a7a59e86ffa3aa936a78389ae511f5824cde80259d779dd2d0cdfa799ee1c8",
+      "modular_entry_audit": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "official_verdict": {
+        "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean",
+        "type": "step",
+        "problem": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2",
+        "ok": false,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1",
+        "errors": [
+          "file larger than 512 KiB"
+        ],
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2",
+        "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.lean",
+        "needsReduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1",
+        "verdict": "rejected",
+        "reason": "lint: file larger than 512 KiB",
+        "log": ""
+      }
+    },
+    {
+      "file": "candidates/row88/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean",
+      "size_bytes": 2529570,
+      "sha256": "fd4e2efc53a022b69e96dadaaf9f6582af287e7091a639eb7510bf566b14c792",
+      "modular_entry_audit": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "official_verdict": {
+        "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1",
+        "ok": false,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1",
+        "errors": [
+          "file larger than 512 KiB"
+        ],
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1",
+        "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.lean",
+        "needsReduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1",
+        "verdict": "rejected",
+        "reason": "lint: file larger than 512 KiB",
+        "log": ""
+      }
+    }
+  ]
+}
