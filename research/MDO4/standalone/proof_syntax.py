@@ -29,6 +29,8 @@ def normalize_packed_powers(body):
                         "    norm_num [value, Fin.prod_univ_three, powers_three_bases,")
     body = body.replace("norm_num [value, Fin.prod_univ_",
                         "norm_num [Int.toNat, Nat.shiftRight_eq_div_pow, value, Fin.prod_univ_")
+    body = body.replace("norm_num [formulas,value,Fin.prod_univ_six,",
+                        "norm_num [Int.toNat,Nat.shiftRight_eq_div_pow,formulas,value,Fin.prod_univ_six,")
     body = body.replace("norm_num [base, tailWeight, delta, joint, psi,",
                         "norm_num [Int.toNat, base, tailWeight, delta, joint, psi,")
     body = body.replace("exact mul_pos (by have := hx 5; positivity) hpos",
