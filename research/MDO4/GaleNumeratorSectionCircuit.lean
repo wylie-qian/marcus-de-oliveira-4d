@@ -209,10 +209,15 @@ theorem numeratorCode_mass_congr {n' : ℕ} (u : Fin 13 → Expr n 1) (u' : Fin 
     sCode, tCode, h₀Code, hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub, mass_scale,
     mass_mul, mass_sumCode, Function.comp_apply, hs, hu, hm]
 
-/-- The coefficient mass is computed from the linear rows using small natural numbers. -/
-def numeratorMass (u : Fin 13 → ℕ) (m : Fin 105 → ℕ) : ℕ :=
-  let r (i : Fin 35) := m (cells i 1)*m (cells i 2)+m (cells i 0)*m (cells i 3)
-  let v (i : Fin 35) := if active i then m (cells i 0) else 0
+/-- The elementary bound on each quadratic matching minor. -/
+def rectangleMass (m : Fin 105 → ℕ) (i : Fin 35) : ℕ :=
+  m (cells i 1)*m (cells i 2)+m (cells i 0)*m (cells i 3)
+
+def slopeMass (m : Fin 105 → ℕ) (i : Fin 35) : ℕ :=
+  if active i then m (cells i 0) else 0
+
+/-- Once the rectangle masses are available, only these and the parameter masses are needed. -/
+def numeratorMassOfRectangles (u : Fin 13 → ℕ) (r v : Fin 35 → ℕ) : ℕ :=
   let pair (j : Fin 48) (i k : Fin 6) := r (termIndices j i)*r (termIndices j k)
   let mixed (j : Fin 48) (i k : Fin 6) :=
     r (termIndices j i)*v (termIndices j k)+v (termIndices j i)*r (termIndices j k)
@@ -241,15 +246,20 @@ def numeratorMass (u : Fin 13 → ℕ) (m : Fin 105 → ℕ) : ℕ :=
   let h := 4*det+4*h₀+2*t
   k*A+h*B+h^2*(24*(k*s)+48*(ell*t))+h^3*(24*ell)
 
+/-- The coefficient mass is computed from the linear rows using small natural numbers. -/
+def numeratorMass (u : Fin 13 → ℕ) (m : Fin 105 → ℕ) : ℕ :=
+  numeratorMassOfRectangles u (rectangleMass m) (slopeMass m)
+
 set_option maxRecDepth 12000 in
 theorem mass_numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) :
     (numeratorCode u m).mass = numeratorMass (fun i => (u i).mass) (fun i => (m i).mass) := by
   have hs (i : Fin 35) : (slopeCode m i).mass = if active i then (m (cells i 0)).mass else 0 := by
     unfold slopeCode
     split <;> rfl
-  simp only [numeratorMass, numeratorCode, coefficient0, coefficient1, term0, term1, rectangleCode,
-    kCode, κCode, sCode, tCode, h₀Code, hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub,
-    mass_scale, mass_mul, mass_sumCode, Function.comp_apply, hs, pow_succ, pow_zero, one_mul,
+  simp only [numeratorMass, numeratorMassOfRectangles, rectangleMass, slopeMass, numeratorCode,
+    coefficient0, coefficient1, term0, term1, rectangleCode, kCode, κCode, sCode, tCode, h₀Code,
+    hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub, mass_scale, mass_mul, mass_sumCode,
+    Function.comp_apply, hs, pow_succ, pow_zero, one_mul,
     show (-1:ℤ).natAbs=1 by rfl, show (-2:ℤ).natAbs=2 by rfl, show (-24:ℤ).natAbs=24 by rfl,
     show (2:ℤ).natAbs=2 by rfl, show (3:ℤ).natAbs=3 by rfl, show (4:ℤ).natAbs=4 by rfl,
     show (24:ℤ).natAbs=24 by rfl, show (48:ℤ).natAbs=48 by rfl]

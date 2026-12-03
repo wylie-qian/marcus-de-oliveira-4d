@@ -18,29 +18,40 @@ private def withInt {α : Type*} (z : ℤ) (f : ℤ → α) : α :=
 private theorem withInt_eq {α : Type*} (z : ℤ) (f : ℤ → α) : withInt z f = f z := by
   cases z <;> rfl
 
-private def withVector {α : Type*} : (n : ℕ) → (Fin n → ℤ) → ((Fin n → ℤ) → α) → α
-  | 0, v, f => f v
-  | n+1, v, f => withInt (v 0) fun t => withVector n (v ∘ Fin.succ) fun w => f (Fin.cons t w)
+private def withNat {α : Type*} (a : ℕ) (f : ℕ → α) : α :=
+  match a with
+  | 0 => f 0
+  | n+1 => f (n+1)
 
-private theorem withVector_eq {α : Type*} (n : ℕ) (v : Fin n → ℤ) (f : (Fin n → ℤ) → α) :
-    withVector n v f = f v := by
+private theorem withNat_eq {α : Type*} (a : ℕ) (f : ℕ → α) : withNat a f = f a := by
+  cases a <;> rfl
+
+private def withVector {α β : Type*} (force : β → (β → α) → α) :
+    (n : ℕ) → (Fin n → β) → ((Fin n → β) → α) → α
+  | 0, v, f => f v
+  | n+1, v, f => force (v 0) fun t => withVector force n (v ∘ Fin.succ) fun w => f (Fin.cons t w)
+
+private theorem withVector_eq {α β : Type*} (force : β → (β → α) → α)
+    (hf : ∀ a f, force a f = f a) (n : ℕ) (v : Fin n → β) (f : (Fin n → β) → α) :
+    withVector force n v f = f v := by
   induction n with
   | zero => rfl
   | succ n ih =>
-      rw [withVector, withInt_eq, ih]
+      rw [withVector, hf, ih]
       congr 1
       funext i
       refine Fin.cases ?_ (fun j => ?_) i <;> simp
 
 /-- Compute the coefficient mass from the cached masses of the linear rows. -/
 def fastMass {s : ℕ} (axes : Fin s → Fin 13) : ℕ :=
-  withVector 13 (fun i => ((parameterCode axes i).mass : ℤ)) fun u =>
-  withVector 105 (fun i => ((centeredCode axes i).mass : ℤ)) fun m =>
-    numeratorMass (Int.natAbs ∘ u) (Int.natAbs ∘ m)
+  withVector withNat 13 (fun i => (parameterCode axes i).mass) fun u =>
+  withVector withNat 105 (fun i => (centeredCode axes i).mass) fun m =>
+  withVector withNat 35 (rectangleMass m) fun r =>
+  withVector withNat 35 (slopeMass m) fun v =>
+    numeratorMassOfRectangles u r v
 
 theorem fastMass_eq {s : ℕ} (axes : Fin s → Fin 13) : fastMass axes = (sectionNumerator axes).mass := by
-  simp only [fastMass, withVector_eq, sectionNumerator, mass_numeratorCode,
-    Function.comp_def, Int.natAbs_natCast]
+  simp only [fastMass, withVector_eq _ withNat_eq, sectionNumerator, mass_numeratorCode, numeratorMass]
 
 private def rect (scores : Fin 105 → ℤ) (i : Fin 35) : ℤ :=
   let m := scores ∘ cells i
@@ -51,11 +62,11 @@ private def slope (scores : Fin 105 → ℤ) (i : Fin 35) : ℤ :=
 
 /-- Evaluate the degree-ten numerator by sharing every vector of intermediate integer values. -/
 def fastNumerator {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) : ℤ :=
-  withVector (s+1) (Fin.snoc x 1) fun input =>
-  withVector 13 (fun i => (parameterCode axes i).eval input) fun u =>
-  withVector 105 (fun i => (centeredCode axes i).eval input) fun m =>
-  withVector 35 (rect m) fun r =>
-  withVector 35 (slope m) fun v =>
+  withVector withInt (s+1) (Fin.snoc x 1) fun input =>
+  withVector withInt 13 (fun i => (parameterCode axes i).eval input) fun u =>
+  withVector withInt 105 (fun i => (centeredCode axes i).eval input) fun m =>
+  withVector withInt 35 (rect m) fun r =>
+  withVector withInt 35 (slope m) fun v =>
   withInt (halfQuadratic u) fun k =>
   withInt (height u) fun h =>
     k*heightCoefficient r v 0+h*heightCoefficient r v 1+h^2*middle u+h^3*leading u
@@ -67,7 +78,7 @@ theorem fastNumerator_eq {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ)
   have hv : slope (extend (chart u)) = slopes (u 0) (u 1) (u 2) (u 3) := by
     change actualSlope (chart u) = _
     exact funext (GaleFourierChart.actualSlope_chart u)
-  simp only [fastNumerator, withVector_eq, withInt_eq, eval_parameterCode, eval_centeredCode]
+  simp only [fastNumerator, withVector_eq _ withInt_eq, withInt_eq, eval_parameterCode, eval_centeredCode]
   change halfQuadratic u * heightCoefficient (rect (extend (chart u))) (slope (extend (chart u))) 0 +
     height u * heightCoefficient (rect (extend (chart u))) (slope (extend (chart u))) 1 +
     height u^2*middle u+height u^3*leading u = chartNumerator u
