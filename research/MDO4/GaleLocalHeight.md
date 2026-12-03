@@ -1,0 +1,52 @@
+# Local certificates for the spectral height
+
+For a normalized score \(g\), put \(K=\mathrm{quadratic}(g)\),
+\(C=\mathrm{cubic}(g)\) and \(R(t)=\mathrm{indexedQuartic}(t\mathbf1-g)\).
+A rank-two realization at height \(t\) satisfies \(3Kt=C\) and \(R(t)=0\).
+The first equality is the earlier spectral cubic, and the second comes from
+the complementary-minor quartic. [Spectral height](GaleQuarticHeight.lean) · [Indexed quartic on realized scores](GaleIndexedGap.lean)
+
+The Lean theorem `of_section_identity` uses a number \(z\ne 0\) and a
+multiplier \(Z\) with
+
+\[
+3K R(t)+z=(3Kt-C)Z(t) \qquad\text{for every real }t.
+\]
+
+Substitution of the two necessary equations gives \(z=0\). This argument also
+applies when \(K=C=0\). The theorem `canonical_budget` accepts these checks
+on strict unitary budgets with at most six positive axes, and also accepts a
+direct exclusion of the same rank-two realization. The theorems `originalH2`
+and `four` give the two original implications from that explicit `LocalCases`
+premise. [Local implications and proofs](GaleLocalHeight.lean)
+
+For the computed polynomial section \(q\), take \(z=72\ell q\) with
+\(\ell=-1-x_1-x_{11}-x_{12}\) on the canonical cone. Write \(k=K/2,\ h=C/6\)
+and \(R(t)=A+tB+t^2kD+t^3k^2E\). Long division in the height gives
+
+\[
+Z(t)= B+hD+h^2E + t(kD+khE) + t^2 k^2 E.
+\]
+
+The integer-polynomial replay checks each of the four height coefficients,
+all 276 canonical support representatives, the independent determinant digest
+of their \(q\)'s, and the 216 stored Lean section tables at their supplied
+representatives. The three coefficients of \(Z\) have total degrees at most
+7, 6 and 5 in the physical variables. Their largest term counts over the 276
+representatives are 1,197, 662 and 249. The multiplier lists have SHA-256
+`580d1b618674b2f989387076cf954d69c4967675903c8934e375310d899b7db9`.
+[Exact replay](GaleLocalHeight.py) · [Independent signed determinant tables](GaleMatchingPolynomial.md)
+
+The generic implication is kernel-checked. A compact Lean verification of the
+polynomial identities at every point of the sections and the associated
+nonzero or direct exclusion checks is still needed to supply `LocalCases`
+through this route. The existing unconditional modular proof supplies the
+canonical unitary budget by a separate finite argument. [Unconditional branch and official checker results](OriginalEntries.md)
+
+From the repository root, using its pinned Lean installation and Python with
+`python-flint==0.9.0`, run
+
+```sh
+python -B research/MDO4/verify.py --lean-only GaleLocalHeight
+python -B -OO research/MDO4/GaleLocalHeight.py
+```
