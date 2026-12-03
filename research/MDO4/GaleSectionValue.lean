@@ -258,4 +258,17 @@ def digits {s : ℕ} : ℕ → ℕ → ℤ → List (Term s) → List (Term s)
 def table {s : ℕ} (axes : Fin s → Fin 13) : List (Term s) :=
   digits (4^s) 0 (signedValue axes (point s)) []
 
+/-! Transparent views of the finite coefficient data for comparison with the
+geometric matching, rectangle and discriminant formulas. -/
+abbrev Row := Matching
+abbrev cachedRows : Array Row := rows
+abbrev rowBase (r : Row) : ℤ := r.base
+abbrev rowHeight (r : Row) : ℤ := r.height
+abbrev rowSign (r : Row) : ℤ := r.sign
+abbrev rowAxes (r : Row) : Array ℤ := r.axes
+abbrev cachedCells : Array (Array ℕ) := cells
+abbrev cachedSplits : Array (ℤ × Array ℕ) := splits
+abbrev evalRectangle := rectangle
+abbrev evalSignedTerm := signedTerm
+
 end OMA.MDO4.GaleSectionValue
