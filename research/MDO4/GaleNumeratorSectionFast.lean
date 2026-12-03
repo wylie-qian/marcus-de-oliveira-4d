@@ -32,18 +32,15 @@ private theorem withVector_eq {α : Type*} (n : ℕ) (v : Fin n → ℤ) (f : (F
       funext i
       refine Fin.cases ?_ (fun j => ?_) i <;> simp
 
-private def massInput (m : ℤ) : Expr 1 1 := m • Expr.var 0
-
 /-- Compute the coefficient mass from the cached masses of the linear rows. -/
 def fastMass {s : ℕ} (axes : Fin s → Fin 13) : ℕ :=
   withVector 13 (fun i => ((parameterCode axes i).mass : ℤ)) fun u =>
   withVector 105 (fun i => ((centeredCode axes i).mass : ℤ)) fun m =>
-    (numeratorCode (fun i => massInput (u i)) (fun i => massInput (m i))).mass
+    numeratorMass (Int.natAbs ∘ u) (Int.natAbs ∘ m)
 
 theorem fastMass_eq {s : ℕ} (axes : Fin s → Fin 13) : fastMass axes = (sectionNumerator axes).mass := by
-  simp only [fastMass, withVector_eq, sectionNumerator]
-  apply numeratorCode_mass_congr <;> intro i <;>
-    change (↑(Expr.mass _) : ℤ).natAbs*1 = _ <;> simp
+  simp only [fastMass, withVector_eq, sectionNumerator, mass_numeratorCode,
+    Function.comp_def, Int.natAbs_natCast]
 
 private def rect (scores : Fin 105 → ℤ) (i : Fin 35) : ℤ :=
   let m := scores ∘ cells i

@@ -209,4 +209,49 @@ theorem numeratorCode_mass_congr {n' : ℕ} (u : Fin 13 → Expr n 1) (u' : Fin 
     sCode, tCode, h₀Code, hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub, mass_scale,
     mass_mul, mass_sumCode, Function.comp_apply, hs, hu, hm]
 
+/-- The coefficient mass is computed from the linear rows using small natural numbers. -/
+def numeratorMass (u : Fin 13 → ℕ) (m : Fin 105 → ℕ) : ℕ :=
+  let r (i : Fin 35) := m (cells i 1)*m (cells i 2)+m (cells i 0)*m (cells i 3)
+  let v (i : Fin 35) := if active i then m (cells i 0) else 0
+  let pair (j : Fin 48) (i k : Fin 6) := r (termIndices j i)*r (termIndices j k)
+  let mixed (j : Fin 48) (i k : Fin 6) :=
+    r (termIndices j i)*v (termIndices j k)+v (termIndices j i)*r (termIndices j k)
+  let A := ((List.finRange 48).map fun j =>
+    let b := pair j 2 3
+    let c := pair j 4 5
+    (termSign j).natAbs*((pair j 0 1+b+c)^2+4*(b*c))).sum
+  let B := ((List.finRange 48).map fun j =>
+    let b := pair j 2 3
+    let c := pair j 4 5
+    let y := mixed j 2 3
+    let z := mixed j 4 5
+    (termSign j).natAbs*(2*((pair j 0 1+b+c)*(mixed j 0 1+y+z))+4*(b*z+y*c))).sum
+  let a := u 0
+  let b := u 1
+  let c := u 2
+  let d := u 3
+  let κ₀ := a^2+a*b+b^2+c^2+c*d+d^2
+  let k := 4*κ₀
+  let ell := 2*(a+b+c)
+  let s := κ₀+3*(a*b+d*(c+d))+u 4^2+u 6^2+u 7^2+u 9^2
+  let h₀ := (a+b)*a*b+c*d*(c+d)
+  let t := 3*h₀+(a+c)*u 4^2+(b+d)*u 5^2+(a+b+c+d)*u 6^2+
+    (a+b+d)*u 7^2+(a+c+d)*u 8^2+(b+c)*u 9^2+(b+c+d)*u 10^2+(a+b+c)*u 11^2+(a+d)*u 12^2
+  let det := u 4*(u 8*u 12+u 9*u 11)+u 5*(u 7*u 12+u 9*u 10)+u 6*(u 7*u 11+u 8*u 10)
+  let h := 4*det+4*h₀+2*t
+  k*A+h*B+h^2*(24*(k*s)+48*(ell*t))+h^3*(24*ell)
+
+set_option maxRecDepth 12000 in
+theorem mass_numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) :
+    (numeratorCode u m).mass = numeratorMass (fun i => (u i).mass) (fun i => (m i).mass) := by
+  have hs (i : Fin 35) : (slopeCode m i).mass = if active i then (m (cells i 0)).mass else 0 := by
+    unfold slopeCode
+    split <;> rfl
+  simp only [numeratorMass, numeratorCode, coefficient0, coefficient1, term0, term1, rectangleCode,
+    kCode, κCode, sCode, tCode, h₀Code, hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub,
+    mass_scale, mass_mul, mass_sumCode, Function.comp_apply, hs, pow_succ, pow_zero, one_mul,
+    show (-1:ℤ).natAbs=1 by rfl, show (-2:ℤ).natAbs=2 by rfl, show (-24:ℤ).natAbs=24 by rfl,
+    show (2:ℤ).natAbs=2 by rfl, show (3:ℤ).natAbs=3 by rfl, show (4:ℤ).natAbs=4 by rfl,
+    show (24:ℤ).natAbs=24 by rfl, show (48:ℤ).natAbs=48 by rfl]
+
 end OMA.MDO4.GaleNumeratorSection

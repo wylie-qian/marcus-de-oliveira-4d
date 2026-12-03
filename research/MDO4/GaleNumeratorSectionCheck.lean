@@ -47,9 +47,18 @@ private theorem eval_physicalWord (t : SectionPolynomial.Term s) (x : Fin s → 
   simpa only [physicalWord, ← List.prod_toFinset _ (List.nodup_finRange _), List.toFinset_finRange] using
     h (List.finRange s)
 
+private def totalDegree (t : SectionPolynomial.Term s) : ℕ := ((List.finRange s).map t.powers).sum
+
+private theorem physicalWord_length (t : SectionPolynomial.Term s) : (physicalWord t).length = totalDegree t := by
+  unfold physicalWord totalDegree
+  generalize List.finRange s = l
+  induction l with
+  | nil => rfl
+  | cons i l ih => simp [List.flatMap_cons, ih]
+
 /-- Every term has total degree at most nine before homogenization. -/
 def fitsDegree (terms : List (SectionPolynomial.Term s)) : Bool :=
-  terms.all fun t => decide ((physicalWord t).length ≤ 9)
+  terms.all fun t => decide (totalDegree t ≤ 9)
 
 private def tableCode (terms : List (SectionPolynomial.Term s)) : Expr (s+1) 9 :=
   (terms.map fun t => t.coefficient • padWord (Fin.last s) 9 (physicalWord t)).sum
@@ -59,7 +68,9 @@ private theorem eval_tableCode (terms : List (SectionPolynomial.Term s)) (hd : f
   induction terms with
   | nil => simp [tableCode, SectionPolynomial.value]
   | cons t ts ih =>
-      have h₀ : (physicalWord t).length ≤ 9 := of_decide_eq_true ((List.all_eq_true.mp hd) t (by simp))
+      have h₀ : (physicalWord t).length ≤ 9 := by
+        rw [physicalWord_length]
+        exact of_decide_eq_true ((List.all_eq_true.mp hd) t (by simp))
       have h₁ : fitsDegree ts = true := List.all_eq_true.mpr
         (fun u hu => (List.all_eq_true.mp hd) u (List.mem_cons_of_mem _ hu))
       simp only [tableCode, List.map_cons, List.sum_cons, Expr.eval_add, Expr.eval_scale,
@@ -70,6 +81,32 @@ private theorem eval_tableCode (terms : List (SectionPolynomial.Term s)) (hd : f
 /-- The comparison expression retains the selected matching and the factor from clearing twelve. -/
 def comparison (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s)) : Expr (s+1) 10 :=
   ((-12:ℤ)*12^10) • ((selectedCode axes).mul (tableCode terms))
+
+/-- The comparison mass is the sparse-table mass times the selected matching mass and fixed scale. -/
+def comparisonMass (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s)) : ℕ :=
+  ((-12:ℤ)*12^10).natAbs*((selectedCode axes).mass*SectionPolynomial.mass terms)
+
+private theorem padWord_mass (rest : Fin n) (d : ℕ) (l : List (Fin n)) : (padWord rest d l).mass = 1 := by
+  induction d generalizing l with
+  | zero => rfl
+  | succ d ih =>
+      change (padWord rest d l.tail).mass*1 = 1
+      rw [mul_one, ih]
+
+private theorem tableCode_mass (terms : List (SectionPolynomial.Term s)) :
+    (tableCode terms).mass = SectionPolynomial.mass terms := by
+  induction terms with
+  | nil => rfl
+  | cons t ts ih =>
+      change t.coefficient.natAbs*(padWord (Fin.last s) 9 (physicalWord t)).mass+(tableCode ts).mass = _
+      rw [padWord_mass, mul_one, ih]
+      rfl
+
+theorem comparisonMass_eq (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s)) :
+    comparisonMass axes terms = (comparison axes terms).mass := by
+  change _ = ((-12:ℤ)*12^10).natAbs*((selectedCode axes).mass*(tableCode terms).mass)
+  rw [tableCode_mass]
+  rfl
 
 theorem eval_comparison (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s))
     (hd : fitsDegree terms = true) (x : Fin s → R) : (comparison axes terms).eval (Fin.snoc x 1) =
