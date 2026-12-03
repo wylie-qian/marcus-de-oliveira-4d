@@ -1,0 +1,35 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "entries": {
+    "PrincipalCrossedComposite1": {
+      "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "theorem": "OMA.solution",
+      "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+      "source": "PrincipalCrossedComposite1.lean",
+      "source_bytes": 2643,
+      "source_sha256": "eb83365ef756b4f5c952c52db3d709455ce225e59e63ce2480dd29fb7d9c0d4e",
+      "log": "PrincipalCrossedComposite1.log",
+      "log_sha256": "d812a0d42431a0e3b6349c5e87ef382024f9925c3f90ebb24d17ce87bc36c39b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "PrincipalCrossedComposite2": {
+      "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2",
+      "theorem": "OMA.solution",
+      "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1.H2",
+      "source": "PrincipalCrossedComposite2.lean",
+      "source_bytes": 2622,
+      "source_sha256": "455ef87687d47e592b8ed269aaeab95b5e2fa6ff505e078c074808a17fc93aae",
+      "log": "PrincipalCrossedComposite2.log",
+      "log_sha256": "968a2ae2c136e3ee5d3e73241b37c43f1fd79bbffe8ab8811665b7944e3ed0b1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}

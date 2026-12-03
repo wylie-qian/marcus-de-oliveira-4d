@@ -1,0 +1,3 @@
+Original typed source SHA256 3838ac9da46871ab4a78adcb2d8859861feb2453d3bcb3f1d3a4d63c79cb7317
+'OMA.MDO4.ThreePrincipalOneCrossedTyped.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.MDO4.ThreePrincipalOneCrossedTyped.parent : OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1.H1
