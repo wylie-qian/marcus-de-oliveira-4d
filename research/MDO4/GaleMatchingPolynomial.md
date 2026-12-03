@@ -64,6 +64,21 @@ the same binary configuration. Together they give `scoreQuartic_zero` on
 the fourteen original real matching scores without any polynomial or
 nondegeneracy hypothesis. [Oriented-volume quartic](GaleVolumeQuartic.lean) · [Ordered score rectangles](GaleScoreRectangle.lean) · [Spectral vanishing](GaleSpectralQuartic.lean)
 
+The indexed formula agrees with this geometric expression for every real
+score. Lean checks the orientations of all 288 rectangle occurrences and
+the 48 discriminant indices. It also identifies the original quadratic and
+cubic invariants with the two signed matching sums used by the exact checker,
+over any commutative ring. On row 88 at \((1,2,3,4,5,6)\), the original
+invariants and the indexed formula give the signed value \(-2,052,864\),
+with both height divisions and the last cross-product checked in the kernel.
+[Index comparison](GaleIndexedQuartic.lean) · [Signed invariants](GaleCubicSum.lean) · [Normalized gaps and exact orientation](GaleIndexedGap.lean)
+
+Both height divisions are exact on the full integer lattice. The signed
+linear matching sum vanishes, as does the linear sum weighted by the common
+height. The congruences \(a^3\equiv a\bmod 6\) and \(a^2\equiv a\bmod 2\)
+therefore give \(6\mid C(g)\) and \(2\mid K(g)\) for all integer \(g\).
+[Lean integrality proof](GaleIntegralHeight.lean)
+
 ## Eliminating the common height
 
 For a gap \(g\) let \(k=K(g)/2\), \(h=C(g)/6\) in the spectral cubic
