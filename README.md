@@ -67,6 +67,8 @@ One standalone proof now covers closed sections 66, 70, 71, 78, 80 and 84 with o
 
 The two-principal closed catalog covers sections 14, 18, 23, 25 and 31. The registry checker accepted the 4,123-byte reduction and its two child proofs of 519,055 and 469,992 bytes. Fixed Lean combined the two providers at the exact parent type in 29.62 seconds. [Parent composition](verification/two-principal-closed-catalog/PrincipalCrossedCatalogSplitComposition.lean) · [Exact inputs and digests](verification/two-principal-closed-catalog/audit.json)
 
+Two further modular proofs cover closed sections 48 and 61. Each uses a positive polynomial multiplier to prove the sign of its longest projected factor directly from unitary inequalities. The unmodified size and syntax checks passed for the 515,056-byte and 493,336-byte exports. [Section 48](research/MDO4/OnePrincipalClosedFaces48.lean) · [Section 61](research/MDO4/OnePrincipalClosedProjected61.lean) · [Factor identities](research/MDO4/PrincipalSupportRegistry.md#six-closed-sections-with-one-positive-principal-coordinate)
+
 ## Reproduce the checks
 
 The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The commands select the modular snapshot used for the archived candidates. They start in this repository and use a new sibling directory. Git, Python 3 and elan are required. The full modular build can take several hours. [Registry verification guide](https://github.com/lefttosolve2/open-math-agents/blob/11e72b0b3f3c9c92fa6747298d55af665e9067a3/VERIFY.md)
@@ -102,7 +104,7 @@ For the expanded composition, compile `ExpandedCrossedBudgets` and `AllThreePrin
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `29bbad18a3b03f4510ba98f140efa62b1e3b773e`. Its 501 research commits were copied from the original working branch through `a716d78e97aac6bd3b9cd7cf8b67d812e689cf87`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `62cdbc826cfcc973bef0f85acb7b46ebb7444389`. Its 502 research commits were copied from the original working branch through `279dbb254a37d904fe3c556c46254a4687a40575`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
