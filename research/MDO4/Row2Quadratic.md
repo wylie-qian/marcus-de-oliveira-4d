@@ -66,3 +66,8 @@ from 100 to 128 the average CCF and the merged harmonic bound
 are strictly positive, while one directional CCF bound is
 strictly negative. The original factor at $(d,e,f)=u(D,E,F)$
 changes sign, so the averaged relaxation contains a root.
+
+`Row2Verified.evaluate_pos` is the Lean budget entry. It applies the
+eight endpoint and eight constant and vertex checks for $a<1$ and
+uses the existing harmonic proof for $a\ge1$. The integer checker
+also covers the large-$a$ chart by the endpoint argument.
