@@ -13,6 +13,14 @@ equals the smaller section. This passes strict positivity to the
 smaller section even when other coefficients also vanish.
 
 The 48 direct signs and explicit small projections provide the base.
+Two of those 48 now share the same upper section. Five-axis row 3 is
+the face of six-axis row 4 obtained by deleting coordinate 3. For row
+18, delete coordinate 0, interchange the first two surviving coordinates,
+and apply physical symmetry 5. The kernel checks the axes and the entire
+polynomial restriction in each case. Both use the closed-orthant sign for
+the same genuine unitary budget. [Face proofs](CompactFiveBase.lean) ·
+[Upper-section sign](SixPrincipalDFFCap.lean)
+
 The fractional sign at row 37 is the sole additional seed. Its two
 complementary threshold charts check the computed remainder of the
 whole five-axis section. The remaining 24 signs come from 13 verified
