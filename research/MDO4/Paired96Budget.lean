@@ -78,9 +78,13 @@ private theorem zero_of_matching (hid : SectionIdentity axes (fun y => value y t
   have he : lift x ∘ axes = x := funext (lift_at x)
   rwa [he] at hq
 
+/-- Any source of the signed root equation on normalized matching scores suffices. -/
+def MatchingRoot : Prop := ∀ (A : Mat) (m : ℝ) (x : Fin 6 → ℝ), A.rank ≤ 2 → (∀ i, 0 ≤ x i) →
+  (∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) → value x terms = 0
+
 /-- The four sign checks exclude the row with its original, genuine unitary cost. -/
-theorem excluded_of_charts (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
-    (hid : SectionIdentity axes (fun y => value y terms)) (U : Unitary4) (A : Mat) (m : ℝ)
+theorem excluded_of_charts_from_root (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
+    (hroot : MatchingRoot) (U : Unitary4) (A : Mat) (m : ℝ)
     (x : Fin 6 → ℝ) (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
     (hU : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
     (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : False := by
@@ -116,10 +120,19 @@ theorem excluded_of_charts (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
     change m-(products B p).re = _ at h₀
     linarith only [h₀]
   have hn := Paired96Matching.nonneg_of_matching B hB m y hs
-  have hz := zero_of_matching hid B hB m y hy hs
+  have hz := hroot B m y hB hy hs
   have hp := Paired96Comparison.positive_on_ordered_caps hSigns y hy hr hc
   rw [Paired96Polynomial.margin_value,hz] at hp
   linarith only [hp,hn]
+
+/-- The signed numerator gives one source of the root equation. -/
+theorem excluded_of_charts (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
+    (hid : SectionIdentity axes (fun y => value y terms)) (U : Unitary4) (A : Mat) (m : ℝ)
+    (x : Fin 6 → ℝ) (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
+    (hU : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : False :=
+  excluded_of_charts_from_root hSigns (fun B t y hB hy hs => zero_of_matching hid B hB t y hy hs)
+    U A m x hA hx hU h
 
 /-- The checked row passes with every support contained in its six ordinary axes. -/
 theorem budgetOn_of_charts (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
