@@ -21,16 +21,26 @@ private theorem eval_total {m : ℕ} (f : Fin m → Expr n d) (x : Fin n → R) 
   simp only [total, Expr.eval_listSum, List.map_map, Function.comp_def,
     ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
 
-def unit (m : Fin 105) : ℤ := ((List.finRange 14).map (linear m)).sum
+def unit (m : Fin 105) : ℤ := if (0x1b6036c06d80db0000000000000 : ℕ).testBit m then 1 else 0
+
+private def sign (m : Fin 105) : ℤ := if m.val.testBit 0 then -1 else 1
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 20000000 in
+private theorem row_data (m : Fin 105) :
+    unit m = ((List.finRange 14).map (linear m)).sum ∧ sign m = matchingSign m := by
+  revert m
+  decide +kernel
 
 theorem unit_cast (m : Fin 105) : (unit m : R) = extend (ones : Fin 14 → R) m := by
-  simp [unit, extend, ones, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+  rw [(row_data m).1]
+  simp [extend, ones, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
 
 def squaredMoment (v : Fin 105 → Expr n 1) : Expr n 2 :=
-  total fun m => (matchingSign m*unit m) • ((v m).mul (v m))
+  total fun m => (sign m*unit m) • ((v m).mul (v m))
 
 def cubedMoment (v : Fin 105 → Expr n 1) : Expr n 3 :=
-  total fun m => matchingSign m • (((v m).mul (v m)).mul (v m))
+  total fun m => sign m • (((v m).mul (v m)).mul (v m))
 
 def octic (v : Fin 105 → Expr n 1) : Expr n 8 :=
   let r := fun j : Fin 35 =>
@@ -47,12 +57,12 @@ def octic (v : Fin 105 → Expr n 1) : Expr n 8 :=
 theorem eval_squaredMoment (g : Fin 14 → R) (v : Fin 105 → Expr n 1) (x : Fin n → R)
     (hv : ∀ m, (v m).eval x = extend g m) : (squaredMoment v).eval x = quadratic g := by
   rw [squaredMoment, eval_total, quadratic_eq_signed_matching]
-  simp only [Expr.eval_scale, Expr.eval_mul, hv, Int.cast_mul, unit_cast, pow_two]
+  simp only [Expr.eval_scale, Expr.eval_mul, hv, Int.cast_mul, unit_cast, (row_data _).2, pow_two]
 
 theorem eval_cubedMoment (g : Fin 14 → R) (v : Fin 105 → Expr n 1) (x : Fin n → R)
     (hv : ∀ m, (v m).eval x = extend g m) : (cubedMoment v).eval x = cubic g := by
   rw [cubedMoment, eval_total, cubic_eq_signed_matching]
-  simp only [Expr.eval_scale, Expr.eval_mul, hv, pow_succ, pow_zero, one_mul]
+  simp only [Expr.eval_scale, Expr.eval_mul, hv, (row_data _).2, pow_succ, pow_zero, one_mul]
 
 theorem eval_octic (g : Fin 14 → R) (v : Fin 105 → Expr n 1) (x : Fin n → R)
     (hv : ∀ m, (v m).eval x = extend g m) : (octic v).eval x = indexedQuartic g := by

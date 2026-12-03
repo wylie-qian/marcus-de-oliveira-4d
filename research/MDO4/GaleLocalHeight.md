@@ -50,11 +50,22 @@ ring. The `eval_shifted` theorem gives the coordinates at a variable height.
 These results connect the packed homogeneous identity checker to the actual
 spectral equations. [Circuit and evaluation theorems](GaleSectionCircuit.lean) · [Packed homogeneous checker](GalePackedHomogeneous.lean)
 
+For each of the thirteen physical axes and every real coordinate \(x\ge 0\),
+`height_obstruction` proves that the normalized score has no rank-two
+realization. On axis \(a\), the checked degree-ten identity has residue
+\(-72(1+x)^{p_a}\), where the exponents in axis order are
+\((1,2,1,3,3,3,3,2,2,2,2,3,3)\). This residue is strictly negative even at
+the common origin. The theorem `of_card_le_one` applies the result to every
+nonnegative vector with at most one positive coordinate. Checking all thirteen
+identities in the pinned Lean kernel took 123.1 seconds with the dependencies
+already built. [All-axis proof](GaleOneAxis.lean)
+
 From the repository root, using its pinned Lean installation and Python with
 `python-flint==0.9.0`, run
 
 ```sh
 python -B research/MDO4/verify.py --lean-only GaleLocalHeight
 python -B research/MDO4/verify.py --lean-only GaleSectionCircuit
+python -B research/MDO4/verify.py --lean-only GaleOneAxis
 python -B -OO research/MDO4/GaleLocalHeight.py
 ```
