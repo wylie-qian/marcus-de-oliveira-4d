@@ -44,7 +44,7 @@ def evaluator_source():
     return core.rstrip() + "\n\nend OMA.MDO4.GaleSectionValue\n\n" + decoder
 
 
-def remove_verified_subset(source, evaluator, namespace):
+def remove_verified_subset(source, evaluator, namespace, keep_from=None):
     scope = f"namespace OMA.MDO4.{namespace}\n"
     close = f"end OMA.MDO4.{namespace}\n"
     if scope not in source:
@@ -57,11 +57,14 @@ def remove_verified_subset(source, evaluator, namespace):
     stop = source.index(close, start) + len(close)
     ref_start = evaluator.index(scope)
     ref_stop = evaluator.index(close, ref_start) + len(close)
+    views = source.find(keep_from, start, stop) if keep_from else -1
     reference = iter(block.split() for _, _, block in commands(evaluator[ref_start:ref_stop]))
-    for _, _, block in commands(source[start:stop]):
+    for _, _, block in commands(source[start:views if views >= 0 else stop]):
         tokens = block.split()
         if not any(candidate == tokens for candidate in reference):
             raise ValueError(f"The shared declarations in {namespace} differ")
+    if views >= 0:
+        return source[:start] + scope + "\n" + source[views:]
     return source[:start] + source[stop:]
 
 
@@ -72,23 +75,8 @@ def replace_section_tree(source):
     if source.count(start) != 1 or source.count(end) != 1:
         raise ValueError("Expected one inlined section tree with its coefficient data")
     evaluator = evaluator_source()
-    scope = "namespace OMA.MDO4.GaleSectionValue\n"
-    if scope in source:
-        # The signed numerator uses the same matching rows through their public views.
-        # Move the common declarations to the evaluator and keep the later views in scope.
-        at = source.index(scope)
-        if source.count(scope) != 1 or at < source.index(end):
-            raise ValueError("Unexpected placement of the signed matching rows")
-        close = "end OMA.MDO4.GaleSectionValue\n"
-        stop = source.index(close, at) + len(close)
-        views = source.find("abbrev Row := Matching", at, stop)
-        if views >= 0:
-            shared = " ".join(source[at:views].split())
-            if not " ".join(evaluator.split()).startswith(shared):
-                raise ValueError("The signed numerator and the evaluator use different matching rows")
-            source = source[:at] + scope + "\n" + source[views:]
-        else:
-            source = remove_verified_subset(source, evaluator, "GaleSectionValue")
+    # Keep public matching views for consumers of the signed numerator.
+    source = remove_verified_subset(source, evaluator, "GaleSectionValue", "abbrev Row := Matching")
     source = remove_verified_subset(source, evaluator, "GaleFastSectionDecode")
     lo = source.index(start)
     hi = source.index(end, lo) + len(end)

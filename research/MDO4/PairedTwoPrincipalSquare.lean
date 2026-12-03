@@ -2,7 +2,7 @@ import MDO4.PairedSectionBudget
 import MDO4.PairedTriangle38
 import MDO4.PairedCycles46
 
-/-! Compare the alternative paired exclusions with the shared square equation. -/
+/-! Apply the shared section root to the paired two-principal exclusions. -/
 
 namespace OMA.MDO4.PairedTwoPrincipalSquare
 

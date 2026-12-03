@@ -14,7 +14,7 @@ import MDO4.SixHarmonicRow6
 import MDO4.DisjointConeRow24
 import MDO4.DisjointConeRow28
 
-/-! Apply the current six-axis sign and determinant certificates to both original declarations. -/
+/-! Apply six-axis sign certificates and paired matching inequalities to both original declarations. -/
 namespace OMA.MDO4.SixVerifiedBudgets
 
 open BudgetSymmetry (BudgetOn)
@@ -32,16 +32,12 @@ def interiorRows : Finset (Fin 103) := {1,2,5,6,24,28}
 theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (activeSet (axes j)) := by
   simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
-      (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
-  · exact SixPrincipalSingleton.budgetOn
-  · exact Row5Budget.budgetOn
-  · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
-      (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
-  · exact SectionBudget.budgetOn_of_interior_square (axes 24) _
-      (SixKroneckerValue.square_of_mem 24 (by decide +kernel)) DisjointConeRow24.evaluate_pos
-  · exact SectionBudget.budgetOn_of_interior_square (axes 28) _
-      (SixKroneckerValue.square_of_mem 28 (by decide +kernel)) DisjointConeRow28.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 1 SixHarmonicRow1.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 2 SixPrincipalSingleton.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 5 Row5Budget.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 6 SixHarmonicRow6.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 24 DisjointConeRow24.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 28 DisjointConeRow28.evaluate_pos
 
 def spectralRows : Finset (Fin 103) := {10,38,46,63,87,96,101,102}
 
@@ -55,12 +51,8 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
     exact he ▸ PairedTwoPrincipalSquare.cycles
   · exact PairedSectionBudget.singleton
   · exact PairedSectionBudget.cycle
-  · apply PairedSectionBudget.of_exclusion 96 (Finset.Subset.refl _)
-    intro U A m x hA hx _ hU hm _
-    apply Paired96Certified.no_matching_of_root _ U A m x hA hx hU hm
-    intro B t y hB _ hs
-    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using
-      SectionBudget.evaluate_zero_of_matching (axes 96) _ (SixKroneckerValue.square 96) B hB t y hs
+  · exact Paired96Certified.budgetOn (GaleNumeratorSection.Six.Peeling.verified_identity 96)
+      (Finset.Subset.refl _)
   · exact PairedCrossSectionBudget.singleton (Finset.Subset.refl _)
   · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
     exact he ▸ PairedPureCycles.budgetOn
@@ -80,7 +72,7 @@ def RemainingBudget : Prop := ∀ j : Fin 103, j ∉ cases → BudgetOn (activeS
 theorem remaining_count : (Finset.univ \ cases).card = 103 - cases.card := by
   rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin]
 
-/-- These rows include both their determinant and sign, or the separate spectral exclusion. -/
+/-- These rows have a signed section certificate or a paired matching exclusion. -/
 theorem verified_subset : ({0,3,7,9,11,12,13,14,15,16,17,18,19,20,23,25,53,88,101} : Finset (Fin 103)) ⊆ cases := by
   decide +kernel
 
