@@ -8,7 +8,7 @@ import MDO4.SectionBudget
 namespace OMA.MDO4.PairedMixedSingleton
 
 open Matrix SpectralCubic
-open PairedMixedSingletonSigns (K P₀ A₀ A₁ aProduct bProduct cProduct root_lt_bound paired_neg)
+open PairedMixedSingletonSigns (K P₀ A₀ A₁ aProduct bProduct cProduct)
 open PairedMatchingDiscriminant (discriminant)
 open PairedMatchingReference (rectangleValue scoreDiscriminant)
 open MixedSingletonPolynomial (axes terms)
@@ -128,8 +128,6 @@ theorem budgetOn : BudgetOn support := by
     by_contra hn
     exact pow_ne_zero 2 hn hv
   have huVec : (![y 0,y 1,y 2,y 3,y 4,y 5] : Fin 6 → ℝ) = y := by funext i; fin_cases i <;> rfl
-  have huCase : Fin.cases (y 0) (y ∘ Fin.succ) = y := by funext i; exact Fin.cases rfl (fun _ => rfl) i
-  have hcap := root_lt_bound (y ∘ Fin.succ) (fun i => hy i.succ) (y 0) (huCase.symm ▸ hz)
   let B : Mat := Matrix.diagonal (fun i : Fin 4 => if i = 0 then (↑(μ⁻¹) : ℂ) else 1) * A
   have hB : B.rank ≤ 2 := (Matrix.rank_mul_le_right _ _).trans hr
   have hscore (p : Fin 24) : (products B p).re = score (M/μ) ![y 0,y 1,y 2,y 3,y 4,y 5] p := by
@@ -140,10 +138,11 @@ theorem budgetOn : BudgetOn support := by
     linarith only [hh p,mul_comm μ (gap y p)]
   have hp := PairedMatchingReference.nonneg_of_rank_two B hB
   rw [funext hscore,score_delta _ _ _ _ _ _ _ (height B hB _ _ _ _ _ _ _ hscore)] at hp
-  have hn := paired_neg (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) (hy 0).le (hy 1).le
-    (hy 2) (hy 3) (hy 4) (hy 5) hcap
-  unfold discriminant at hp
-  exfalso
-  nlinarith only [hp,hn]
+  have hx' (i : Fin 6) : 0 ≤ (![y 0,y 1,y 2,y 3,y 4,y 5] : Fin 6 → ℝ) i := by
+    rw [huVec]
+    exact (hy i).le
+  have hpos := PairedMixedSingletonSigns.factor_pos _ _ _ _ _ _ hx' hp
+  rw [huVec] at hpos
+  exact False.elim (hpos.ne' hz)
 
 end OMA.MDO4.PairedMixedSingleton

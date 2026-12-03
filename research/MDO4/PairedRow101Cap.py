@@ -26,6 +26,9 @@ def verify():
     require(k == monomials("abcdef", "1 b c d e f bd be bf cd ce cf df ef"),
             "The quadratic height must be positive")
     d = discriminant(k, rectangles, ((0, 3), (6, 7)))
+    signed_margin = add(scale(dict(terms), 2), scale(d, -1))
+    require(len(signed_margin) == 626 and min(signed_margin.values()) > 0 and signed_margin[ZERO] == 2,
+            "Twice the signed factor must strictly exceed the paired discriminant")
     n = scale(monomials("abcdef", "ce"), 2)
     v = monomials("abcdef", "ce c e")
     require(all(c > 0 for m, c in terms if m[0] > 0), "The singleton powers must increase the signed factor")
@@ -36,7 +39,8 @@ def verify():
     negative = scale(substitute_first(d, multiply(n, a), multiply(v, add({ZERO: 1}, a))), -1)
     require(len(negative) == 816 and min(negative.values()) > 0 and negative[(0, 0, 1, 1, 2, 1)] == 4,
             "The paired discriminant must be strictly negative below the upper bound")
-    print("Row 101: 749 positive coefficients at the root bound and 816 positive coefficients for the negative paired sign.")
+    print("Row 101: 626 positive coefficients for twice the signed factor minus the paired discriminant.")
+    print("The interval certificate has 749 positive cutoff terms and 816 positive discriminant terms.")
 
 
 if __name__ == "__main__":
