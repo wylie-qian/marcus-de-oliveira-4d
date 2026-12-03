@@ -13,6 +13,8 @@ On 3 December 2026, the reference submission client at `5e4a62190f81` stopped bo
 
 The request asks the registry maintainers to allow 2,560 KiB for each step. The public archive contains both candidate files and their SHA-256 digests. [Size allowance request #186411](https://github.com/lefttosolve2/open-math-agents/issues/186411) · [Public proof archive](https://gist.github.com/wylie-qian/2c6fbccaa5deb2740dfa3bcf0a1907e2/0bed4d4a259a6316d1b01e379dd86755f5759595)
 
+The compression work has checked all 206 integer comparisons for two short projections across the 103 six-axis sections in Lean. The theorem extending them to all real inputs assumes that this specific pair distinguishes every possible nonempty coefficient support in the degree-ten space. The finite proof of that assumption is in progress. [All 206 comparisons](research/MDO4/GaleNumeratorSectionSixPeelingComparisons.lean) · [Conditional identity for all real inputs](research/MDO4/GaleNumeratorSectionSixPeelingAll.lean) · [General recovery theorem](research/MDO4/GalePackedHomogeneous.lean)
+
 ## Reproduce the checks
 
 The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The commands select the modular snapshot used for the archived candidates. They start in this repository and use a new sibling directory. Git, Python 3 and elan are required. The full modular build can take several hours. [Registry verification guide](https://github.com/lefttosolve2/open-math-agents/blob/11e72b0b3f3c9c92fa6747298d55af665e9067a3/VERIFY.md)
@@ -42,7 +44,7 @@ tools/check.sh proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `6f1365574a0fe717e8e59b449133f52e0303ffce`. Its 435 research commits were copied from the original working branch through `c50dce97f2d0e2e1b3ec850281dc3fbfe6287a94`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `1ba43da3b9485a33638dbb6794c002d8ae2dd32b`. Its 444 research commits were copied from the original working branch through `39041e636b999ab433af98bde390ad1e5a56a9db`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
