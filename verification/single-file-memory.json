@@ -49,5 +49,28 @@
     "seconds": 399.49,
     "exit": 1,
     "peak_working_set_bytes": 6815862784
+  },
+  "separate_five_axis_product_checks": {
+    "candidate_bytes": 2239013,
+    "sha256": "397b50c7d634551a5bc1cbfddcd62ced79d3e44147dbf6ee94d33e190c1e239c",
+    "prefix_through": "FivePrincipalBernstein",
+    "prefix_bytes": 481510,
+    "prefix_sha256": "905a82925980f3899bcc1d95ce07efa4c26127b00829787b8be1a764b9f8f305",
+    "memory_mb": 6500,
+    "seconds": 424.88,
+    "exit": 1,
+    "peak_working_set_bytes": 6346113024,
+    "first_diagnostic": "A subsequent style warning was promoted to an error in this local run."
+  },
+  "six_axis_principal_fiber_trial": {
+    "candidate_sha256": "397b50c7d634551a5bc1cbfddcd62ced79d3e44147dbf6ee94d33e190c1e239c",
+    "instrumented_source_sha256": "dd5faf140eab7a4ba1ec2e37f21eb49908f62afc9cd616a95a6622c06e8767c7",
+    "first_failure": "PrincipalFiberRows.checked0",
+    "diagnosis": "Kernel memory limit in the row-0 principal-fiber calculation",
+    "threads": 1,
+    "memory_mb": 6500,
+    "seconds": 414.83,
+    "exit": 1,
+    "peak_working_set_bytes": 6815895552
   }
 }

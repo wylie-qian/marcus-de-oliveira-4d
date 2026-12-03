@@ -15569,73 +15569,6 @@ theorem interpolate_coordinates_of_rank_le_two {K : Type*} [Field K]
   rw [products_interpolation_formula]
   fin_cases p <;> simp [interpolationMinors, hm]
 
-set_option maxRecDepth 8000 in
-private def permutationSigns : Fin 24 → ℤ :=
-  ![1,-1,-1,1,1,-1,-1,1,1,-1,-1,1,1,-1,-1,1,1,-1,-1,1,1,-1,-1,1]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 16000000 in
-private theorem permutationSigns_eq :
-    ∀ p : Fin 24, permutationSigns p = (Equiv.Perm.sign (permutation p) : ℤ) := by
-  decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 12000000 in
-theorem quadratic_eq_alternating_squares {K : Type*} [CommRing K] (x : Fin 14 → K) :
-    quadratic x = ∑ p, ((Equiv.Perm.sign (permutation p) : ℤ) : K) * (interpolate x p)^2 := by
-  simp only [← permutationSigns_eq]
-  simp [quadratic, polar, ones, hessian, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
-    interpolate, permutationSigns]
-  ring
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 24000000 in
-private theorem permutation_bijective : Function.Bijective permutation := by
-  decide +kernel
-
-set_option maxRecDepth 8000 in
-private theorem determinant_eq_signed_products {K : Type*} [CommRing K]
-    (A : Matrix (Fin 4) (Fin 4) K) :
-    A.det = ∑ p, ((Equiv.Perm.sign (permutation p) : ℤ) : K) * products A p := by
-  rw [← Matrix.det_transpose A, Matrix.det_apply']
-  let e := Equiv.ofBijective permutation permutation_bijective
-  simpa [e, products] using
-    (Equiv.sum_comp e (fun σ => ((Equiv.Perm.sign σ : ℤ) : K) * ∏ i, A i (σ i))).symm
-
-set_option maxRecDepth 8000 in
-private theorem interpolate_re (z : Fin 14 → ℂ) (p : Fin 24) :
-    interpolate (fun i => (z i).re) p = (interpolate z p).re := by
-  fin_cases p <;> simp [interpolate, Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.mul_re]
-
-set_option maxRecDepth 8000 in
-theorem quadratic_re_eq_det_normSq (A : Matrix (Fin 4) (Fin 4) ℂ) (hr : A.rank ≤ 2) :
-    2 * quadratic (fun i => (coordinates A i).re) = (A.map Complex.normSq).det := by
-  have hcoords := interpolate_coordinates_of_rank_le_two A hr
-  have hq : quadratic (coordinates A) = 0 := by
-    unfold quadratic
-    rw [polar_exchange_last, polar_exchange_outer]
-    simp [polar, hessian_coordinates_of_rank_le_two A hr]
-  have hs : ∑ p, ((Equiv.Perm.sign (permutation p) : ℤ) : ℂ) * (products A p)^2 = 0 := by
-    simpa only [hcoords] using (quadratic_eq_alternating_squares (coordinates A)).symm.trans hq
-  have hsre : ∑ p, ((Equiv.Perm.sign (permutation p) : ℤ) : ℝ) * ((products A p)^2).re = 0 := by
-    simpa only [Complex.re_sum, Complex.mul_re, Complex.intCast_re, Complex.intCast_im,
-      zero_mul, sub_zero, Complex.zero_re] using congrArg Complex.re hs
-  have hz (z : ℂ) : 2*z.re^2 = (z^2).re + Complex.normSq z := by
-    simp [pow_two, Complex.mul_re, Complex.normSq_apply]
-    ring
-  calc
-    _ = ∑ p, ((Equiv.Perm.sign (permutation p) : ℤ) : ℝ) *
-        (((products A p)^2).re + Complex.normSq (products A p)) := by
-      rw [quadratic_eq_alternating_squares, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro p _
-      rw [interpolate_re, hcoords, ← hz]
-      ring
-    _ = ∑ p, ((Equiv.Perm.sign (permutation p) : ℤ) : ℝ) * Complex.normSq (products A p) := by
-      simp_rw [mul_add, Finset.sum_add_distrib]
-      rw [hsre, zero_add]
-    _ = _ := by rw [determinant_eq_signed_products]; simp [products, map_prod]
-
 end OMA.MDO4.SpectralCubic
 
 namespace OMA.DeterminantalProjection
@@ -20973,772 +20906,6 @@ theorem budgetOn_of_mapped_subset (S : Finset (Fin 13)) (r : Fin 24)
 
 end OMA.MDO4.BudgetFiveCycles
 
-namespace OMA.MDO4.SpectralHeight
-
-open scoped BigOperators Matrix Polynomial
-
-open Matrix Polynomial SpectralMatching SpectralCubic
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev Vec (K : Type*) := Fin 14 → K
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev Mat (K : Type*) := Matrix (Fin 14) (Fin 14) K
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-def shift {K : Type*} [CommRing K] : Mat K := hessian (ones : Vec K)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private def basisZ : Mat ℤ :=
-  !![1, 0, 0, 0, 1, 0, 1, 0, 0, -1, 0, -1, 1, 1;
-    0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1;
-    0, 1, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1;
-    0, 0, 1, 0, 0, 1, 0, 1, 0, -1, -1, 1, 0, 1;
-    0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1;
-    0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, -1, 1;
-    0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private def inverseZ : Mat ℤ :=
-  !![1, -1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 1, -1, 0;
-    0, 0, 1, 0, -1, 0, 0, -1, 0, 1, 0, 0, 0, 0;
-    0, 0, 0, 1, -1, 0, 0, -1, 0, 1, 1, -1, 0, 0;
-    0, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, -1, 1, 0;
-    0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem basis_inverseZ : basisZ * inverseZ = 1 := by decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem basis_lastZ : ∀ i, basisZ i 13 = 1 := by decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem shift_kernelZ : ∀ (i j : Fin 14), 4 ≤ j.val → ((shift : Mat ℤ) * basisZ) i j = 0 := by
-  decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-def basis {K : Type*} [CommRing K] : Mat K := basisZ.map (Int.castRingHom K)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-def inverseBasis {K : Type*} [CommRing K] : Mat K := inverseZ.map (Int.castRingHom K)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem basis_inverse {K : Type*} [CommRing K] : (basis : Mat K) * inverseBasis = 1 := by
-  rw [basis, inverseBasis, ← Matrix.map_mul, basis_inverseZ]
-  exact ((Int.castRingHom K).mapMatrix : Mat ℤ →+* Mat K).map_one
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem shift_cast (K : Type*) [CommRing K] :
-    (shift : Mat ℤ).map (Int.castRingHom K) = (shift : Mat K) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [shift, ones, hessian] <;> ring
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem basis_last {K : Type*} [CommRing K] : (basis : Mat K).col 13 = ones := by
-  funext i
-  simp [basis, ones, Matrix.col_apply, basis_lastZ]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem shift_kernel {K : Type*} [CommRing K] (i j : Fin 14) (hj : 4 ≤ j.val) :
-    ((shift : Mat K) * (basis : Mat K) : Mat K) i j = 0 := by
-  rw [← shift_cast K, basis, ← Matrix.map_mul, Matrix.map_apply, shift_kernelZ i j hj]
-  exact map_zero _
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-noncomputable def pencil {K : Type*} [CommRing K] (g : Vec K) : Mat K[X] :=
-  (X : K[X]) • (shift : Mat K).map C - (hessian g).map C
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-noncomputable def inBasis {K : Type*} [CommRing K] (g : Vec K) : Mat K[X] :=
-  (X : K[X]) • ((basis : Mat K)ᵀ * shift * basis).map C -
-    ((basis : Mat K)ᵀ * hessian g * basis).map C
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem inBasis_eq {K : Type*} [CommRing K] (g : Vec K) :
-    inBasis g = ((basis : Mat K).map C)ᵀ * pencil g * (basis : Mat K).map C := by
-  simp only [inBasis, pencil, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
-    Matrix.map_mul]
-  rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem transformed_shift_kernel {K : Type*} [CommRing K]
-    (i j : Fin 14) (hj : 4 ≤ j.val) :
-    ((basis : Mat K)ᵀ * (shift : Mat K) * (basis : Mat K) : Mat K) i j = 0 := by
-  rw [Matrix.mul_assoc, Matrix.mul_apply]
-  simp [fun k => shift_kernel (K := K) k j hj]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem transformed_shift_last {K : Type*} [CommRing K] (j : Fin 14) :
-    ((basis : Mat K)ᵀ * (shift : Mat K) * (basis : Mat K) : Mat K) 13 j = 0 := by
-  let A : Mat K := (basis : Mat K)ᵀ * shift * basis
-  have hs : A.transpose = A := by
-    unfold A
-    simp [Matrix.transpose_mul, shift, hessian_transpose, Matrix.mul_assoc]
-  have he := congrArg (fun A : Mat K => A j 13) hs
-  change A 13 j = A j 13 at he
-  unfold A at he
-  rw [transformed_shift_kernel (K := K) j 13 (by decide)] at he
-  exact he
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem transformed_hessian_last {K : Type*} [CommRing K] (g : Vec K) (j : Fin 14)
-    (hj : 4 ≤ j.val) : ((basis : Mat K)ᵀ * hessian g * (basis : Mat K) : Mat K) 13 j = 0 := by
-  let col := (basis : Mat K).col j
-  have hcol : (shift : Mat K) *ᵥ col = 0 := by
-    funext i
-    exact shift_kernel (K := K) i j hj
-  have he : ((basis : Mat K)ᵀ * hessian g * (basis : Mat K) : Mat K) 13 j =
-      polar ((basis : Mat K).col 13) g col := by
-    rw [Matrix.mul_assoc]
-    rfl
-  rw [he, basis_last, polar_exchange_last ones g col, polar_exchange_outer ones col g,
-    polar_exchange_last g col ones]
-  change g ⬝ᵥ ((shift : Mat K) *ᵥ col) = 0
-  rw [hcol, dotProduct_zero]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem basis_det_sqZ : basisZ.det ^ 2 = 1 := by
-  have h := congrArg Matrix.det basis_inverseZ
-  rw [Matrix.det_mul, Matrix.det_one] at h
-  obtain h₁ | h₁ := Int.isUnit_eq_one_or (IsUnit.of_mul_eq_one _ h)
-  · rw [h₁, one_pow]
-  · rw [h₁]; norm_num
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem det_of_congruence {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
-    (A E : Matrix ι ι K) (hE : E.det ^ 2 = 1) : (Eᵀ * A * E).det = A.det := by
-  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
-  calc
-    _ = E.det ^ 2 * A.det := by ring
-    _ = _ := by rw [hE, one_mul]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem determinant_inBasis {K : Type*} [CommRing K] (g : Vec K) : (inBasis g).det = (pencil g).det := by
-  have he : ((basis : Mat K).map C).det ^ 2 = 1 := by
-    change (C.mapMatrix ((Int.castRingHom K).mapMatrix basisZ)).det ^ 2 = 1
-    rw [← RingHom.map_det, ← RingHom.map_det, ← map_pow, ← map_pow, basis_det_sqZ, map_one, map_one]
-  rw [inBasis_eq]
-  exact det_of_congruence _ _ he
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev firstColumns : Fin 4 → Fin 14 := Fin.castLE (by decide : 4 ≤ 14)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem transformed_shift_firstZ :
-    ((basisZᵀ * (shift : Mat ℤ) * basisZ).submatrix firstColumns firstColumns).det = 1 := by
-  decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem transformed_shift_first (K : Type*) [CommRing K] :
-    (((basis : Mat K)ᵀ * (shift : Mat K) * basis).submatrix
-      (Fin.castLE (by decide : 4 ≤ 14)) (Fin.castLE (by decide : 4 ≤ 14))).det = 1 := by
-  rw [basis, ← shift_cast K, ← Matrix.transpose_map, ← Matrix.map_mul, ← Matrix.map_mul,
-    Matrix.submatrix_map]
-  change ((Int.castRingHom K).mapMatrix
-    ((basisZᵀ * (shift : Mat ℤ) * basisZ).submatrix firstColumns firstColumns)).det = 1
-  rw [← RingHom.map_det, transformed_shift_firstZ, map_one]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem entry_degree {K : Type*} [CommRing K] (g : Vec K) (i j : Fin 14) :
-    (inBasis g i j).natDegree ≤ 1 := by
-  simp only [inBasis, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul]
-  compute_degree
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem constant_column {K : Type*} [CommRing K] (g : Vec K) (i j : Fin 14)
-    (hj : 4 ≤ j.val) : (inBasis g i j).natDegree = 0 := by
-  simp only [inBasis, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
-    transformed_shift_kernel (K := K) i j hj, map_zero, mul_zero, zero_sub,
-    Polynomial.natDegree_neg, Polynomial.natDegree_C]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem constant_last_row {K : Type*} [CommRing K] (g : Vec K) (j : Fin 14) :
-    (inBasis g 13 j).natDegree = 0 := by
-  simp only [inBasis, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
-    transformed_shift_last (K := K), map_zero, mul_zero, zero_sub,
-    Polynomial.natDegree_neg, Polynomial.natDegree_C]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem zero_last_row {K : Type*} [CommRing K] (g : Vec K) (j : Fin 14)
-    (hj : 4 ≤ j.val) : inBasis g 13 j = 0 := by
-  simp only [inBasis, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
-    transformed_shift_last (K := K), transformed_hessian_last g j hj, map_zero, mul_zero, sub_zero]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem sum_other_three : ∀ j : Fin 14, j.val < 4 →
-    (∑ i : Fin 14, if i.val < 4 ∧ i ≠ j then (1 : ℕ) else 0) = 3 := by
-  decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem inBasis_degree {K : Type*} [CommRing K] (g : Vec K) : (inBasis g).det.natDegree ≤ 3 := by
-  rw [Matrix.det_apply']
-  apply Polynomial.natDegree_sum_le_of_forall_le
-  intro σ _
-  let j := σ.symm (13 : Fin 14)
-  have hjrow : σ j = 13 := σ.apply_symm_apply 13
-  by_cases hj : j.val < 4
-  · have hm : (∏ i, inBasis g (σ i) i).natDegree ≤ 3 := by
-      refine (Polynomial.natDegree_prod_le _ _).trans ?_
-      rw [← sum_other_three j hj]
-      apply Finset.sum_le_sum
-      intro i _
-      by_cases hi : i.val < 4
-      · by_cases hij : i = j
-        · simp [hij, hjrow, constant_last_row]
-        · simpa [hi, hij] using entry_degree g (σ i) i
-      · simp [hi, constant_column g (σ i) i (by omega)]
-    exact (Polynomial.natDegree_mul_le).trans (by simpa only [Polynomial.natDegree_intCast, zero_add] using hm)
-  · have hzero : (∏ i, inBasis g (σ i) i) = 0 := by
-      apply Finset.prod_eq_zero (Finset.mem_univ j)
-      rw [hjrow]
-      exact zero_last_row g j (by omega)
-    simp [hzero]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem degree_of_congruence {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
-    {A B P R : Matrix ι ι K[X]}
-    (hP : P * R = 1) (hB : B = Pᵀ * A * P) (hR : R.det.natDegree = 0)
-    (h : B.det.natDegree ≤ 3) : A.det.natDegree ≤ 3 := by
-  have he : A = Rᵀ * B * R := by
-    symm
-    rw [hB]
-    calc
-      _ = (P * R)ᵀ * A * (P * R) := by rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
-      _ = A := by rw [hP, Matrix.transpose_one, one_mul, mul_one]
-  rw [he, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
-  calc
-    _ ≤ (R.det * B.det).natDegree + R.det.natDegree := Polynomial.natDegree_mul_le
-    _ ≤ (R.det.natDegree + B.det.natDegree) + R.det.natDegree :=
-      Nat.add_le_add_right Polynomial.natDegree_mul_le _
-    _ ≤ 3 := by simpa only [hR, zero_add, add_zero] using h
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem degree_constant_det {K ι : Type*} [CommRing K] [DecidableEq ι] [Fintype ι]
-    (A : Matrix ι ι K) :
-    (A.map C).det.natDegree = 0 := by
-  change (C.mapMatrix A).det.natDegree = 0
-  rw [← RingHom.map_det]
-  exact Polynomial.natDegree_C _
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem determinant_degree {K : Type*} [CommRing K] (g : Vec K) : (pencil g).det.natDegree ≤ 3 := by
-  have hi : (basis : Mat K).map C * (inverseBasis : Mat K).map C = 1 := by
-    rw [← Matrix.map_mul, basis_inverse]
-    exact map_one (C.mapMatrix)
-  exact degree_of_congruence hi (inBasis_eq g) (degree_constant_det inverseBasis) (inBasis_degree g)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem determinant_eval {K : Type*} [CommRing K] (g : Vec K) (m : K) :
-    (pencil g).det.eval m = (hessian (m • ones - g)).det := by
-  rw [← Polynomial.coe_evalRingHom, RingHom.map_det]
-  congr 1
-  have hn : hessian (-g) = -hessian g := by
-    simpa only [neg_one_smul] using hessian_smul (-1 : K) g
-  rw [sub_eq_add_neg, hessian_add, hessian_smul, hn]
-  ext i j
-  simp [pencil, shift]
-  ring
-
-end OMA.MDO4.SpectralHeight
-
-namespace OMA.MDO4.SpectralEliminant
-
-open scoped BigOperators Matrix Polynomial
-
-open Matrix Polynomial SpectralMatching SpectralCubic SpectralHeight
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev Vec (R : Type*) := Fin 14 → R
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev Mat (R : Type*) := Matrix (Fin 14) (Fin 14) R
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev top : Fin 4 → Fin 14 := Fin.castLE (by decide : 4 ≤ 14)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private def middle (i : Fin 9) : Fin 14 := ⟨i.val + 4, by omega⟩
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private def splitIndex : Fin 4 ⊕ (Fin 9 ⊕ Unit) → Fin 14
-  | .inl i => top i
-  | .inr (.inl i) => middle i
-  | .inr (.inr _) => 13
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private noncomputable def splitEquiv : Fin 4 ⊕ (Fin 9 ⊕ Unit) ≃ Fin 14 :=
-  Equiv.ofBijective splitIndex (by decide +kernel)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev adaptedShift {R : Type*} [CommRing R] : Mat R :=
-  (basis : Mat R)ᵀ * shift * basis
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev adaptedHessian {R : Type*} [CommRing R] (g : Vec R) : Mat R :=
-  (basis : Mat R)ᵀ * hessian g * basis
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private abbrev adaptedCoordinates {R : Type*} [CommRing R] (g : Vec R) : Vec R := inverseBasis *ᵥ g
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-def compression {R : Type*} [CommRing R] (g : Vec R) : Matrix (Fin 9) (Fin 9) R :=
-  (adaptedHessian g).submatrix middle middle
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem recover {R : Type*} [CommRing R] (g : Vec R) : basis *ᵥ adaptedCoordinates g = g := by
-  rw [Matrix.mulVec_mulVec, basis_inverse, Matrix.one_mulVec]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem last_column {R : Type*} [CommRing R] (g : Vec R) :
-    (adaptedHessian g).col 13 = (adaptedShift : Mat R) *ᵥ adaptedCoordinates g := by
-  calc
-    _ = (basis : Mat R)ᵀ *ᵥ (hessian g *ᵥ (basis : Mat R).col 13) := by
-      rw [Matrix.mulVec_mulVec]
-      rfl
-    _ = (basis : Mat R)ᵀ *ᵥ (shift *ᵥ g) := by rw [basis_last, hessian_mulVec_swap]; rfl
-    _ = _ := by rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, recover]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem last_pairing {R : Type*} [CommRing R] (g : Vec R) :
-    (adaptedHessian g *ᵥ adaptedCoordinates g) 13 = quadratic g := by
-  rw [← Matrix.mulVec_mulVec, recover, ← Matrix.mulVec_mulVec]
-  change (basis : Mat R).col 13 ⬝ᵥ (hessian g *ᵥ g) = quadratic g
-  rw [basis_last]
-  change polar ones g g = polar g ones g
-  rw [polar_exchange_outer ones g g, polar_exchange_last g g ones]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem lower_shift {R : Type*} [CommRing R] (i j : Fin 14) (hi : 4 ≤ i.val) :
-    (adaptedShift : Mat R) i j = 0 := by
-  have hs : (adaptedShift : Mat R)ᵀ = adaptedShift := by
-    simp only [Matrix.transpose_mul, Matrix.transpose_transpose, shift, hessian_transpose,
-      Matrix.mul_assoc]
-  have he := congrArg (fun A : Mat R => A j i) hs
-  change (adaptedShift : Mat R) i j = (adaptedShift : Mat R) j i at he
-  rw [he]
-  exact transformed_shift_kernel j i hi
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem coeff_prod_of_degree_bound {R ι : Type*} [CommRing R] [DecidableEq ι]
-    (s : Finset ι) (f : ι → R[X]) (d : ι → ℕ) (h : ∀ i ∈ s, (f i).natDegree ≤ d i) :
-    (∏ i ∈ s, f i).coeff (∑ i ∈ s, d i) = ∏ i ∈ s, (f i).coeff (d i) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    have hs j (hj : j ∈ s) := h j (Finset.mem_insert_of_mem hj)
-    rw [Finset.prod_insert hi, Finset.sum_insert hi, Finset.prod_insert hi]
-    rw [Polynomial.coeff_mul_add_eq_of_natDegree_le (h i (Finset.mem_insert_self _ _))
-      ((Polynomial.natDegree_prod_le _ _).trans (Finset.sum_le_sum hs)), ih hs]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem coeff_det_of_column_bounds {R ι : Type*} [CommRing R] [DecidableEq ι] [Fintype ι]
-    (A : Matrix ι ι R[X]) (d : ι → ℕ) (h : ∀ i j, (A i j).natDegree ≤ d j) :
-    A.det.coeff (∑ j, d j) = (Matrix.of (fun i j => (A i j).coeff (d j))).det := by
-  rw [Matrix.det_apply', Polynomial.finsetSum_coeff, Matrix.det_apply']
-  apply Finset.sum_congr rfl
-  intro σ _
-  simp only [Matrix.of_apply]
-  rw [← map_intCast (Polynomial.C : R →+* R[X]), Polynomial.coeff_C_mul]
-  rw [coeff_prod_of_degree_bound _ _ _ (fun j _ => h (σ j) j)]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private def columnBound (j : Fin 14) : ℕ := if j.val < 4 then 1 else 0
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem sum_columnBound : (∑ j : Fin 14, columnBound j) = 4 := by decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private noncomputable def affinePencil {R ι : Type*} [CommRing R]
-    (J A : Matrix ι ι R) : Matrix ι ι R[X] := (X : R[X]) • J.map C - A.map C
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private noncomputable def replacePencilColumn {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
-    (J A : Matrix ι ι R) (c : ι → R) (s : ι) : Matrix ι ι R[X] :=
-  (affinePencil J A).updateCol s (fun i => -C ((A *ᵥ c) i))
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private noncomputable def replaced {R : Type*} [CommRing R] (g : Vec R) : Mat R[X] :=
-  replacePencilColumn adaptedShift (adaptedHessian g) (adaptedCoordinates g) 13
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem det_updateCol_of_weights {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι R) (j : ι) (c u : ι → R) (h : ∀ i, (∑ k, c k • A i k) = u i) :
-    (A.updateCol j u).det = c j * A.det := by
-  rw [← funext h, Matrix.det_updateCol_sum, smul_eq_mul]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem det_replace_pencil_column {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
-    (J A : Matrix ι ι R) (c : ι → R) (s : ι) (hJ : J.col s = 0) (hA : A.col s = J *ᵥ c) :
-    (replacePencilColumn J A c s).det = (X + C (c s)) * (affinePencil J A).det := by
-  let P := affinePencil J A
-  let weights (j : ι) := (if j = s then X else 0) + C (c j)
-  have hsum (i : ι) : (∑ j, C (c j) * P i j) = X * C ((J *ᵥ c) i) - C ((A *ᵥ c) i) := by
-    calc
-      _ = ∑ j, (X * C (J i j * c j) - C (A i j * c j)) := by
-        apply Finset.sum_congr rfl
-        intro j _
-        simp only [P, affinePencil, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul, map_mul]
-        ring
-      _ = _ := by simp [Finset.sum_sub_distrib, Matrix.mulVec, dotProduct, map_sum, Finset.mul_sum]
-  have hlast (i : ι) : P i s = -C ((J *ᵥ c) i) := by
-    have hj := congrFun hJ i
-    have ha := congrFun hA i
-    change J i s = 0 at hj
-    change A i s = (J *ᵥ c) i at ha
-    simp only [P, affinePencil, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
-      hj, ha, map_zero, mul_zero, zero_sub]
-  have hcol (i : ι) : (∑ j, weights j • P i j) = -C ((A *ᵥ c) i) := by
-    simp only [weights, smul_eq_mul, add_mul, Finset.sum_add_distrib]
-    simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, hsum, hlast]
-    ring
-  change (P.updateCol s (fun i => -C ((A *ᵥ c) i))).det = (X + C (c s)) * P.det
-  calc
-    _ = weights s * P.det := det_updateCol_of_weights _ _ _ _ hcol
-    _ = _ := by simp [weights]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem replaced_det {R : Type*} [CommRing R] (g : Vec R) :
-    (replaced g).det = (X + C (adaptedCoordinates g 13)) * (inBasis g).det := by
-  have hJ : (adaptedShift : Mat R).col (13 : Fin 14) = 0 := by
-    funext i
-    change (adaptedShift : Mat R) i 13 = 0
-    exact transformed_shift_kernel (K := R) i 13 (by decide)
-  have h := det_replace_pencil_column (adaptedShift : Mat R) (adaptedHessian g)
-    (adaptedCoordinates g) (13 : Fin 14) hJ (last_column g)
-  have hp : affinePencil adaptedShift (adaptedHessian g) = inBasis g := rfl
-  exact h.trans (congrArg (fun P : Mat R[X] => (X + C (adaptedCoordinates g 13)) * P.det) hp)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private def leadingMatrix {R : Type*} [CommRing R] (g : Vec R) : Mat R := Matrix.of fun i j =>
-  if j.val < 4 then (adaptedShift : Mat R) i j else
-    if j = 13 then -(adaptedHessian g *ᵥ adaptedCoordinates g) i else -adaptedHessian g i j
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem replaced_degree {R : Type*} [CommRing R] (g : Vec R) (i j : Fin 14) :
-    (replaced g i j).natDegree ≤ columnBound j := by
-  by_cases hj : j = 13
-  · subst j
-    simp [replaced, replacePencilColumn, columnBound, Matrix.updateCol_self]
-  · by_cases ht : j.val < 4
-    · simp only [replaced, replacePencilColumn, Matrix.updateCol_ne hj, columnBound, if_pos ht, affinePencil,
-        Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul]
-      compute_degree
-    · simp only [replaced, replacePencilColumn, Matrix.updateCol_ne hj, columnBound, if_neg ht, affinePencil, Matrix.sub_apply,
-        Matrix.smul_apply, Matrix.map_apply, smul_eq_mul, transformed_shift_kernel i j (by omega : 4 ≤ j.val),
-        map_zero, mul_zero, zero_sub, Polynomial.natDegree_neg, Polynomial.natDegree_C, le_rfl]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem leadingMatrix_coeff {R : Type*} [CommRing R] (g : Vec R) :
-    Matrix.of (fun i j => (replaced g i j).coeff (columnBound j)) = leadingMatrix g := by
-  ext i j
-  by_cases hj : j = 13
-  · subst j
-    simp [leadingMatrix, replaced, replacePencilColumn, columnBound, Matrix.updateCol_self]
-  · by_cases ht : j.val < 4
-    · simp only [leadingMatrix, Matrix.of_apply, columnBound, if_pos ht, replaced, replacePencilColumn,
-        Matrix.updateCol_ne hj, affinePencil, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply,
-        smul_eq_mul, Polynomial.coeff_sub]
-      rw [show (1 : ℕ) = 0+1 from rfl, Polynomial.coeff_X_mul, Polynomial.coeff_C_zero, Polynomial.coeff_C]
-      simp
-    · simp only [leadingMatrix, Matrix.of_apply, columnBound, if_neg ht, replaced, replacePencilColumn,
-        Matrix.updateCol_ne hj, affinePencil, Matrix.sub_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul, if_neg hj,
-        transformed_shift_kernel i j (by omega : 4 ≤ j.val), map_zero, mul_zero, zero_sub,
-        Polynomial.coeff_neg, Polynomial.coeff_C_zero]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem det_of_lower_zero {R ι κ : Type*} [CommRing R] [Fintype ι] [Fintype κ]
-    [DecidableEq ι] [DecidableEq κ] (M : Matrix (ι ⊕ κ) (ι ⊕ κ) R) (h : M.toBlocks₂₁ = 0) :
-    M.det = M.toBlocks₁₁.det * M.toBlocks₂₂.det := by
-  conv_lhs => rw [← Matrix.fromBlocks_toBlocks M, h, Matrix.det_fromBlocks_zero₂₁]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem leadingMatrix_det {R : Type*} [CommRing R] (g : Vec R) :
-    (leadingMatrix g).det = quadratic g * (compression g).det := by
-  let B := (leadingMatrix g).submatrix splitEquiv splitEquiv
-  have htop : B.toBlocks₁₁ = (adaptedShift : Mat R).submatrix top top := by
-    ext i j
-    change leadingMatrix g (top i) (top j) = _
-    simp [leadingMatrix]
-  have hleft : B.toBlocks₂₁ = 0 := by
-    ext i j
-    change leadingMatrix g (splitIndex (Sum.inr i)) (top j) = 0
-    rw [leadingMatrix, Matrix.of_apply, if_pos (show (top j).val < 4 from j.isLt)]
-    apply lower_shift
-    cases i with
-    | inl i => exact Nat.le_add_left _ _
-    | inr i => change 4 ≤ (13 : ℕ); decide
-  have hW : B.toBlocks₂₂.toBlocks₁₁ = -compression g := by
-    ext i j
-    change leadingMatrix g (middle i) (middle j) = -adaptedHessian g (middle i) (middle j)
-    have h₁ : ¬ (middle j).val < 4 := by simp [middle]
-    have h₂ : middle j ≠ 13 := by intro h; have := congrArg Fin.val h; simp [middle] at this; omega
-    simp [leadingMatrix, h₁, h₂]
-  have hz : B.toBlocks₂₂.toBlocks₂₁ = 0 := by
-    ext i j
-    change leadingMatrix g 13 (middle j) = 0
-    have h₁ : ¬ (middle j).val < 4 := by simp [middle]
-    have h₂ : middle j ≠ 13 := by intro h; have := congrArg Fin.val h; simp [middle] at this; omega
-    simp [leadingMatrix, h₁, h₂, transformed_hessian_last g (middle j) (by simp [middle])]
-  have hc : B.toBlocks₂₂.toBlocks₂₂.det = -quadratic g := by
-    rw [Matrix.det_unique]
-    change leadingMatrix g 13 13 = -quadratic g
-    change -(adaptedHessian g *ᵥ adaptedCoordinates g) 13 = -quadratic g
-    rw [last_pairing]
-  calc
-    _ = B.det := (Matrix.det_submatrix_equiv_self splitEquiv (leadingMatrix g)).symm
-    _ = _ := by
-      rw [det_of_lower_zero _ hleft, htop, transformed_shift_first, one_mul,
-        det_of_lower_zero _ hz, hW, hc, Matrix.det_neg, Fintype.card_fin]
-      ring
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem cubic_coefficient {R : Type*} [CommRing R] (g : Vec R) :
-    (pencil g).det.coeff 3 = quadratic g * (compression g).det := by
-  have hdeg : (inBasis g).det.natDegree ≤ 3 := by rw [determinant_inBasis]; exact determinant_degree g
-  have h : (replaced g).det.coeff 4 = (inBasis g).det.coeff 3 := by
-    rw [replaced_det, add_mul, Polynomial.coeff_add]
-    rw [show (4 : ℕ) = 3+1 from rfl, Polynomial.coeff_X_mul]
-    rw [Polynomial.coeff_C_mul, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : (inBasis g).det.natDegree < 4)]
-    ring
-  have he := coeff_det_of_column_bounds (replaced g) columnBound (replaced_degree g)
-  rw [sum_columnBound, leadingMatrix_coeff, leadingMatrix_det, h, determinant_inBasis] at he
-  exact he
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-noncomputable def eliminant {R : Type*} [CommRing R] (g : Vec R) : R :=
-  27 * (quadratic g)^2 * (pencil g).det.coeff 0 +
-  9 * cubic g * quadratic g * (pencil g).det.coeff 1 +
-  3 * (cubic g)^2 * (pencil g).det.coeff 2 + (cubic g)^3 * (compression g).det
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem height_expansion {R : Type*} [CommRing R] (g : Vec R) (m : R) :
-    (pencil g).det.eval m = (pencil g).det.coeff 0 + (pencil g).det.coeff 1 * m +
-      (pencil g).det.coeff 2 * m^2 + (pencil g).det.coeff 3 * m^3 := by
-  have hn : (pencil g).det.natDegree < 4 := Nat.lt_succ_iff.mpr (determinant_degree g)
-  rw [Polynomial.eval_eq_sum_range' hn]
-  simp [Finset.sum_range_succ]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem eliminant_eq_scaled_det {K : Type*} [Field K] [CharZero K] (g : Vec K)
-    (hK : quadratic g ≠ 0) : eliminant g = 27 * (quadratic g)^2 *
-      (hessian ((cubic g / (3 * quadratic g)) • ones - g)).det := by
-  rw [← determinant_eval, height_expansion, cubic_coefficient, eliminant]
-  field_simp
-  ring
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem eliminant_zero_of_rank_two {g : Vec ℝ} (M : ℝ) (A : Matrix (Fin 4) (Fin 4) ℂ)
-    (hr : A.rank ≤ 2) (hg : (fun i => (coordinates A i).re) = M • ones - g)
-    (hK : quadratic g ≠ 0) : eliminant g = 0 := by
-  have ⟨hc, hd⟩ := real_constraints_of_rank_le_two A hr
-  rw [hg, cubic_negShift] at hc
-  rw [hg] at hd
-  have hm : cubic g / (3 * quadratic g) = M := by
-    apply (div_eq_iff (mul_ne_zero (by norm_num) hK)).mpr
-    linarith
-  rw [eliminant_eq_scaled_det g hK, hm, hd, mul_zero]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem comp_vecCons {R S : Type*} {n : ℕ} (f : R → S) (a : R) (v : Fin n → R) :
-    f ∘ Matrix.vecCons a v = Matrix.vecCons (f a) (f ∘ v) := by
-  funext i
-  refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem comp_vecEmpty {R S : Type*} (f : R → S) :
-    f ∘ (![] : Fin 0 → R) = ![] := Subsingleton.elim _ _
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem map_hessian {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Vec R) : (hessian g).map f = hessian (f ∘ g) := by
-  have hm (M : Fin 14 → Fin 14 → R) :
-      (Matrix.of M).map f = Matrix.of ((fun v => f ∘ v) ∘ M) := rfl
-  simp only [hessian, hm, comp_vecCons, comp_vecEmpty, Function.comp_apply, map_zero,
-    map_ofNat, map_add, map_sub, map_neg, map_mul]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_shift {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    (shift : Mat R).map f = (shift : Mat S) := by
-  have h : f ∘ (ones : Vec R) = ones := by funext i; simp [ones]
-  change (hessian (ones : Vec R)).map f = hessian (ones : Vec S)
-  rw [map_hessian, h]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-noncomputable def universal (R : Type*) [CommRing R] : MvPolynomial (Fin 14) R :=
-  eliminant MvPolynomial.X
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem map_polar {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (a b c : Vec R) : f (polar a b c) = polar (f ∘ a) (f ∘ b) (f ∘ c) := by
-  have he : f ∘ (hessian b *ᵥ c) = hessian (f ∘ b) *ᵥ (f ∘ c) := by
-    funext i
-    rw [Function.comp_apply, f.map_mulVec, map_hessian]
-  rw [polar, RingHom.map_dotProduct, he]
-  rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_quadratic {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Vec R) : f (quadratic g) = quadratic (f ∘ g) := by
-  have he : f ∘ (ones : Vec R) = ones := by funext i; simp [ones]
-  rw [quadratic, map_polar, he]
-  rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_cubic {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Vec R) : f (cubic g) = cubic (f ∘ g) := map_polar f g g g
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_basis {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    (basis : Mat R).map f = (basis : Mat S) := by
-  apply Matrix.ext
-  intro i j
-  simp only [basis, Matrix.map_apply, Int.coe_castRingHom, map_intCast]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_compression {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
-    (compression g).map f = compression (f ∘ g) := by
-  unfold compression
-  simp only [← Matrix.submatrix_map, Matrix.map_mul, Matrix.transpose_map, map_basis, map_hessian]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_pencil {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
-    (pencil g).map (Polynomial.mapRingHom f) = pencil (f ∘ g) := by
-  apply Matrix.ext
-  intro i j
-  have hJ : f ((shift : Mat R) i j) = (shift : Mat S) i j := congrFun (congrFun (map_shift f) i) j
-  have hH : f (hessian g i j) = hessian (f ∘ g) i j := congrFun (congrFun (map_hessian f g) i) j
-  change Polynomial.mapRingHom f ((X : R[X]) * C ((shift : Mat R) i j) - C (hessian g i j)) = _
-  simp only [map_sub, map_mul, Polynomial.coe_mapRingHom, Polynomial.map_X, Polynomial.map_C, hJ, hH]
-  rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-private theorem map_height_coefficient {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Vec R) (j : ℕ) :
-    f ((pencil g).det.coeff j) = (pencil (f ∘ g)).det.coeff j := by
-  have h := RingHom.map_det (Polynomial.mapRingHom f) (pencil g)
-  change (pencil g).det.map f = ((pencil g).map (Polynomial.mapRingHom f)).det at h
-  rw [map_pencil] at h
-  rw [← Polynomial.coeff_map, h]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem map_eliminant {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
-    f (eliminant g) = eliminant (f ∘ g) := by
-  have hw := RingHom.map_det f (compression g)
-  change f (compression g).det = ((compression g).map f).det at hw
-  rw [map_compression] at hw
-  simp only [eliminant, map_add, map_mul, map_pow, map_ofNat, map_quadratic, map_cubic,
-    map_height_coefficient, hw]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 6000000 in
-theorem eval_universal {R : Type*} [CommRing R] (g : Vec R) :
-    MvPolynomial.eval g (universal R) = eliminant g := by
-  rw [universal, map_eliminant]
-  congr 1
-  funext i
-  exact MvPolynomial.eval_X i
-
-end OMA.MDO4.SpectralEliminant
-
 namespace OMA.MDO4.SpectralOrbit
 
 theorem principal_budget_region (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
@@ -21849,358 +21016,7 @@ theorem mono {p : MvPolynomial ι ℤ} {m n : ℕ} (hp : Majorized p m) (h : m �
 theorem sub {p q : MvPolynomial ι ℤ} {m n : ℕ} (hp : Majorized p m) (hq : Majorized q n) :
     Majorized (p-q) (m+n) := by simpa only [sub_eq_add_neg] using add hp (neg hq)
 
-theorem sum {α : Type*} (s : Finset α) (p : α → MvPolynomial ι ℤ) (n : α → ℕ)
-    (hp : ∀ i ∈ s, Majorized (p i) (n i)) : Majorized (∑ i ∈ s, p i) (∑ i ∈ s, n i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (zero (ι := ι))
-  | @insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact add (hp a (Finset.mem_insert_self _ _)) (ih (fun i hi => hp i (Finset.mem_insert_of_mem hi)))
-
 end OMA.MDO4.PolynomialBounds
-
-namespace OMA.MDO4.SpectralCoefficientBound
-
-open scoped BigOperators Matrix
-
-open Matrix MvPolynomial SpectralMatching SpectralCubic PolynomialBounds
-
-variable {ι : Type*}
-
-set_option maxRecDepth 24000 in
-private abbrev P (ι : Type*) := MvPolynomial ι ℤ
-
-set_option maxRecDepth 24000 in
-private abbrev Vec (R : Type*) := Fin 14 → R
-
-set_option maxRecDepth 24000 in
-noncomputable def sectionGap {s : ℕ} (axes : Fin s → Fin 13) : Vec (P (Fin s)) :=
-  fun i => C (BlockGapCoordinates.exceptionalInt (basisIndex i)) +
-    ∑ a : Fin s, X a * C (BlockGapCoordinates.ordinaryInt (axes a) (basisIndex i))
-
-end OMA.MDO4.SpectralCoefficientBound
-
-namespace OMA.MDO4.SpectralGeneric
-
-open Matrix Polynomial Set
-
-open scoped Matrix Polynomial Topology
-
-open SpectralCubic (coordinates products quadratic quadratic_re_eq_det_normSq)
-
-abbrev Mat := Matrix (Fin 4) (Fin 4) ℂ
-
-private def witnessLeft : Matrix (Fin 4) (Fin 2) ℂ :=
-  !![1, 0; 0, 1; 1, 1; 1, Complex.I]
-
-private def witnessNormSq : Matrix (Fin 4) (Fin 4) ℤ :=
-  !![1, 0, 1, 1; 0, 1, 1, 1; 1, 1, 4, 2; 1, 1, 2, 4]
-
-set_option maxRecDepth 8000 in
-private theorem witness_det : ((witnessLeft * witnessLeftᴴ).map Complex.normSq).det = 4 := by
-  have hinteger : witnessNormSq.det = 4 := by decide +kernel
-  have hmap : (witnessLeft * witnessLeftᴴ).map Complex.normSq =
-      witnessNormSq.map (Int.castRingHom ℝ) := by
-    ext i j
-    simp only [Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
-    fin_cases i <;> fin_cases j <;>
-      norm_num [witnessLeft, witnessNormSq, Complex.star_def,
-        Complex.normSq_apply, Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im]
-  rw [hmap]
-  change ((Int.castRingHom ℝ).mapMatrix witnessNormSq).det = 4
-  rw [← RingHom.map_det, hinteger]
-  norm_num
-
-private noncomputable def linePolynomial {m n : Type*} (A B : Matrix m n ℂ) : Matrix m n ℂ[X] :=
-  Matrix.of fun i j => C (A i j) + X * C (B i j - A i j)
-
-private theorem eval_line_zero {m n : Type*} (A B : Matrix m n ℂ) :
-    (linePolynomial A B).map (evalRingHom (0 : ℂ)) = A := by
-  ext i j
-  simp [linePolynomial]
-
-private theorem eval_line_one {m n : Type*} (A B : Matrix m n ℂ) :
-    (linePolynomial A B).map (evalRingHom (1 : ℂ)) = B := by
-  ext i j
-  simp [linePolynomial]
-
-private noncomputable def normSqPolynomial (p : ℂ[X]) : ℂ[X] := p * p.map (starRingEnd ℂ)
-
-private theorem eval_normSqPolynomial (p : ℂ[X]) (t : ℝ) :
-    (normSqPolynomial p).eval (t : ℂ) = (Complex.normSq (p.eval (t : ℂ)) : ℂ) := by
-  have h := eval_map_apply (p := p) (starRingEnd ℂ) (t : ℂ)
-  rw [Complex.conj_ofReal] at h
-  rw [normSqPolynomial, eval_mul, h, Complex.mul_conj]
-
-theorem mem_closure_quadratic_ne_zero (A : Mat) (hA : A.rank ≤ 2) :
-    A ∈ closure {B : Mat | B.rank ≤ 2 ∧ quadratic (fun i => (coordinates B i).re) ≠ 0} := by
-  obtain ⟨L, R, rfl⟩ := RankTwoSupport.exists_two_factors A hA
-  let Lp := linePolynomial L witnessLeft
-  let Rp := linePolynomial R witnessLeftᴴ
-  let Ap := Lp * Rp
-  let path (t : ℝ) := (evalRingHom (t : ℂ)).mapMatrix Ap
-  have hpath (t : ℝ) : path t =
-      Lp.map (evalRingHom (t : ℂ)) * Rp.map (evalRingHom (t : ℂ)) :=
-    Matrix.map_mul
-  have h0 : path 0 = L * R := by
-    simp only [hpath, Complex.ofReal_zero, Lp, Rp, eval_line_zero]
-  have h1 : path 1 = witnessLeft * witnessLeftᴴ := by
-    simp only [hpath, Complex.ofReal_one, Lp, Rp, eval_line_one]
-  let p := (Ap.map normSqPolynomial).det
-  have hp (t : ℝ) : p.eval (t : ℂ) = (((path t).map Complex.normSq).det : ℂ) := by
-    change (evalRingHom (t : ℂ)) (Ap.map normSqPolynomial).det = _
-    rw [RingHom.map_det]
-    change _ = Complex.ofRealHom (((path t).map Complex.normSq).det)
-    rw [RingHom.map_det]
-    congr 1
-    ext i j
-    exact eval_normSqPolynomial _ t
-  have hpne : p ≠ 0 := by
-    intro h
-    have he := hp 1
-    rw [h, eval_zero, h1, witness_det] at he
-    norm_num at he
-  let E : Set ℝ := {t | p.IsRoot (t : ℂ)}
-  have hE : E.Finite :=
-    (finite_setOfPred_isRoot hpne).preimage Complex.ofReal_injective.injOn
-  have h_dense : Dense Eᶜ := hE.countable.dense_compl ℝ
-  have h_cont : Continuous path := continuous_matrix fun i j =>
-    (Ap i j).continuous.comp Complex.continuous_ofReal
-  rw [← h0]
-  refine closure_mono ?_ (mem_closure_image h_cont.continuousAt (h_dense 0))
-  rintro _ ⟨t, ht, rfl⟩
-  have hr : (path t).rank ≤ 2 := by
-    rw [hpath]
-    exact (rank_mul_le_left _ _).trans (by simpa using (Lp.map (evalRingHom (t : ℂ))).rank_le_width)
-  refine ⟨hr, fun hz => ht ?_⟩
-  change p.eval (t : ℂ) = 0
-  rw [hp, ← quadratic_re_eq_det_normSq _ hr, hz]
-  simp
-
-theorem eq_of_quadratic_ne_zero {T : Type*} [TopologicalSpace T] [T2Space T]
-    {F G : Mat → T} (hF : ContinuousOn F {A | A.rank ≤ 2}) (hG : ContinuousOn G {A | A.rank ≤ 2})
-    (h : ∀ B : Mat, B.rank ≤ 2 → quadratic (fun i => (coordinates B i).re) ≠ 0 → F B = G B)
-    (A : Mat) (hA : A.rank ≤ 2) : F A = G A := by
-  have heq : EqOn F G {B : Mat | B.rank ≤ 2 ∧ quadratic (fun i => (coordinates B i).re) ≠ 0} :=
-    fun B hB => h B hB.1 hB.2
-  exact heq.of_subset_closure hF hG (fun _ hB => hB.1)
-    (fun B hB => mem_closure_quadratic_ne_zero B hB) hA
-
-def realProducts (A : Mat) : Fin 24 → ℝ := fun p => (products A p).re
-
-theorem continuous_realProducts : Continuous realProducts := by
-  apply continuous_pi
-  intro p
-  apply Complex.continuous_re.comp
-  exact continuous_finsetProd _ fun i _ => continuous_apply_apply i (RelaxedOrders.permutation p i)
-
-end OMA.MDO4.SpectralGeneric
-
-namespace OMA.MDO4.SpectralEliminant
-
-open scoped Matrix
-
-open Matrix SpectralCubic
-
-private abbrev ContinuityVec := Fin 14 → ℝ
-
-private abbrev ContinuityMat := Matrix (Fin 4) (Fin 4) ℂ
-
-theorem continuous_eliminant : Continuous (eliminant : ContinuityVec → ℝ) := by
-  simpa only [eval_universal] using MvPolynomial.continuous_eval (universal ℝ)
-
-private theorem quadratic_negShift (M : ℝ) (g : ContinuityVec) : quadratic (M • ones - g) = quadratic g := by
-  have hz : ones ⬝ᵥ (SpectralMatching.hessian ones *ᵥ g) = 0 := by
-    change polar ones ones g = 0
-    rw [polar_exchange_outer]
-    simp [polar, hessian_ones_mulVec_ones]
-  unfold quadratic polar
-  rw [mulVec_sub, mulVec_smul, hessian_ones_mulVec_ones, smul_zero, zero_sub,
-    sub_dotProduct, smul_dotProduct, dotProduct_neg, hz]
-  simp
-
-theorem eliminant_zero_at_height (M : ℝ) (A : ContinuityMat) (hr : A.rank ≤ 2) :
-    eliminant (M • ones - fun i => (coordinates A i).re) = 0 := by
-  let score (B : ContinuityMat) : ContinuityVec := fun i => (coordinates B i).re
-  have hs : Continuous score := by
-    apply continuous_pi
-    intro i
-    exact (continuous_apply (SpectralMatching.basisIndex i)).comp SpectralGeneric.continuous_realProducts
-  let F (B : ContinuityMat) : ℝ := eliminant (M • ones - score B)
-  have hF : Continuous F := continuous_eliminant.comp (continuous_const.sub hs)
-  apply SpectralGeneric.eq_of_quadratic_ne_zero (F := F) (G := fun _ => (0 : ℝ))
-    hF.continuousOn continuous_const.continuousOn _ A hr
-  intro B hB hK
-  have he : score B = M • ones - (M • ones - score B) := (sub_sub_cancel _ _).symm
-  exact eliminant_zero_of_rank_two M B hB he (by rwa [quadratic_negShift])
-
-theorem eliminant_zero_of_every_rank_two {g : ContinuityVec} (M : ℝ) (A : ContinuityMat) (hr : A.rank ≤ 2)
-    (hg : (fun i => (coordinates A i).re) = M • ones - g) : eliminant g = 0 := by
-  have h := eliminant_zero_at_height M A hr
-  rwa [hg, sub_sub_cancel] at h
-
-end OMA.MDO4.SpectralEliminant
-
-namespace OMA.MDO4.SectionBudget
-
-open scoped BigOperators Matrix
-
-open BlockGapCoordinates (exceptional ordinary ordinaryCost expectation)
-
-open BlockGapRelabel (Mat rankTwoGap)
-
-open BudgetSymmetry (BudgetOn)
-
-open SevenContactTarget (positiveSupport)
-
-open SpectralCubic (coordinates products ones)
-
-open SpectralMatching (basisIndex)
-
-open SpectralCoefficientBound (sectionGap)
-
-open SpectralEliminant (eliminant)
-
-open SpectralOrbit (Unitary4)
-
-noncomputable section
-
-private def scaleFirstRow (r : ℝ) (A : Mat) : Mat :=
-  Matrix.diagonal (fun i : Fin 4 => if i = 0 then (r : ℂ) else 1) * A
-
-private theorem products_scaleFirstRow (r : ℝ) (A : Mat) (p : Fin 24) :
-    products (scaleFirstRow r A) p = (r : ℂ) * products A p := by
-  simp [products, scaleFirstRow, Matrix.diagonal_mul, Fin.prod_univ_four, mul_assoc]
-
-private theorem real_coordinates_scaleFirstRow (r : ℝ) (A : Mat) (j : Fin 14) :
-    (coordinates (scaleFirstRow r A) j).re = r * (coordinates A j).re := by
-  simpa only [coordinates, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-    using congrArg Complex.re (products_scaleFirstRow r A (basisIndex j))
-
-theorem eliminant_zero_of_scaled_gap (A : Mat) (M μ : ℝ) (g : Fin 14 → ℝ)
-    (hr : A.rank ≤ 2) (hμ : 0 < μ)
-    (hgap : ∀ j, M - (coordinates A j).re = μ*g j) : eliminant g = 0 := by
-  let B := scaleFirstRow μ⁻¹ A
-  have hB : B.rank ≤ 2 := (Matrix.rank_mul_le_right _ _).trans hr
-  apply SpectralEliminant.eliminant_zero_of_every_rank_two (M/μ) B hB
-  funext j
-  simp only [Pi.sub_apply, Pi.smul_apply, ones, smul_eq_mul, mul_one]
-  rw [show (coordinates B j).re = _ from real_coordinates_scaleFirstRow μ⁻¹ A j]
-  field_simp [hμ.ne']
-  linarith only [hgap j]
-
-theorem evaluate_sectionGap {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℝ) (i : Fin 14) :
-    evaluate x (sectionGap axes i) = exceptional (basisIndex i) +
-      ∑ a, x a * ordinary (axes a) (basisIndex i) := by
-  simp only [evaluate, sectionGap, exceptional, ordinary, map_add, map_sum, map_mul,
-    MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X', Int.coe_castRingHom]
-
-private theorem sum_over_axes {s : ℕ} (axes : Fin s ↪ Fin 13) (x : Fin 13 → ℝ)
-    (hx : ∀ i, 0 ≤ x i) (hS : positiveSupport x ⊆ Finset.univ.map axes)
-    (f : Fin 13 → ℝ) : (∑ i, x i * f i) = ∑ i, x (axes i) * f (axes i) := by
-  classical
-  have hs : (∑ i, x i*f i) = ∑ i ∈ Finset.univ.map axes, x i*f i := by
-    apply Eq.symm
-    apply Finset.sum_subset (Finset.subset_univ _)
-    intro i _ hi
-    have hnot : ¬ 0 < x i := fun hp => hi (hS (by simpa [positiveSupport] using hp))
-    rw [le_antisymm (le_of_not_gt hnot) (hx i), zero_mul]
-  rw [hs, Finset.sum_map]
-
-private theorem budgetOn_of_square_with_support {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
-    (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
-    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ) * q^2)
-    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
-      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
-      0 < evaluate y q) : BudgetOn S := by
-  intro U A M μ x hA hμ hx hgap hsupport _
-  by_contra! hbad
-  let y : Fin s → ℝ := x ∘ axes
-  have hsum (f : Fin 13 → ℝ) : (∑ i, x i * f i) = ∑ a, y a * f (axes a) :=
-    sum_over_axes axes x hx (hsupport.symm ▸ hS) f
-  rw [hsum] at hbad
-  have hq := hpositive U y (fun a => hx (axes a)) (fun a ha => by
-    have h : axes a ∈ positiveSupport x := hsupport.symm ▸ ha
-    exact (Finset.mem_filter.mp h).2) hbad
-  let g := evaluate y ∘ sectionGap axes
-  have hg (i : Fin 14) : M-(coordinates A i).re = μ*g i := by
-    have ht := hgap (basisIndex i)
-    change M-(coordinates A i).re = _ at ht
-    change M-(coordinates A i).re = μ*evaluate y (sectionGap axes i)
-    rw [evaluate_sectionGap, ← hsum (fun j => ordinary j (basisIndex i))]
-    exact ht
-  have he := eliminant_zero_of_scaled_gap A M μ g hA hμ hg
-  have hmap := SpectralEliminant.map_eliminant (evaluate y) (sectionGap axes)
-  change evaluate y (eliminant (sectionGap axes)) = eliminant g at hmap
-  rw [hsquare, he, map_mul, map_neg, map_ofNat, map_pow] at hmap
-  exact (mul_ne_zero (by norm_num : -(432 : ℝ) ≠ 0) (pow_ne_zero _ hq.ne')) hmap
-
-theorem budgetOn_of_section_square {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
-    (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
-    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ) * q^2)
-    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 ≤ y a) →
-      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
-      0 < evaluate y q) : BudgetOn S :=
-  budgetOn_of_square_with_support axes hS q hsquare (fun U y hy _ => hpositive U y hy)
-
-theorem budgetOn_of_interior_square {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
-    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ) * q^2)
-    (hpositive : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 < y a) →
-      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
-      0 < evaluate y q) : BudgetOn (Finset.univ.map axes) :=
-  budgetOn_of_square_with_support axes (Finset.Subset.refl _) q hsquare (fun U y _ hp =>
-    hpositive U y (fun a => hp a (Finset.mem_map.mpr ⟨a,Finset.mem_univ _,rfl⟩)))
-
-theorem evaluate_zero_of_matching {s : ℕ} (axes : Fin s → Fin 13) (q : MvPolynomial (Fin s) ℤ)
-    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ)*q^2)
-    (B : Mat) (hB : B.rank ≤ 2) (m : ℝ) (y : Fin s → ℝ)
-    (hm : ∀ p, (products B p).re = m-(exceptional p+∑ a, y a*ordinary (axes a) p)) :
-    evaluate y q = 0 := by
-  let g := evaluate y ∘ sectionGap axes
-  have hz : eliminant g = 0 := by
-    apply SpectralEliminant.eliminant_zero_of_every_rank_two m B hB
-    funext i
-    simpa only [coordinates,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,ones,mul_one,g,
-      Function.comp_apply,evaluate_sectionGap] using hm (basisIndex i)
-  have he := SpectralEliminant.map_eliminant (evaluate y) (sectionGap axes)
-  change evaluate y (eliminant (sectionGap axes)) = eliminant g at he
-  rw [hsquare,hz,map_mul,map_neg,map_ofNat,map_pow] at he
-  by_contra h
-  exact (mul_ne_zero (by norm_num : -(432 : ℝ) ≠ 0) (pow_ne_zero 2 h)) he
-
-theorem budgetOn_of_square_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
-    (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
-    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ)*q^2)
-    (hn : ∀ (U : Unitary4) (B : Mat) (m : ℝ) (y : Fin s → ℝ), B.rank ≤ 2 →
-      (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
-      (∑ a, y a*ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
-      (∀ p, (products B p).re = m-(exceptional p+∑ a, y a*ordinary (axes a) p)) →
-      evaluate y q = 0 → False) : BudgetOn S := by
-  intro U A M μ x hA hμ hx hg hs _
-  apply le_of_not_gt
-  intro hc
-  let y : Fin s → ℝ := x ∘ axes
-  let B := scaleFirstRow μ⁻¹ A
-  have hB : B.rank ≤ 2 := (Matrix.rank_mul_le_right _ _).trans hA
-  have hsum (f : Fin 13 → ℝ) : (∑ i, x i*f i) = ∑ a, y a*f (axes a) :=
-    sum_over_axes axes x hx (hs.symm ▸ hS) f
-  rw [hsum] at hc
-  have hm (p : Fin 24) : (products B p).re = M/μ-(exceptional p+∑ a, y a*ordinary (axes a) p) := by
-    have hp := hg p
-    change M-(products A p).re = _ at hp
-    rw [hsum] at hp
-    rw [products_scaleFirstRow]
-    simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
-    field_simp [hμ.ne']
-    linarith only [hp]
-  apply hn U B (M/μ) y hB (fun a => hx _) (fun a ha =>
-    (Finset.mem_filter.mp (hs.symm ▸ ha : axes a ∈ positiveSupport x)).2) hc hm
-  exact evaluate_zero_of_matching axes q hsquare B hB (M/μ) y hm
-
-end
-
-end OMA.MDO4.SectionBudget
 
 namespace OMA.MDO4.SectionSupportTable
 
@@ -23690,1073 +22506,6 @@ theorem section_pos (axes : Fin s ↪ Fin 13) (g : Fin k → Guard lib s)
   · exact CompactChamberOrdered.section_pos small large hne.symm _ _ _ hh x hx ho hweak hstrict
 
 end OMA.MDO4.RecursiveCatalogOrdered
-
-namespace OMA.MDO4.ExactDeterminant
-
-open scoped Matrix
-
-open Matrix SpectralCubic SpectralMatching
-
-private abbrev Square (n : ℕ) := Vector (Vector ℤ n) n
-
-private def entry {n : ℕ} (A : Square n) (i j : Fin n) : ℤ := (A[i.val]'i.isLt)[j.val]'j.isLt
-
-private def pack {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : Square n :=
-  Vector.ofFn fun i => Vector.ofFn fun j => A i j
-
-private def unpack {n : ℕ} (A : Square n) : Matrix (Fin n) (Fin n) ℤ := Matrix.of (entry A)
-
-private theorem unpack_pack {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : unpack (pack A) = A := by
-  ext i j
-  simp [unpack, pack, entry]
-
-private def movePivot {n : ℕ} (A : Square (n+1)) (r : Fin (n+1)) : Square (n+1) :=
-  A.swap 0 r.val (Nat.zero_lt_succ _) r.isLt
-
-private theorem unpack_movePivot {n : ℕ} (A : Square (n+1)) (r : Fin (n+1)) :
-    unpack (movePivot A r) = (unpack A).submatrix (Equiv.swap 0 r) id := by
-  ext i j
-  by_cases h0 : i = 0
-  · subst i
-    simp only [unpack, Matrix.of_apply, Matrix.submatrix_apply, id_eq, entry, movePivot,
-      Fin.val_zero, Vector.getElem_swap_left, Equiv.swap_apply_left]
-  · by_cases hr : i = r
-    · subst i
-      simp only [unpack, Matrix.of_apply, Matrix.submatrix_apply, id_eq, entry, movePivot,
-        Vector.getElem_swap_right, Equiv.swap_apply_right, Fin.val_zero]
-    · have hv : i.val ≠ 0 := Fin.val_ne_of_ne h0
-      simp only [unpack, Matrix.of_apply, Matrix.submatrix_apply, id_eq, entry, movePivot,
-        Equiv.swap_apply_of_ne_of_ne h0 hr, Vector.getElem_swap_of_ne hv (Fin.val_ne_of_ne hr)]
-
-private def numeratorMatrix {R : Type*} [CommRing R] {n : ℕ} (A : Matrix (Fin (n+1)) (Fin (n+1)) R) :
-    Matrix (Fin n) (Fin n) R :=
-  Matrix.of fun i j => A 0 0 * A i.succ j.succ - A i.succ 0 * A 0 j.succ
-
-private def adjStep {n : ℕ} (A : Square (n+1)) : Square n :=
-  let p := entry A 0 0
-  Vector.ofFn fun i => Vector.ofFn fun j => p * entry A i.succ j.succ - entry A i.succ 0 * entry A 0 j.succ
-
-private theorem unpack_adjStep {n : ℕ} (A : Square (n+1)) :
-    unpack (adjStep A) = numeratorMatrix (unpack A) := by
-  ext i j
-  simp [unpack, adjStep, numeratorMatrix, entry]
-
-private def allDivisible {n : ℕ} (d : ℤ) (A : Square n) : Bool :=
-  A.all fun row => row.all fun b => b % d == 0
-
-private def divisor {n : ℕ} (previous : ℤ) (A : Square n) : ℤ :=
-  if previous != 0 && allDivisible previous A then previous else 1
-
-private def divideEntries {n : ℕ} (d : ℤ) (A : Square n) : Square n :=
-  if d == 1 then A else A.map (fun row => row.map fun b => b / d)
-
-private theorem divisor_exact {n : ℕ} (previous : ℤ) (A : Square n) (i j : Fin n) :
-    entry A i j % divisor previous A = 0 := by
-  unfold divisor
-  split
-  · rename_i h
-    have hA := (Bool.and_eq_true_iff.mp h).2
-    have hi := Vector.all_eq_true.mp hA i.val i.isLt
-    have hj := Vector.all_eq_true.mp hi j.val j.isLt
-    simpa [entry] using hj
-  · simp
-
-private theorem divideEntries_exact {n : ℕ} (previous : ℤ) (A : Square n) :
-    divisor previous A • unpack (divideEntries (divisor previous A) A) = unpack A := by
-  let d := divisor previous A
-  change d • unpack (divideEntries d A) = unpack A
-  by_cases hd : d = 1
-  · simp [hd, divideEntries]
-  · ext i j
-    have he := Int.mul_ediv_cancel_of_emod_eq_zero (divisor_exact previous A i j)
-    change d * entry (divideEntries d A) i j = entry A i j
-    simp only [divideEntries, beq_iff_eq, if_neg hd, entry, Vector.getElem_map]
-    exact he
-
-private def pivot {n : ℕ} (A : Square (n+1)) : Option (Fin (n+1)) :=
-  (List.finRange (n+1)).find? fun i => entry A i 0 != 0
-
-private def evaluateAux (previous : ℤ) : (n : ℕ) → Square n → ℤ
-  | 0, _ => 1
-  | 1, A => entry A 0 0
-  | n + 2, A =>
-    match pivot A with
-    | none => 0
-    | some r =>
-      let T := movePivot A r
-      let p := entry T 0 0
-      let B := adjStep T
-      let d := divisor previous B
-      let C := divideEntries d B
-      let z := (d^(n+1) * evaluateAux p (n+1) C) / p^n
-      if r = 0 then z else -z
-termination_by structural n => n
-
-def evaluate {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : ℤ := evaluateAux 1 n (pack A)
-
-private def splitFirst (n : ℕ) : Unit ⊕ Fin n ≃ Fin (n+1) where
-  toFun := Sum.elim (fun _ => 0) Fin.succ
-  invFun := Fin.cases (.inl ()) Sum.inr
-  left_inv := by
-    rintro (u | i)
-    · cases u
-      rfl
-    · exact Fin.cases_succ i
-  right_inv i := by
-    refine Fin.cases ?_ (fun j => ?_) i <;> simp
-
-private theorem det_numeratorMatrix {R : Type*} [CommRing R] [IsDomain R] {n : ℕ}
-    (A : Matrix (Fin (n+2)) (Fin (n+2)) R) (hp : A 0 0 ≠ 0) :
-    (numeratorMatrix A).det = (A 0 0)^n * A.det := by
-  let p := A 0 0
-  let top : Matrix Unit Unit R := Matrix.of fun _ _ => p
-  let B : Matrix Unit (Fin (n+1)) R := Matrix.of fun _ j => A 0 j.succ
-  let C : Matrix (Fin (n+1)) Unit R := Matrix.of fun i _ => A i.succ 0
-  let D : Matrix (Fin (n+1)) (Fin (n+1)) R := A.submatrix Fin.succ Fin.succ
-  let L := fromBlocks (1 : Matrix Unit Unit R) 0 (-C)
-    (p • (1 : Matrix (Fin (n+1)) (Fin (n+1)) R))
-  have hA : A.submatrix (splitFirst (n+1)) (splitFirst (n+1)) = fromBlocks top B C D := by
-    ext (i | i) (j | j) <;> rfl
-  have hC : C * top = p • C := by
-    ext i j
-    simp [C, top, Matrix.mul_apply, smul_eq_mul, mul_comm]
-  have hNum : numeratorMatrix A = p • D - C * B := by
-    ext i j
-    simp [numeratorMatrix, C, B, D, p, Matrix.mul_apply, smul_eq_mul]
-  have hProd : L * A.submatrix (splitFirst (n+1)) (splitFirst (n+1)) =
-      fromBlocks top B 0 (numeratorMatrix A) := by
-    rw [hA, show L = fromBlocks (1 : Matrix Unit Unit R) 0 (-C)
-      (p • (1 : Matrix (Fin (n+1)) (Fin (n+1)) R)) from rfl,
-      Matrix.fromBlocks_multiply, hNum]
-    simp [hC, sub_eq_add_neg, add_comm]
-  have hL : L.det = p^(n+1) := by
-    simp [L, Matrix.det_fromBlocks_zero₁₂]
-  have hTop : top.det = p := Matrix.det_unique top
-  have h := congrArg Matrix.det hProd
-  rw [Matrix.det_mul, Matrix.det_submatrix_equiv_self, hL, Matrix.det_fromBlocks_zero₂₁, hTop] at h
-  apply mul_left_cancel₀ hp
-  change p * (numeratorMatrix A).det = p * (p^n * A.det)
-  rw [← h, pow_succ]
-  ring
-
-private theorem evaluateAux_eq_det (previous : ℤ) : (n : ℕ) → (A : Square n) →
-    evaluateAux previous n A = (unpack A).det
-  | 0, A => by simp [evaluateAux]
-  | 1, A => by rw [evaluateAux, Matrix.det_fin_one]; rfl
-  | n + 2, A => by
-    rw [evaluateAux]
-    cases hpivot : pivot A with
-    | none =>
-      have hcol (i : Fin (n+2)) : unpack A i 0 = 0 := by
-        have hi := List.find?_eq_none.mp hpivot i (List.mem_finRange i)
-        simpa [unpack] using hi
-      exact (Matrix.det_eq_zero_of_column_eq_zero 0 hcol).symm
-    | some r =>
-      let T := movePivot A r
-      let p := entry T 0 0
-      let B := adjStep T
-      let d := divisor previous B
-      let C := divideEntries d B
-      have hp : p ≠ 0 := by
-        have hi := List.find?_some hpivot
-        change unpack T 0 0 ≠ 0
-        rw [show unpack T = (unpack A).submatrix (Equiv.swap 0 r) id from unpack_movePivot A r]
-        simpa [unpack] using hi
-      have hs : d^(n+1) * (unpack C).det = (unpack B).det := by
-        have hc := congrArg Matrix.det (divideEntries_exact previous B)
-        rwa [Matrix.det_smul, Fintype.card_fin] at hc
-      have hn : (unpack B).det = p^n * (unpack T).det := by
-        change (unpack (adjStep T)).det = _
-        rw [unpack_adjStep]
-        exact det_numeratorMatrix (unpack T) hp
-      have hr : (unpack T).det = if r = 0 then (unpack A).det else -(unpack A).det := by
-        rw [show unpack T = (unpack A).submatrix (Equiv.swap 0 r) id from unpack_movePivot A r,
-          Matrix.det_permute, Equiv.Perm.sign_swap']
-        by_cases h : r = 0 <;> simp [h, eq_comm]
-      let value := (d^(n+1) * evaluateAux p (n+1) C) / p^n
-      change (if r = 0 then value else -value) = _
-      have hv : value = (unpack T).det := by
-        dsimp only [value]
-        rw [evaluateAux_eq_det p (n+1) C, hs, hn, Int.mul_ediv_cancel_left _ (pow_ne_zero _ hp)]
-      rw [hv, hr]
-      split <;> simp_all
-termination_by structural n => n
-
-theorem evaluate_eq_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : evaluate A = A.det := by
-  unfold evaluate
-  rw [evaluateAux_eq_det, unpack_pack]
-
-private def finalPivot (previous : ℤ) : (n : ℕ) → Square n → Option ℤ
-  | 0, _ => some 1
-  | 1, A => some (entry A 0 0)
-  | n + 2, A =>
-    match pivot A with
-    | none => some 0
-    | some r =>
-      let T := movePivot A r
-      let p := entry T 0 0
-      let B := adjStep T
-      if divisor previous B = previous then
-        (finalPivot p (n+1) (divideEntries previous B)).map fun z => if r = 0 then z else -z
-      else none
-termination_by structural n => n
-
-private theorem finalPivot_sound (previous : ℤ) : (n : ℕ) → (A : Square n) → (z : ℤ) →
-    finalPivot previous n A = some z → (unpack A).det = previous^(n-1) * z
-  | 0, A, z, hz => by simpa [finalPivot] using hz
-  | 1, A, z, hz => by simpa [finalPivot, Matrix.det_fin_one, unpack] using hz
-  | n + 2, A, z, hresult => by
-    rw [finalPivot] at hresult
-    cases hpivot : pivot A with
-    | none =>
-      have hz : 0 = z := by simpa [hpivot] using hresult
-      have hcol (i : Fin (n+2)) : unpack A i 0 = 0 := by
-        have hi := List.find?_eq_none.mp hpivot i (List.mem_finRange i)
-        simpa [unpack] using hi
-      rw [← hz, mul_zero, Matrix.det_eq_zero_of_column_eq_zero 0 hcol]
-    | some r =>
-      let T := movePivot A r
-      let p := entry T 0 0
-      let B := adjStep T
-      let C := divideEntries previous B
-      simp only [hpivot] at hresult
-      change (if divisor previous B = previous then
-        (finalPivot p (n+1) C).map (fun y => if r = 0 then y else -y) else none) = some z at hresult
-      split at hresult
-      next hd =>
-        cases hrec : finalPivot p (n+1) C with
-        | none => simp [hrec] at hresult
-        | some y =>
-          have hz : (if r = 0 then y else -y) = z := by simpa [hrec] using hresult
-          have hp : p ≠ 0 := by
-            have hi := List.find?_some hpivot
-            change unpack T 0 0 ≠ 0
-            rw [show unpack T = (unpack A).submatrix (Equiv.swap 0 r) id from unpack_movePivot A r]
-            simpa [unpack] using hi
-          have hC : (unpack C).det = p^n * y :=
-            finalPivot_sound p (n+1) C y hrec
-          have hB : previous^(n+1) * (unpack C).det = (unpack B).det := by
-            have hs := congrArg Matrix.det (divideEntries_exact previous B)
-            rwa [hd, Matrix.det_smul, Fintype.card_fin] at hs
-          have hn : (unpack B).det = p^n * (unpack T).det := by
-            change (unpack (adjStep T)).det = _
-            rw [unpack_adjStep]
-            exact det_numeratorMatrix (unpack T) hp
-          have ht : (unpack T).det = previous^(n+1)*y := by
-            apply mul_left_cancel₀ (pow_ne_zero n hp)
-            rw [← hn, ← hB, hC]
-            ring
-          have hr : (unpack T).det = if r = 0 then (unpack A).det else -(unpack A).det := by
-            rw [show unpack T = (unpack A).submatrix (Equiv.swap 0 r) id from unpack_movePivot A r,
-              Matrix.det_permute, Equiv.Perm.sign_swap']
-            by_cases h : r = 0 <;> simp [h, eq_comm]
-          change (unpack A).det = previous^(n+1) * z
-          rw [← hz]
-          by_cases h : r = 0
-          · rw [if_pos h] at hr ⊢
-            rw [← hr, ht]
-          · rw [if_neg h] at hr ⊢
-            rw [← neg_neg ((unpack A).det), ← hr, ht, mul_neg]
-      next hd => simp at hresult
-termination_by structural n => n
-
-def evaluateFast {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : ℤ :=
-  match finalPivot 1 n (pack A) with
-  | some z => z
-  | none => evaluate A
-
-theorem evaluateFast_eq_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : evaluateFast A = A.det := by
-  unfold evaluateFast
-  cases h : finalPivot 1 n (pack A) with
-  | none => rw [evaluate_eq_det]
-  | some z => simpa [unpack_pack] using (finalPivot_sound 1 n (pack A) z h).symm
-
-end OMA.MDO4.ExactDeterminant
-
-namespace OMA.MDO4.SpectralTangent
-
-open Matrix Polynomial SpectralMatching SpectralCubic
-
-open scoped BigOperators Matrix Polynomial Topology
-
-section PolynomialMatrix
-
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-end PolynomialMatrix
-
-private theorem map_quadratic {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Fin 14 → R) : f (quadratic g) = quadratic (f ∘ g) := by
-  have he : f ∘ (ones : Fin 14 → R) = (ones : Fin 14 → S) := by
-    funext i
-    simp [ones]
-  rw [quadratic, SpectralEliminant.map_polar, he]
-  rfl
-
-noncomputable def heightScore {F : Type*} [Field F] (g : Fin 14 → F) : Fin 14 → F :=
-  (cubic g / (3 * quadratic g)) • ones - g
-
-private theorem map_cleared_score {R F : Type*} [CommRing R] [Field F] [CharZero F]
-    (f : R →+* F) (g : Fin 14 → R) (hK : quadratic (f ∘ g) ≠ 0) :
-    f ∘ (cubic g • ones - (3 * quadratic g) • g) =
-      (3 * quadratic (f ∘ g)) • heightScore (f ∘ g) := by
-  have hc : f (cubic g) = cubic (f ∘ g) := SpectralEliminant.map_polar _ _ _ _
-  funext i
-  simp only [Function.comp_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ones, mul_one,
-    map_sub, map_mul, map_ofNat, map_quadratic, hc, heightScore]
-  field_simp
-
-theorem cleared_determinant_eq_eliminant {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
-    (g : Fin 14 → R) :
-    (27 : R) * (hessian (cubic g • ones - (3 * quadratic g) • g)).det =
-      (3 : R)^14 * (quadratic g)^12 * SpectralEliminant.eliminant g := by
-  by_cases hK : quadratic g = 0
-  · have hz : (hessian (ones : Fin 14 → R)).det = 0 := by
-      by_contra hb
-      have hv := Matrix.eq_zero_of_mulVec_eq_zero hb hessian_ones_mulVec_ones
-      have he := congrFun hv 0
-      change (1 : R) = 0 at he
-      exact one_ne_zero he
-    simp [hK, hessian_smul, hz]
-  · let F := FractionRing R
-    let f : R →+* F := algebraMap R F
-    let v := f ∘ g
-    let M := hessian (cubic g • ones - (3 * quadratic g) • g)
-    have hf : Function.Injective f := IsFractionRing.injective R F
-    have hv : quadratic v ≠ 0 := by
-      change quadratic (f ∘ g) ≠ 0
-      rw [← map_quadratic]
-      exact fun hz => hK (hf (hz.trans (map_zero f).symm))
-    have hm := RingHom.map_det f M
-    change f M.det = (M.map f).det at hm
-    dsimp only [M] at hm
-    rw [SpectralEliminant.map_hessian, map_cleared_score f g hv, hessian_smul,
-      Matrix.det_smul, Fintype.card_fin] at hm
-    have he := SpectralEliminant.eliminant_eq_scaled_det v hv
-    change SpectralEliminant.eliminant v =
-      27 * (quadratic v)^2 * (hessian (heightScore v)).det at he
-    apply hf
-    simp only [map_mul, map_pow, map_ofNat, hm, map_quadratic, SpectralEliminant.map_eliminant]
-    rw [show f ∘ g = v from rfl, he]
-    ring
-
-end OMA.MDO4.SpectralTangent
-
-namespace OMA.MDO4.TripleKroneckerValue
-
-open scoped BigOperators Matrix
-
-open Matrix SpectralMatching SpectralCubic
-
-open SpectralEliminant (eliminant)
-
-open ExactDeterminant (evaluate evaluate_eq_det)
-
-open BlockGapCoordinates (exceptionalInt ordinaryInt)
-
-def gap {s : ℕ} (axes : Fin s → Fin 13) (v : Fin s → ℤ) : Fin 14 → ℤ :=
-  fun i => exceptionalInt (basisIndex i) + ∑ a, v a * ordinaryInt (axes a) (basisIndex i)
-
-def point {s : ℕ} (d : ℕ) (b : ℤ) (a : Fin s) : ℤ := b^((d+1)^a.val)
-
-def cleared (g : Fin 14 → ℤ) : Matrix (Fin 14) (Fin 14) ℤ :=
-  hessian (cubic g • ones - (3 * quadratic g) • g)
-
-theorem eliminant_eq_of_evaluate_cleared (g : Fin 14 → ℤ) (q : ℤ) (hk : quadratic g ≠ 0)
-    (hdet : evaluate (cleared g) = -(3 : ℤ)^14 * (quadratic g)^12 * (4*q)^2) :
-    eliminant g = -(432 : ℤ)*q^2 := by
-  have h := SpectralTangent.cleared_determinant_eq_eliminant g
-  change (27 : ℤ) * (cleared g).det = _ at h
-  rw [← evaluate_eq_det, hdet] at h
-  apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero _ (by decide : (3 : ℤ) ≠ 0)) (pow_ne_zero _ hk))
-  rw [← h]
-  ring
-
-section KernelValues
-
-end KernelValues
-
-end OMA.MDO4.TripleKroneckerValue
-
-namespace OMA.MDO4.EliminantAxisDegree
-
-open scoped BigOperators Matrix Polynomial
-
-open Matrix Polynomial SpectralMatching SpectralCubic SpectralHeight SpectralEliminant
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private abbrev Vec (R : Type*) := Fin 14 → R
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private abbrev Mat (R : Type*) := Matrix (Fin 14) (Fin 14) R
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-def direction {R : Type*} [Ring R] (i : Fin 13) : Vec R :=
-  fun j => BlockGapCoordinates.ordinaryInt i (basisIndex j)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-noncomputable def alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) : Vec R[X] :=
-  (C ∘ g) + (X : R[X]) • (C ∘ direction i)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem map_direction {R S : Type*} [Ring R] [Ring S] (f : R →+* S) (i : Fin 13) :
-    f ∘ (direction i : Vec R) = (direction i : Vec S) := by
-  funext j
-  simp [direction]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem map_ones {R S : Type*} [Ring R] [Ring S] (f : R →+* S) :
-    f ∘ (ones : Vec R) = (ones : Vec S) := by
-  funext j
-  simp [ones]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem map_mulVec' {R S m n : Type*} [CommRing R] [CommRing S] [Fintype n]
-    (f : R →+* S) (A : Matrix m n R) (v : n → R) :
-    f ∘ (A *ᵥ v) = A.map f *ᵥ (f ∘ v) :=
-  funext (f.map_mulVec A v)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def axisPivot : Fin 13 → Fin 4 → Fin 14 :=
-  ![
-    ![0, 2, 3, 12],
-    ![0, 6, 8, 13],
-    ![6, 9, 11, 12],
-    ![0, 5, 7, 10],
-    ![0, 5, 7, 10],
-    ![0, 1, 3, 4],
-    ![0, 1, 3, 4],
-    ![1, 2, 5, 9],
-    ![2, 3, 10, 11],
-    ![0, 5, 6, 10],
-    ![0, 1, 3, 4],
-    ![0, 1, 10, 13],
-    ![0, 3, 5, 8]]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def axisPivotInverse : Fin 13 → Matrix (Fin 4) (Fin 4) ℤ :=
-  ![
-    !![0, 0, 0, 1; 0, 0, 1, 1; 0, 1, 2, 0; 1, 1, 0, 0],
-    !![0, -1, -1, -1; -1, 0, 0, 0; -1, 0, 0, -1; -1, 0, -1, 0],
-    !![0, 0, 0, 1; 0, 0, -1, 0; 0, -1, 0, 0; 1, 0, 0, 0],
-    !![0, 1, 1, 1; 1, 0, 0, 0; 1, 0, 0, -1; 1, 0, -1, 0],
-    !![0, 1, 1, 1; 1, 0, 0, 0; 1, 0, 0, -1; 1, 0, -1, 0],
-    !![0, 1, 1, 1; 1, 0, 0, 0; 1, 0, 0, -1; 1, 0, -1, 0],
-    !![0, 1, 1, 1; 1, 0, 0, 0; 1, 0, 0, -1; 1, 0, -1, 0],
-    !![0, 0, 1, 0; 0, 0, 0, -1; 1, 0, 0, 0; 0, -1, 0, 0],
-    !![0, 0, 0, -1; 0, 0, 1, 0; 0, 1, 0, 0; -1, 0, 0, 0],
-    !![0, 1, 1, 1; 1, 0, 0, 0; 1, 0, 0, -1; 1, 0, -1, 0],
-    !![0, 1, 1, 1; 1, 0, 0, 0; 1, 0, 0, -1; 1, 0, -1, 0],
-    !![0, 0, 0, -1; 0, 0, 1, 0; 0, 1, 0, 0; -1, 0, 0, 0],
-    !![0, 0, 0, -1; 0, 0, 1, 0; 0, 1, 0, 0; -1, 0, 0, 0]]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def leftFactor (i : Fin 13) : Matrix (Fin 14) (Fin 4) ℤ :=
-  (hessian (direction i)).submatrix id (axisPivot i)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def rightFactor (i : Fin 13) : Matrix (Fin 4) (Fin 14) ℤ :=
-  axisPivotInverse i * (hessian (direction i)).submatrix (axisPivot i) id
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 12000000 in
-private theorem hessian_factor_int (i : Fin 13) :
-    hessian (direction i) = leftFactor i * rightFactor i := by
-  fin_cases i <;> decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem hessian_factor {R : Type*} [CommRing R] (i : Fin 13) :
-    hessian (direction i) = (leftFactor i).map (Int.castRingHom R) *
-      (rightFactor i).map (Int.castRingHom R) := by
-  have h := congrArg (fun A : Mat ℤ => A.map (Int.castRingHom R)) (hessian_factor_int i)
-  simpa only [map_hessian, map_direction, Matrix.map_mul] using h
-
-set_option maxHeartbeats 3000000 in
-set_option maxRecDepth 10000 in
-private theorem hessian_mul_int (i : Fin 13) :
-    hessian (direction i : Vec ℤ) *ᵥ direction i = 0 := by
-  fin_cases i <;> decide +kernel
-
-set_option maxHeartbeats 3000000 in
-set_option maxRecDepth 10000 in
-private theorem quadratic_int (i : Fin 13) : quadratic (direction i : Vec ℤ) = 0 := by
-  fin_cases i <;> decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem hessian_direction_mul_direction {R : Type*} [CommRing R] (i : Fin 13) :
-    hessian (direction i : Vec R) *ᵥ direction i = 0 := by
-  let f := Int.castRingHom R
-  have h : f ∘ (hessian (direction i : Vec ℤ) *ᵥ direction i) = 0 := by
-    rw [hessian_mul_int]
-    funext j
-    exact map_zero f
-  rw [map_mulVec', map_hessian, map_direction] at h
-  exact h
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem quadratic_direction {R : Type*} [CommRing R] (i : Fin 13) :
-    quadratic (direction i : Vec R) = 0 := by
-  let f := Int.castRingHom R
-  have h := congrArg f (quadratic_int i)
-  rwa [quadratic, map_polar, map_direction, map_ones, map_zero] at h
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem natDegree_add_le_of_le {R : Type*} [CommRing R] {a b : R[X]} {d : ℕ}
-    (ha : a.natDegree ≤ d) (hb : b.natDegree ≤ d) : (a + b).natDegree ≤ d :=
-  (Polynomial.natDegree_add_le _ _).trans (max_le ha hb)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem natDegree_mul_le_of_le {R : Type*} [CommRing R] {a b : R[X]} {d e : ℕ}
-    (ha : a.natDegree ≤ d) (hb : b.natDegree ≤ e) : (a * b).natDegree ≤ d + e :=
-  (Polynomial.natDegree_mul_le).trans (Nat.add_le_add ha hb)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem natDegree_pow_le_of_le {R : Type*} [CommRing R] {a : R[X]} {d : ℕ}
-    (ha : a.natDegree ≤ d) (n : ℕ) : (a ^ n).natDegree ≤ n * d :=
-  (Polynomial.natDegree_pow_le).trans (Nat.mul_le_mul_left _ ha)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem cubic_natDegree_alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) :
-    (cubic (alongAxis g i)).natDegree ≤ 1 := by
-  let x := (C : R →+* R[X]) ∘ g
-  let u := (C : R →+* R[X]) ∘ direction i
-  have h : hessian u *ᵥ u = 0 := by
-    dsimp only [u]
-    rw [map_direction, hessian_direction_mul_direction]
-  have hp : polar u x u = 0 := by
-    rw [polar_exchange_last, polar_exchange_outer]
-    simp [polar, h]
-  have hc : cubic u = 0 := by simp [cubic, polar, h]
-  change (cubic (x + (X : R[X]) • u)).natDegree ≤ 1
-  rw [cubic_add_smul, hp, hc, mul_zero, add_zero, mul_zero, add_zero]
-  change (polar x x x + 3 * X * polar x u x).natDegree ≤ 1
-  change (polar ((C : R →+* R[X]) ∘ g) (C ∘ g) (C ∘ g) +
-    3 * X * polar (C ∘ g) (C ∘ direction i) (C ∘ g)).natDegree ≤ 1
-  rw [← map_polar C, ← map_polar C]
-  compute_degree
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem quadratic_natDegree_alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) :
-    (quadratic (alongAxis g i)).natDegree ≤ 1 := by
-  let x := (C : R →+* R[X]) ∘ g
-  let u := (C : R →+* R[X]) ∘ direction i
-  have hq : polar u ones u = 0 := by
-    change quadratic ((C : R →+* R[X]) ∘ direction i) = 0
-    rw [map_direction, quadratic_direction]
-  have h : quadratic (x + (X : R[X]) • u) = polar x ones x + X * (polar x ones u + polar u ones x) := by
-    simp only [quadratic, polar, mulVec_add, mulVec_smul, add_dotProduct, dotProduct_add,
-      smul_dotProduct, dotProduct_smul, smul_eq_mul] at hq ⊢
-    rw [hq]
-    ring
-  change (quadratic (x + (X : R[X]) • u)).natDegree ≤ 1
-  rw [h]
-  have he : (C : R →+* R[X]) ∘ (ones : Vec R) = ones := map_ones C
-  have hpol (a b : Vec R) : polar (C ∘ a) (C ∘ (ones : Vec R)) (C ∘ b) = C (polar a ones b) :=
-    (map_polar C a ones b).symm
-  change (polar (C ∘ g) ones (C ∘ g) + (X : R[X]) *
-    (polar (C ∘ g) ones (C ∘ direction i) + polar (C ∘ direction i) ones (C ∘ g))).natDegree ≤ 1
-  rw [← he, hpol, hpol, hpol]
-  compute_degree
-
-section Determinant
-
-variable {R n : Type*} [CommRing R] [DecidableEq n] [Fintype n] {r : ℕ}
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem det_natDegree_of_columns (A : Matrix n n R[X]) (d : n → ℕ)
-    (h : ∀ i j, (A i j).natDegree ≤ d j) : A.det.natDegree ≤ ∑ j, d j := by
-  rw [Matrix.det_apply']
-  apply Polynomial.natDegree_sum_le_of_forall_le
-  intro σ _
-  have hprod : (∏ j, A (σ j) j).natDegree ≤ ∑ j, d j :=
-    (Polynomial.natDegree_prod_le _ _).trans (Finset.sum_le_sum (fun j _ => h (σ j) j))
-  exact (Polynomial.natDegree_mul_le).trans (by simpa only [Polynomial.natDegree_intCast, zero_add] using hprod)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private noncomputable def augmented (A : Matrix n n R) (L : Matrix n (Fin r) R)
-    (B : Matrix (Fin r) n R) : Matrix (n ⊕ Fin r) (n ⊕ Fin r) R[X] :=
-  Matrix.fromBlocks (A.map C) (-((X : R[X]) • L.map C)) (B.map C) 1
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem det_augmented (A : Matrix n n R) (L : Matrix n (Fin r) R) (B : Matrix (Fin r) n R) :
-    (augmented A L B).det = (A.map C + (X : R[X]) • (L * B).map C).det := by
-  let T : Matrix (n ⊕ Fin r) (n ⊕ Fin r) R[X] := Matrix.fromBlocks 1 0 (-(B.map C)) 1
-  have hT : T.det = 1 := by simp [T]
-  have hmul : augmented A L B * T =
-      Matrix.fromBlocks (A.map C + (X : R[X]) • (L * B).map C) (-((X : R[X]) • L.map C)) 0 1 := by
-    simp [augmented, T, Matrix.fromBlocks_multiply, Matrix.map_mul, Matrix.smul_mul]
-  have h := congrArg Matrix.det hmul
-  simpa only [Matrix.det_mul, hT, mul_one, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one] using h
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def degreeBound : n ⊕ (Fin r) → ℕ
-  | .inl _ => 0
-  | .inr _ => 1
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-omit [DecidableEq n] in
-private theorem sum_degreeBound : ∑ j : n ⊕ (Fin r), degreeBound j = r := by
-  simp [Fintype.sum_sum_type, degreeBound]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-omit [DecidableEq n] [Fintype n] in
-private theorem augmented_degreeBound (A : Matrix n n R) (L : Matrix n (Fin r) R)
-    (B : Matrix (Fin r) n R) (i j : n ⊕ Fin r) :
-    (augmented A L B i j).natDegree ≤ degreeBound j := by
-  cases i <;> cases j <;>
-    simp only [augmented, degreeBound, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
-      Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.neg_apply, Matrix.smul_apply,
-      Matrix.map_apply, smul_eq_mul, Matrix.one_apply]
-  · simp
-  · compute_degree
-  · simp
-  · split_ifs <;> simp
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem affine_det_natDegree (A : Matrix n n R) (L : Matrix n (Fin r) R)
-    (B : Matrix (Fin r) n R) :
-    (A.map C + (X : R[X]) • (L * B).map C).det.natDegree ≤ r := by
-  rw [← det_augmented]
-  simpa only [sum_degreeBound] using det_natDegree_of_columns _ _ (augmented_degreeBound A L B)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem affine_det_natDegree_drop (A : Matrix n n R) (L : Matrix n (Fin r) R)
-    (B : Matrix (Fin r) n R) (v : n → R) (c : Fin r → R) (j : n) (hj : v j = 1)
-    (hA : A *ᵥ v = L *ᵥ c) (hB : B *ᵥ v = 0) :
-    (A.map C + (X : R[X]) • (L * B).map C).det.natDegree ≤ r - 1 := by
-  rw [← det_augmented]
-  let Q := augmented A L B
-  let w : n ⊕ Fin r → R[X] := Sum.elim ((X : R[X]) • (C ∘ v)) (C ∘ c)
-  let col : n ⊕ Fin r → R[X] := Sum.elim 0 (C ∘ c)
-  have hw : Q *ᵥ w = col := by
-    have hl : w ∘ Sum.inl = (X : R[X]) • (C ∘ v) := rfl
-    have hr : w ∘ Sum.inr = C ∘ c := rfl
-    change (augmented A L B) *ᵥ w = col
-    rw [augmented, Matrix.fromBlocks_mulVec, hl, hr]
-    have hz : (C : R →+* R[X]) ∘ (0 : Fin r → R) = 0 := by funext a; simp
-    simp only [Matrix.neg_mulVec, Matrix.mulVec_smul, Matrix.smul_mulVec, Matrix.one_mulVec,
-      ← map_mulVec', hA, hB, hz, smul_zero, zero_add, add_neg_cancel, col]
-  have hsum : (fun i => ∑ k, w k • Q i k) = col := by
-    rw [← hw]
-    funext i
-    simp only [Matrix.mulVec, dotProduct, smul_eq_mul, mul_comm]
-  have hd : (Q.updateCol (.inl j) col).det = X * Q.det := by
-    rw [← hsum, Matrix.det_updateCol_sum]
-    simp [w, hj]
-  have hb : (Q.updateCol (.inl j) col).det.natDegree ≤ r := by
-    have hbound a b : ((Q.updateCol (.inl j) col) a b).natDegree ≤ degreeBound b := by
-      by_cases he : b = .inl j
-      · subst b
-        cases a <;> simp [col, degreeBound]
-      · rw [Matrix.updateCol_ne he]
-        exact augmented_degreeBound A L B a b
-    simpa only [sum_degreeBound] using det_natDegree_of_columns _ _ hbound
-  change Q.det.natDegree ≤ r - 1
-  by_cases hz : Q.det = 0
-  · simp [hz]
-  · have : Nontrivial R := by
-      rcases subsingleton_or_nontrivial R with hR | hR
-      · exact False.elim (hz (Subsingleton.elim _ _))
-      · exact hR
-    rw [hd, Polynomial.natDegree_X_mul hz] at hb
-    omega
-
-end Determinant
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem coeff_coeff_swap {R : Type*} [CommRing R] (P : R[X][X]) (a b : ℕ) :
-    ((Bivariate.swap P).coeff a).coeff b = (P.coeff b).coeff a := by
-  induction P using Polynomial.induction_on' with
-  | add x y hx hy => simp only [map_add, Polynomial.coeff_add, hx, hy]
-  | monomial n p =>
-    induction p using Polynomial.induction_on' with
-    | add x y hx hy => simp only [map_add, Polynomial.coeff_add, hx, hy]
-    | monomial m c =>
-      rw [Bivariate.swap_monomial_monomial]
-      by_cases ha : m = a <;> by_cases hb : n = b <;> simp [Polynomial.coeff_monomial, ha, hb]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem swapped_pencil {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) :
-    (pencil (alongAxis g i)).map (Bivariate.swap (R := R)).toRingEquiv.toRingHom =
-      (pencil g).map C + (X : R[X][X]) • ((-(hessian (direction (R := R) i))).map C).map C := by
-  have hShift : (shift : Mat R[X]) = (shift : Mat R).map C := by
-    change hessian (ones : Vec R[X]) = (hessian (ones : Vec R)).map C
-    rw [map_hessian, map_ones]
-  have hH : hessian (alongAxis g i) = (hessian g).map C + (X : R[X]) • (hessian (direction i)).map C := by
-    rw [alongAxis, hessian_add, hessian_smul, ← map_hessian, ← map_hessian]
-  apply Matrix.ext
-  intro p q
-  have hcoe (P : R[X][X]) : (Bivariate.swap (R := R)).toRingEquiv.toRingHom P = Bivariate.swap P := rfl
-  simp only [pencil, hShift, hH, Matrix.map_apply, Matrix.add_apply, Matrix.sub_apply,
-    Matrix.smul_apply, Matrix.neg_apply, smul_eq_mul, map_sub, map_mul, map_add,
-    hcoe, Bivariate.swap_X, Bivariate.swap_Y, Bivariate.swap_C_C, map_neg]
-  ring
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem height_coeff_natDegree_alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) (j : ℕ) :
-    ((pencil (alongAxis g i)).det.coeff j).natDegree ≤ 4 := by
-  let f := (Bivariate.swap (R := R)).toRingEquiv.toRingHom
-  have h := RingHom.map_det f (pencil (alongAxis g i))
-  change Bivariate.swap (pencil (alongAxis g i)).det = ((pencil (alongAxis g i)).map f).det at h
-  have hb : (Bivariate.swap (pencil (alongAxis g i)).det).natDegree ≤ 4 := by
-    rw [h, swapped_pencil, hessian_factor i, ← Matrix.neg_mul, Matrix.map_mul]
-    exact affine_det_natDegree _ _ _
-  refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr (fun k hk => ?_)
-  rw [← coeff_coeff_swap]
-  rw [Polynomial.coeff_eq_zero_of_natDegree_lt (hb.trans_lt hk), Polynomial.coeff_zero]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def embed (i : Fin 9) : Fin 14 := ⟨i.val + 4, by omega⟩
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def kernelColumns {R : Type*} [CommRing R] : Matrix (Fin 14) (Fin 9) R :=
-  (SpectralHeight.basis : Mat R).submatrix id embed
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem compression_eq {R : Type*} [CommRing R] (g : Vec R) :
-    compression g = ((kernelColumns (R := R))ᵀ * hessian g : Matrix (Fin 9) (Fin 14) R) *
-      kernelColumns (R := R) := by
-  change ((SpectralHeight.basisᵀ * hessian g * SpectralHeight.basis : Mat R).submatrix embed embed) = _
-  rw [Matrix.submatrix_mul _ _ embed id embed Function.bijective_id,
-    Matrix.submatrix_mul _ _ embed id id Function.bijective_id]
-  rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem map_basis' {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    (SpectralHeight.basis : Mat R).map f = (SpectralHeight.basis : Mat S) := by
-  ext i j
-  simp only [SpectralHeight.basis, Matrix.map_apply, Int.coe_castRingHom, map_intCast]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem map_kernelColumns {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    (kernelColumns (R := R)).map f = kernelColumns (R := S) := by
-  ext i j
-  simp only [kernelColumns, SpectralHeight.basis, Matrix.submatrix_apply,
-    Matrix.map_apply, Int.coe_castRingHom, map_intCast]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem map_compression' {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (g : Vec R) :
-    (compression g).map f = compression (f ∘ g) := by
-  unfold compression
-  simp only [← Matrix.submatrix_map, Matrix.map_mul, Matrix.transpose_map, map_basis', map_hessian]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem compression_alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) :
-    compression (alongAxis g i) = (compression g).map C + (X : R[X]) • (compression (direction i)).map C := by
-  rw [map_compression', map_compression']
-  simp only [alongAxis, compression_eq, hessian_add, hessian_smul,
-    Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def compressedLeft {R : Type*} [CommRing R] (i : Fin 13) : Matrix (Fin 9) (Fin 4) R :=
-  (kernelColumns (R := R))ᵀ * (leftFactor i).map (Int.castRingHom R)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def compressedRight {R : Type*} [CommRing R] (i : Fin 13) : Matrix (Fin 4) (Fin 9) R :=
-  (rightFactor i).map (Int.castRingHom R) * kernelColumns (R := R)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem compression_factor_four {R : Type*} [CommRing R] (i : Fin 13) :
-    compression (direction i : Vec R) = compressedLeft i * compressedRight i := by
-  let E := kernelColumns (R := R)
-  let L := (leftFactor i).map (Int.castRingHom R)
-  let B := (rightFactor i).map (Int.castRingHom R)
-  rw [compression_eq, hessian_factor i]
-  change (Eᵀ * (L * B) : Matrix (Fin 9) (Fin 14) R) * E =
-    (Eᵀ * L : Matrix (Fin 9) (Fin 4) R) * (B * E : Matrix (Fin 4) (Fin 9) R)
-  rw [← Matrix.mul_assoc Eᵀ L B, Matrix.mul_assoc (Eᵀ * L : Matrix (Fin 9) (Fin 4) R) B E]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def singletonAxis (i : Fin 13) : Prop := 3 ≤ i.val ∧ i.val ≤ 6
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private instance : DecidablePred singletonAxis := fun _ => inferInstanceAs (Decidable (_ ∧ _))
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def compressionPivot : Fin 13 → Fin 2 → Fin 9 :=
-  ![
-    ![3, 4],
-    ![4, 5],
-    ![5, 7],
-    ![0, 0],
-    ![0, 0],
-    ![0, 0],
-    ![0, 0],
-    ![0, 2],
-    ![1, 6],
-    ![2, 3],
-    ![0, 1],
-    ![0, 6],
-    ![1, 2]]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def compressionPivotInverse : Fin 13 → Matrix (Fin 2) (Fin 2) ℤ :=
-  ![
-    !![0, -1; -1, -2],
-    !![2, 1; 1, 0],
-    !![0, -1; -1, 0],
-    0,
-    0,
-    0,
-    0,
-    !![0, 1; 1, 0],
-    !![2, 1; 1, 0],
-    !![0, 1; 1, 0],
-    !![2, 1; 1, 0],
-    !![0, 1; 1, 0],
-    !![0, 1; 1, 0]]
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def compressionLeft (i : Fin 13) : Matrix (Fin 9) (Fin 2) ℤ :=
-  (compression (direction i)).submatrix id (compressionPivot i)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def compressionRight (i : Fin 13) : Matrix (Fin 2) (Fin 9) ℤ :=
-  compressionPivotInverse i * (compression (direction i)).submatrix (compressionPivot i) id
-
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 12000000 in
-private theorem compression_factor_two_int (i : Fin 13) : ¬ singletonAxis i →
-    compression (direction i) = compressionLeft i * compressionRight i := by
-  fin_cases i <;> decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem compression_factor_two {R : Type*} [CommRing R] (i : Fin 13) (hi : ¬ singletonAxis i) :
-    compression (direction i) = (compressionLeft i).map (Int.castRingHom R) *
-      (compressionRight i).map (Int.castRingHom R) := by
-  have h := congrArg (fun A : Matrix (Fin 9) (Fin 9) ℤ => A.map (Int.castRingHom R))
-    (compression_factor_two_int i hi)
-  simpa only [map_compression', map_direction, Matrix.map_mul] using h
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def singletonCoordinates (i : Fin 13) : Fin 9 → ℤ :=
-  (![0, 0, 0, ![1,1,0,0,0,0,0,0,0], ![1,0,0,0,0,0,0,0,0], ![0,0,1,0,0,0,0,0,0],
-    ![0,0,1,1,0,0,1,0,0], 0, 0, 0, 0, 0, 0] : Fin 13 → Fin 9 → ℤ) i
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def singletonIndex (i : Fin 13) : Fin 9 :=
-  (![0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0] : Fin 13 → Fin 9) i
-
-set_option maxHeartbeats 3000000 in
-set_option maxRecDepth 10000 in
-private theorem singleton_data_int (i : Fin 13) : singletonAxis i →
-    kernelColumns *ᵥ singletonCoordinates i = direction i ∧
-      singletonCoordinates i (singletonIndex i) = 1 ∧
-      rightFactor i *ᵥ direction i = 0 := by
-  fin_cases i <;> decide +kernel
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem compression_det_natDegree_alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) :
-    (compression (alongAxis g i)).det.natDegree ≤ 3 := by
-  rw [compression_alongAxis]
-  by_cases hi : singletonAxis i
-  · let f := Int.castRingHom R
-    let B := (rightFactor i).map f
-    let v := f ∘ singletonCoordinates i
-    obtain ⟨hvZ, hjZ, hBZ⟩ := singleton_data_int i hi
-    have hv := congrArg (fun w => f ∘ w) hvZ
-    rw [map_mulVec', map_kernelColumns, map_direction] at hv
-    change kernelColumns *ᵥ v = direction i at hv
-    have hj : v (singletonIndex i) = 1 := by simp [v, hjZ]
-    have hB := congrArg (fun w => f ∘ w) hBZ
-    rw [map_mulVec', map_direction] at hB
-    change B *ᵥ direction i = f ∘ (0 : Fin 4 → ℤ) at hB
-    have hB' : compressedRight i *ᵥ v = 0 := by
-      change ((B * kernelColumns (R := R) : Matrix (Fin 4) (Fin 9) R) *ᵥ v) = 0
-      rw [← Matrix.mulVec_mulVec, hv, hB]
-      funext j
-      exact map_zero f
-    have hA : compression g *ᵥ v = compressedLeft i *ᵥ (B *ᵥ g) := by
-      rw [compression_eq, ← Matrix.mulVec_mulVec, hv, ← Matrix.mulVec_mulVec,
-        hessian_mulVec_swap, hessian_factor i]
-      simp only [compressedLeft, Matrix.mulVec_mulVec, Matrix.mul_assoc, B, f]
-    rw [compression_factor_four i]
-    exact affine_det_natDegree_drop _ _ _ v (B *ᵥ g) (singletonIndex i) hj hA hB'
-  · rw [compression_factor_two i hi]
-    exact (affine_det_natDegree _ _ _).trans (by decide : 2 ≤ 3)
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private def combineTerms {S : Type*} [CommRing S] (k c d₀ d₁ d₂ w : S) : S :=
-  27 * k ^ 2 * d₀ + 9 * c * k * d₁ + 3 * c ^ 2 * d₂ + c ^ 3 * w
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem eliminant_eq_combineTerms {S : Type*} [CommRing S] (g : Vec S) :
-    eliminant g = combineTerms (quadratic g) (cubic g) ((pencil g).det.coeff 0)
-      ((pencil g).det.coeff 1) ((pencil g).det.coeff 2) (compression g).det := rfl
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-private theorem combineTerms_natDegree {R : Type*} [CommRing R] (k c d₀ d₁ d₂ w : R[X])
-    (hk : k.natDegree ≤ 1) (hc : c.natDegree ≤ 1)
-    (hd₀ : d₀.natDegree ≤ 4) (hd₁ : d₁.natDegree ≤ 4) (hd₂ : d₂.natDegree ≤ 4)
-    (hw : w.natDegree ≤ 3) : (combineTerms k c d₀ d₁ d₂ w).natDegree ≤ 6 := by
-  have h0 : (27 * k ^ 2 * d₀).natDegree ≤ 6 :=
-    natDegree_mul_le_of_le (natDegree_mul_le_of_le (Polynomial.natDegree_ofNat 27).le
-      (natDegree_pow_le_of_le hk 2)) hd₀
-  have h1 : (9 * c * k * d₁).natDegree ≤ 6 :=
-    natDegree_mul_le_of_le (natDegree_mul_le_of_le
-      (natDegree_mul_le_of_le (Polynomial.natDegree_ofNat 9).le hc) hk) hd₁
-  have h2 : (3 * c ^ 2 * d₂).natDegree ≤ 6 :=
-    natDegree_mul_le_of_le (natDegree_mul_le_of_le (Polynomial.natDegree_ofNat 3).le
-      (natDegree_pow_le_of_le hc 2)) hd₂
-  have h3 : (c ^ 3 * w).natDegree ≤ 6 := natDegree_mul_le_of_le (natDegree_pow_le_of_le hc 3) hw
-  exact natDegree_add_le_of_le (d := 6) (natDegree_add_le_of_le (natDegree_add_le_of_le h0 h1) h2) h3
-
-set_option maxRecDepth 8000 in
-set_option maxHeartbeats 3000000 in
-theorem eliminant_natDegree_alongAxis {R : Type*} [CommRing R] (g : Vec R) (i : Fin 13) :
-    (eliminant (alongAxis g i)).natDegree ≤ 6 := by
-  rw [eliminant_eq_combineTerms]
-  exact combineTerms_natDegree _ _ _ _ _ _ (quadratic_natDegree_alongAxis g i)
-    (cubic_natDegree_alongAxis g i) (height_coeff_natDegree_alongAxis g i 0)
-    (height_coeff_natDegree_alongAxis g i 1) (height_coeff_natDegree_alongAxis g i 2)
-    (compression_det_natDegree_alongAxis g i)
-
-end OMA.MDO4.EliminantAxisDegree
-
-namespace OMA.MDO4.SectionAxisDegrees
-
-open scoped BigOperators
-
-open MvPolynomial EliminantAxisDegree
-
-private abbrev Remaining {s : ℕ} (a : Fin s) := {b : Fin s // b ≠ a}
-
-private abbrev Coefficients {s : ℕ} (a : Fin s) := MvPolynomial (Remaining a) ℤ
-
-private noncomputable def isolate {s : ℕ} (a : Fin s) :
-    MvPolynomial (Fin s) ℤ →+* Polynomial (Coefficients a) :=
-  (optionEquivLeft ℤ (Remaining a)).toRingEquiv.toRingHom.comp
-    (rename (Equiv.optionSubtypeNe a).symm).toRingHom
-
-private theorem isolate_C {s : ℕ} (a : Fin s) (z : ℤ) : isolate a (C z) = Polynomial.C (C z) := by
-  change optionEquivLeft ℤ (Remaining a) (rename (Equiv.optionSubtypeNe a).symm (C z)) = _
-  rw [rename_C, optionEquivLeft_C]
-
-private theorem isolate_self {s : ℕ} (a : Fin s) : isolate a (X a) = Polynomial.X := by
-  change optionEquivLeft ℤ (Remaining a) (rename (Equiv.optionSubtypeNe a).symm (X a)) = _
-  rw [rename_X, Equiv.optionSubtypeNe_symm_apply, dif_pos rfl, optionEquivLeft_X_none]
-
-private theorem isolate_other {s : ℕ} (a b : Fin s) (h : b ≠ a) :
-    isolate a (X b) = Polynomial.C (X ⟨b, h⟩) := by
-  change optionEquivLeft ℤ (Remaining a) (rename (Equiv.optionSubtypeNe a).symm (X b)) = _
-  rw [rename_X, Equiv.optionSubtypeNe_symm_apply, dif_neg h, optionEquivLeft_X_some]
-
-private theorem sectionGap_alongAxis {s : ℕ} (axes : Fin s → Fin 13) (a : Fin s) :
-    ∃ g : Fin 14 → Coefficients a,
-      (isolate a) ∘ SpectralCoefficientBound.sectionGap axes = alongAxis g (axes a) := by
-  let e (j : Fin 14) := BlockGapCoordinates.exceptionalInt (SpectralMatching.basisIndex j)
-  let w (b : Fin s) (j : Fin 14) := BlockGapCoordinates.ordinaryInt (axes b) (SpectralMatching.basisIndex j)
-  let term (b : Fin s) (j : Fin 14) : Coefficients a :=
-    if h : b = a then 0 else X (⟨b, h⟩ : Remaining a) * C (w b j)
-  let g (j : Fin 14) : Coefficients a := C (e j) + ∑ b : Fin s, term b j
-  refine ⟨g, ?_⟩
-  funext j
-  have hterm (b : Fin s) : isolate a (X b * C (w b j)) = Polynomial.C (term b j) +
-      (if b = a then Polynomial.X * Polynomial.C (C (w a j)) else 0) := by
-    by_cases h : b = a
-    · subst b
-      simp [term, isolate_self]
-    · simp [term, h, isolate_other a b h, Polynomial.C_mul]
-  have hdir : direction (R := Coefficients a) (axes a) j = C (w a j) := by
-    change (w a j : Coefficients a) = C (w a j)
-    exact (map_intCast (C : ℤ →+* Coefficients a) (w a j)).symm
-  change isolate a (C (e j) + ∑ b : Fin s, X b * C (w b j)) =
-    Polynomial.C (g j) + Polynomial.X * Polynomial.C (direction (axes a) j)
-  simp only [map_add, isolate_C, map_sum, hterm, Finset.sum_add_distrib, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, g, hdir, add_assoc]
-
-theorem eliminant_degreeOf_le_six {s : ℕ} (axes : Fin s → Fin 13) (a : Fin s) :
-    degreeOf a (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes)) ≤ 6 := by
-  rw [degreeOf_eq_natDegree]
-  change ((isolate a) (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes))).natDegree ≤ 6
-  obtain ⟨g, hg⟩ := sectionGap_alongAxis axes a
-  rw [SpectralEliminant.map_eliminant, hg]
-  exact eliminant_natDegree_alongAxis g (axes a)
-
-end OMA.MDO4.SectionAxisDegrees
-
-namespace OMA.MDO4.SectionSquareCertificate
-
-open MvPolynomial SpectralCoefficientBound PolynomialBounds SectionPolynomial
-
-private abbrev P (s : ℕ) := MvPolynomial (Fin s) ℤ
-
-theorem square_degree {s : ℕ} (l : List (Term s)) (hd : ∀ i t, t ∈ l → t.powers i ≤ 3)
-    (i : Fin s) : (-(432 : P s)*(polynomial l)^2).degreeOf i ≤ 6 := by
-  have hq (i : Fin s) : (polynomial l).degreeOf i ≤ 3 := degreeOf_polynomial_le l i 3 (hd i)
-  have hsq (i : Fin s) : ((polynomial l)^2).degreeOf i ≤ 6 :=
-    (degreeOf_pow_le i (polynomial l) 2).trans (Nat.mul_le_mul_left 2 (hq i))
-  have hC : -(432 : P s) = C (-432 : ℤ) := by norm_num
-  rw [hC]
-  exact (degreeOf_C_mul_le _ i _).trans (hsq i)
-
-end OMA.MDO4.SectionSquareCertificate
-
-namespace OMA.MDO4.TripleSectionCertificate
-
-open MvPolynomial SpectralEliminant SpectralCoefficientBound SectionPolynomial
-
-open TripleKroneckerValue (gap point)
-
-theorem eval_section_gap {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) :
-    MvPolynomial.eval x ∘ sectionGap axes = gap axes x := by
-  funext i
-  simp [sectionGap, gap, map_sum]
-
-end OMA.MDO4.TripleSectionCertificate
 
 namespace OMA.MDO4.FivePrincipalBernstein
 
@@ -30992,3896 +28741,6 @@ theorem evaluate_pos (j : Fin 103) (hj : j ∈ cases) : PositiveOnBudget (axes j
 
 end OMA.MDO4.RectangleRemainderSigns
 
-namespace OMA.MDO4.KroneckerBases
-
-open scoped BigOperators Polynomial
-
-open Polynomial
-
-open KroneckerCertificate (encode coeff_encode_bound eq_zero_of_encode_eq_zero eval_encode)
-
-private theorem linear_product_dvd (S : Finset ℤ) (p : ℤ[X]) (he : ∀ b ∈ S, p.eval b = 0) :
-    (∏ b ∈ S, (X - C b)) ∣ p := by
-  induction S using Finset.induction_on generalizing p with
-  | empty => simp
-  | @insert a S ha ih =>
-    obtain ⟨q,hq⟩ := Polynomial.dvd_iff_isRoot.mpr (he a (Finset.mem_insert_self _ _))
-    have hrest (b : ℤ) (hb : b ∈ S) : q.eval b = 0 := by
-      have h := he b (Finset.mem_insert_of_mem hb)
-      rw [hq, eval_mul, eval_sub, eval_X, eval_C] at h
-      exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr (ne_of_mem_of_not_mem hb ha))
-    obtain ⟨r,hr⟩ := ih q hrest
-    exact ⟨r,by rw [Finset.prod_insert ha, hq, hr, mul_assoc]⟩
-
-private theorem constant_dvd (S : Finset ℤ) (p : ℤ[X]) (he : ∀ b ∈ S, p.eval b = 0) :
-    (∏ b ∈ S, -b) ∣ p.coeff 0 := by
-  obtain ⟨q,hq⟩ := linear_product_dvd S p he
-  refine ⟨q.eval 0,?_⟩
-  rw [Polynomial.coeff_zero_eq_eval_zero, hq, eval_mul, eval_prod]
-  simp
-
-private theorem constant_zero (S : Finset ℤ) (q : ℤ[X])
-    (hc : |q.coeff 0| < ∏ b ∈ S, |b|) (he : ∀ b ∈ S, q.eval b = 0) : q.coeff 0 = 0 := by
-  have hsmall : (q.coeff 0).natAbs < (∏ b ∈ S, -b).natAbs := by
-    have hh : |q.coeff 0| < |∏ b ∈ S, -b| := by simpa only [Finset.abs_prod,abs_neg] using hc
-    rw [Int.abs_eq_natAbs, Int.abs_eq_natAbs] at hh
-    exact_mod_cast hh
-  exact Int.eq_zero_of_dvd_of_natAbs_lt_natAbs (constant_dvd S q he) hsmall
-
-theorem polynomial_eq_zero (S : Finset ℤ) (hne : 0 ∉ S) (p : ℤ[X])
-    (hc : ∀ j, |p.coeff j| < ∏ b ∈ S, |b|) (he : ∀ b ∈ S, p.eval b = 0) : p = 0 := by
-  have hmain : ∀ n : ℕ, ∀ q : ℤ[X], q.natDegree ≤ n →
-      (∀ j, |q.coeff j| < ∏ b ∈ S, |b|) → (∀ b ∈ S, q.eval b = 0) → q = 0 := by
-    intro n
-    induction n with
-    | zero =>
-      intro q hd hq hv
-      rw [Polynomial.eq_C_of_natDegree_le_zero hd, constant_zero S q (hq 0) hv,
-        map_zero]
-    | succ n ih =>
-      intro q hd hq hv
-      have hz := constant_zero S q (hq 0) hv
-      have htail (b : ℤ) (hb : b ∈ S) : q.divX.eval b = 0 := by
-        have h := congrArg (Polynomial.eval b) (Polynomial.X_mul_divX_add q)
-        simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
-          Polynomial.eval_C, hz, add_zero, hv b hb] at h
-        exact (mul_eq_zero.mp h).resolve_left (ne_of_mem_of_not_mem hb hne)
-      have hd' : q.divX.natDegree ≤ n := by rw [Polynomial.natDegree_divX_eq_natDegree_tsub_one]; omega
-      have hi := ih q.divX hd' (fun j => by simpa using hq (j+1)) htail
-      rw [← Polynomial.X_mul_divX_add q, hz, hi, map_zero, mul_zero, add_zero]
-  exact hmain p.natDegree p le_rfl hc he
-
-theorem eq_of_evaluations {s : ℕ} (d : ℕ) (p q : MvPolynomial (Fin s) ℤ)
-    (S : Finset ℤ) (hne : 0 ∉ S) (hp : ∀ i, p.degreeOf i ≤ d) (hq : ∀ i, q.degreeOf i ≤ d)
-    (hc : ∀ m, |p.coeff m - q.coeff m| < ∏ b ∈ S, |b|)
-    (he : ∀ b ∈ S, MvPolynomial.eval (fun i => b^((d+1)^i.val)) p =
-      MvPolynomial.eval (fun i => b^((d+1)^i.val)) q) : p = q := by
-  have hdeg (i : Fin s) : (p-q).degreeOf i ≤ d :=
-    (MvPolynomial.degreeOf_sub_le i p q).trans (max_le (hp i) (hq i))
-  have hprod : 0 < ∏ b ∈ S, |b| := Finset.prod_pos fun b hb => abs_pos.mpr (ne_of_mem_of_not_mem hb hne)
-  apply sub_eq_zero.mp
-  apply eq_zero_of_encode_eq_zero d _ hdeg
-  apply polynomial_eq_zero S hne
-  · exact coeff_encode_bound d _ hprod hdeg (by simpa only [MvPolynomial.coeff_sub] using hc)
-  · intro b hb
-    rw [eval_encode, map_sub, he b hb, sub_self]
-
-theorem square_of_evaluations {s : ℕ} (axes : Fin s → Fin 13) (l : List (SectionPolynomial.Term s))
-    (hd : ∀ i t, t ∈ l → t.powers i ≤ 3) (S : Finset ℤ) (hne : 0 ∉ S)
-    (hc : ∀ m, |MvPolynomial.coeff m (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes)) -
-      MvPolynomial.coeff m (-(432 : MvPolynomial (Fin s) ℤ)*(SectionPolynomial.polynomial l)^2)| < ∏ b ∈ S, |b|)
-    (he : ∀ b ∈ S, let x := fun i : Fin s => b^(7^i.val)
-      SpectralEliminant.eliminant (MvPolynomial.eval x ∘ SpectralCoefficientBound.sectionGap axes) =
-        -(432:ℤ)*(SectionPolynomial.value x l)^2) :
-    SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes) =
-      -(432 : MvPolynomial (Fin s) ℤ)*(SectionPolynomial.polynomial l)^2 := by
-  apply eq_of_evaluations 6 _ _ S hne (SectionAxisDegrees.eliminant_degreeOf_le_six axes)
-    (SectionSquareCertificate.square_degree l hd) hc
-  intro b hb
-  rw [SpectralEliminant.map_eliminant, map_mul, map_neg, map_ofNat, map_pow, SectionPolynomial.eval_polynomial]
-  exact he b hb
-
-end OMA.MDO4.KroneckerBases
-
-namespace OMA.MDO4.ReducedHeightData
-
-open scoped Matrix
-
-private abbrev Mat := Matrix (Fin 14) (Fin 14) ℤ
-
-def matrices : Fin 15 → Mat := ![
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, -1, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 1, 2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, -1, 0],
-  !![0, 1, 1, 0, 0, -1, 0, 0, 0, 0, 1, -1, 1, 0;
-    1, -2, 0, -1, 0, 1, 1, -2, 1, 0, 0, 0, -1, -1;
-    1, 0, 0, 1, -1, -1, 0, 0, 0, 0, 1, -1, 1, 0;
-    0, -1, 1, 0, 0, 0, -1, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, -1, 0, 0, 1, 1, 1, -1, 0, 0, 0, 0, 1;
-    -1, 1, -1, 0, 1, 0, 0, 0, 0, 0, -2, 2, -1, 0;
-    0, 1, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, -2, 0, -1, 1, 0, 0, -2, 2, 0, -2, 2, -2, -2;
-    0, 1, 0, 1, -1, 0, 0, 2, -2, 0, 2, -2, 2, 2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0;
-    1, 0, 1, 0, 0, -2, 0, -2, 2, 0, 0, 0, 0, -2;
-    -1, 0, -1, 0, 0, 2, 0, 2, -2, 0, 0, 0, 0, 2;
-    1, -1, 1, 0, 0, -1, 0, -2, 2, 1, 0, 0, 0, -2;
-    0, -1, 0, -1, 1, 0, 0, -2, 2, 0, -2, 2, -2, -2],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 2, -1, -1, -2, 1, 0, 0, 0, 0, 1, 0;
-    0, 0, 0, -1, 0, 1, 1, 0, 0, 0, 1, -1, 0, 1;
-    0, 0, 0, -1, 1, 0, 1, -1, 0, 0, -1, 1, -1, -1;
-    0, 0, 0, -2, 1, 1, 2, -1, 0, 0, 0, 0, -1, 0;
-    0, 0, 0, 1, 0, -1, -1, 0, 0, 0, -1, 1, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1;
-    0, 0, 0, 0, 1, -1, 0, -1, 1, 1, -2, 2, -1, -2;
-    0, 0, 0, 0, -1, 1, 0, 1, 0, 0, 2, -2, 1, 2;
-    0, 0, 0, 1, 0, -1, -1, 0, 0, 0, -1, 1, 0, -1;
-    0, 0, 0, 0, 1, -1, 0, -1, 1, 1, -2, 2, -1, -2],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 1, -2, 0, -2, 2, 0, -1, 2, -1, -2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 1, -2, 0, -2, 2, 0, -1, 2, -1, -2;
-    0, 0, 0, 0, -1, 2, 0, 2, -2, 0, 1, -2, 1, 2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, -1, 0;
-    0, 0, 0, 0, 0, -1, 0, -1, 1, -1, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 2, 0, 2, -2, 2, 0, 0, 0, 2;
-    0, 0, 0, 0, 0, -1, 0, -1, 1, -1, 0, 0, 0, -1;
-    0, 0, 0, 0, 1, -2, 0, -2, 2, 0, -1, 2, -1, -2],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 1, 0, 1, -2, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-  !![0, 0, 1, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, -1, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    1, -1, 0, 0, 0, 0, 1, -1, 0, 0, 1, -1, 0, 0;
-    0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, 0;
-    0, 0, 1, -1, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    -1, 1, -1, 1, 0, 0, -1, 2, -1, 0, -1, 1, 0, 1;
-    1, -1, 0, 0, 0, 0, 1, -1, 0, 0, 1, -1, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 1, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, -1, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    -1, 1, 0, 0, 0, 0, -1, 1, 0, 0, -1, 1, 0, 0],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 1, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 1, 0, 1, -1, 0, 0, 1, -1, 0, 1, -1, 1, 1;
-    0, 0, 1, 0, 0, -1, -1, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, -1, 0, 0, 1, 1, 1, -1, 0, 0, 0, 0, 1;
-    0, -1, 0, -1, 1, 0, 0, -1, 1, 0, -1, 1, -1, -1;
-    0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, -1, 1, -1, 1, -1, 0, -2, 2, 0, -1, 1, -1, -2;
-    0, 1, -1, 1, -1, 1, 0, 2, -2, 0, 1, -1, 1, 2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 1, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, -1, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, 0, 1, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, -1, 1, -1, 1, -1, 0, -2, 2, 0, -1, 1, -1, -2],
-  !![0, 1, 0, 1, -1, 0, 0, 1, -1, 0, 1, -1, 1, 1;
-    1, -2, 0, -1, 1, 0, 1, -2, 1, 0, 0, 0, -1, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    1, -1, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    -1, 1, 0, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, 0, 0, -1, 1, 0, 0, -1, 1, 0, -1, 1, -1, -1;
-    0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    1, -2, 0, -1, 1, -1, 0, -2, 2, 0, -1, 1, -1, -2;
-    -1, 1, 0, 1, -1, 1, 0, 2, -2, 0, 1, -1, 1, 2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    1, 0, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    -1, 0, 0, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    1, -1, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    1, -1, 0, -1, 1, -1, 0, -2, 2, 0, -1, 1, -1, -2],
-  !![0, 1, 1, 0, 0, -1, -1, 0, 0, 0, 1, -1, 1, 0;
-    1, -2, 0, -1, 0, 1, 1, -1, 1, 0, 0, 0, -1, -1;
-    1, 0, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, -1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    -1, 1, -1, 1, 0, 0, 0, 1, -1, 0, -1, 1, 0, 1;
-    -1, 1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, -1, -1, 0, 0, 1, 1, 0, 0, 0, -1, 1, -1, 0;
-    0, 1, 1, 0, 0, -1, -1, 0, 0, 0, 1, -1, 1, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    1, 0, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    -1, 0, 0, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    1, -1, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, -1, -1, 0, 0, 1, 1, 0, 0, 0, -1, 1, -1, 0],
-  !![0, 0, 1, -1, 1, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, -1, 1, -1, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    1, -1, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    -1, 1, 0, 0, 0, 1, 0, 1, -1, 0, 0, 0, 0, 1;
-    1, -1, 0, 0, 0, -1, 0, -1, 1, 0, 0, 0, 0, -1;
-    -1, 1, -1, 1, -1, 2, 0, 2, -2, 0, 0, -1, 1, 2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    -1, 1, -1, 1, -1, 2, 0, 2, -2, 0, 0, 0, 0, 2;
-    1, -1, 1, -1, 1, -2, 0, -2, 2, 0, 0, 0, 0, -2;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0;
-    -1, 1, -1, 1, -1, 2, 0, 2, -2, 0, 0, 0, 0, 2],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0;
-    0, 1, 0, 1, 0, -1, -2, 1, 0, 0, 0, 0, 1, 0;
-    0, -1, 0, -1, 0, 1, 1, 0, 0, 0, 0, -1, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 1, -1, 0, 0, 1, -1, 0, 1, -1, 1, 1;
-    0, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, -1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, -1, 1, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, -1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 1, 0;
-    0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0;
-    0, 0, -1, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0;
-    0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0;
-    0, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0],
-  !![0, 1, 0, 0, 0, 0, 0, 1, -1, 0, 1, -1, 1, 1;
-    1, -2, 0, -1, 0, 1, 1, -2, 1, 0, 0, 0, -1, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, -1, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, 1, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 1;
-    1, -2, 0, -1, 0, 1, 1, -2, 1, 0, 0, 0, -1, -1;
-    -1, 1, 0, 1, 0, -1, -1, 1, 0, 0, 0, 0, 1, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 1, 0;
-    1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0;
-    -1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0;
-    1, -1, 0, 0, 0, 0, 0, -1, 1, 1, 0, 0, 0, -1;
-    1, -1, 0, -1, 0, 1, 1, -1, 0, 0, 0, 0, -1, 0],
-  !![0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    1, -1, 0, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0, 0, 0],
-  !![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
-    0, 0, 1, -1, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, 1, 0, 1, -1, -1, -1, 1, 0, 0, 0, 0, 1, 0;
-    0, -1, 1, -2, 1, 1, 1, -2, 1, 0, 0, 0, -1, -1;
-    0, 0, -1, 1, 0, 0, 0, 1, -1, 0, -1, 1, 0, 0;
-    0, 0, -1, 1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, 0, -1, 1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 1;
-    0, -1, 1, -2, 1, 1, 1, -2, 1, 0, 0, 0, -1, -1;
-    0, 1, 0, 1, -1, -1, -1, 1, 0, 0, 0, 0, 1, 0;
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1;
-    0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0;
-    0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0;
-    0, 0, 1, -1, 0, 0, 0, -1, 1, 0, 0, 0, 0, -1;
-    0, -1, 0, -1, 0, 1, 1, -1, 0, -1, 0, 0, -1, 0]]
-
-end OMA.MDO4.ReducedHeightData
-
-namespace OMA.MDO4.ReducedHeightValue
-
-open scoped BigOperators Matrix
-
-open Matrix SpectralMatching SpectralCubic SpectralHeight SpectralEliminant
-
-open BlockGapCoordinates (exceptionalInt ordinaryInt)
-
-open ExactDeterminant
-
-open TripleKroneckerValue (gap cleared eliminant_eq_of_evaluate_cleared)
-
-private abbrev Vec := Fin 14 → ℤ
-
-private abbrev Mat := Matrix (Fin 14) (Fin 14) ℤ
-
-private def rotate : Fin 14 ≃ Fin 14 where
-  toFun i := i + 4
-  invFun i := i - 4
-  left_inv := by decide +kernel
-  right_inv := by decide +kernel
-
-private theorem rotate_kernel (j : Fin 14) (hj : j.val < 10) : 4 ≤ (rotate j).val := by
-  revert j
-  decide +kernel
-
-private def adapted (A : Mat) : Mat :=
-  (basisᵀ * A * basis).submatrix rotate rotate
-
-private theorem det_adapted (A : Mat) : (adapted A).det = A.det := by
-  have h := congrArg Matrix.det (basis_inverse (K := ℤ))
-  rw [Matrix.det_mul, Matrix.det_one] at h
-  have hs : (basis : Mat).det ^ 2 = 1 := by
-    obtain hb | hb := Int.isUnit_eq_one_or (IsUnit.of_mul_eq_one _ h)
-    · rw [hb, one_pow]
-    · rw [hb]; norm_num
-  unfold adapted
-  rw [Matrix.det_submatrix_equiv_self, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
-  calc
-    _ = (basis : Mat).det ^ 2 * A.det := by ring
-    _ = _ := by rw [hs, one_mul]
-
-private def adaptedHessian : Vec →ₗ[ℤ] Mat where
-  toFun g := adapted (hessian g)
-  map_add' x y := by
-    ext i j
-    simp [adapted, hessian_add, Matrix.mul_add, Matrix.add_mul]
-  map_smul' r g := by
-    change adapted (hessian (r • g)) = r • adapted (hessian g)
-    unfold adapted
-    rw [hessian_smul, Matrix.mul_smul, Matrix.smul_mul]
-    rfl
-
-private def e : Vec := fun j => exceptionalInt (basisIndex j)
-
-private def axis (a : Fin 13) : Vec := fun j => ordinaryInt a (basisIndex j)
-
-private theorem gap_eq {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) :
-    gap axes x = e + ∑ a, x a • axis (axes a) := by
-  funext j
-  simp [gap, e, axis, Finset.sum_apply]
-
-private theorem adapted_shift_zero (i j : Fin 14) (hj : j.val < 10) :
-    adapted shift i j = 0 :=
-  transformed_shift_kernel (rotate i) (rotate j) (rotate_kernel j hj)
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem shift_data : ReducedHeightData.matrices 0 = adapted shift := by
-  decide +kernel
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem exceptional_data : ReducedHeightData.matrices 1 = adaptedHessian e := by
-  decide +kernel
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem axes_data (a : Fin 13) :
-    ReducedHeightData.matrices a.succ.succ = adaptedHessian (axis a) := by
-  fin_cases a <;> decide +kernel
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private abbrev compressionIndex (i : Fin 9) : Fin 14 := Fin.castLE (by decide : 9 ≤ 14) i
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem compression_apply (g : Vec) (i j : Fin 9) :
-    adaptedHessian g (compressionIndex i) (compressionIndex j) = compression g i j := by
-  fin_cases i <;> fin_cases j <;> rfl
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-theorem compression_reference (i j : Fin 9) :
-    compression (fun k => exceptionalInt (basisIndex k)) i j =
-      ReducedHeightData.matrices 1 (compressionIndex i) (compressionIndex j) := by
-  rw [exceptional_data]
-  exact (compression_apply e i j).symm
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-theorem compression_ordinary (a : Fin 13) (i j : Fin 9) :
-    compression (fun k => ordinaryInt a (basisIndex k)) i j =
-      ReducedHeightData.matrices a.succ.succ (compressionIndex i) (compressionIndex j) := by
-  rw [axes_data]
-  exact (compression_apply (axis a) i j).symm
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private def heightHessian {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) : Mat :=
-  ReducedHeightData.matrices 1 +
-    ∑ a, x a • ReducedHeightData.matrices (axes a).succ.succ
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem heightHessian_eq {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) :
-    heightHessian axes x = adaptedHessian (gap axes x) := by
-  rw [heightHessian, gap_eq, map_add, map_sum, exceptional_data]
-  simp only [map_smul, axes_data]
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-def matrix {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) : Mat :=
-  let g := gap axes x
-  let G := heightHessian axes x
-  Matrix.of fun i j =>
-    if j.val < 10 then -G i j
-    else cubic g * ReducedHeightData.matrices 0 i j - (3 * quadratic g) * G i j
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem matrix_product {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) :
-    matrix axes x * Matrix.diagonal (fun j => if j.val < 10 then 3 * quadratic (gap axes x) else 1) =
-      adapted (cleared (gap axes x)) := by
-  let g := gap axes x
-  have he : adapted (cleared g) = cubic g • adapted shift - (3 * quadratic g) • adaptedHessian g := by
-    change adaptedHessian (cubic g • ones - (3 * quadratic g) • g) = _
-    rw [map_sub, map_smul, map_smul]
-    rfl
-  rw [he]
-  ext i j
-  rw [Matrix.mul_diagonal]
-  change (matrix axes x) i j * (if j.val < 10 then 3 * quadratic g else 1) =
-    cubic g * adapted shift i j - (3 * quadratic g) * adaptedHessian g i j
-  by_cases hj : j.val < 10
-  · simp only [matrix, Matrix.of_apply, if_pos hj, heightHessian_eq,
-      adapted_shift_zero i j hj, mul_zero, zero_sub]
-    ring
-  · simp only [matrix, Matrix.of_apply, if_neg hj, heightHessian_eq, shift_data, mul_one]
-    rfl
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-private theorem product_scalars (k : ℤ) : (∏ j : Fin 14, if j.val < 10 then k else 1) = k^10 := by
-  norm_num [Fin.prod_univ_succ]
-  ring
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-theorem cleared_det {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) :
-    (cleared (gap axes x)).det = (matrix axes x).det * (3 * quadratic (gap axes x))^10 := by
-  have h := congrArg Matrix.det (matrix_product axes x)
-  rw [Matrix.det_mul, Matrix.det_diagonal, det_adapted, product_scalars] at h
-  exact h.symm
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 10000000 in
-theorem eliminant_eq_of_reduced {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) (q : ℤ)
-    (hk : quadratic (gap axes x) ≠ 0)
-    (hdet : evaluateFast (matrix axes x) = -(3 : ℤ)^4 * (quadratic (gap axes x))^2 * (4*q)^2) :
-    eliminant (gap axes x) = -(432 : ℤ) * q^2 := by
-  apply eliminant_eq_of_evaluate_cleared _ _ hk
-  rw [evaluate_eq_det, cleared_det, ← evaluateFast_eq_det, hdet]
-  ring
-
-end OMA.MDO4.ReducedHeightValue
-
-namespace OMA.MDO4.SharpSectionBoundData
-
-open scoped BigOperators Matrix
-
-open Matrix SpectralMatching SpectralCubic SpectralHeight SpectralEliminant
-
-open BlockGapCoordinates (exceptionalInt ordinaryInt)
-
-private abbrev Vec := Fin 14 → ℤ
-
-def e : Vec := fun i => exceptionalInt (basisIndex i)
-
-def ordinary (a : Fin 13) : Vec := fun i => ordinaryInt a (basisIndex i)
-
-def direction (a : Fin 14) : Vec := Fin.cases e ordinary a
-
-def quadraticMass (a : Fin 14) : ℕ :=
-  ∑ b : Fin 14, (polar (direction a) ones (direction b)).natAbs
-
-def cubicMass (a : Fin 14) : ℕ :=
-  ∑ b : Fin 14, ∑ c : Fin 14, (polar (direction a) (direction b) (direction c)).natAbs
-
-def heightEntry (m : ℤ) (i j : Fin 14) : ℕ :=
-  (hessian (m • ones - e) i j).natAbs + ∑ a : Fin 13, (hessian (ordinary a) i j).natAbs
-
-def compressionEntry (i j : Fin 9) : ℕ :=
-  (compression e i j).natAbs + ∑ a : Fin 13, (compression (ordinary a) i j).natAbs
-
-def heights : Fin 4 → ℤ := ![0, 1, -1, 2]
-
-def heightBounds : Fin 4 → ℕ :=
-  ![2291405232908795904000, 2646467266035748700160, 38592664978436401397760, 26990512166834012160000]
-
-def compressionBound : ℕ := 999830386114560
-
-structure Bounds : Prop where
-  quadratic : (∑ a, quadraticMass a) = 56
-  cubic : (∑ a, cubicMass a) = 516
-  height (m : Fin 4) : (∏ j : Fin 14, ∑ i : Fin 14, heightEntry (heights m) i j) ≤ heightBounds m
-  compression : (∏ j : Fin 9, ∑ i : Fin 9, compressionEntry i j) ≤ compressionBound
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private def quadraticMassTable : Fin 14 → ℕ := ![8, 4, 4, 4, 0, 0, 0, 0, 6, 6, 6, 6, 6, 6]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private def cubicMassTable : Fin 14 → ℕ := ![112, 4, 4, 4, 32, 32, 32, 32, 44, 44, 44, 44, 44, 44]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_left {R : Type*} [CommRing R] (x y z : Fin 14 → R) :
-    polar x y z = (hessian y *ᵥ x) ⬝ᵥ z := by
-  unfold polar
-  rw [dotProduct_mulVec, ← mulVec_transpose, hessian_transpose]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private def fastCubicMass (a : Fin 14) : ℕ :=
-  ∑ b : Fin 14, let left := hessian (direction b) *ᵥ direction a
-    ∑ c : Fin 14, (left ⬝ᵥ direction c).natAbs
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem fastCubicMass_eq (a : Fin 14) : cubicMass a = fastCubicMass a := by
-  simp only [cubicMass, fastCubicMass, polar_left]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem quadraticMass_entry (a : Fin 14) : quadraticMass a = quadraticMassTable a := by
-  fin_cases a <;> decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem cubicMass_entry (a : Fin 14) : cubicMass a = cubicMassTable a := by
-  rw [fastCubicMass_eq]
-  fin_cases a <;> decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem quadraticMass_eq : (∑ a, quadraticMass a) = 56 := by
-  simp_rw [quadraticMass_entry]
-  decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem cubicMass_eq : (∑ a, cubicMass a) = 516 := by
-  simp_rw [cubicMass_entry]
-  decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private def heightColumns : Fin 4 → Fin 14 → ℕ :=
-  ![![34, 72, 36, 38, 30, 72, 106, 30, 32, 16, 38, 8, 20, 32],
-    ![42, 66, 44, 36, 32, 66, 96, 32, 32, 14, 36, 10, 18, 32],
-    ![48, 86, 52, 46, 38, 86, 116, 38, 32, 20, 46, 12, 24, 32],
-    ![54, 78, 60, 42, 40, 78, 94, 40, 32, 18, 42, 14, 20, 32]]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem heightColumn_check (m : Fin 4) (j : Fin 14) :
-    (∑ i : Fin 14, heightEntry (heights m) i j) = heightColumns m j := by
-  fin_cases m <;> fin_cases j <;> decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem heightBound_check (m : Fin 4) :
-    (∏ j : Fin 14, ∑ i : Fin 14, heightEntry (heights m) i j) ≤ heightBounds m := by
-  simp_rw [heightColumn_check]
-  fin_cases m <;> decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private def compressionColumns : Fin 9 → ℕ := ![26, 56, 32, 48, 32, 54, 42, 88, 70]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private abbrev slot (i : Fin 9) : Fin 14 := Fin.castLE (by decide : 9 ≤ 14) i
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private def compressionEntryData (i j : Fin 9) : ℕ :=
-  (ReducedHeightData.matrices 1 (slot i) (slot j)).natAbs +
-    ∑ a : Fin 13, (ReducedHeightData.matrices a.succ.succ (slot i) (slot j)).natAbs
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem compressionEntry_eq (i j : Fin 9) :
-    compressionEntry i j = compressionEntryData i j := by
-  have he : compression e i j = ReducedHeightData.matrices 1 (slot i) (slot j) :=
-    ReducedHeightValue.compression_reference i j
-  have ho (a : Fin 13) :
-      compression (ordinary a) i j = ReducedHeightData.matrices a.succ.succ (slot i) (slot j) :=
-    ReducedHeightValue.compression_ordinary a i j
-  simp only [compressionEntry, compressionEntryData, he, ho]
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem compressionColumn_check (j : Fin 9) :
-    (∑ i : Fin 9, compressionEntry i j) = compressionColumns j := by
-  simp_rw [compressionEntry_eq]
-  fin_cases j <;> decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-private theorem compressionBound_check :
-    (∏ j : Fin 9, ∑ i : Fin 9, compressionEntry i j) ≤ compressionBound := by
-  simp_rw [compressionColumn_check]
-  decide +kernel
-
-set_option maxRecDepth 26000 in
-set_option maxHeartbeats 50000000 in
-theorem checked : Bounds :=
-  ⟨quadraticMass_eq, cubicMass_eq, heightBound_check, compressionBound_check⟩
-
-end OMA.MDO4.SharpSectionBoundData
-
-namespace OMA.MDO4.SharpSectionBound
-
-open scoped BigOperators Matrix
-
-open Matrix MvPolynomial SpectralMatching SpectralCubic SpectralHeight SpectralEliminant
-
-open PolynomialBounds
-
-open SharpSectionBoundData
-
-open SpectralCoefficientBound (sectionGap)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private abbrev P (s : ℕ) := MvPolynomial (Fin s) ℤ
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private abbrev Vec (R : Type*) := Fin 14 → R
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private abbrev Mat (R : Type*) := Matrix (Fin 14) (Fin 14) R
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private abbrev Compressed (R : Type*) := Matrix (Fin 9) (Fin 9) R
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem sum_embedding {α β : Type*} [Fintype α] [Fintype β]
-    (emb : α ↪ β) (b : β → ℕ) : (∑ i, b (emb i)) ≤ ∑ j, b j := by
-  classical
-  calc
-    _ = ∑ j ∈ (Finset.univ : Finset α).map emb, b j := by rw [Finset.sum_map]
-    _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by intros; positivity)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-theorem determinant_column_sums {ι α : Type*} [Fintype α] [DecidableEq α]
-    (A : Matrix α α (MvPolynomial ι ℤ)) (b : α → α → ℕ) (hb : ∀ i j, Majorized (A i j) (b i j)) :
-    Majorized A.det (∏ j, ∑ i, b i j) := by
-  classical
-  rw [Matrix.det_apply]
-  have h (σ : Equiv.Perm α) : Majorized (∏ i, A (σ i) i) (∏ i, b (σ i) i) :=
-    PolynomialBounds.prod Finset.univ _ _ (fun i _ => hb _ _)
-  have hs (σ : Equiv.Perm α) :
-      Majorized (Equiv.Perm.sign σ • ∏ i, A (σ i) i) (∏ i, b (σ i) i) := by
-    rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with e | e
-    · simpa [e] using h σ
-    · simpa [e] using PolynomialBounds.neg (h σ)
-  apply mono (PolynomialBounds.sum Finset.univ _ _ (fun σ _ => hs σ))
-  rw [Fintype.prod_sum (fun j i => b i j)]
-  let emb : Equiv.Perm α ↪ (α → α) := ⟨fun σ => σ, Equiv.coe_fn_injective⟩
-  exact sum_embedding emb (fun u => ∏ j, b (u j) j)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private def label {s : ℕ} (axes : Fin s ↪ Fin 13) : Fin (s+1) ↪ Fin 14 where
-  toFun := Fin.cases 0 (fun a => (axes a).succ)
-  inj' := by
-    intro i j h
-    induction i using Fin.cases with
-    | zero =>
-      induction j using Fin.cases with
-      | zero => rfl
-      | succ j => exact False.elim ((Fin.succ_ne_zero (axes j)) h.symm)
-    | succ i =>
-      induction j using Fin.cases with
-      | zero => exact False.elim ((Fin.succ_ne_zero (axes i)) h)
-      | succ j => exact congrArg Fin.succ (axes.injective (Fin.succ_injective _ h))
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-@[simp] private theorem label_succ {s : ℕ} (axes : Fin s ↪ Fin 13) (a : Fin s) :
-    label axes a.succ = (axes a).succ := by
-  change Fin.cases (motive := fun _ : Fin (s+1) => Fin 14) 0 (fun i => (axes i).succ) a.succ = _
-  rw [Fin.cases_succ]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private noncomputable def weight {s : ℕ} (a : Fin (s+1)) : P s := Fin.cases 1 X a
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem weight_bound {s : ℕ} (a : Fin (s+1)) : Majorized (weight a) 1 := by
-  refine Fin.cases ?_ (fun b => ?_) a
-  · exact PolynomialBounds.one
-  · exact variable_bound b
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem gap_expansion {s : ℕ} (axes : Fin s ↪ Fin 13) :
-    sectionGap axes =
-      ∑ a : Fin (s+1), weight a • ((C : ℤ →+* P s) ∘ direction (label axes a)) := by
-  funext i
-  simp [sectionGap, Finset.sum_apply, Fin.sum_univ_succ, weight, direction, e, ordinary]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private def hessianLinear (R : Type*) [CommRing R] : Vec R →ₗ[R] Mat R :=
-  { toFun := hessian
-    map_add' := hessian_add
-    map_smul' := hessian_smul }
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem hessian_sum {R α : Type*} [CommRing R] [Fintype α] (v : α → Vec R) :
-    hessian (∑ a, v a) = ∑ a, hessian (v a) :=
-  map_sum (hessianLinear R) v Finset.univ
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_sum_left {R α : Type*} [CommRing R] [Fintype α]
-    (f : α → Vec R) (y z : Vec R) :
-    polar (∑ i, f i) y z = ∑ i, polar (f i) y z := by
-  simp only [polar, sum_dotProduct]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_sum_middle {R α : Type*} [CommRing R] [Fintype α]
-    (x : Vec R) (f : α → Vec R) (z : Vec R) :
-    polar x (∑ i, f i) z = ∑ i, polar x (f i) z := by
-  simp only [polar, hessian_sum, Matrix.sum_mulVec, dotProduct_sum]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_sum_right {R α : Type*} [CommRing R] [Fintype α]
-    (x y : Vec R) (f : α → Vec R) :
-    polar x y (∑ i, f i) = ∑ i, polar x y (f i) := by
-  simp only [polar, Matrix.mulVec_sum, dotProduct_sum]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_smul_left {R : Type*} [CommRing R] (c : R) (x y z : Vec R) :
-    polar (c • x) y z = c * polar x y z := by
-  simp only [polar, smul_dotProduct, smul_eq_mul]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_smul_middle {R : Type*} [CommRing R] (c : R) (x y z : Vec R) :
-    polar x (c • y) z = c * polar x y z := by
-  simp only [polar, hessian_smul, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_smul_right {R : Type*} [CommRing R] (c : R) (x y z : Vec R) :
-    polar x y (c • z) = c * polar x y z := by
-  simp only [polar, Matrix.mulVec_smul, dotProduct_smul, smul_eq_mul]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_weighted_two {R α : Type*} [CommRing R] [Fintype α]
-    (w : α → R) (v : α → Vec R) (y : Vec R) :
-    polar (∑ a, w a • v a) y (∑ b, w b • v b) =
-      ∑ a, ∑ b, w a * (w b * polar (v a) y (v b)) := by
-  rw [polar_sum_left]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [polar_sum_right]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [polar_smul_left, polar_smul_right]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem polar_weighted_three {R α : Type*} [CommRing R] [Fintype α]
-    (w : α → R) (v : α → Vec R) :
-    polar (∑ a, w a • v a) (∑ b, w b • v b) (∑ c, w c • v c) =
-      ∑ a, ∑ b, ∑ c, w a * (w b * (w c * polar (v a) (v b) (v c))) := by
-  rw [polar_sum_left]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [polar_sum_middle]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [polar_sum_right]
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [polar_smul_left, polar_smul_middle, polar_smul_right]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem quadratic_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) :
-    Majorized (quadratic (sectionGap axes)) 56 := by
-  let v (a : Fin (s+1)) := direction (label axes a)
-  have hon : (C : ℤ →+* P s) ∘ ones = ones := by funext j; simp [ones]
-  have hexp : quadratic (sectionGap axes) =
-      ∑ a, ∑ b, weight a * (weight b * (C (polar (v a) ones (v b)) : P s)) := by
-    rw [quadratic, gap_expansion, polar_weighted_two]
-    apply Finset.sum_congr rfl
-    intro a _
-    apply Finset.sum_congr rfl
-    intro b _
-    rw [SpectralEliminant.map_polar, hon]
-  rw [hexp]
-  have hterm (a b : Fin (s+1)) :
-      Majorized (weight a * (weight b * (C (polar (v a) ones (v b)) : P s)))
-        (polar (v a) ones (v b)).natAbs := by
-    simpa using PolynomialBounds.mul (weight_bound a)
-      (PolynomialBounds.mul (weight_bound b) (intConstant (polar (v a) ones (v b))))
-  apply mono (PolynomialBounds.sum Finset.univ _ _ (fun a _ =>
-    PolynomialBounds.sum Finset.univ _ _ (fun b _ => hterm a b)))
-  calc
-    _ ≤ ∑ a : Fin (s+1), quadraticMass (label axes a) :=
-      Finset.sum_le_sum fun a _ => sum_embedding (label axes)
-        (fun b => (polar (v a) ones (direction b)).natAbs)
-    _ ≤ _ := (sum_embedding (label axes) quadraticMass).trans_eq data.quadratic
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem cubic_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) :
-    Majorized (cubic (sectionGap axes)) 516 := by
-  let v (a : Fin (s+1)) := direction (label axes a)
-  have hexp : cubic (sectionGap axes) =
-      ∑ a, ∑ b, ∑ c, weight a * (weight b * (weight c * (C (polar (v a) (v b) (v c)) : P s))) := by
-    rw [cubic, gap_expansion, polar_weighted_three]
-    apply Finset.sum_congr rfl
-    intro a _
-    apply Finset.sum_congr rfl
-    intro b _
-    apply Finset.sum_congr rfl
-    intro c _
-    rw [SpectralEliminant.map_polar]
-  rw [hexp]
-  have hterm (a b c : Fin (s+1)) :
-      Majorized (weight a * (weight b * (weight c * (C (polar (v a) (v b) (v c)) : P s))))
-        (polar (v a) (v b) (v c)).natAbs := by
-    simpa using PolynomialBounds.mul (weight_bound a) (PolynomialBounds.mul (weight_bound b)
-      (PolynomialBounds.mul (weight_bound c) (intConstant (polar (v a) (v b) (v c)))))
-  apply mono (PolynomialBounds.sum Finset.univ _ _ (fun a _ =>
-    PolynomialBounds.sum Finset.univ _ _ (fun b _ =>
-      PolynomialBounds.sum Finset.univ _ _ (fun c _ => hterm a b c))))
-  calc
-    _ ≤ ∑ a : Fin (s+1), cubicMass (label axes a) := by
-      apply Finset.sum_le_sum
-      intro a _
-      calc
-        _ ≤ ∑ b : Fin (s+1), ∑ c : Fin 14,
-              (polar (v a) (v b) (direction c)).natAbs :=
-          Finset.sum_le_sum fun b _ => sum_embedding (label axes)
-            (fun c => (polar (v a) (v b) (direction c)).natAbs)
-        _ ≤ _ := sum_embedding (label axes)
-          (fun b => ∑ c : Fin 14, (polar (v a) (direction b) (direction c)).natAbs)
-    _ ≤ _ := (sum_embedding (label axes) cubicMass).trans_eq data.cubic
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem gap_affine {s : ℕ} (axes : Fin s ↪ Fin 13) :
-    sectionGap axes = ((C : ℤ →+* P s) ∘ e) +
-      ∑ a : Fin s, (X a : P s) • ((C : ℤ →+* P s) ∘ ordinary (axes a)) := by
-  funext i
-  simp [sectionGap, Finset.sum_apply, e, ordinary]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem bound_affine {s : ℕ} (axes : Fin s ↪ Fin 13) (c : ℤ) (b : Fin 13 → ℤ) :
-    Majorized (C c + ∑ a : Fin s, X a * C (b (axes a))) (c.natAbs + ∑ a, (b a).natAbs) := by
-  apply PolynomialBounds.add (intConstant c)
-  have h (a : Fin s) : Majorized (X a * C (b (axes a))) (b (axes a)).natAbs := by
-    simpa using PolynomialBounds.mul (variable_bound a) (intConstant (b (axes a)))
-  exact mono (PolynomialBounds.sum Finset.univ _ _ (fun i _ => h i)) (sum_embedding axes (fun a => (b a).natAbs))
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem hessian_sub {R : Type*} [CommRing R] (x y : Vec R) :
-    hessian (x-y) = hessian x - hessian y :=
-  (hessianLinear R).map_sub x y
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem height_section_entry {s : ℕ} (axes : Fin s ↪ Fin 13) (m : ℤ) (i j : Fin 14) :
-    Majorized (hessian (((C m : P s) • (ones : Vec (P s))) - sectionGap axes) i j) (heightEntry m i j) := by
-  rw [gap_affine, sub_add_eq_sub_sub, hessian_sub, hessian_sum]
-  have hbase : (C m : P s) • (ones : Vec (P s)) - ((C : ℤ →+* P s) ∘ e) =
-      (C : ℤ →+* P s) ∘ (m • (ones : Vec ℤ) - e) := by
-    funext k
-    change ((C m : P s) * 1 - C (e k)) = C (m * 1 - e k)
-    rw [map_sub, map_mul, map_one]
-  rw [hbase, ← SpectralEliminant.map_hessian]
-  simp only [Matrix.sub_apply, Matrix.map_apply, hessian_smul, Matrix.sum_apply,
-    ← SpectralEliminant.map_hessian, Matrix.smul_apply, smul_eq_mul]
-  rw [sub_eq_add_neg, ← Finset.sum_neg_distrib]
-  simp only [← mul_neg, ← map_neg]
-  simpa only [heightEntry, Int.natAbs_neg] using
-    (bound_affine axes ((hessian (m • ones - e)) i j) (fun a => -hessian (ordinary a) i j))
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private def middle (i : Fin 9) : Fin 14 := ⟨i.val + 4, by omega⟩
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private def compressionLinear (R : Type*) [CommRing R] : Vec R →ₗ[R] Compressed R where
-  toFun := compression
-  map_add' x y := by
-    simp only [compression_eq, hessian_add, Matrix.mul_add, Matrix.add_mul]
-    rfl
-  map_smul' r x := by
-    change compression (r • x) = r • compression x
-    simp only [compression_eq, hessian_smul, Matrix.mul_smul, Matrix.smul_mul]
-    rfl
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem compression_map {s : ℕ} (v : Vec ℤ) :
-    (compression v).map (C : ℤ →+* P s) = compression (C ∘ v) := by
-  have hb : (basis : Mat ℤ).map (C : ℤ →+* P s) = basis := by
-    ext i j
-    simp only [basis, Matrix.map_apply, Int.coe_castRingHom, map_intCast]
-  simp only [compression_eq, ← Matrix.submatrix_map, Matrix.map_mul, Matrix.transpose_map, hb,
-    SpectralEliminant.map_hessian]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem compression_section_entry {s : ℕ} (axes : Fin s ↪ Fin 13) (i j : Fin 9) :
-    Majorized (compression (sectionGap axes) i j) (compressionEntry i j) := by
-  have h := congrArg (fun X : Compressed (P s) => X i j)
-    (congrArg (compressionLinear (P s)) (gap_affine axes))
-  simp only [map_add, map_sum, map_smul] at h
-  change compression (sectionGap axes) i j =
-    ((compression ((C : ℤ →+* P s) ∘ e) +
-    ∑ a : Fin s, (X a : P s) • compression ((C : ℤ →+* P s) ∘ ordinary (axes a))) :
-      Compressed (P s)) i j at h
-  rw [h]
-  simpa only [← compression_map, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.map_apply, compressionEntry] using
-    bound_affine axes (compression e i j) (fun a => compression (ordinary a) i j)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private noncomputable def heightValue {s : ℕ} (v : Vec (P s)) (m : ℤ) : P s :=
-  (pencil v).det.eval (C m)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem height_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) (m : Fin 4) :
-    Majorized (heightValue (sectionGap axes) (heights m)) (heightBounds m) := by
-  rw [heightValue, determinant_eval]
-  exact mono (determinant_column_sums _ _ (height_section_entry axes (heights m))) (data.height m)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem compression_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) :
-    Majorized (compression (sectionGap axes)).det compressionBound :=
-  mono (determinant_column_sums _ _ (compression_section_entry axes)) data.compression
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem eval_cubic {R : Type*} [CommRing R] (p : Polynomial R) (hd : p.natDegree ≤ 3) (x : R) :
-    p.eval x = p.coeff 0 + p.coeff 1*x + p.coeff 2*x^2 + p.coeff 3*x^3 := by
-  rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_iff.mpr hd)]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one, mul_one]
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem height_coeffs {s : ℕ} (g : Vec (P s)) (m : ℤ) :
-    heightValue g m = (pencil g).det.coeff 0 + (pencil g).det.coeff 1 * C m +
-      (pencil g).det.coeff 2 * C m ^ 2 + (pencil g).det.coeff 3 * C m ^ 3 :=
-  eval_cubic _ (determinant_degree g) (C m)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem six_eliminant {s : ℕ} (g : Vec (P s)) :
-    6 * eliminant g =
-      162 * (quadratic g)^2 * heightValue g 0 +
-      9 * cubic g * quadratic g *
-        (6*heightValue g 1 - 2*heightValue g (-1) - 3*heightValue g 0 - heightValue g 2) +
-      9 * (cubic g)^2 * (heightValue g 1 + heightValue g (-1) - 2*heightValue g 0) +
-      6 * (cubic g)^3 * (compression g).det := by
-  simp only [eliminant, height_coeffs, map_zero, map_one, map_neg, map_ofNat]
-  ring
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem scalar {s : ℕ} (n : ℕ) : Majorized (n : P s) n := by
-  simpa using natConstant (ι := Fin s) n
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-private theorem eliminant_coeff_bound_of_data {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) (u : Fin s →₀ ℕ) :
-    |coeff u (eliminant (sectionGap axes))| ≤ (2 : ℤ)^95 := by
-  let g := sectionGap axes
-  have hk := quadratic_section data axes
-  have hc := cubic_section data axes
-  have h₀ := height_section data axes 0
-  have h₁ := height_section data axes 1
-  have hm := height_section data axes 2
-  have h₂ := height_section data axes 3
-  have hd₁ := PolynomialBounds.sub (PolynomialBounds.sub (PolynomialBounds.sub
-    (PolynomialBounds.mul (scalar 6) h₁) (PolynomialBounds.mul (scalar 2) hm))
-    (PolynomialBounds.mul (scalar 3) h₀)) h₂
-  have hd₂ := PolynomialBounds.sub (PolynomialBounds.add h₁ hm) (PolynomialBounds.mul (scalar 2) h₀)
-  have a := PolynomialBounds.mul (PolynomialBounds.mul (scalar 162) (PolynomialBounds.pow hk 2)) h₀
-  have b := PolynomialBounds.mul (PolynomialBounds.mul (PolynomialBounds.mul (scalar 9) hc) hk) hd₁
-  have c := PolynomialBounds.mul (PolynomialBounds.mul (scalar 9) (PolynomialBounds.pow hc 2)) hd₂
-  have d := PolynomialBounds.mul (PolynomialBounds.mul (scalar 6) (PolynomialBounds.pow hc 3))
-    (compression_section data axes)
-  have h : Majorized (6 * eliminant g) (6 * 2^95) := by
-    rw [six_eliminant]
-    exact mono (PolynomialBounds.add (PolynomialBounds.add (PolynomialBounds.add a b) c) d) (by decide +kernel)
-  have hu := abs_coeff_le h u
-  have hC : (6 : P s) = C (6 : ℤ) := by norm_num
-  rw [hC, coeff_C_mul, abs_mul] at hu
-  norm_num at hu
-  change |coeff u (eliminant g)| ≤ _
-  omega
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-theorem eliminant_coeff_bound {s : ℕ} (axes : Fin s ↪ Fin 13) (u : Fin s →₀ ℕ) :
-    |coeff u (eliminant (sectionGap axes))| ≤ (2 : ℤ)^95 :=
-  eliminant_coeff_bound_of_data SharpSectionBoundData.checked axes u
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 50000000 in
-theorem difference_bound {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
-    (hq : Majorized q (2^16)) (u : Fin s →₀ ℕ) :
-    |coeff u (eliminant (sectionGap axes)) -
-      coeff u (-(432 : MvPolynomial (Fin s) ℤ) * q^2)| < (2 : ℤ)^97 := by
-  have hC : -(432 : P s) = C (-432 : ℤ) := by norm_num
-  have hs : Majorized (-(432 : P s) * q^2) (432*(2^16)^2) := by
-    rw [hC]
-    exact PolynomialBounds.mul (intConstant (-432 : ℤ)) (PolynomialBounds.pow hq 2)
-  exact (abs_sub _ _).trans_lt ((add_le_add (eliminant_coeff_bound axes u)
-    (abs_coeff_le hs u)).trans_lt (by decide +kernel))
-
-end OMA.MDO4.SharpSectionBound
-
-namespace OMA.MDO4.SixKroneckerKernel
-
-open scoped BigOperators
-
-open SpectralCubic (quadratic)
-
-open SpectralEliminant (eliminant)
-
-open TripleKroneckerValue (point gap)
-
-open SectionPolynomial (Term value)
-
-def exponent : Fin 3 → ℕ := ![31, 32, 34]
-
-def base (i : Fin 3) : ℤ := 2^(exponent i)
-
-theorem base_injective : Function.Injective base := by decide +kernel
-
-theorem base_ne_zero (i : Fin 3) : base i ≠ 0 := by
-  fin_cases i <;> decide +kernel
-
-theorem base_product : (∏ i : Fin 3, base i) = (2 : ℤ)^97 := by
-  decide +kernel
-
-def CheckedAt (axes : Fin 6 → Fin 13) (terms : List (Term 6)) (i : Fin 3) : Prop :=
-  let v := point 6 (base i)
-  let g := gap axes v
-  let q := value v terms
-  quadratic g ≠ 0 ∧
-    ExactDeterminant.evaluateFast (ReducedHeightValue.matrix axes v) =
-      -(3 : ℤ)^4 * (quadratic g)^2 * (4*q)^2
-
-instance (axes : Fin 6 → Fin 13) (terms : List (Term 6)) (i : Fin 3) :
-    Decidable (CheckedAt axes terms i) := by
-  unfold CheckedAt
-  infer_instance
-
-def Checked (j : Fin 103) (i : Fin 3) : Prop :=
-  CheckedAt (SixSectionData.axes j) (SixSectionData.terms j) i
-
-theorem eliminant_eq_of_checked (j : Fin 103) (i : Fin 3) (h : Checked j i) :
-    let v := point 6 (base i)
-    eliminant (gap (SixSectionData.axes j) v) =
-      -(432 : ℤ)*(value v (SixSectionData.terms j))^2 := by
-  exact ReducedHeightValue.eliminant_eq_of_reduced _ _ _ h.1 h.2
-
-end OMA.MDO4.SixKroneckerKernel
-
-namespace OMA.MDO4.SixKroneckerSquare
-
-open scoped BigOperators
-
-open MvPolynomial
-
-open SectionPolynomial (Term mass polynomial)
-
-open SixSectionData (axes terms)
-
-open SixKroneckerKernel (base Checked base_injective base_ne_zero base_product eliminant_eq_of_checked)
-
-open SpectralEliminant (eliminant)
-
-open SpectralCoefficientBound (sectionGap)
-
-section TableBounds
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private def TableChecked (j : Fin 103) : Prop :=
-  mass (terms j) ≤ 2^16 ∧ ∀ t ∈ terms j, ∀ i, t.powers i ≤ 3
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private instance (j : Fin 103) : Decidable (TableChecked j) := by
-  unfold TableChecked
-  infer_instance
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private theorem table_checked (j : Fin 103) : TableChecked j := by
-  fin_cases j <;> decide +kernel
-
-end TableBounds
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-theorem terms_mass_le (j : Fin 103) : mass (terms j) ≤ 2^16 :=
-  (table_checked j).1
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-theorem terms_powers_le (j : Fin 103) (i : Fin 6) (t : Term 6) (h : t ∈ terms j) :
-    t.powers i ≤ 3 :=
-  (table_checked j).2 t h i
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private def baseEmbedding : Fin 3 ↪ ℤ := ⟨base, base_injective⟩
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private def bases : Finset ℤ := Finset.univ.map baseEmbedding
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private theorem zero_not_mem_bases : 0 ∉ bases := by
-  intro h
-  obtain ⟨i, _, he⟩ := Finset.mem_map.mp h
-  exact base_ne_zero i he
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-private theorem product_abs_bases : (∏ b ∈ bases, |b|) = (2 : ℤ)^97 := by
-  rw [bases, Finset.prod_map]
-  change (∏ i : Fin 3, |base i|) = _
-  have hp (i : Fin 3) : 0 ≤ base i := by unfold base; positivity
-  simpa only [abs_of_nonneg (hp _)] using base_product
-
-set_option maxRecDepth 60000 in
-set_option maxHeartbeats 100000000 in
-theorem square_of_checked (j : Fin 103) (h : ∀ i, Checked j i) :
-    eliminant (sectionGap (axes j)) =
-      -(432 : MvPolynomial (Fin 6) ℤ)*(polynomial (terms j))^2 := by
-  apply KroneckerBases.square_of_evaluations (axes j) (terms j) (terms_powers_le j) bases zero_not_mem_bases
-  · rw [product_abs_bases]
-    exact SharpSectionBound.difference_bound _ _ (PolynomialBounds.mono
-      (SectionPolynomial.majorized_polynomial _) (terms_mass_le j))
-  · intro b hb
-    obtain ⟨i, _, rfl⟩ := Finset.mem_map.mp hb
-    dsimp only
-    rw [TripleSectionCertificate.eval_section_gap]
-    exact eliminant_eq_of_checked j i (h i)
-
-end OMA.MDO4.SixKroneckerSquare
-
-namespace OMA.MDO4.SixKroneckerBatch0
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check0_0 : Checked 0 0 := by
-  change CheckedAt ![5, 1, 2, 3, 4, 0] (SixSectionData.terms 0) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check0_1 : Checked 0 1 := by
-  change CheckedAt ![5, 1, 2, 3, 4, 0] (SixSectionData.terms 0) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check0_2 : Checked 0 2 := by
-  change CheckedAt ![5, 1, 2, 3, 4, 0] (SixSectionData.terms 0) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 1) (i : Fin 3) : Checked ⟨j.val + 0, by omega⟩ i := by
-  fin_cases j
-  fin_cases i
-  · exact check0_0
-  · exact check0_1
-  · exact check0_2
-
-end OMA.MDO4.SixKroneckerBatch0
-
-namespace OMA.MDO4.SixKroneckerBatch1
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check1_0 : Checked 1 0 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 7] (SixSectionData.terms 1) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check1_1 : Checked 1 1 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 7] (SixSectionData.terms 1) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check1_2 : Checked 1 2 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 7] (SixSectionData.terms 1) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check2_0 : Checked 2 0 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 9] (SixSectionData.terms 2) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check2_1 : Checked 2 1 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 9] (SixSectionData.terms 2) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check2_2 : Checked 2 2 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 9] (SixSectionData.terms 2) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check3_0 : Checked 3 0 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 10] (SixSectionData.terms 3) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check3_1 : Checked 3 1 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 10] (SixSectionData.terms 3) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check3_2 : Checked 3 2 := by
-  change CheckedAt ![0, 1, 2, 3, 4, 10] (SixSectionData.terms 3) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 3) (i : Fin 3) : Checked ⟨j.val + 1, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check1_0
-  · exact check1_1
-  · exact check1_2
-  · exact check2_0
-  · exact check2_1
-  · exact check2_2
-  · exact check3_0
-  · exact check3_1
-  · exact check3_2
-
-end OMA.MDO4.SixKroneckerBatch1
-
-namespace OMA.MDO4.SixKroneckerBatch4
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check4_0 : Checked 4 0 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 8] (SixSectionData.terms 4) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check4_1 : Checked 4 1 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 8] (SixSectionData.terms 4) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check4_2 : Checked 4 2 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 8] (SixSectionData.terms 4) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check5_0 : Checked 5 0 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 9] (SixSectionData.terms 5) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check5_1 : Checked 5 1 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 9] (SixSectionData.terms 5) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check5_2 : Checked 5 2 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 9] (SixSectionData.terms 5) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check6_0 : Checked 6 0 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 10] (SixSectionData.terms 6) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check6_1 : Checked 6 1 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 10] (SixSectionData.terms 6) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check6_2 : Checked 6 2 := by
-  change CheckedAt ![0, 1, 2, 3, 7, 10] (SixSectionData.terms 6) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 3) (i : Fin 3) : Checked ⟨j.val + 4, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check4_0
-  · exact check4_1
-  · exact check4_2
-  · exact check5_0
-  · exact check5_1
-  · exact check5_2
-  · exact check6_0
-  · exact check6_1
-  · exact check6_2
-
-end OMA.MDO4.SixKroneckerBatch4
-
-namespace OMA.MDO4.SixKroneckerBatch7
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check7_0 : Checked 7 0 := by
-  change CheckedAt ![0, 1, 2, 3, 8, 10] (SixSectionData.terms 7) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check7_1 : Checked 7 1 := by
-  change CheckedAt ![0, 1, 2, 3, 8, 10] (SixSectionData.terms 7) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check7_2 : Checked 7 2 := by
-  change CheckedAt ![0, 1, 2, 3, 8, 10] (SixSectionData.terms 7) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check8_0 : Checked 8 0 := by
-  change CheckedAt ![0, 1, 2, 7, 8, 9] (SixSectionData.terms 8) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check8_1 : Checked 8 1 := by
-  change CheckedAt ![0, 1, 2, 7, 8, 9] (SixSectionData.terms 8) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check8_2 : Checked 8 2 := by
-  change CheckedAt ![0, 1, 2, 7, 8, 9] (SixSectionData.terms 8) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check9_0 : Checked 9 0 := by
-  change CheckedAt ![0, 1, 2, 7, 9, 11] (SixSectionData.terms 9) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check9_1 : Checked 9 1 := by
-  change CheckedAt ![0, 1, 2, 7, 9, 11] (SixSectionData.terms 9) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check9_2 : Checked 9 2 := by
-  change CheckedAt ![0, 1, 2, 7, 9, 11] (SixSectionData.terms 9) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check10_0 : Checked 10 0 := by
-  change CheckedAt ![0, 1, 2, 7, 9, 12] (SixSectionData.terms 10) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check10_1 : Checked 10 1 := by
-  change CheckedAt ![0, 1, 2, 7, 9, 12] (SixSectionData.terms 10) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check10_2 : Checked 10 2 := by
-  change CheckedAt ![0, 1, 2, 7, 9, 12] (SixSectionData.terms 10) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 4) (i : Fin 3) : Checked ⟨j.val + 7, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check7_0
-  · exact check7_1
-  · exact check7_2
-  · exact check8_0
-  · exact check8_1
-  · exact check8_2
-  · exact check9_0
-  · exact check9_1
-  · exact check9_2
-  · exact check10_0
-  · exact check10_1
-  · exact check10_2
-
-end OMA.MDO4.SixKroneckerBatch7
-
-namespace OMA.MDO4.SixKroneckerBatch11
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check11_0 : Checked 11 0 := by
-  change CheckedAt ![6, 1, 3, 4, 5, 0] (SixSectionData.terms 11) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check11_1 : Checked 11 1 := by
-  change CheckedAt ![6, 1, 3, 4, 5, 0] (SixSectionData.terms 11) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check11_2 : Checked 11 2 := by
-  change CheckedAt ![6, 1, 3, 4, 5, 0] (SixSectionData.terms 11) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 1) (i : Fin 3) : Checked ⟨j.val + 11, by omega⟩ i := by
-  fin_cases j
-  fin_cases i
-  · exact check11_0
-  · exact check11_1
-  · exact check11_2
-
-end OMA.MDO4.SixKroneckerBatch11
-
-namespace OMA.MDO4.SixKroneckerBatch12
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check12_0 : Checked 12 0 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 7] (SixSectionData.terms 12) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check12_1 : Checked 12 1 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 7] (SixSectionData.terms 12) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check12_2 : Checked 12 2 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 7] (SixSectionData.terms 12) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check13_0 : Checked 13 0 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 8] (SixSectionData.terms 13) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check13_1 : Checked 13 1 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 8] (SixSectionData.terms 13) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check13_2 : Checked 13 2 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 8] (SixSectionData.terms 13) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check14_0 : Checked 14 0 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 9] (SixSectionData.terms 14) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check14_1 : Checked 14 1 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 9] (SixSectionData.terms 14) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check14_2 : Checked 14 2 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 9] (SixSectionData.terms 14) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check15_0 : Checked 15 0 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 10] (SixSectionData.terms 15) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check15_1 : Checked 15 1 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 10] (SixSectionData.terms 15) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check15_2 : Checked 15 2 := by
-  change CheckedAt ![0, 1, 3, 4, 5, 10] (SixSectionData.terms 15) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check16_0 : Checked 16 0 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 8] (SixSectionData.terms 16) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check16_1 : Checked 16 1 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 8] (SixSectionData.terms 16) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check16_2 : Checked 16 2 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 8] (SixSectionData.terms 16) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 12, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check12_0
-  · exact check12_1
-  · exact check12_2
-  · exact check13_0
-  · exact check13_1
-  · exact check13_2
-  · exact check14_0
-  · exact check14_1
-  · exact check14_2
-  · exact check15_0
-  · exact check15_1
-  · exact check15_2
-  · exact check16_0
-  · exact check16_1
-  · exact check16_2
-
-end OMA.MDO4.SixKroneckerBatch12
-
-namespace OMA.MDO4.SixKroneckerBatch17
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check17_0 : Checked 17 0 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 9] (SixSectionData.terms 17) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check17_1 : Checked 17 1 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 9] (SixSectionData.terms 17) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check17_2 : Checked 17 2 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 9] (SixSectionData.terms 17) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check18_0 : Checked 18 0 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 10] (SixSectionData.terms 18) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check18_1 : Checked 18 1 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 10] (SixSectionData.terms 18) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check18_2 : Checked 18 2 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 10] (SixSectionData.terms 18) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check19_0 : Checked 19 0 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 11] (SixSectionData.terms 19) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check19_1 : Checked 19 1 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 11] (SixSectionData.terms 19) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check19_2 : Checked 19 2 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 11] (SixSectionData.terms 19) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check20_0 : Checked 20 0 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 12] (SixSectionData.terms 20) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check20_1 : Checked 20 1 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 12] (SixSectionData.terms 20) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check20_2 : Checked 20 2 := by
-  change CheckedAt ![0, 1, 3, 4, 7, 12] (SixSectionData.terms 20) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check21_0 : Checked 21 0 := by
-  change CheckedAt ![0, 1, 3, 4, 9, 10] (SixSectionData.terms 21) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check21_1 : Checked 21 1 := by
-  change CheckedAt ![0, 1, 3, 4, 9, 10] (SixSectionData.terms 21) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check21_2 : Checked 21 2 := by
-  change CheckedAt ![0, 1, 3, 4, 9, 10] (SixSectionData.terms 21) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 17, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check17_0
-  · exact check17_1
-  · exact check17_2
-  · exact check18_0
-  · exact check18_1
-  · exact check18_2
-  · exact check19_0
-  · exact check19_1
-  · exact check19_2
-  · exact check20_0
-  · exact check20_1
-  · exact check20_2
-  · exact check21_0
-  · exact check21_1
-  · exact check21_2
-
-end OMA.MDO4.SixKroneckerBatch17
-
-namespace OMA.MDO4.SixKroneckerBatch22
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check22_0 : Checked 22 0 := by
-  change CheckedAt ![0, 1, 3, 4, 9, 11] (SixSectionData.terms 22) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check22_1 : Checked 22 1 := by
-  change CheckedAt ![0, 1, 3, 4, 9, 11] (SixSectionData.terms 22) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check22_2 : Checked 22 2 := by
-  change CheckedAt ![0, 1, 3, 4, 9, 11] (SixSectionData.terms 22) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check23_0 : Checked 23 0 := by
-  change CheckedAt ![0, 1, 3, 4, 10, 11] (SixSectionData.terms 23) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check23_1 : Checked 23 1 := by
-  change CheckedAt ![0, 1, 3, 4, 10, 11] (SixSectionData.terms 23) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check23_2 : Checked 23 2 := by
-  change CheckedAt ![0, 1, 3, 4, 10, 11] (SixSectionData.terms 23) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check24_0 : Checked 24 0 := by
-  change CheckedAt ![0, 1, 3, 4, 11, 12] (SixSectionData.terms 24) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check24_1 : Checked 24 1 := by
-  change CheckedAt ![0, 1, 3, 4, 11, 12] (SixSectionData.terms 24) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check24_2 : Checked 24 2 := by
-  change CheckedAt ![0, 1, 3, 4, 11, 12] (SixSectionData.terms 24) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check25_0 : Checked 25 0 := by
-  change CheckedAt ![0, 1, 3, 6, 7, 8] (SixSectionData.terms 25) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check25_1 : Checked 25 1 := by
-  change CheckedAt ![0, 1, 3, 6, 7, 8] (SixSectionData.terms 25) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check25_2 : Checked 25 2 := by
-  change CheckedAt ![0, 1, 3, 6, 7, 8] (SixSectionData.terms 25) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check26_0 : Checked 26 0 := by
-  change CheckedAt ![0, 1, 3, 6, 7, 9] (SixSectionData.terms 26) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check26_1 : Checked 26 1 := by
-  change CheckedAt ![0, 1, 3, 6, 7, 9] (SixSectionData.terms 26) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check26_2 : Checked 26 2 := by
-  change CheckedAt ![0, 1, 3, 6, 7, 9] (SixSectionData.terms 26) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 22, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check22_0
-  · exact check22_1
-  · exact check22_2
-  · exact check23_0
-  · exact check23_1
-  · exact check23_2
-  · exact check24_0
-  · exact check24_1
-  · exact check24_2
-  · exact check25_0
-  · exact check25_1
-  · exact check25_2
-  · exact check26_0
-  · exact check26_1
-  · exact check26_2
-
-end OMA.MDO4.SixKroneckerBatch22
-
-namespace OMA.MDO4.SixKroneckerBatch27
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check27_0 : Checked 27 0 := by
-  change CheckedAt ![0, 1, 3, 6, 8, 9] (SixSectionData.terms 27) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check27_1 : Checked 27 1 := by
-  change CheckedAt ![0, 1, 3, 6, 8, 9] (SixSectionData.terms 27) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check27_2 : Checked 27 2 := by
-  change CheckedAt ![0, 1, 3, 6, 8, 9] (SixSectionData.terms 27) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check28_0 : Checked 28 0 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 10] (SixSectionData.terms 28) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check28_1 : Checked 28 1 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 10] (SixSectionData.terms 28) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check28_2 : Checked 28 2 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 10] (SixSectionData.terms 28) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check29_0 : Checked 29 0 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 11] (SixSectionData.terms 29) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check29_1 : Checked 29 1 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 11] (SixSectionData.terms 29) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check29_2 : Checked 29 2 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 11] (SixSectionData.terms 29) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check30_0 : Checked 30 0 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 12] (SixSectionData.terms 30) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check30_1 : Checked 30 1 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 12] (SixSectionData.terms 30) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check30_2 : Checked 30 2 := by
-  change CheckedAt ![0, 1, 3, 6, 9, 12] (SixSectionData.terms 30) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check31_0 : Checked 31 0 := by
-  change CheckedAt ![0, 1, 3, 7, 8, 9] (SixSectionData.terms 31) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check31_1 : Checked 31 1 := by
-  change CheckedAt ![0, 1, 3, 7, 8, 9] (SixSectionData.terms 31) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check31_2 : Checked 31 2 := by
-  change CheckedAt ![0, 1, 3, 7, 8, 9] (SixSectionData.terms 31) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 27, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check27_0
-  · exact check27_1
-  · exact check27_2
-  · exact check28_0
-  · exact check28_1
-  · exact check28_2
-  · exact check29_0
-  · exact check29_1
-  · exact check29_2
-  · exact check30_0
-  · exact check30_1
-  · exact check30_2
-  · exact check31_0
-  · exact check31_1
-  · exact check31_2
-
-end OMA.MDO4.SixKroneckerBatch27
-
-namespace OMA.MDO4.SixKroneckerBatch32
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check32_0 : Checked 32 0 := by
-  change CheckedAt ![0, 1, 3, 7, 8, 10] (SixSectionData.terms 32) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check32_1 : Checked 32 1 := by
-  change CheckedAt ![0, 1, 3, 7, 8, 10] (SixSectionData.terms 32) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check32_2 : Checked 32 2 := by
-  change CheckedAt ![0, 1, 3, 7, 8, 10] (SixSectionData.terms 32) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check33_0 : Checked 33 0 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 10] (SixSectionData.terms 33) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check33_1 : Checked 33 1 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 10] (SixSectionData.terms 33) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check33_2 : Checked 33 2 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 10] (SixSectionData.terms 33) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check34_0 : Checked 34 0 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 11] (SixSectionData.terms 34) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check34_1 : Checked 34 1 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 11] (SixSectionData.terms 34) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check34_2 : Checked 34 2 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 11] (SixSectionData.terms 34) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check35_0 : Checked 35 0 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 12] (SixSectionData.terms 35) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check35_1 : Checked 35 1 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 12] (SixSectionData.terms 35) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check35_2 : Checked 35 2 := by
-  change CheckedAt ![0, 1, 3, 7, 9, 12] (SixSectionData.terms 35) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check36_0 : Checked 36 0 := by
-  change CheckedAt ![0, 1, 3, 7, 10, 12] (SixSectionData.terms 36) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check36_1 : Checked 36 1 := by
-  change CheckedAt ![0, 1, 3, 7, 10, 12] (SixSectionData.terms 36) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check36_2 : Checked 36 2 := by
-  change CheckedAt ![0, 1, 3, 7, 10, 12] (SixSectionData.terms 36) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 32, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check32_0
-  · exact check32_1
-  · exact check32_2
-  · exact check33_0
-  · exact check33_1
-  · exact check33_2
-  · exact check34_0
-  · exact check34_1
-  · exact check34_2
-  · exact check35_0
-  · exact check35_1
-  · exact check35_2
-  · exact check36_0
-  · exact check36_1
-  · exact check36_2
-
-end OMA.MDO4.SixKroneckerBatch32
-
-namespace OMA.MDO4.SixKroneckerBatch37
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check37_0 : Checked 37 0 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 10] (SixSectionData.terms 37) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check37_1 : Checked 37 1 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 10] (SixSectionData.terms 37) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check37_2 : Checked 37 2 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 10] (SixSectionData.terms 37) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check38_0 : Checked 38 0 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 11] (SixSectionData.terms 38) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check38_1 : Checked 38 1 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 11] (SixSectionData.terms 38) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check38_2 : Checked 38 2 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 11] (SixSectionData.terms 38) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check39_0 : Checked 39 0 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 12] (SixSectionData.terms 39) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check39_1 : Checked 39 1 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 12] (SixSectionData.terms 39) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check39_2 : Checked 39 2 := by
-  change CheckedAt ![0, 1, 3, 8, 9, 12] (SixSectionData.terms 39) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check40_0 : Checked 40 0 := by
-  change CheckedAt ![0, 1, 3, 8, 10, 12] (SixSectionData.terms 40) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check40_1 : Checked 40 1 := by
-  change CheckedAt ![0, 1, 3, 8, 10, 12] (SixSectionData.terms 40) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check40_2 : Checked 40 2 := by
-  change CheckedAt ![0, 1, 3, 8, 10, 12] (SixSectionData.terms 40) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check41_0 : Checked 41 0 := by
-  change CheckedAt ![0, 1, 3, 9, 10, 11] (SixSectionData.terms 41) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check41_1 : Checked 41 1 := by
-  change CheckedAt ![0, 1, 3, 9, 10, 11] (SixSectionData.terms 41) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check41_2 : Checked 41 2 := by
-  change CheckedAt ![0, 1, 3, 9, 10, 11] (SixSectionData.terms 41) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 37, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check37_0
-  · exact check37_1
-  · exact check37_2
-  · exact check38_0
-  · exact check38_1
-  · exact check38_2
-  · exact check39_0
-  · exact check39_1
-  · exact check39_2
-  · exact check40_0
-  · exact check40_1
-  · exact check40_2
-  · exact check41_0
-  · exact check41_1
-  · exact check41_2
-
-end OMA.MDO4.SixKroneckerBatch37
-
-namespace OMA.MDO4.SixKroneckerBatch42
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check42_0 : Checked 42 0 := by
-  change CheckedAt ![0, 1, 3, 9, 10, 12] (SixSectionData.terms 42) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check42_1 : Checked 42 1 := by
-  change CheckedAt ![0, 1, 3, 9, 10, 12] (SixSectionData.terms 42) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check42_2 : Checked 42 2 := by
-  change CheckedAt ![0, 1, 3, 9, 10, 12] (SixSectionData.terms 42) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check43_0 : Checked 43 0 := by
-  change CheckedAt ![0, 1, 7, 8, 9, 10] (SixSectionData.terms 43) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check43_1 : Checked 43 1 := by
-  change CheckedAt ![0, 1, 7, 8, 9, 10] (SixSectionData.terms 43) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check43_2 : Checked 43 2 := by
-  change CheckedAt ![0, 1, 7, 8, 9, 10] (SixSectionData.terms 43) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check44_0 : Checked 44 0 := by
-  change CheckedAt ![0, 1, 7, 8, 9, 11] (SixSectionData.terms 44) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check44_1 : Checked 44 1 := by
-  change CheckedAt ![0, 1, 7, 8, 9, 11] (SixSectionData.terms 44) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check44_2 : Checked 44 2 := by
-  change CheckedAt ![0, 1, 7, 8, 9, 11] (SixSectionData.terms 44) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check45_0 : Checked 45 0 := by
-  change CheckedAt ![0, 1, 7, 9, 10, 11] (SixSectionData.terms 45) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check45_1 : Checked 45 1 := by
-  change CheckedAt ![0, 1, 7, 9, 10, 11] (SixSectionData.terms 45) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check45_2 : Checked 45 2 := by
-  change CheckedAt ![0, 1, 7, 9, 10, 11] (SixSectionData.terms 45) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check46_0 : Checked 46 0 := by
-  change CheckedAt ![0, 1, 9, 10, 11, 12] (SixSectionData.terms 46) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check46_1 : Checked 46 1 := by
-  change CheckedAt ![0, 1, 9, 10, 11, 12] (SixSectionData.terms 46) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check46_2 : Checked 46 2 := by
-  change CheckedAt ![0, 1, 9, 10, 11, 12] (SixSectionData.terms 46) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 42, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check42_0
-  · exact check42_1
-  · exact check42_2
-  · exact check43_0
-  · exact check43_1
-  · exact check43_2
-  · exact check44_0
-  · exact check44_1
-  · exact check44_2
-  · exact check45_0
-  · exact check45_1
-  · exact check45_2
-  · exact check46_0
-  · exact check46_1
-  · exact check46_2
-
-end OMA.MDO4.SixKroneckerBatch42
-
-namespace OMA.MDO4.SixKroneckerBatch47
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check47_0 : Checked 47 0 := by
-  change CheckedAt ![0, 3, 4, 5, 6, 7] (SixSectionData.terms 47) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check47_1 : Checked 47 1 := by
-  change CheckedAt ![0, 3, 4, 5, 6, 7] (SixSectionData.terms 47) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check47_2 : Checked 47 2 := by
-  change CheckedAt ![0, 3, 4, 5, 6, 7] (SixSectionData.terms 47) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check48_0 : Checked 48 0 := by
-  change CheckedAt ![0, 3, 4, 5, 6, 9] (SixSectionData.terms 48) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check48_1 : Checked 48 1 := by
-  change CheckedAt ![0, 3, 4, 5, 6, 9] (SixSectionData.terms 48) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check48_2 : Checked 48 2 := by
-  change CheckedAt ![0, 3, 4, 5, 6, 9] (SixSectionData.terms 48) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check49_0 : Checked 49 0 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 8] (SixSectionData.terms 49) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check49_1 : Checked 49 1 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 8] (SixSectionData.terms 49) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check49_2 : Checked 49 2 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 8] (SixSectionData.terms 49) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check50_0 : Checked 50 0 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 9] (SixSectionData.terms 50) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check50_1 : Checked 50 1 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 9] (SixSectionData.terms 50) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check50_2 : Checked 50 2 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 9] (SixSectionData.terms 50) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check51_0 : Checked 51 0 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 10] (SixSectionData.terms 51) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check51_1 : Checked 51 1 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 10] (SixSectionData.terms 51) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check51_2 : Checked 51 2 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 10] (SixSectionData.terms 51) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 47, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check47_0
-  · exact check47_1
-  · exact check47_2
-  · exact check48_0
-  · exact check48_1
-  · exact check48_2
-  · exact check49_0
-  · exact check49_1
-  · exact check49_2
-  · exact check50_0
-  · exact check50_1
-  · exact check50_2
-  · exact check51_0
-  · exact check51_1
-  · exact check51_2
-
-end OMA.MDO4.SixKroneckerBatch47
-
-namespace OMA.MDO4.SixKroneckerBatch52
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check52_0 : Checked 52 0 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 11] (SixSectionData.terms 52) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check52_1 : Checked 52 1 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 11] (SixSectionData.terms 52) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check52_2 : Checked 52 2 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 11] (SixSectionData.terms 52) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 1) (i : Fin 3) : Checked ⟨j.val + 52, by omega⟩ i := by
-  fin_cases j
-  fin_cases i
-  · exact check52_0
-  · exact check52_1
-  · exact check52_2
-
-end OMA.MDO4.SixKroneckerBatch52
-
-namespace OMA.MDO4.SixKroneckerBatch53
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check53_0 : Checked 53 0 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 12] (SixSectionData.terms 53) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check53_1 : Checked 53 1 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 12] (SixSectionData.terms 53) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check53_2 : Checked 53 2 := by
-  change CheckedAt ![0, 3, 4, 5, 7, 12] (SixSectionData.terms 53) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 1) (i : Fin 3) : Checked ⟨j.val + 53, by omega⟩ i := by
-  fin_cases j
-  fin_cases i
-  · exact check53_0
-  · exact check53_1
-  · exact check53_2
-
-end OMA.MDO4.SixKroneckerBatch53
-
-namespace OMA.MDO4.SixKroneckerBatch54
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check54_0 : Checked 54 0 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 9] (SixSectionData.terms 54) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check54_1 : Checked 54 1 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 9] (SixSectionData.terms 54) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check54_2 : Checked 54 2 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 9] (SixSectionData.terms 54) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check55_0 : Checked 55 0 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 10] (SixSectionData.terms 55) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check55_1 : Checked 55 1 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 10] (SixSectionData.terms 55) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check55_2 : Checked 55 2 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 10] (SixSectionData.terms 55) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check56_0 : Checked 56 0 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 11] (SixSectionData.terms 56) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check56_1 : Checked 56 1 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 11] (SixSectionData.terms 56) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check56_2 : Checked 56 2 := by
-  change CheckedAt ![0, 3, 4, 5, 8, 11] (SixSectionData.terms 56) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check57_0 : Checked 57 0 := by
-  change CheckedAt ![0, 3, 4, 5, 9, 10] (SixSectionData.terms 57) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check57_1 : Checked 57 1 := by
-  change CheckedAt ![0, 3, 4, 5, 9, 10] (SixSectionData.terms 57) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check57_2 : Checked 57 2 := by
-  change CheckedAt ![0, 3, 4, 5, 9, 10] (SixSectionData.terms 57) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check58_0 : Checked 58 0 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 9] (SixSectionData.terms 58) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check58_1 : Checked 58 1 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 9] (SixSectionData.terms 58) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check58_2 : Checked 58 2 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 9] (SixSectionData.terms 58) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 54, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check54_0
-  · exact check54_1
-  · exact check54_2
-  · exact check55_0
-  · exact check55_1
-  · exact check55_2
-  · exact check56_0
-  · exact check56_1
-  · exact check56_2
-  · exact check57_0
-  · exact check57_1
-  · exact check57_2
-  · exact check58_0
-  · exact check58_1
-  · exact check58_2
-
-end OMA.MDO4.SixKroneckerBatch54
-
-namespace OMA.MDO4.SixKroneckerBatch59
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check59_0 : Checked 59 0 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 10] (SixSectionData.terms 59) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check59_1 : Checked 59 1 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 10] (SixSectionData.terms 59) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check59_2 : Checked 59 2 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 10] (SixSectionData.terms 59) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check60_0 : Checked 60 0 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 11] (SixSectionData.terms 60) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check60_1 : Checked 60 1 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 11] (SixSectionData.terms 60) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check60_2 : Checked 60 2 := by
-  change CheckedAt ![0, 3, 4, 7, 8, 11] (SixSectionData.terms 60) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check61_0 : Checked 61 0 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 10] (SixSectionData.terms 61) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check61_1 : Checked 61 1 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 10] (SixSectionData.terms 61) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check61_2 : Checked 61 2 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 10] (SixSectionData.terms 61) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check62_0 : Checked 62 0 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 11] (SixSectionData.terms 62) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check62_1 : Checked 62 1 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 11] (SixSectionData.terms 62) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check62_2 : Checked 62 2 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 11] (SixSectionData.terms 62) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check63_0 : Checked 63 0 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 12] (SixSectionData.terms 63) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check63_1 : Checked 63 1 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 12] (SixSectionData.terms 63) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check63_2 : Checked 63 2 := by
-  change CheckedAt ![0, 3, 4, 7, 9, 12] (SixSectionData.terms 63) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 59, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check59_0
-  · exact check59_1
-  · exact check59_2
-  · exact check60_0
-  · exact check60_1
-  · exact check60_2
-  · exact check61_0
-  · exact check61_1
-  · exact check61_2
-  · exact check62_0
-  · exact check62_1
-  · exact check62_2
-  · exact check63_0
-  · exact check63_1
-  · exact check63_2
-
-end OMA.MDO4.SixKroneckerBatch59
-
-namespace OMA.MDO4.SixKroneckerBatch64
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check64_0 : Checked 64 0 := by
-  change CheckedAt ![0, 3, 4, 7, 10, 11] (SixSectionData.terms 64) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check64_1 : Checked 64 1 := by
-  change CheckedAt ![0, 3, 4, 7, 10, 11] (SixSectionData.terms 64) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check64_2 : Checked 64 2 := by
-  change CheckedAt ![0, 3, 4, 7, 10, 11] (SixSectionData.terms 64) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check65_0 : Checked 65 0 := by
-  change CheckedAt ![0, 3, 4, 7, 10, 12] (SixSectionData.terms 65) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check65_1 : Checked 65 1 := by
-  change CheckedAt ![0, 3, 4, 7, 10, 12] (SixSectionData.terms 65) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check65_2 : Checked 65 2 := by
-  change CheckedAt ![0, 3, 4, 7, 10, 12] (SixSectionData.terms 65) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check66_0 : Checked 66 0 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 9] (SixSectionData.terms 66) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check66_1 : Checked 66 1 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 9] (SixSectionData.terms 66) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check66_2 : Checked 66 2 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 9] (SixSectionData.terms 66) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check67_0 : Checked 67 0 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 11] (SixSectionData.terms 67) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check67_1 : Checked 67 1 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 11] (SixSectionData.terms 67) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check67_2 : Checked 67 2 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 11] (SixSectionData.terms 67) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check68_0 : Checked 68 0 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 12] (SixSectionData.terms 68) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check68_1 : Checked 68 1 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 12] (SixSectionData.terms 68) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check68_2 : Checked 68 2 := by
-  change CheckedAt ![0, 3, 5, 7, 8, 12] (SixSectionData.terms 68) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 64, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check64_0
-  · exact check64_1
-  · exact check64_2
-  · exact check65_0
-  · exact check65_1
-  · exact check65_2
-  · exact check66_0
-  · exact check66_1
-  · exact check66_2
-  · exact check67_0
-  · exact check67_1
-  · exact check67_2
-  · exact check68_0
-  · exact check68_1
-  · exact check68_2
-
-end OMA.MDO4.SixKroneckerBatch64
-
-namespace OMA.MDO4.SixKroneckerBatch69
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check69_0 : Checked 69 0 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 10] (SixSectionData.terms 69) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check69_1 : Checked 69 1 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 10] (SixSectionData.terms 69) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check69_2 : Checked 69 2 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 10] (SixSectionData.terms 69) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check70_0 : Checked 70 0 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 11] (SixSectionData.terms 70) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check70_1 : Checked 70 1 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 11] (SixSectionData.terms 70) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check70_2 : Checked 70 2 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 11] (SixSectionData.terms 70) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check71_0 : Checked 71 0 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 12] (SixSectionData.terms 71) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check71_1 : Checked 71 1 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 12] (SixSectionData.terms 71) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check71_2 : Checked 71 2 := by
-  change CheckedAt ![0, 3, 5, 7, 9, 12] (SixSectionData.terms 71) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check72_0 : Checked 72 0 := by
-  change CheckedAt ![0, 3, 5, 7, 10, 11] (SixSectionData.terms 72) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check72_1 : Checked 72 1 := by
-  change CheckedAt ![0, 3, 5, 7, 10, 11] (SixSectionData.terms 72) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check72_2 : Checked 72 2 := by
-  change CheckedAt ![0, 3, 5, 7, 10, 11] (SixSectionData.terms 72) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check73_0 : Checked 73 0 := by
-  change CheckedAt ![0, 3, 5, 7, 10, 12] (SixSectionData.terms 73) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check73_1 : Checked 73 1 := by
-  change CheckedAt ![0, 3, 5, 7, 10, 12] (SixSectionData.terms 73) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check73_2 : Checked 73 2 := by
-  change CheckedAt ![0, 3, 5, 7, 10, 12] (SixSectionData.terms 73) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 69, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check69_0
-  · exact check69_1
-  · exact check69_2
-  · exact check70_0
-  · exact check70_1
-  · exact check70_2
-  · exact check71_0
-  · exact check71_1
-  · exact check71_2
-  · exact check72_0
-  · exact check72_1
-  · exact check72_2
-  · exact check73_0
-  · exact check73_1
-  · exact check73_2
-
-end OMA.MDO4.SixKroneckerBatch69
-
-namespace OMA.MDO4.SixKroneckerBatch74
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check74_0 : Checked 74 0 := by
-  change CheckedAt ![0, 3, 5, 7, 11, 12] (SixSectionData.terms 74) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check74_1 : Checked 74 1 := by
-  change CheckedAt ![0, 3, 5, 7, 11, 12] (SixSectionData.terms 74) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check74_2 : Checked 74 2 := by
-  change CheckedAt ![0, 3, 5, 7, 11, 12] (SixSectionData.terms 74) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check75_0 : Checked 75 0 := by
-  change CheckedAt ![0, 3, 5, 9, 10, 11] (SixSectionData.terms 75) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check75_1 : Checked 75 1 := by
-  change CheckedAt ![0, 3, 5, 9, 10, 11] (SixSectionData.terms 75) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check75_2 : Checked 75 2 := by
-  change CheckedAt ![0, 3, 5, 9, 10, 11] (SixSectionData.terms 75) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check76_0 : Checked 76 0 := by
-  change CheckedAt ![0, 3, 5, 9, 10, 12] (SixSectionData.terms 76) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check76_1 : Checked 76 1 := by
-  change CheckedAt ![0, 3, 5, 9, 10, 12] (SixSectionData.terms 76) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check76_2 : Checked 76 2 := by
-  change CheckedAt ![0, 3, 5, 9, 10, 12] (SixSectionData.terms 76) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check77_0 : Checked 77 0 := by
-  change CheckedAt ![0, 3, 5, 9, 11, 12] (SixSectionData.terms 77) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check77_1 : Checked 77 1 := by
-  change CheckedAt ![0, 3, 5, 9, 11, 12] (SixSectionData.terms 77) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check77_2 : Checked 77 2 := by
-  change CheckedAt ![0, 3, 5, 9, 11, 12] (SixSectionData.terms 77) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check78_0 : Checked 78 0 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 10] (SixSectionData.terms 78) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check78_1 : Checked 78 1 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 10] (SixSectionData.terms 78) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check78_2 : Checked 78 2 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 10] (SixSectionData.terms 78) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 74, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check74_0
-  · exact check74_1
-  · exact check74_2
-  · exact check75_0
-  · exact check75_1
-  · exact check75_2
-  · exact check76_0
-  · exact check76_1
-  · exact check76_2
-  · exact check77_0
-  · exact check77_1
-  · exact check77_2
-  · exact check78_0
-  · exact check78_1
-  · exact check78_2
-
-end OMA.MDO4.SixKroneckerBatch74
-
-namespace OMA.MDO4.SixKroneckerBatch79
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check79_0 : Checked 79 0 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 11] (SixSectionData.terms 79) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check79_1 : Checked 79 1 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 11] (SixSectionData.terms 79) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check79_2 : Checked 79 2 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 11] (SixSectionData.terms 79) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check80_0 : Checked 80 0 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 12] (SixSectionData.terms 80) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check80_1 : Checked 80 1 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 12] (SixSectionData.terms 80) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check80_2 : Checked 80 2 := by
-  change CheckedAt ![0, 3, 7, 8, 9, 12] (SixSectionData.terms 80) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check81_0 : Checked 81 0 := by
-  change CheckedAt ![0, 3, 7, 8, 10, 11] (SixSectionData.terms 81) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check81_1 : Checked 81 1 := by
-  change CheckedAt ![0, 3, 7, 8, 10, 11] (SixSectionData.terms 81) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check81_2 : Checked 81 2 := by
-  change CheckedAt ![0, 3, 7, 8, 10, 11] (SixSectionData.terms 81) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check82_0 : Checked 82 0 := by
-  change CheckedAt ![0, 3, 7, 8, 10, 12] (SixSectionData.terms 82) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check82_1 : Checked 82 1 := by
-  change CheckedAt ![0, 3, 7, 8, 10, 12] (SixSectionData.terms 82) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check82_2 : Checked 82 2 := by
-  change CheckedAt ![0, 3, 7, 8, 10, 12] (SixSectionData.terms 82) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check83_0 : Checked 83 0 := by
-  change CheckedAt ![0, 3, 7, 8, 11, 12] (SixSectionData.terms 83) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check83_1 : Checked 83 1 := by
-  change CheckedAt ![0, 3, 7, 8, 11, 12] (SixSectionData.terms 83) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check83_2 : Checked 83 2 := by
-  change CheckedAt ![0, 3, 7, 8, 11, 12] (SixSectionData.terms 83) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 79, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check79_0
-  · exact check79_1
-  · exact check79_2
-  · exact check80_0
-  · exact check80_1
-  · exact check80_2
-  · exact check81_0
-  · exact check81_1
-  · exact check81_2
-  · exact check82_0
-  · exact check82_1
-  · exact check82_2
-  · exact check83_0
-  · exact check83_1
-  · exact check83_2
-
-end OMA.MDO4.SixKroneckerBatch79
-
-namespace OMA.MDO4.SixKroneckerBatch84
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check84_0 : Checked 84 0 := by
-  change CheckedAt ![0, 3, 7, 9, 10, 11] (SixSectionData.terms 84) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check84_1 : Checked 84 1 := by
-  change CheckedAt ![0, 3, 7, 9, 10, 11] (SixSectionData.terms 84) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check84_2 : Checked 84 2 := by
-  change CheckedAt ![0, 3, 7, 9, 10, 11] (SixSectionData.terms 84) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check85_0 : Checked 85 0 := by
-  change CheckedAt ![0, 3, 7, 9, 10, 12] (SixSectionData.terms 85) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check85_1 : Checked 85 1 := by
-  change CheckedAt ![0, 3, 7, 9, 10, 12] (SixSectionData.terms 85) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check85_2 : Checked 85 2 := by
-  change CheckedAt ![0, 3, 7, 9, 10, 12] (SixSectionData.terms 85) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check86_0 : Checked 86 0 := by
-  change CheckedAt ![0, 3, 8, 9, 10, 12] (SixSectionData.terms 86) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check86_1 : Checked 86 1 := by
-  change CheckedAt ![0, 3, 8, 9, 10, 12] (SixSectionData.terms 86) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check86_2 : Checked 86 2 := by
-  change CheckedAt ![0, 3, 8, 9, 10, 12] (SixSectionData.terms 86) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 3) (i : Fin 3) : Checked ⟨j.val + 84, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check84_0
-  · exact check84_1
-  · exact check84_2
-  · exact check85_0
-  · exact check85_1
-  · exact check85_2
-  · exact check86_0
-  · exact check86_1
-  · exact check86_2
-
-end OMA.MDO4.SixKroneckerBatch84
-
-namespace OMA.MDO4.SixKroneckerBatch88
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check88_0 : Checked 88 0 := by
-  change CheckedAt ![0, 7, 8, 9, 11, 12] (SixSectionData.terms 88) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check88_1 : Checked 88 1 := by
-  change CheckedAt ![0, 7, 8, 9, 11, 12] (SixSectionData.terms 88) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check88_2 : Checked 88 2 := by
-  change CheckedAt ![0, 7, 8, 9, 11, 12] (SixSectionData.terms 88) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check89_0 : Checked 89 0 := by
-  change CheckedAt ![3, 4, 5, 6, 7, 8] (SixSectionData.terms 89) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check89_1 : Checked 89 1 := by
-  change CheckedAt ![3, 4, 5, 6, 7, 8] (SixSectionData.terms 89) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check89_2 : Checked 89 2 := by
-  change CheckedAt ![3, 4, 5, 6, 7, 8] (SixSectionData.terms 89) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check90_0 : Checked 90 0 := by
-  change CheckedAt ![3, 4, 5, 6, 7, 9] (SixSectionData.terms 90) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check90_1 : Checked 90 1 := by
-  change CheckedAt ![3, 4, 5, 6, 7, 9] (SixSectionData.terms 90) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check90_2 : Checked 90 2 := by
-  change CheckedAt ![3, 4, 5, 6, 7, 9] (SixSectionData.terms 90) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check91_0 : Checked 91 0 := by
-  change CheckedAt ![3, 4, 5, 7, 8, 9] (SixSectionData.terms 91) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check91_1 : Checked 91 1 := by
-  change CheckedAt ![3, 4, 5, 7, 8, 9] (SixSectionData.terms 91) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check91_2 : Checked 91 2 := by
-  change CheckedAt ![3, 4, 5, 7, 8, 9] (SixSectionData.terms 91) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check92_0 : Checked 92 0 := by
-  change CheckedAt ![3, 4, 5, 7, 8, 10] (SixSectionData.terms 92) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check92_1 : Checked 92 1 := by
-  change CheckedAt ![3, 4, 5, 7, 8, 10] (SixSectionData.terms 92) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check92_2 : Checked 92 2 := by
-  change CheckedAt ![3, 4, 5, 7, 8, 10] (SixSectionData.terms 92) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 88, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check88_0
-  · exact check88_1
-  · exact check88_2
-  · exact check89_0
-  · exact check89_1
-  · exact check89_2
-  · exact check90_0
-  · exact check90_1
-  · exact check90_2
-  · exact check91_0
-  · exact check91_1
-  · exact check91_2
-  · exact check92_0
-  · exact check92_1
-  · exact check92_2
-
-end OMA.MDO4.SixKroneckerBatch88
-
-namespace OMA.MDO4.SixKroneckerBatch93
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check93_0 : Checked 93 0 := by
-  change CheckedAt ![3, 4, 5, 7, 9, 11] (SixSectionData.terms 93) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check93_1 : Checked 93 1 := by
-  change CheckedAt ![3, 4, 5, 7, 9, 11] (SixSectionData.terms 93) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check93_2 : Checked 93 2 := by
-  change CheckedAt ![3, 4, 5, 7, 9, 11] (SixSectionData.terms 93) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check94_0 : Checked 94 0 := by
-  change CheckedAt ![3, 4, 5, 7, 9, 12] (SixSectionData.terms 94) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check94_1 : Checked 94 1 := by
-  change CheckedAt ![3, 4, 5, 7, 9, 12] (SixSectionData.terms 94) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check94_2 : Checked 94 2 := by
-  change CheckedAt ![3, 4, 5, 7, 9, 12] (SixSectionData.terms 94) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check95_0 : Checked 95 0 := by
-  change CheckedAt ![3, 4, 5, 7, 10, 12] (SixSectionData.terms 95) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check95_1 : Checked 95 1 := by
-  change CheckedAt ![3, 4, 5, 7, 10, 12] (SixSectionData.terms 95) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check95_2 : Checked 95 2 := by
-  change CheckedAt ![3, 4, 5, 7, 10, 12] (SixSectionData.terms 95) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check96_0 : Checked 96 0 := by
-  change CheckedAt ![3, 4, 5, 8, 9, 11] (SixSectionData.terms 96) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check96_1 : Checked 96 1 := by
-  change CheckedAt ![3, 4, 5, 8, 9, 11] (SixSectionData.terms 96) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check96_2 : Checked 96 2 := by
-  change CheckedAt ![3, 4, 5, 8, 9, 11] (SixSectionData.terms 96) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check97_0 : Checked 97 0 := by
-  change CheckedAt ![3, 4, 7, 8, 9, 10] (SixSectionData.terms 97) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check97_1 : Checked 97 1 := by
-  change CheckedAt ![3, 4, 7, 8, 9, 10] (SixSectionData.terms 97) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check97_2 : Checked 97 2 := by
-  change CheckedAt ![3, 4, 7, 8, 9, 10] (SixSectionData.terms 97) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 5) (i : Fin 3) : Checked ⟨j.val + 93, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check93_0
-  · exact check93_1
-  · exact check93_2
-  · exact check94_0
-  · exact check94_1
-  · exact check94_2
-  · exact check95_0
-  · exact check95_1
-  · exact check95_2
-  · exact check96_0
-  · exact check96_1
-  · exact check96_2
-  · exact check97_0
-  · exact check97_1
-  · exact check97_2
-
-end OMA.MDO4.SixKroneckerBatch93
-
-namespace OMA.MDO4.SixKroneckerBatch98
-
-open SixKroneckerKernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check98_0 : Checked 98 0 := by
-  change CheckedAt ![3, 4, 7, 8, 9, 11] (SixSectionData.terms 98) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check98_1 : Checked 98 1 := by
-  change CheckedAt ![3, 4, 7, 8, 9, 11] (SixSectionData.terms 98) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check98_2 : Checked 98 2 := by
-  change CheckedAt ![3, 4, 7, 8, 9, 11] (SixSectionData.terms 98) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check99_0 : Checked 99 0 := by
-  change CheckedAt ![3, 4, 7, 9, 10, 11] (SixSectionData.terms 99) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check99_1 : Checked 99 1 := by
-  change CheckedAt ![3, 4, 7, 9, 10, 11] (SixSectionData.terms 99) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check99_2 : Checked 99 2 := by
-  change CheckedAt ![3, 4, 7, 9, 10, 11] (SixSectionData.terms 99) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check100_0 : Checked 100 0 := by
-  change CheckedAt ![3, 4, 7, 9, 10, 12] (SixSectionData.terms 100) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check100_1 : Checked 100 1 := by
-  change CheckedAt ![3, 4, 7, 9, 10, 12] (SixSectionData.terms 100) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check100_2 : Checked 100 2 := by
-  change CheckedAt ![3, 4, 7, 9, 10, 12] (SixSectionData.terms 100) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (j : Fin 3) (i : Fin 3) : Checked ⟨j.val + 98, by omega⟩ i := by
-  fin_cases j <;> fin_cases i
-  · exact check98_0
-  · exact check98_1
-  · exact check98_2
-  · exact check99_0
-  · exact check99_1
-  · exact check99_2
-  · exact check100_0
-  · exact check100_1
-  · exact check100_2
-
-end OMA.MDO4.SixKroneckerBatch98
-
-namespace OMA.MDO4.SixKroneckerBatch87
-
-open SixKroneckerKernel (Checked CheckedAt)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check0 : Checked 87 0 := by
-  change CheckedAt ![0, 7, 8, 9, 10, 11] (SixSectionData.terms 87) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check1 : Checked 87 1 := by
-  change CheckedAt ![0, 7, 8, 9, 10, 11] (SixSectionData.terms 87) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check2 : Checked 87 2 := by
-  change CheckedAt ![0, 7, 8, 9, 10, 11] (SixSectionData.terms 87) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (i : Fin 3) : Checked 87 i := by
-  fin_cases i
-  · exact check0
-  · exact check1
-  · exact check2
-
-end OMA.MDO4.SixKroneckerBatch87
-
-namespace OMA.MDO4.MixedSingletonValues
-
-open SixKroneckerKernel (Checked CheckedAt)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check0 : Checked 101 0 := by
-  change CheckedAt ![3, 7, 8, 9, 10, 11] (SixSectionData.terms 101) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check1 : Checked 101 1 := by
-  change CheckedAt ![3, 7, 8, 9, 10, 11] (SixSectionData.terms 101) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check2 : Checked 101 2 := by
-  change CheckedAt ![3, 7, 8, 9, 10, 11] (SixSectionData.terms 101) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (i : Fin 3) : Checked 101 i := by
-  fin_cases i
-  · exact check0
-  · exact check1
-  · exact check2
-
-end OMA.MDO4.MixedSingletonValues
-
-namespace OMA.MDO4.SixKroneckerBatch102
-
-open SixKroneckerKernel (Checked CheckedAt)
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check0 : Checked 102 0 := by
-  change CheckedAt ![7, 8, 9, 10, 11, 12] (SixSectionData.terms 102) 0
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check1 : Checked 102 1 := by
-  change CheckedAt ![7, 8, 9, 10, 11, 12] (SixSectionData.terms 102) 1
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-private theorem check2 : Checked 102 2 := by
-  change CheckedAt ![7, 8, 9, 10, 11, 12] (SixSectionData.terms 102) 2
-  decide +kernel
-
-set_option maxRecDepth 96000 in
-set_option maxHeartbeats 500000000 in
-theorem checked (i : Fin 3) : Checked 102 i := by
-  fin_cases i
-  · exact check0
-  · exact check1
-  · exact check2
-
-end OMA.MDO4.SixKroneckerBatch102
-
-namespace OMA.MDO4.SixKroneckerValue
-
-open SixSectionData (axes terms)
-
-open SixKroneckerKernel (Checked)
-
-open SixKroneckerSquare (square_of_checked)
-
-open SpectralEliminant (eliminant)
-
-open SpectralCoefficientBound (sectionGap)
-
-open SectionPolynomial (polynomial)
-
-def checkedRows : Finset (Fin 103) := {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
-  18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
-  36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-  54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
-  72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89,
-  90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102}
-
-theorem checked_of_mem (j : Fin 103) (hj : j ∈ checkedRows) (i : Fin 3) : Checked j i := by
-  simp only [checkedRows, Finset.mem_insert, Finset.mem_singleton] at hj
-  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl
-  · exact SixKroneckerBatch0.checked 0 i
-  · exact SixKroneckerBatch1.checked 0 i
-  · exact SixKroneckerBatch1.checked 1 i
-  · exact SixKroneckerBatch1.checked 2 i
-  · exact SixKroneckerBatch4.checked 0 i
-  · exact SixKroneckerBatch4.checked 1 i
-  · exact SixKroneckerBatch4.checked 2 i
-  · exact SixKroneckerBatch7.checked 0 i
-  · exact SixKroneckerBatch7.checked 1 i
-  · exact SixKroneckerBatch7.checked 2 i
-  · exact SixKroneckerBatch7.checked 3 i
-  · exact SixKroneckerBatch11.checked 0 i
-  · exact SixKroneckerBatch12.checked 0 i
-  · exact SixKroneckerBatch12.checked 1 i
-  · exact SixKroneckerBatch12.checked 2 i
-  · exact SixKroneckerBatch12.checked 3 i
-  · exact SixKroneckerBatch12.checked 4 i
-  · exact SixKroneckerBatch17.checked 0 i
-  · exact SixKroneckerBatch17.checked 1 i
-  · exact SixKroneckerBatch17.checked 2 i
-  · exact SixKroneckerBatch17.checked 3 i
-  · exact SixKroneckerBatch17.checked 4 i
-  · exact SixKroneckerBatch22.checked 0 i
-  · exact SixKroneckerBatch22.checked 1 i
-  · exact SixKroneckerBatch22.checked 2 i
-  · exact SixKroneckerBatch22.checked 3 i
-  · exact SixKroneckerBatch22.checked 4 i
-  · exact SixKroneckerBatch27.checked 0 i
-  · exact SixKroneckerBatch27.checked 1 i
-  · exact SixKroneckerBatch27.checked 2 i
-  · exact SixKroneckerBatch27.checked 3 i
-  · exact SixKroneckerBatch27.checked 4 i
-  · exact SixKroneckerBatch32.checked 0 i
-  · exact SixKroneckerBatch32.checked 1 i
-  · exact SixKroneckerBatch32.checked 2 i
-  · exact SixKroneckerBatch32.checked 3 i
-  · exact SixKroneckerBatch32.checked 4 i
-  · exact SixKroneckerBatch37.checked 0 i
-  · exact SixKroneckerBatch37.checked 1 i
-  · exact SixKroneckerBatch37.checked 2 i
-  · exact SixKroneckerBatch37.checked 3 i
-  · exact SixKroneckerBatch37.checked 4 i
-  · exact SixKroneckerBatch42.checked 0 i
-  · exact SixKroneckerBatch42.checked 1 i
-  · exact SixKroneckerBatch42.checked 2 i
-  · exact SixKroneckerBatch42.checked 3 i
-  · exact SixKroneckerBatch42.checked 4 i
-  · exact SixKroneckerBatch47.checked 0 i
-  · exact SixKroneckerBatch47.checked 1 i
-  · exact SixKroneckerBatch47.checked 2 i
-  · exact SixKroneckerBatch47.checked 3 i
-  · exact SixKroneckerBatch47.checked 4 i
-  · exact SixKroneckerBatch52.checked 0 i
-  · exact SixKroneckerBatch53.checked 0 i
-  · exact SixKroneckerBatch54.checked 0 i
-  · exact SixKroneckerBatch54.checked 1 i
-  · exact SixKroneckerBatch54.checked 2 i
-  · exact SixKroneckerBatch54.checked 3 i
-  · exact SixKroneckerBatch54.checked 4 i
-  · exact SixKroneckerBatch59.checked 0 i
-  · exact SixKroneckerBatch59.checked 1 i
-  · exact SixKroneckerBatch59.checked 2 i
-  · exact SixKroneckerBatch59.checked 3 i
-  · exact SixKroneckerBatch59.checked 4 i
-  · exact SixKroneckerBatch64.checked 0 i
-  · exact SixKroneckerBatch64.checked 1 i
-  · exact SixKroneckerBatch64.checked 2 i
-  · exact SixKroneckerBatch64.checked 3 i
-  · exact SixKroneckerBatch64.checked 4 i
-  · exact SixKroneckerBatch69.checked 0 i
-  · exact SixKroneckerBatch69.checked 1 i
-  · exact SixKroneckerBatch69.checked 2 i
-  · exact SixKroneckerBatch69.checked 3 i
-  · exact SixKroneckerBatch69.checked 4 i
-  · exact SixKroneckerBatch74.checked 0 i
-  · exact SixKroneckerBatch74.checked 1 i
-  · exact SixKroneckerBatch74.checked 2 i
-  · exact SixKroneckerBatch74.checked 3 i
-  · exact SixKroneckerBatch74.checked 4 i
-  · exact SixKroneckerBatch79.checked 0 i
-  · exact SixKroneckerBatch79.checked 1 i
-  · exact SixKroneckerBatch79.checked 2 i
-  · exact SixKroneckerBatch79.checked 3 i
-  · exact SixKroneckerBatch79.checked 4 i
-  · exact SixKroneckerBatch84.checked 0 i
-  · exact SixKroneckerBatch84.checked 1 i
-  · exact SixKroneckerBatch84.checked 2 i
-  · exact SixKroneckerBatch87.checked i
-  · exact SixKroneckerBatch88.checked 0 i
-  · exact SixKroneckerBatch88.checked 1 i
-  · exact SixKroneckerBatch88.checked 2 i
-  · exact SixKroneckerBatch88.checked 3 i
-  · exact SixKroneckerBatch88.checked 4 i
-  · exact SixKroneckerBatch93.checked 0 i
-  · exact SixKroneckerBatch93.checked 1 i
-  · exact SixKroneckerBatch93.checked 2 i
-  · exact SixKroneckerBatch93.checked 3 i
-  · exact SixKroneckerBatch93.checked 4 i
-  · exact SixKroneckerBatch98.checked 0 i
-  · exact SixKroneckerBatch98.checked 1 i
-  · exact SixKroneckerBatch98.checked 2 i
-  · exact MixedSingletonValues.checked i
-  · exact SixKroneckerBatch102.checked i
-
-theorem square_of_mem (j : Fin 103) (hj : j ∈ checkedRows) :
-    eliminant (sectionGap (axes j)) =
-      -(432 : MvPolynomial (Fin 6) ℤ)*(polynomial (terms j))^2 :=
-  square_of_checked j (checked_of_mem j hj)
-
-theorem checkedRows_eq_univ : checkedRows = Finset.univ := by decide +kernel
-
-theorem square (j : Fin 103) : eliminant (sectionGap (axes j)) =
-    -(432 : MvPolynomial (Fin 6) ℤ)*(polynomial (terms j))^2 :=
-  square_of_mem j (checkedRows_eq_univ.symm ▸ Finset.mem_univ j)
-
-end OMA.MDO4.SixKroneckerValue
-
-namespace OMA.MDO4.RectangleBudgetCover
-
-open BudgetSymmetry (BudgetOn)
-
-open SectionSupportTable (activeSet)
-
-open SixSectionData (axes)
-
-def cases : Finset (Fin 103) := ContactRectangleRows.cases ∪ RectangleRemainderSigns.cases
-
-theorem budgetOn_subset (j : Fin 103) (hj : j ∈ cases) {S : Finset (Fin 13)}
-    (hs : S ⊆ activeSet (axes j)) : BudgetOn S := by
-  rcases Finset.mem_union.mp hj with hr | hp
-  · exact ContactRectangleRows.budgetOn_subset j hr hs
-  · exact SectionBudget.budgetOn_of_section_square (axes j) hs _
-      (SixKroneckerValue.square j) (RectangleRemainderSigns.evaluate_pos j hp)
-
-end OMA.MDO4.RectangleBudgetCover
-
-namespace OMA.MDO4.CompactSupportCoverCertified
-
-open CompactSupportCover (selectedRows ClosedRows)
-
-open BudgetSymmetry (BudgetOn)
-
-open SectionSupportTable (activeSet)
-
-open SevenContactTarget (CanonicalBudgetSupport)
-
-open SixSectionData (axes)
-
-set_option maxRecDepth 58000 in
-set_option maxHeartbeats 32000000 in
-private theorem selected_checked : selectedRows ⊆ RectangleBudgetCover.cases := by
-  decide +kernel
-
-theorem closed : ClosedRows := fun j hj _ hs =>
-  RectangleBudgetCover.budgetOn_subset j (selected_checked hj) hs
-
-theorem canonical_of_rows
-    (six : ∀ j : Fin 103, BudgetOn (activeSet (axes j))) : CanonicalBudgetSupport := by
-  apply CompactSupportCover.canonical_of_six closed
-  intro S hS
-  obtain ⟨j,rfl⟩ := SixBudgetTable.row_of_residual S hS
-  exact six j
-
-theorem remaining_H2_of_rows
-    (six : ∀ j : Fin 103, BudgetOn (activeSet (axes j))) :
-    R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2 :=
-  SevenContactTarget.remaining_H2_of_canonical_budget_support CurveContactGrowth.grow_below_seven
-    (canonical_of_rows six)
-
-end OMA.MDO4.CompactSupportCoverCertified
-
 namespace OMA.MDO4.PairedMatchingDiscriminant
 
 variable {ι : Type*}
@@ -34998,6 +28857,4783 @@ theorem nonneg (P : ι → Fin 2 → ℂ) (s₀ s₁ t₀ t₁ a b c d : ι) :
   exact sq_nonneg _
 
 end OMA.MDO4.PairedMatchingDiscriminant
+
+namespace OMA.MDO4.GaleMatchingCoordinates
+
+open scoped BigOperators
+
+open Matrix
+
+open PairedMatchingDiscriminant (bracket)
+
+open RelaxedOrders (permutation)
+
+abbrev Edge := Fin 8 × Fin 8
+
+abbrev Matching := List Edge
+
+private inductive Law where
+  | leaf (p : Fin 24)
+  | split (a b c d : Fin 8) (plus minus : Fin 105)
+
+private def matchingCodes : Fin 105 → ℕ := ![
+  0xfac688, 0xf74688, 0xd7c688, 0xfab888, 0xf73888, 0xd7b888, 0xfa3a88, 0xf33a88, 0xd3ba88, 0xf63c88,
+  0xf2bc88, 0xb3bc88, 0xd63e88, 0xd2be88, 0xb33e88, 0xfac650, 0xf74650, 0xd7c650, 0xfab850, 0xf73850,
+  0xd7b850, 0xfa3a50, 0xf33a50, 0xd3ba50, 0xf63c50, 0xf2bc50, 0xb3bc50, 0xd63e50, 0xd2be50, 0xb33e50,
+  0xfac458, 0xf74458, 0xd7c458, 0xfaa858, 0xf72858, 0xd7a858, 0xfa2a58, 0xf32a58, 0xd3aa58, 0xf62c58,
+  0xf2ac58, 0xb3ac58, 0xd62e58, 0xd2ae58, 0xb32e58, 0xfab460, 0xf73460, 0xd7b460, 0xfaa660, 0xf72660,
+  0xd7a660, 0xf9aa60, 0xef2a60, 0xcfaa60, 0xf5ac60, 0xeeac60, 0xafac60, 0xd5ae60, 0xceae60, 0xaf2e60,
+  0xfa3468, 0xf33468, 0xd3b468, 0xfa2668, 0xf32668, 0xd3a668, 0xf9a868, 0xef2868, 0xcfa868, 0xf1ac68,
+  0xee2c68, 0x8fac68, 0xd1ae68, 0xce2e68, 0x8f2e68, 0xf63470, 0xf2b470, 0xb3b470, 0xf62670, 0xf2a670,
+  0xb3a670, 0xf5a870, 0xeea870, 0xafa870, 0xf1aa70, 0xee2a70, 0x8faa70, 0xb1ae70, 0xae2e70, 0x8eae70,
+  0xd63478, 0xd2b478, 0xb33478, 0xd62678, 0xd2a678, 0xb32678, 0xd5a878, 0xcea878, 0xaf2878, 0xd1aa78,
+  0xce2a78, 0x8f2a78, 0xb1ac78, 0xae2c78, 0x8eac78
+]
+
+private def linearCodes : Fin 105 → ℕ := ![
+  0x124924ca48b, 0x126524922d2, 0x1265245a2d9, 0xa4d24cb44b, 0xa4924d348a, 0x1245249a4d1, 0xa4d2493452, 0xa492493492,
+  0x124524924d2, 0xa2d24d364a, 0xa2d24cb64b, 0x1249248a493, 0x122924d268a, 0x12292492692, 0x1249245249a, 0x1249a2914d2,
+  0x13452299319, 0x1344a49a2d9, 0xa4d24ca492, 0xa4924d2492, 0x1245249a492, 0xa4ca6cb452, 0xa48a4d3492, 0x1245229a4d2,
+  0x94d26cb60b, 0x94d24cb64b, 0x124922924d2, 0x1149a49264b, 0x1149249364b, 0x1248a493492, 0x1249a2594d9, 0x132922994d9,
+  0x1328a4d2492, 0xa4d2492492, 0xa2d24d2492, 0x122924d2492, 0xa4ca6cb44b, 0xa2c970b64b, 0x122914d2692, 0x94d26cb44b,
+  0x94d16cb64b, 0x12491492692, 0x1149a492492, 0x114916cb64b, 0x124896cb64b, 0x124924914d9, 0x1249249149a, 0x12492492453,
+  0x124924914d2, 0x124924912da, 0x1249249229a, 0x1249249248b, 0x12492492493, 0x1249249249a, 0x124924922d2, 0x124924924d2,
+  0x12492492692, 0x124924922d9, 0x12492493492, 0x1249249364b, 0x1248a6ca492, 0x1248a4d2492, 0x1249229a492, 0x1248a692492,
+  0x124896d2492, 0x124914d2492, 0x1249245a492, 0x1249249a492, 0x124924d2492, 0x12491692492, 0x12492692492, 0x12493492492,
+  0x124916ca492, 0x1249a492492, 0x1249b25a492, 0x1169268a453, 0x11692492492, 0x1249229a4d1, 0x114d268a453, 0x114d16ca64b,
+  0x124914d268a, 0x122d2492492, 0x124d2492492, 0x12692492492, 0x122d16ca64b, 0x124d268a453, 0x1269345229a, 0x124916ca64b,
+  0x13492492492, 0x1349325a2d9, 0x1169a452453, 0x1169249344b, 0x1248a4d348a, 0x114da48a453, 0x114d16cb60b, 0x124896d364a,
+  0x122d24ca492, 0x1a492492492, 0x1a65245a492, 0x122d16ca652, 0x1a49a45149a, 0x1a65b2192da, 0x12491692652, 0x1b4524594d9,
+  0x1b453259319
+]
+
+private def laws : Fin 105 → Law := ![
+  .split 0 1 4 5 51 66, .split 0 1 4 6 54 81, .split 0 1 4 7 57 96, .split 0 1 6 7 88 103,
+  .split 0 1 5 7 73 100, .split 0 1 5 6 70 85, .split 0 1 6 7 89 104, .split 0 1 4 7 58 97,
+  .split 0 1 4 6 55 82, .split 0 1 5 7 74 101, .split 0 1 4 7 59 98, .split 0 1 4 5 52 67,
+  .split 0 1 5 6 71 86, .split 0 1 4 6 56 83, .split 0 1 4 5 53 68, .split 0 2 4 5 48 63,
+  .split 0 2 4 6 49 78, .split 0 2 4 7 50 93, .split 0 2 6 7 83 98, .split 0 2 5 7 68 97,
+  .split 0 2 5 6 67 82, .split 0 2 6 7 86 101, .split 0 2 4 7 53 100, .split 0 2 4 6 52 85,
+  .split 0 2 5 7 71 104, .split 0 2 4 7 56 103, .split 0 2 4 5 55 70, .split 0 2 5 6 74 89,
+  .split 0 2 4 6 59 88, .split 0 2 4 5 58 73, .split 0 3 4 5 45 60, .split 0 3 4 6 46 75,
+  .split 0 3 4 7 47 90, .split 0 3 6 7 82 97, .split 0 3 5 7 67 98, .split 0 3 5 6 68 83,
+  .split 0 3 6 7 85 100, .split 0 3 4 7 52 101, .split 0 3 4 6 53 86, .split 0 3 5 7 70 103,
+  .split 0 3 4 7 55 104, .split 0 3 4 5 56 71, .split 0 3 5 6 73 88, .split 0 3 4 6 58 89,
+  .split 0 3 4 5 59 74, .split 1 2 6 7 56 59, .split 1 2 5 7 53 58, .split 1 2 5 6 52 55,
+  .split 1 3 6 7 55 58, .split 1 3 5 7 52 59, .split 1 3 5 6 53 56, .split 2 3 6 7 52 53,
+  .leaf 0, .leaf 1, .split 2 3 5 7 55 56, .leaf 2,
+  .leaf 3, .split 2 3 5 6 58 59, .leaf 4, .leaf 5,
+  .split 1 2 6 7 71 74, .split 1 2 4 7 68 73, .split 1 2 4 6 67 70, .split 1 3 6 7 70 73,
+  .split 1 3 4 7 67 74, .split 1 3 4 6 68 71, .split 2 3 6 7 67 68, .leaf 6,
+  .leaf 7, .split 2 3 4 7 70 71, .leaf 8, .leaf 9,
+  .split 2 3 4 6 73 74, .leaf 10, .leaf 11, .split 1 2 5 7 86 89,
+  .split 1 2 4 7 83 88, .split 1 2 4 5 82 85, .split 1 3 5 7 85 88, .split 1 3 4 7 82 89,
+  .split 1 3 4 5 83 86, .split 2 3 5 7 82 83, .leaf 12, .leaf 13,
+  .split 2 3 4 7 85 86, .leaf 14, .leaf 15, .split 2 3 4 5 88 89,
+  .leaf 16, .leaf 17, .split 1 2 5 6 101 104, .split 1 2 4 6 98 103,
+  .split 1 2 4 5 97 100, .split 1 3 5 6 100 103, .split 1 3 4 6 97 104, .split 1 3 4 5 98 101,
+  .split 2 3 5 6 97 98, .leaf 18, .leaf 19, .split 2 3 4 6 100 101,
+  .leaf 20, .leaf 21, .split 2 3 4 5 103 104, .leaf 22,
+  .leaf 23
+]
+
+private def vertex (code i : ℕ) : Fin 8 :=
+  ⟨(code >>> (3*i)) % 8, Nat.mod_lt _ (by decide)⟩
+
+def matching (j : Fin 105) : Matching :=
+  List.ofFn fun i : Fin 4 => (vertex (matchingCodes j) (2*i.val), vertex (matchingCodes j) (2*i.val+1))
+
+def linear (j : Fin 105) (i : Fin 14) : ℤ :=
+  (((linearCodes j >>> (3*i.val)) % 8 : ℕ) : ℤ) - 2
+
+def extend {K : Type*} [CommRing K] (x : Fin 14 → K) (j : Fin 105) : K :=
+  ∑ i, (linear j i : K) * x i
+
+def bracketProduct {K : Type*} [CommRing K] (P : Fin 8 → Fin 2 → K) (m : Matching) : K :=
+  (m.map fun e => bracket P e.1 e.2).prod
+
+private def left (i : Fin 4) : Fin 8 := Fin.castAdd 4 i
+
+private def right (i : Fin 4) : Fin 8 := Fin.natAdd 4 i
+
+private def bipartite (p : Fin 24) : Matching :=
+  List.ofFn fun i : Fin 4 => (left i, right (permutation p i))
+
+private def basisVector {K : Type*} [Zero K] [One K] (i : Fin 14) : Fin 14 → K :=
+  fun k => if k = i then 1 else 0
+
+private def observed (p : Fin 24) (i : Fin 14) : ℤ :=
+  SpectralCubic.interpolate (basisVector i) p
+
+set_option maxHeartbeats 12000000 in
+private def interpolation {K : Type*} [CommRing K] (p : Fin 24) : (Fin 14 → K) →ₗ[K] K where
+  toFun x := SpectralCubic.interpolate x p
+  map_add' x y := by
+    fin_cases p <;>
+      simp only [SpectralCubic.interpolate, Matrix.cons_val_zero', Matrix.cons_val_succ',
+        Pi.add_apply] <;> ring
+  map_smul' a x := by
+    fin_cases p <;>
+      simp only [SpectralCubic.interpolate, Matrix.cons_val_zero', Matrix.cons_val_succ',
+        Pi.smul_apply, smul_eq_mul, RingHom.id_apply] <;> ring
+
+set_option maxHeartbeats 12000000 in
+private theorem interpolate_basisVector {K : Type*} [CommRing K] (p : Fin 24) (i : Fin 14) :
+    SpectralCubic.interpolate (basisVector (K := K) i) p = (observed p i : K) := by
+  fin_cases p <;> simp [observed, basisVector, SpectralCubic.interpolate, Matrix.cons_val,
+    apply_ite (fun z : ℤ => (z : K))]
+
+private theorem interpolate_eq_sum {K : Type*} [CommRing K] (x : Fin 14 → K) (p : Fin 24) :
+    SpectralCubic.interpolate x p = ∑ i, (observed p i : K) * x i := by
+  have hx : (∑ i, x i • basisVector i) = x := by
+    ext k
+    simp [basisVector, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite]
+  change interpolation p x = _
+  conv_lhs => rw [← hx, map_sum]
+  simp only [map_smul, smul_eq_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  change x i * SpectralCubic.interpolate (basisVector i) p = (observed p i : K) * x i
+  rw [interpolate_basisVector, mul_comm]
+
+private def level (j : Fin 105) : ℕ :=
+  ((matching j).filter fun e => e.1.val < 4 && e.2.val < 4).length
+
+private def rest (j : Fin 105) (a b c d : Fin 8) : Matching :=
+  ((matching j).erase (a,b)).erase (c,d)
+
+private def valid (j : Fin 105) : Prop :=
+  match laws j with
+  | .leaf p => (matching j).Perm (bipartite p) ∧ ∀ i, linear j i = observed p i
+  | .split a b c d plus minus =>
+    let tail := rest j a b c d
+    (matching j).Perm ((a,b)::(c,d)::tail) ∧
+    (matching plus).Perm ((a,c)::(b,d)::tail) ∧
+    (matching minus).Perm ((a,d)::(b,c)::tail) ∧
+    level plus < level j ∧ level minus < level j ∧
+    ∀ i, linear j i = linear plus i - linear minus i
+
+private instance (j : Fin 105) : Decidable (valid j) := by
+  unfold valid
+  split <;> infer_instance
+
+set_option maxRecDepth 32000 in
+set_option maxHeartbeats 200000000 in
+private theorem valid_table (j : Fin 105) : valid j := by
+  fin_cases j <;> decide +kernel
+
+theorem bracketProduct_perm {K : Type*} [CommRing K] (P : Fin 8 → Fin 2 → K)
+    {m n : Matching} (h : m.Perm n) : bracketProduct P m = bracketProduct P n :=
+  (h.map fun e : Edge => bracket P e.1 e.2).prod_eq
+
+private theorem bracketProduct_split {K : Type*} [CommRing K] (P : Fin 8 → Fin 2 → K)
+    (a b c d : Fin 8) (tail : Matching) :
+    bracketProduct P ((a,b)::(c,d)::tail) =
+      bracketProduct P ((a,c)::(b,d)::tail) - bracketProduct P ((a,d)::(b,c)::tail) := by
+  have h : bracket P a b * bracket P c d =
+      bracket P a c * bracket P b d - bracket P a d * bracket P b c := by
+    unfold bracket
+    ring
+  simp only [bracketProduct, List.map_cons, List.prod_cons, ← mul_assoc, h, sub_mul]
+
+private theorem bracketProduct_eq_extend {K : Type*} [CommRing K]
+    (P : Fin 8 → Fin 2 → K) (x : Fin 14 → K)
+    (hLeaf : ∀ p, bracketProduct P (bipartite p) = SpectralCubic.interpolate x p)
+    (j : Fin 105) : bracketProduct P (matching j) = extend x j := by
+  suffices aux : ∀ n (r : Fin 105), level r = n → bracketProduct P (matching r) = extend x r from
+    aux (level j) j rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro r hlevel
+    have hr := valid_table r
+    cases hlaw : laws r with
+    | leaf p =>
+      rw [valid, hlaw] at hr
+      rw [bracketProduct_perm P hr.1, hLeaf, interpolate_eq_sum]
+      simp only [extend, hr.2]
+    | split a b c d plus minus =>
+      rw [valid, hlaw] at hr
+      obtain ⟨hm, hp, hn, hplus, hminus, hcoeff⟩ := hr
+      rw [bracketProduct_perm P hm, bracketProduct_split, ← bracketProduct_perm P hp,
+        ← bracketProduct_perm P hn, ih _ (hlevel ▸ hplus) plus rfl, ih _ (hlevel ▸ hminus) minus rfl]
+      simp only [extend, hcoeff, Int.cast_sub, sub_mul, Finset.sum_sub_distrib]
+
+private def factorPoints (L : Matrix (Fin 4) (Fin 2) ℂ) (R : Matrix (Fin 2) (Fin 4) ℂ) :
+    Fin 8 → Fin 2 → ℂ :=
+  Fin.append L (fun j => ![-R 1 j,R 0 j])
+
+private theorem factorPoints_bracket (L : Matrix (Fin 4) (Fin 2) ℂ)
+    (R : Matrix (Fin 2) (Fin 4) ℂ) (i j : Fin 4) :
+    bracket (factorPoints L R) (left i) (right j) = (L*R) i j := by
+  have hleft : factorPoints L R (left i) = L i :=
+    Fin.append_left (n := 4) L (fun j => ![-R 1 j,R 0 j]) i
+  have hright : factorPoints L R (right j) = ![-R 1 j,R 0 j] :=
+    Fin.append_right (m := 4) L (fun j => ![-R 1 j,R 0 j]) j
+  rw [bracket, hleft, hright]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem exists_bracket_products_complex (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2) :
+    ∃ P : Fin 8 → Fin 2 → ℂ, ∀ j, bracketProduct P (matching j) = extend (SpectralCubic.coordinates A) j := by
+  obtain ⟨L,R,rfl⟩ := RankTwoSupport.exists_two_factors A hA
+  refine ⟨factorPoints L R, bracketProduct_eq_extend _ _ ?_⟩
+  intro p
+  rw [SpectralCubic.interpolate_coordinates_of_rank_le_two _ hA]
+  simp [bracketProduct, bipartite, factorPoints_bracket, SpectralCubic.products, Fin.prod_univ_four,
+    mul_assoc]
+
+theorem extend_re (x : Fin 14 → ℂ) (j : Fin 105) :
+    (extend x j).re = extend (fun i => (x i).re) j := by
+  simp only [extend, Complex.re_sum, Complex.mul_re, Complex.intCast_re, Complex.intCast_im,
+    zero_mul, sub_zero]
+
+theorem exists_bracket_products (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2) :
+    ∃ P : Fin 8 → Fin 2 → ℂ, ∀ j,
+      (bracketProduct P (matching j)).re = extend (fun i => (SpectralCubic.coordinates A i).re) j := by
+  obtain ⟨P, hP⟩ := exists_bracket_products_complex A hA
+  exact ⟨P, fun j => by rw [hP, extend_re]⟩
+
+end OMA.MDO4.GaleMatchingCoordinates
+
+namespace OMA.MDO4.GaleScoreRectangle
+
+open GaleMatchingCoordinates (Edge Matching matching extend bracketProduct bracketProduct_perm)
+
+open PairedMatchingDiscriminant (Four bracket firstPair secondPair rectangle)
+
+private def orient (e : Edge) : Edge := if e.1 ≤ e.2 then e else e.swap
+
+private def edgeSign (e : Edge) : ℤ := if e.1 ≤ e.2 then 1 else -1
+
+private def direction (m : Matching) : ℤ := (m.map edgeSign).prod
+
+private def edgeVertices (e : Edge) : List (Fin 8) := [e.1, e.2]
+
+private def endpoints (m : Matching) : List (Fin 8) := m.flatMap edgeVertices
+
+private theorem orient_order (e : Edge) : (orient e).1 ≤ (orient e).2 := by
+  unfold orient
+  split
+  · assumption
+  · exact le_of_lt (lt_of_not_ge ‹_›)
+
+private theorem orient_endpoints (m : Matching) : (endpoints (m.map orient)).Perm (endpoints m) := by
+  simp only [endpoints, List.flatMap_map]
+  apply List.Perm.flatMap_left
+  intro e _
+  rcases e with ⟨a,b⟩
+  by_cases h : a ≤ b
+  · simp [orient, h]
+  · simpa [orient, h, edgeVertices] using (List.Perm.swap a b [] : [b,a].Perm [a,b])
+
+private def enumerate : ℕ → List (Fin 8) → List Matching
+  | 0, _ => [[]]
+  | _+1, [] => []
+  | n+1, a :: tail =>
+    tail.flatMap fun b => (enumerate n (tail.erase b)).map fun m => (a,b) :: m
+
+private theorem exists_enumerated (n : ℕ) (l : List (Fin 8)) (m : Matching)
+    (hs : l.Pairwise (· ≤ ·)) (hord : ∀ e ∈ m, e.1 ≤ e.2)
+    (hlen : m.length = n) (hm : (endpoints m).Perm l) :
+    ∃ k ∈ enumerate n l, m.Perm k := by
+  induction n generalizing l m with
+  | zero =>
+    obtain rfl := List.length_eq_zero_iff.mp hlen
+    exact ⟨[], by simp [enumerate], List.Perm.refl _⟩
+  | succ n ih =>
+    cases l with
+    | nil =>
+      cases m with
+      | nil => simp at hlen
+      | cons e ms =>
+        have h : e.1 ∈ endpoints (e :: ms) := by simp [endpoints, edgeVertices]
+        exact False.elim (by simpa using hm.mem_iff.mp h)
+    | cons a tail =>
+      obtain ⟨e, he, ha⟩ := List.mem_flatMap.mp (hm.mem_iff.mpr (List.mem_cons_self (a := a)))
+      have hfirstMem : e.1 ∈ a :: tail :=
+        hm.mem_iff.mp (List.mem_flatMap.mpr ⟨e, he, by simp [edgeVertices]⟩)
+      have hle : a ≤ e.1 := by
+        rcases List.mem_cons.mp hfirstMem with h | h
+        · exact h.ge
+        · exact (List.pairwise_cons.mp hs).1 _ h
+      have hfirst : e.1 = a := by
+        have ha' : a = e.1 ∨ a = e.2 := by simpa [edgeVertices] using ha
+        rcases ha' with h | h
+        · exact h.symm
+        · exact le_antisymm (by rw [h]; exact hord e he) hle
+      let ms := m.erase e
+      have hremove : m.Perm (e :: ms) := List.perm_cons_erase he
+      have htail : (e.2 :: endpoints ms).Perm tail := by
+        apply List.Perm.cons_inv (a := a)
+        simpa [endpoints, edgeVertices, hfirst] using (hremove.flatMap_right edgeVertices).symm.trans hm
+      have hb : e.2 ∈ tail := htail.mem_iff.mp List.mem_cons_self
+      have hremainder : (endpoints ms).Perm (tail.erase e.2) :=
+        List.Perm.cons_inv (htail.trans (List.perm_cons_erase hb))
+      have hlen' : ms.length = n := by
+        have heq := hremove.length_eq
+        simp only [List.length_cons, hlen] at heq
+        omega
+      have hord' : ∀ f ∈ ms, f.1 ≤ f.2 := fun f hf => hord f (List.erase_sublist.subset hf)
+      obtain ⟨k,hk,hperm⟩ := ih _ ms
+        ((List.pairwise_cons.mp hs).2.sublist List.erase_sublist) hord' hlen' hremainder
+      refine ⟨(a,e.2) :: k, ?_, ?_⟩
+      · exact List.mem_flatMap.mpr ⟨e.2, hb, List.mem_map.mpr ⟨k, hk, rfl⟩⟩
+      · rw [← (show e = (a,e.2) from Prod.ext hfirst rfl)]
+        exact hremove.trans (hperm.cons _)
+
+set_option maxRecDepth 32000 in
+set_option maxHeartbeats 40000000 in
+private theorem enumerate_matchings : enumerate 4 (List.finRange 8) = List.ofFn matching := by
+  decide +kernel
+
+private theorem matching_of_cover (m : Matching) (hlen : m.length = 4)
+    (hm : (endpoints m).Perm (List.finRange 8)) :
+    ∃ j, (m.map orient).Perm (matching j) := by
+  have hord : ∀ e ∈ m.map orient, e.1 ≤ e.2 := by
+    intro e he
+    obtain ⟨f, _, rfl⟩ := List.mem_map.mp he
+    exact orient_order f
+  have hs : (List.finRange 8).Pairwise (· ≤ ·) := by decide +kernel
+  obtain ⟨k,hk,hperm⟩ := exists_enumerated 4 _ _ hs hord (by simp [hlen]) ((orient_endpoints m).trans hm)
+  obtain ⟨j,rfl⟩ := List.mem_ofFn.mp (enumerate_matchings ▸ hk)
+  exact ⟨j,hperm⟩
+
+private def matchingIndex (m : Matching) : Option (Fin 105) :=
+  (List.finRange 105).find? fun j => (m.map orient).isPerm (matching j)
+
+def scoreProduct {K : Type*} [CommRing K] (x : Fin 14 → K) (m : Matching) : K :=
+  (direction m : K) * ((matchingIndex m).map (extend x)).getD 0
+
+private theorem bracket_orient {K : Type*} [CommRing K] (P : Fin 8 → Fin 2 → K) (e : Edge) :
+    bracket P e.1 e.2 = (edgeSign e : K) * bracket P (orient e).1 (orient e).2 := by
+  rcases e with ⟨a,b⟩
+  by_cases h : a ≤ b
+  · simp [edgeSign, orient, h]
+  · simp [edgeSign, orient, h, bracket]
+    ring
+
+private theorem bracketProduct_orient {K : Type*} [CommRing K] (P : Fin 8 → Fin 2 → K) (m : Matching) :
+    bracketProduct P m = (direction m : K) * bracketProduct P (m.map orient) := by
+  induction m with
+  | nil => simp [direction, bracketProduct]
+  | cons e m ih =>
+    change bracket P e.1 e.2 * bracketProduct P m =
+      ((edgeSign e * direction m : ℤ) : K) *
+        (bracket P (orient e).1 (orient e).2 * bracketProduct P (m.map orient))
+    rw [bracket_orient P e, ih, Int.cast_mul]
+    ring
+
+private theorem scoreProduct_eq (x : Fin 14 → ℝ) (P : Fin 8 → Fin 2 → ℂ)
+    (hP : ∀ j, (bracketProduct P (matching j)).re = extend x j)
+    (m : Matching) (hlen : m.length = 4) (hm : (endpoints m).Perm (List.finRange 8)) :
+    scoreProduct x m = (bracketProduct P m).re := by
+  obtain ⟨j0, hj0⟩ := matching_of_cover m hlen hm
+  have hsome : (matchingIndex m).isSome :=
+    List.find?_isSome.mpr ⟨j0, List.mem_finRange _, List.isPerm_iff.mpr hj0⟩
+  obtain ⟨j, hj⟩ := Option.isSome_iff_exists.mp hsome
+  have htest := List.find?_some (p := fun k : Fin 105 => (m.map orient).isPerm (matching k)) hj
+  have hperm : (m.map orient).Perm (matching j) := List.isPerm_iff.mp htest
+  rw [scoreProduct, hj, bracketProduct_orient, bracketProduct_perm P hperm]
+  simp only [Option.map_some, Option.getD_some, Complex.mul_re, Complex.intCast_re,
+    Complex.intCast_im, zero_mul, sub_zero, hP j]
+
+private def pairs (I : Four (Fin 8)) (second : Bool) : Matching :=
+  if second then [(I 0,I 2),(I 1,I 3)] else [(I 0,I 1),(I 2,I 3)]
+
+private def edges (I J : Four (Fin 8)) (s t : Bool) : Matching := pairs I s ++ pairs J t
+
+private theorem pairs_permutation (I : Four (Fin 8)) (s : Bool) :
+    (endpoints (pairs I s)).Perm (List.ofFn I) := by
+  cases s
+  · simp [endpoints, edgeVertices, pairs, List.ofFn_succ]
+  · simpa [endpoints, edgeVertices, pairs, List.ofFn_succ] using
+      (List.Perm.swap (I 1) (I 2) [I 3]).cons (I 0)
+
+private theorem edges_cover (I J : Four (Fin 8)) (h : Function.Surjective (Fin.append I J))
+    (s t : Bool) : (endpoints (edges I J s t)).Perm (List.finRange 8) := by
+  have h0 : (List.ofFn (Fin.append I J)).Perm (List.finRange 8) := by
+    refine (List.perm_ext_iff_of_nodup (List.nodup_ofFn.mpr
+      (Finite.injective_iff_surjective.mpr h)) (List.nodup_finRange _)).mpr ?_
+    intro i
+    simpa only [List.mem_ofFn, List.mem_finRange, iff_true] using h i
+  have happ : List.ofFn (Fin.append I J) = List.ofFn I ++ List.ofFn J := by
+    simp only [List.ofFn_add, Fin.append_left', Fin.append_right]
+  rw [happ] at h0
+  simpa only [endpoints, edges, List.flatMap_append] using
+    ((pairs_permutation I s).append (pairs_permutation J t)).trans h0
+
+private theorem bracketProduct_edges (P : Fin 8 → Fin 2 → ℂ) (I J : Four (Fin 8)) (s t : Bool) :
+    bracketProduct P (edges I J s t) =
+      (if s then secondPair P I else firstPair P I) *
+        (if t then secondPair P J else firstPair P J) := by
+  cases s <;> cases t <;> simp [bracketProduct, edges, pairs, firstPair, secondPair, mul_assoc]
+
+def scoreRectangle {K : Type*} [CommRing K] (x : Fin 14 → K) (I J : Four (Fin 8)) : K :=
+  scoreProduct x (edges I J false true) * scoreProduct x (edges I J true false) -
+    scoreProduct x (edges I J false false) * scoreProduct x (edges I J true true)
+
+theorem exists_score_rectangles (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2)
+    {x : Fin 14 → ℝ} (hx : (fun i => (SpectralCubic.coordinates A i).re) = x) :
+    ∃ P : Fin 8 → Fin 2 → ℂ, ∀ I J : Four (Fin 8), Function.Surjective (Fin.append I J) →
+      scoreRectangle x I J = rectangle P I J := by
+  obtain ⟨P, hP⟩ := GaleMatchingCoordinates.exists_bracket_products A hA
+  rw [hx] at hP
+  refine ⟨P, fun I J h => ?_⟩
+  have hs (s t : Bool) : scoreProduct x (edges I J s t) =
+      ((if s then secondPair P I else firstPair P I) *
+        (if t then secondPair P J else firstPair P J)).re := by
+    rw [scoreProduct_eq x P hP _ (by cases s <;> cases t <;> rfl) (edges_cover I J h s t),
+      bracketProduct_edges]
+  simp [scoreRectangle, rectangle, hs]
+
+end OMA.MDO4.GaleScoreRectangle
+
+namespace OMA.MDO4.GaleVolumeQuartic
+
+open scoped BigOperators Matrix
+
+section Algebra
+
+variable {R : Type*} [CommRing R]
+
+private def bit (b : Bool) : R := if b then 1 else 0
+
+private def diff (f : Bool → R) : R := f false - f true
+
+def alternate (f : Bool → Bool → Bool → Bool → R) : R :=
+  diff fun a => diff fun b => diff fun c => diff fun d => f a b c d
+
+private theorem alternate_add (f g : Bool → Bool → Bool → Bool → R) :
+    alternate (fun a b c d => f a b c d + g a b c d) =
+      alternate f + alternate g := by
+  simp only [alternate, diff]
+  ring
+
+private def affine (v : Fin 5 → R) (a b c d : Bool) : R :=
+  v 0 + bit a * v 1 + bit b * v 2 + bit c * v 3 + bit d * v 4
+
+private theorem alternating_square (v : Fin 5 → R) (ac ad bc bd : R) :
+    alternate (fun a b c d =>
+      (affine v a b c d + bit a * bit c * ac + bit a * bit d * ad +
+        bit b * bit c * bc + bit b * bit d * bd)^2) = 2 * (ac*bd + ad*bc) := by
+  simp [alternate, diff, affine, bit]
+  ring
+
+private theorem alternate_middle (f : Bool → Bool → Bool → Bool → R) :
+    alternate (fun a b c d => f a c b d) = alternate f := by
+  simp only [alternate, diff]
+  ring
+
+private theorem alternate_last (f : Bool → Bool → Bool → Bool → R) :
+    alternate (fun a b c d => f a d b c) = alternate f := by
+  simp only [alternate, diff]
+  ring
+
+private theorem alternating_three_squares (u v w : Fin 5 → R) (ab ac ad bc bd cd : R) :
+    alternate (fun a b c d =>
+      (affine u a b c d + bit a * bit c * ac - bit a * bit d * ad -
+        bit b * bit c * bc + bit b * bit d * bd)^2 +
+      (affine v a c b d + bit a * bit b * ab - bit a * bit d * ad +
+        bit c * bit b * bc + bit c * bit d * cd)^2 +
+      (affine w a d b c + bit a * bit b * ab - bit a * bit c * ac +
+        bit d * bit b * bd - bit d * bit c * cd)^2) = 0 := by
+  let F (a b c d : Bool) :=
+    (affine u a b c d + bit a * bit c * ac - bit a * bit d * ad -
+      bit b * bit c * bc + bit b * bit d * bd)^2
+  let G (a b c d : Bool) :=
+    (affine v a b c d + bit a * bit c * ab - bit a * bit d * ad +
+      bit b * bit c * bc + bit b * bit d * cd)^2
+  let H (a b c d : Bool) :=
+    (affine w a b c d + bit a * bit c * ab - bit a * bit d * ac +
+      bit b * bit c * bd - bit b * bit d * cd)^2
+  have hu : alternate F = 2 * (ac*bd + (-ad)*(-bc)) := by
+    simpa only [F, mul_neg, ← sub_eq_add_neg] using alternating_square u ac (-ad) (-bc) bd
+  have hv : alternate G = 2 * (ab*cd + (-ad)*bc) := by
+    simpa only [G, mul_neg, ← sub_eq_add_neg] using alternating_square v ab (-ad) bc cd
+  have hw : alternate H = 2 * (ab*(-cd) + (-ac)*bd) := by
+    simpa only [H, mul_neg, ← sub_eq_add_neg] using alternating_square w ab (-ac) bd (-cd)
+  change alternate (fun a b c d => F a b c d + G a c b d + H a d b c) = 0
+  rw [alternate_add, alternate_add, alternate_middle G, alternate_last H, hu, hv, hw]
+  ring
+
+abbrev Slot := Fin 4 × Bool
+
+abbrev PairForm (R : Type*) := Slot → Slot → Slot → Slot → R
+
+private theorem expand_first (W : PairForm R)
+    (hadd : ∀ a b c d e, [a,b,c,d,e].Nodup → W a b d e + W b c d e = W a c d e)
+    (i j : Fin 4) (k l : Slot) (hij : i ≠ j) (hkl : k ≠ l)
+    (hki : k.1 ≠ i) (hkj : k.1 ≠ j) (hli : l.1 ≠ i) (hlj : l.1 ≠ j)
+    (a b : Bool) :
+    W (i,a) (j,b) k l =
+      W (i,false) (j,false) k l +
+        bit a * W (i,true) (i,false) k l - bit b * W (j,true) (j,false) k l := by
+  have h₁ := hadd (i,true) (i,false) (j,b) k l (by
+    rcases k with ⟨k,k'⟩
+    rcases l with ⟨l,l'⟩
+    change k ≠ i at hki
+    change k ≠ j at hkj
+    change l ≠ i at hli
+    change l ≠ j at hlj
+    simp [hij,hkl,hki.symm,hkj.symm,hli.symm,hlj.symm])
+  have h₂ := hadd (i,false) (j,true) (j,false) k l (by
+    rcases k with ⟨k,k'⟩
+    rcases l with ⟨l,l'⟩
+    change k ≠ i at hki
+    change k ≠ j at hkj
+    change l ≠ i at hli
+    change l ≠ j at hlj
+    simp [hij,hkl,hki.symm,hkj.symm,hli.symm,hlj.symm])
+  cases a <;> cases b <;> simp [bit] at h₁ h₂ ⊢
+  · linear_combination h₂
+  · linear_combination -h₁
+  · linear_combination h₂ - h₁
+
+private theorem expand_second (W : PairForm R)
+    (hadd : ∀ a b c d e, [a,b,c,d,e].Nodup → W a b d e + W b c d e = W a c d e)
+    (hswap : ∀ a b c d, W c d a b = -W a b c d)
+    (i j : Fin 4) (k l : Slot) (hij : i ≠ j) (hkl : k ≠ l)
+    (hki : k.1 ≠ i) (hkj : k.1 ≠ j) (hli : l.1 ≠ i) (hlj : l.1 ≠ j)
+    (a b : Bool) :
+    W k l (i,a) (j,b) =
+      W k l (i,false) (j,false) +
+        bit a * W k l (i,true) (i,false) - bit b * W k l (j,true) (j,false) := by
+  rw [hswap (i,a) (j,b), expand_first W hadd i j k l hij hkl hki hkj hli hlj,
+    hswap (i,false) (j,false), hswap (i,true) (i,false), hswap (j,true) (j,false)]
+  ring
+
+private def affinePart (W : PairForm R) (i j k l : Fin 4) : Fin 5 → R :=
+  ![W (i,false) (j,false) (k,false) (l,false),
+    W (i,true) (i,false) (k,false) (l,false),
+    -W (j,true) (j,false) (k,false) (l,false),
+    W (i,false) (j,false) (k,true) (k,false),
+    -W (i,false) (j,false) (l,true) (l,false)]
+
+private def secondDifference (W : PairForm R) (i j : Fin 4) : R :=
+  W (i,true) (i,false) (j,true) (j,false)
+
+private theorem expand_four (W : PairForm R)
+    (hadd : ∀ a b c d e, [a,b,c,d,e].Nodup → W a b d e + W b c d e = W a c d e)
+    (hswap : ∀ a b c d, W c d a b = -W a b c d)
+    (i j k l : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l)
+      (hjk : j ≠ k) (hjl : j ≠ l) (hkl : k ≠ l)
+    (a b c d : Bool) :
+    W (i,a) (j,b) (k,c) (l,d) =
+      affine (affinePart W i j k l) a b c d +
+        bit a * bit c * secondDifference W i k - bit a * bit d * secondDifference W i l -
+        bit b * bit c * secondDifference W j k + bit b * bit d * secondDifference W j l := by
+  have hxy : (i,false) ≠ (j,false) := fun h => hij (congrArg Prod.fst h)
+  have hkld : (k,c) ≠ (l,d) := fun h => hkl (congrArg Prod.fst h)
+  have he₀ := expand_second W hadd hswap k l (i,false) (j,false)
+    hkl hxy hik hil hjk hjl c d
+  have he₁ := expand_second W hadd hswap k l (i,true) (i,false)
+    hkl (by simp) hik hil hik hil c d
+  have he₂ := expand_second W hadd hswap k l (j,true) (j,false)
+    hkl (by simp) hjk hjl hjk hjl c d
+  rw [expand_first W hadd i j (k,c) (l,d) hij hkld hik.symm hjk.symm hil.symm hjl.symm,
+    he₀, he₁, he₂]
+  simp only [affine, affinePart, secondDifference, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four, Matrix.head_cons,
+    Matrix.tail_cons]
+  ring
+
+set_option maxHeartbeats 1500000 in
+theorem alternate_pairForm (W : PairForm R)
+    (hadd : ∀ a b c d e, [a,b,c,d,e].Nodup → W a b d e + W b c d e = W a c d e)
+    (hswap : ∀ a b c d, W c d a b = -W a b c d) :
+    alternate (fun a b c d =>
+      W (0,a) (1,b) (2,c) (3,d)^2 + W (0,a) (2,c) (1,b) (3,d)^2 +
+        W (0,a) (3,d) (1,b) (2,c)^2) = 0 := by
+  simp_rw [expand_four W hadd hswap 0 1 2 3 (by decide) (by decide) (by decide)
+                (by decide) (by decide) (by decide),
+    expand_four W hadd hswap 0 2 1 3 (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide),
+    expand_four W hadd hswap 0 3 1 2 (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide)]
+  have hs (i j : Fin 4) : secondDifference W i j = -secondDifference W j i :=
+    hswap (j,true) (j,false) (i,true) (i,false)
+  simp only [hs 2 1, hs 3 1, hs 3 2, mul_neg, sub_neg_eq_add, ← sub_eq_add_neg]
+  exact alternating_three_squares _ _ _ _ _ _ _ _ _
+
+def matching : Slot → Fin 8 := fun i =>
+  ![![0,1],![2,3],![4,7],![5,6]] i.1 (if i.2 then 1 else 0)
+
+open PairedMatchingDiscriminant (Four pairedDiscriminant)
+
+def quartic (t : Four (Fin 8) → Four (Fin 8) → ℝ) : ℝ :=
+  alternate fun a b c d =>
+    let i := matching (0,a)
+    let j := matching (1,b)
+    let k := matching (2,c)
+    let l := matching (3,d)
+    let e := matching (0,!a)
+    let f := matching (1,!b)
+    let g := matching (2,!c)
+    let h := matching (3,!d)
+    pairedDiscriminant t i j k l e f g h + pairedDiscriminant t i k j l e f g h +
+      pairedDiscriminant t i l j k e f g h
+
+end Algebra
+
+section Volume
+
+variable {R ι : Type*} [CommRing R]
+
+private def wedge2 (v w : Fin 4 → R) (i j : Fin 4) : R := v i * w j - v j * w i
+
+def volume (P : ι → Fin 4 → R) (a b c d : ι) : R :=
+  wedge2 (P a) (P b) 0 1 * wedge2 (P c) (P d) 2 3 -
+  wedge2 (P a) (P b) 0 2 * wedge2 (P c) (P d) 1 3 +
+  wedge2 (P a) (P b) 0 3 * wedge2 (P c) (P d) 1 2 +
+  wedge2 (P a) (P b) 1 2 * wedge2 (P c) (P d) 0 3 -
+  wedge2 (P a) (P b) 1 3 * wedge2 (P c) (P d) 0 2 +
+  wedge2 (P a) (P b) 2 3 * wedge2 (P c) (P d) 0 1
+
+theorem volume_swap_first (P : ι → Fin 4 → R) (a b c d : ι) :
+    volume P b a c d = -volume P a b c d := by
+  simp only [volume, wedge2]
+  ring
+
+theorem volume_swap_middle (P : ι → Fin 4 → R) (a b c d : ι) :
+    volume P a c b d = -volume P a b c d := by
+  simp only [volume, wedge2]
+  ring
+
+theorem volume_swap_last (P : ι → Fin 4 → R) (a b c d : ι) :
+    volume P a b d c = -volume P a b c d := by
+  simp only [volume, wedge2]
+  ring
+
+set_option maxHeartbeats 30000000 in
+theorem volume_plucker (P : ι → Fin 4 → R) (i j a b c d : ι) :
+    volume P i j a b * volume P i j c d - volume P i j a c * volume P i j b d +
+      volume P i j a d * volume P i j b c = 0 := by
+  simp only [volume, wedge2]
+  ring
+
+set_option maxHeartbeats 40000000 in
+theorem volume_cyclic (P : ι → Fin 4 → R) (i j k l m a c : ι) :
+    volume P k l a c * volume P i j m a + volume P l m a c * volume P i j k a +
+      volume P m k a c * volume P i j l a =
+        volume P k l m a * volume P i j a c := by
+  simp only [volume, wedge2]
+  ring
+
+private theorem volume_rotate (P : ι → Fin 4 → R) (k l m a : ι) :
+    volume P l m k a = volume P k l m a := by
+  rw [volume_swap_middle P l k m a, volume_swap_first P k l m a, neg_neg]
+
+private def raw (P : ι → Fin 4 → R) (i j k l : ι) (v : Fin 4 → ι) : R :=
+  volume P i j (v 0) (v 1) * volume P i j (v 2) (v 3) *
+    volume P k l (v 0) (v 2) * volume P k l (v 1) (v 3) -
+  volume P i j (v 0) (v 2) * volume P i j (v 1) (v 3) *
+    volume P k l (v 0) (v 1) * volume P k l (v 2) (v 3)
+
+private theorem raw_first (P : ι → Fin 4 → R) (i j k l : ι) (v : Fin 4 → ι) :
+    raw P j i k l v = raw P i j k l v := by
+  unfold raw
+  simp only [volume_swap_first P i j, neg_mul_neg]
+
+private theorem raw_exchange (P : ι → Fin 4 → R) (i j k l : ι) (v : Fin 4 → ι) :
+    raw P k l i j v = -raw P i j k l v := by
+  unfold raw
+  ring
+
+private theorem raw_tail01 (P : ι → Fin 4 → R) (i j k l : ι) (v : Fin 4 → ι) :
+    raw P i j k l (![v 1,v 0,v 2,v 3]) = -raw P i j k l v := by
+  simp only [raw, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    volume_swap_last P _ _ (v 0) (v 1)]
+  linear_combination
+    -(volume P i j (v 0) (v 1) * volume P i j (v 2) (v 3)) *
+      volume_plucker P k l (v 0) (v 1) (v 2) (v 3) +
+    (volume P k l (v 0) (v 1) * volume P k l (v 2) (v 3)) *
+      volume_plucker P i j (v 0) (v 1) (v 2) (v 3)
+
+private theorem raw_tail12 (P : ι → Fin 4 → R) (i j k l : ι) (v : Fin 4 → ι) :
+    raw P i j k l (![v 0,v 2,v 1,v 3]) = -raw P i j k l v := by
+  simp only [raw, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+  ring
+
+private theorem raw_tail23 (P : ι → Fin 4 → R) (i j k l : ι) (v : Fin 4 → ι) :
+    raw P i j k l (![v 0,v 1,v 3,v 2]) = -raw P i j k l v := by
+  simp only [raw, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    volume_swap_last P _ _ (v 2) (v 3)]
+  linear_combination
+    -(volume P i j (v 0) (v 1) * volume P i j (v 2) (v 3)) *
+      volume_plucker P k l (v 0) (v 1) (v 2) (v 3) +
+    (volume P k l (v 0) (v 1) * volume P k l (v 2) (v 3)) *
+      volume_plucker P i j (v 0) (v 1) (v 2) (v 3)
+
+private theorem raw_cycle (P : ι → Fin 4 → R) (i j k l m a b c : ι) :
+    raw P i j k l ![m,a,b,c] + raw P i j l m ![k,a,b,c] +
+      raw P i j m k ![l,a,b,c] = 0 := by
+  simp only [raw, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    volume_rotate P k l m, volume_rotate P l m k]
+  linear_combination
+    (volume P i j b c * volume P k l m b) * volume_cyclic P i j k l m a c -
+    (volume P i j a c * volume P k l m a) * volume_cyclic P i j k l m b c
+
+end Volume
+
+section Orientation
+
+open Equiv
+
+private abbrev Sign {n : ℕ} (σ : Perm (Fin n)) : ℝ :=
+  ((Equiv.Perm.sign σ : ℤ) : ℝ)
+
+private theorem sign_mul {n : ℕ} (σ τ : Perm (Fin n)) :
+    Sign (σ * τ) = Sign σ * Sign τ := by
+  simp [Sign, Equiv.Perm.sign_mul]
+
+private theorem sign_one {n : ℕ} : Sign (1 : Perm (Fin n)) = 1 := by
+  simp [Sign]
+
+private theorem sign_swap {n : ℕ} (a b : Fin n) (h : a ≠ b) :
+    Sign (swap a b) = -1 := by
+  norm_num [Sign, Equiv.Perm.sign_swap h]
+
+private theorem sign_sq {n : ℕ} (σ : Perm (Fin n)) : (Sign σ)^2 = 1 := by
+  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> norm_num [Sign,h]
+
+private theorem raw_tail (P : Fin 8 → Fin 4 → ℝ) (i j k l : Fin 8)
+    (π : Perm (Fin 4)) (v : Fin 4 → Fin 8) :
+    raw P i j k l (v ∘ π) = Sign π * raw P i j k l v := by
+  revert v
+  have hp : π ∈ Submonoid.closure (Set.range fun t : Fin 3 => swap t.castSucc t.succ) := by
+    rw [Equiv.Perm.mclosure_swap_castSucc_succ]
+    trivial
+  induction hp using Submonoid.closure_induction with
+  | mem t ht =>
+    obtain ⟨s,rfl⟩ := ht
+    have hs : s.castSucc ≠ s.succ := by
+      intro he
+      have he' := congrArg Fin.val he
+      simp at he'
+    intro v
+    rw [sign_swap s.castSucc s.succ hs, neg_one_mul]
+    fin_cases s
+    · have he : v ∘ swap (0 : Fin 4) 1 = ![v 1,v 0,v 2,v 3] := by
+        funext t
+        fin_cases t <;> rfl
+      change raw P i j k l (v ∘ swap (0 : Fin 4) 1) = _
+      rw [he]
+      exact raw_tail01 P i j k l v
+    · have he : v ∘ swap (1 : Fin 4) 2 = ![v 0,v 2,v 1,v 3] := by
+        funext t
+        fin_cases t <;> rfl
+      change raw P i j k l (v ∘ swap (1 : Fin 4) 2) = _
+      rw [he]
+      exact raw_tail12 P i j k l v
+    · have he : v ∘ swap (2 : Fin 4) 3 = ![v 0,v 1,v 3,v 2] := by
+        funext t
+        fin_cases t <;> rfl
+      change raw P i j k l (v ∘ swap (2 : Fin 4) 3) = _
+      rw [he]
+      exact raw_tail23 P i j k l v
+  | one => intro v; rw [sign_one, one_mul]; rfl
+  | mul x y hx hy hx' hy' =>
+    intro v
+    change raw P i j k l ((v ∘ x) ∘ y) = _
+    rw [hy', hx', sign_mul]
+    ring
+
+private abbrev split8 : Fin 4 ⊕ Fin 4 ≃ Fin 8 := finSumFinEquiv
+
+private def tailPerm (π : Perm (Fin 4)) : Perm (Fin 8) :=
+  split8.permCongr (Equiv.sumCongr (Equiv.refl (Fin 4)) π)
+
+private theorem tail_left (π : Perm (Fin 4)) (i : Fin 4) :
+    tailPerm π (Fin.castAdd 4 i) = Fin.castAdd 4 i := by
+  change split8 (Sum.map id π (split8.symm (split8 (Sum.inl i)))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+private theorem tail_right (π : Perm (Fin 4)) (i : Fin 4) :
+    tailPerm π (Fin.natAdd 4 i) = Fin.natAdd 4 (π i) := by
+  change split8 (Sum.map id π (split8.symm (split8 (Sum.inr i)))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+private theorem sign_tail (π : Perm (Fin 4)) : Sign (tailPerm π) = Sign π := by
+  simp [Sign, tailPerm, Equiv.Perm.sign_permCongr, Equiv.Perm.sign_sumCongr]
+
+private theorem tail_exists (σ : Perm (Fin 8))
+    (h : ∀ i : Fin 4, σ (Fin.castAdd 4 i) = Fin.castAdd 4 i) :
+    ∃ π : Perm (Fin 4), σ = tailPerm π := by
+  let s := split8.symm.permCongr σ
+  have hleft (i : Fin 4) : s (Sum.inl i) = Sum.inl i := by
+    change split8.symm (σ (Fin.castAdd 4 i)) = _
+    rw [h]
+    exact finSumFinEquiv_symm_apply_castAdd i
+  have hright (i : Fin 4) : ∃ j : Fin 4, s (Sum.inr i) = Sum.inr j := by
+    cases hh : s (Sum.inr i) with
+    | inl j =>
+      have he := s.injective (hh.trans (hleft j).symm)
+      cases he
+    | inr j => exact ⟨j,rfl⟩
+  let p : Fin 4 → Fin 4 := fun i => (hright i).choose
+  have hp (i : Fin 4) : s (Sum.inr i) = Sum.inr (p i) := (hright i).choose_spec
+  have hi : Function.Injective p := by
+    intro i j he
+    exact Sum.inr.inj (s.injective ((hp i).trans ((congrArg Sum.inr he).trans (hp j).symm)))
+  let π := Equiv.ofBijective p ⟨hi,Finite.surjective_of_injective hi⟩
+  refine ⟨π,?_⟩
+  apply Equiv.ext
+  intro i
+  obtain ⟨i,rfl⟩ := split8.surjective i
+  cases i with
+  | inl i =>
+    change σ (Fin.castAdd 4 i) = tailPerm π (Fin.castAdd 4 i)
+    rw [tail_left]
+    exact h i
+  | inr i =>
+    have he := congrArg split8 (hp i)
+    change split8 (split8.symm (σ (Fin.natAdd 4 i))) = Fin.natAdd 4 (p i) at he
+    rw [Equiv.apply_symm_apply] at he
+    change σ (Fin.natAdd 4 i) = tailPerm π (Fin.natAdd 4 i)
+    rw [tail_right]
+    exact he
+
+private def oriented (P : Fin 8 → Fin 4 → ℝ) (σ : Perm (Fin 8)) : ℝ :=
+  Sign σ * raw P (σ 0) (σ 1) (σ 2) (σ 3) (σ ∘ Fin.natAdd 4)
+
+private theorem oriented_tail (P : Fin 8 → Fin 4 → ℝ) (σ : Perm (Fin 8)) (π : Perm (Fin 4)) :
+    oriented P (σ * tailPerm π) = oriented P σ := by
+  have h (i : Fin 4) : (σ * tailPerm π) (Fin.castAdd 4 i) = σ (Fin.castAdd 4 i) := by
+    simp [Equiv.Perm.mul_apply,tail_left]
+  have h₀ : (σ * tailPerm π) 0 = σ 0 := h 0
+  have h₁ : (σ * tailPerm π) 1 = σ 1 := h 1
+  have h₂ : (σ * tailPerm π) 2 = σ 2 := h 2
+  have h₃ : (σ * tailPerm π) 3 = σ 3 := h 3
+  have ht : (σ * tailPerm π) ∘ Fin.natAdd 4 = (σ ∘ Fin.natAdd 4) ∘ π := by
+    funext i
+    change σ (tailPerm π (Fin.natAdd 4 i)) = σ (Fin.natAdd 4 (π i))
+    rw [tail_right]
+  rw [oriented, h₀, h₁, h₂, h₃, ht, raw_tail, sign_mul, sign_tail]
+  unfold oriented
+  linear_combination Sign σ * raw P (σ 0) (σ 1) (σ 2) (σ 3) (σ ∘ Fin.natAdd 4) * sign_sq π
+
+private theorem oriented_agree (P : Fin 8 → Fin 4 → ℝ) (σ τ : Perm (Fin 8))
+    (h₀ : σ 0 = τ 0) (h₁ : σ 1 = τ 1) (h₂ : σ 2 = τ 2) (h₃ : σ 3 = τ 3) :
+    oriented P σ = oriented P τ := by
+  have he (i : Fin 4) : (σ⁻¹ * τ) (Fin.castAdd 4 i) = Fin.castAdd 4 i := by
+    have hh (j : Fin 8) (h : σ j = τ j) : (σ⁻¹ * τ) j = j := by
+      rw [Equiv.Perm.mul_apply, ← h]
+      exact σ.symm_apply_apply _
+    fin_cases i
+    · exact hh 0 h₀
+    · exact hh 1 h₁
+    · exact hh 2 h₂
+    · exact hh 3 h₃
+  obtain ⟨π,hπ⟩ := tail_exists (σ⁻¹ * τ) he
+  have hc : σ * tailPerm π = τ := by rw [← hπ, mul_inv_cancel_left]
+  rw [← hc, oriented_tail]
+
+private def Extends (σ : Perm (Fin 8)) (i j k l : Fin 8) : Prop :=
+  σ 0 = i ∧ σ 1 = j ∧ σ 2 = k ∧ σ 3 = l
+
+private noncomputable def pairVolume (P : Fin 8 → Fin 4 → ℝ) (i j k l : Fin 8) : ℝ :=
+  open Classical in
+  if h : ∃ σ, Extends σ i j k l then oriented P h.choose else 0
+
+private theorem pairVolume_eval (P : Fin 8 → Fin 4 → ℝ) (σ : Perm (Fin 8)) :
+    pairVolume P (σ 0) (σ 1) (σ 2) (σ 3) = oriented P σ := by
+  classical
+  have h : ∃ τ, Extends τ (σ 0) (σ 1) (σ 2) (σ 3) := ⟨σ,rfl,rfl,rfl,rfl⟩
+  rw [pairVolume,dif_pos h]
+  exact oriented_agree P _ σ h.choose_spec.1 h.choose_spec.2.1
+    h.choose_spec.2.2.1 h.choose_spec.2.2.2
+
+private def exchange : Perm (Fin 8) := swap 0 2 * swap 1 3
+
+private theorem oriented_first (P : Fin 8 → Fin 4 → ℝ) (σ : Perm (Fin 8)) :
+    oriented P (σ * swap 0 1) = -oriented P σ := by
+  have ht : (σ * swap (0 : Fin 8) 1).toFun ∘ (Fin.natAdd 4 : Fin 4 → Fin 8) =
+      σ.toFun ∘ Fin.natAdd 4 := by
+    funext i
+    fin_cases i <;> rfl
+  change Sign (σ * swap 0 1) * raw P (σ 1) (σ 0) (σ 2) (σ 3)
+    ((σ * swap (0 : Fin 8) 1).toFun ∘ Fin.natAdd 4) = _
+  rw [ht, raw_first, sign_mul, sign_swap _ _ (by decide : (0 : Fin 8) ≠ 1),
+    mul_neg, mul_one, neg_mul, oriented]
+  rfl
+
+private theorem oriented_exchange (P : Fin 8 → Fin 4 → ℝ) (σ : Perm (Fin 8)) :
+    oriented P (σ * exchange) = -oriented P σ := by
+  have ht : (σ * exchange).toFun ∘ (Fin.natAdd 4 : Fin 4 → Fin 8) =
+      σ.toFun ∘ Fin.natAdd 4 := by
+    funext i
+    fin_cases i <;> rfl
+  have hs : Sign exchange = 1 := by
+    unfold exchange
+    rw [sign_mul]
+    rw [sign_swap _ _ (by decide : (0 : Fin 8) ≠ 2), sign_swap _ _ (by decide : (1 : Fin 8) ≠ 3)]
+    norm_num
+  change Sign (σ * exchange) * raw P (σ 2) (σ 3) (σ 0) (σ 1)
+    ((σ * exchange).toFun ∘ Fin.natAdd 4) = _
+  rw [ht, raw_exchange, sign_mul, hs, mul_one, mul_neg, oriented]
+  rfl
+
+private theorem pairVolume_first (P : Fin 8 → Fin 4 → ℝ) (i j k l : Fin 8) :
+    pairVolume P j i k l = -pairVolume P i j k l := by
+  classical
+  by_cases h : ∃ σ, Extends σ i j k l
+  · obtain ⟨σ,rfl,rfl,rfl,rfl⟩ := h
+    rw [pairVolume_eval P σ, show pairVolume P (σ 1) (σ 0) (σ 2) (σ 3) =
+      oriented P (σ * swap 0 1) from pairVolume_eval P (σ * swap 0 1), oriented_first]
+  · have h' : ¬∃ σ, Extends σ j i k l := by
+      rintro ⟨σ,h0,h1,h2,h3⟩
+      exact h ⟨σ * swap 0 1,h1,h0,h2,h3⟩
+    simp [pairVolume,h,h']
+
+private theorem pairVolume_exchange (P : Fin 8 → Fin 4 → ℝ) (i j k l : Fin 8) :
+    pairVolume P k l i j = -pairVolume P i j k l := by
+  classical
+  by_cases h : ∃ σ, Extends σ i j k l
+  · obtain ⟨σ,rfl,rfl,rfl,rfl⟩ := h
+    rw [pairVolume_eval P σ, show pairVolume P (σ 2) (σ 3) (σ 0) (σ 1) =
+      oriented P (σ * exchange) from pairVolume_eval P (σ * exchange), oriented_exchange]
+  · have h' : ¬∃ σ, Extends σ k l i j := by
+      rintro ⟨σ,h0,h1,h2,h3⟩
+      exact h ⟨σ * exchange,h2,h3,h0,h1⟩
+    simp [pairVolume,h,h']
+
+private theorem extend_five (i j k l m : Fin 8) (h : [i,j,k,l,m].Nodup) :
+    ∃ σ : Perm (Fin 8), σ 0 = i ∧ σ 1 = j ∧ σ 2 = k ∧ σ 3 = l ∧ σ 4 = m := by
+  let first := [i,j,k,l,m]
+  let tail := (List.finRange 8).filter fun x => decide (x ∉ first)
+  let whole := first ++ tail
+  have htail : tail.Nodup := (List.nodup_finRange 8).filter _
+  have hd : whole.Nodup := h.append htail (by
+    intro x hx ht
+    exact (of_decide_eq_true (List.mem_filter.mp ht).2) hx)
+  have hm (x : Fin 8) : x ∈ whole := by
+    by_cases hs : x ∈ first <;> simp [whole,tail,hs]
+  have hp : whole.Perm (List.finRange 8) := by
+    apply (List.perm_ext_iff_of_nodup hd (List.nodup_finRange 8)).mpr
+    intro x
+    simp [hm]
+  have hn : whole.length = 8 := by simpa using hp.length_eq
+  let f : Fin 8 → Fin 8 := fun x => whole.get (Fin.cast hn.symm x)
+  have hi : Function.Injective f := (List.nodup_iff_injective_get.mp hd).comp (Fin.cast_injective _)
+  let σ := Equiv.ofBijective f ⟨hi,Finite.surjective_of_injective hi⟩
+  exact ⟨σ,rfl,rfl,rfl,rfl,rfl⟩
+
+private def cycle : Perm (Fin 8) := swap 2 3 * swap 3 4
+
+private theorem sign_cycle : Sign cycle = 1 := by
+  unfold cycle
+  rw [sign_mul, sign_swap _ _ (by decide : (2 : Fin 8) ≠ 3),
+    sign_swap _ _ (by decide : (3 : Fin 8) ≠ 4)]
+  norm_num
+
+private theorem pairVolume_cycle (P : Fin 8 → Fin 4 → ℝ) (i j k l m : Fin 8)
+    (h : [i,j,k,l,m].Nodup) :
+    pairVolume P i j k l + pairVolume P i j l m + pairVolume P i j m k = 0 := by
+  obtain ⟨σ,rfl,rfl,rfl,rfl,rfl⟩ := extend_five i j k l m h
+  have h₁ : pairVolume P (σ 0) (σ 1) (σ 3) (σ 4) = oriented P (σ * cycle) :=
+    pairVolume_eval P (σ * cycle)
+  have h₂ : pairVolume P (σ 0) (σ 1) (σ 4) (σ 2) = oriented P (σ * (cycle * cycle)) :=
+    pairVolume_eval P (σ * (cycle * cycle))
+  rw [pairVolume_eval P σ,h₁,h₂]
+  have ht : σ ∘ Fin.natAdd 4 = ![σ 4,σ 5,σ 6,σ 7] := by
+    funext i
+    fin_cases i <;> rfl
+  have ht₁ : (σ * cycle) ∘ Fin.natAdd 4 = ![σ 2,σ 5,σ 6,σ 7] := by
+    funext i
+    fin_cases i <;> rfl
+  have ht₂ : (σ * (cycle * cycle)) ∘ Fin.natAdd 4 = ![σ 3,σ 5,σ 6,σ 7] := by
+    funext i
+    fin_cases i <;> rfl
+  change Sign σ * raw P (σ 0) (σ 1) (σ 2) (σ 3) _ +
+      Sign (σ * cycle) * raw P (σ 0) (σ 1) (σ 3) (σ 4) _ +
+      Sign (σ * (cycle * cycle)) * raw P (σ 0) (σ 1) (σ 4) (σ 2) _ = 0
+  rw [ht,ht₁,ht₂,sign_mul σ cycle,sign_mul σ (cycle*cycle),sign_mul cycle cycle,
+    sign_cycle,mul_one,mul_one,mul_one]
+  linear_combination Sign σ * raw_cycle P (σ 0) (σ 1) (σ 2) (σ 3) (σ 4) (σ 5) (σ 6) (σ 7)
+
+private theorem pairVolume_add (P : Fin 8 → Fin 4 → ℝ) (i j k l m : Fin 8)
+    (h : [i,j,k,l,m].Nodup) :
+    pairVolume P i j l m + pairVolume P j k l m = pairVolume P i k l m := by
+  have hc := pairVolume_cycle P l m i j k (by
+    simpa [List.nodup_cons,ne_comm,and_assoc,and_left_comm,and_comm] using h)
+  rw [pairVolume_exchange P i j l m,pairVolume_exchange P j k l m,
+    pairVolume_exchange P k i l m,pairVolume_first P i k l m] at hc
+  linear_combination -hc
+
+end Orientation
+
+open PairedMatchingDiscriminant (Four diamond pairedDiscriminant product_discriminant)
+
+def volumeRectangle (P : Fin 8 → Fin 4 → ℝ) (I J : Four (Fin 8)) : ℝ :=
+  volume P (I 0) (I 1) (I 2) (I 3) * volume P (J 0) (J 1) (J 2) (J 3)
+
+private theorem paired_oriented (P : Fin 8 → Fin 4 → ℝ) (σ : Equiv.Perm (Fin 8)) :
+    pairedDiscriminant (volumeRectangle P) (σ 0) (σ 1) (σ 2) (σ 3) (σ 4) (σ 5) (σ 6) (σ 7) =
+      (oriented P σ)^2 := by
+  have hp (s t u v : Fin 8) :
+      volumeRectangle P (diamond (σ 0) (σ 1) s t) (diamond (σ 2) (σ 3) u v) *
+        volumeRectangle P (diamond (σ 0) (σ 1) u v) (diamond (σ 2) (σ 3) s t) =
+      (volume P (σ 0) (σ 1) s t * volume P (σ 0) (σ 1) u v) *
+        (volume P (σ 2) (σ 3) s t * volume P (σ 2) (σ 3) u v) := by
+    simp only [volumeRectangle, diamond, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    ring
+  rw [pairedDiscriminant, hp,hp,hp,
+    product_discriminant (volume_plucker P (σ 0) (σ 1) (σ 4) (σ 5) (σ 6) (σ 7))
+      (volume_plucker P (σ 2) (σ 3) (σ 4) (σ 5) (σ 6) (σ 7))]
+  have ht : σ ∘ Fin.natAdd 4 = ![σ 4,σ 5,σ 6,σ 7] := by
+    funext i
+    fin_cases i <;> rfl
+  rw [oriented,ht,mul_pow,sign_sq,one_mul]
+  simp only [raw, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+  ring
+
+private theorem paired_square (P : Fin 8 → Fin 4 → ℝ) (i j k l a b c d : Fin 8)
+    (h : Function.Injective (![i,j,k,l,a,b,c,d] : Fin 8 → Fin 8)) :
+    pairedDiscriminant (volumeRectangle P) i j k l a b c d = (pairVolume P i j k l)^2 := by
+  let σ := Equiv.ofBijective ![i,j,k,l,a,b,c,d] ⟨h,Finite.surjective_of_injective h⟩
+  exact (paired_oriented P σ).trans (congrArg (fun x : ℝ => x^2) (pairVolume_eval P σ).symm)
+
+private theorem matching_injective : Function.Injective matching := by decide +kernel
+
+private theorem pair_sq₁ (P : Fin 8 → Fin 4 → ℝ) (a b c d : Bool) :
+    pairedDiscriminant (volumeRectangle P) (matching (0,a)) (matching (1,b))
+      (matching (2,c)) (matching (3,d)) (matching (0,!a)) (matching (1,!b))
+      (matching (2,!c)) (matching (3,!d)) =
+    pairVolume P (matching (0,a)) (matching (1,b)) (matching (2,c)) (matching (3,d))^2 := by
+  apply paired_square
+  cases a <;> cases b <;> cases c <;> cases d <;> decide +kernel
+
+private theorem pair_sq₂ (P : Fin 8 → Fin 4 → ℝ) (a b c d : Bool) :
+    pairedDiscriminant (volumeRectangle P) (matching (0,a)) (matching (2,c))
+      (matching (1,b)) (matching (3,d)) (matching (0,!a)) (matching (1,!b))
+      (matching (2,!c)) (matching (3,!d)) =
+    pairVolume P (matching (0,a)) (matching (2,c)) (matching (1,b)) (matching (3,d))^2 := by
+  apply paired_square
+  cases a <;> cases b <;> cases c <;> cases d <;> decide +kernel
+
+private theorem pair_sq₃ (P : Fin 8 → Fin 4 → ℝ) (a b c d : Bool) :
+    pairedDiscriminant (volumeRectangle P) (matching (0,a)) (matching (3,d))
+      (matching (1,b)) (matching (2,c)) (matching (0,!a)) (matching (1,!b))
+      (matching (2,!c)) (matching (3,!d)) =
+    pairVolume P (matching (0,a)) (matching (3,d)) (matching (1,b)) (matching (2,c))^2 := by
+  apply paired_square
+  cases a <;> cases b <;> cases c <;> cases d <;> decide +kernel
+
+theorem quartic_volume_zero (P : Fin 8 → Fin 4 → ℝ) :
+    quartic (volumeRectangle P) = 0 := by
+  simp only [quartic, pair_sq₁, pair_sq₂, pair_sq₃]
+  let W : PairForm ℝ := fun a b c d => pairVolume P (matching a) (matching b) (matching c) (matching d)
+  exact alternate_pairForm W
+    (fun a b c d e h => pairVolume_add P _ _ _ _ _ (h.map matching_injective))
+    (fun a b c d => pairVolume_exchange P (matching a) (matching b) (matching c) (matching d))
+
+private def realPoint (P : Fin 8 → Fin 2 → ℂ) (i : Fin 8) : Fin 4 → ℝ :=
+  ![(P i 0 * star (P i 0)).re, (P i 0 * star (P i 1)).re,
+    (P i 0 * star (P i 1)).im, (P i 1 * star (P i 1)).re]
+
+set_option maxHeartbeats 30000000 in
+set_option maxRecDepth 8000 in
+private theorem volume_realPoint (P : Fin 8 → Fin 2 → ℂ) (I : Four (Fin 8)) :
+    volume (realPoint P) (I 0) (I 1) (I 2) (I 3) = PairedMatchingDiscriminant.volume P I := by
+  simp only [volume, wedge2, realPoint, PairedMatchingDiscriminant.volume,
+    PairedMatchingDiscriminant.firstPair, PairedMatchingDiscriminant.secondPair,
+    PairedMatchingDiscriminant.bracket, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    Complex.mul_re, Complex.mul_im,
+    Complex.sub_re, Complex.sub_im, Complex.star_def, Complex.conj_re, Complex.conj_im]
+  ring
+
+theorem quartic_rectangle_zero (P : Fin 8 → Fin 2 → ℂ) :
+    quartic (PairedMatchingDiscriminant.rectangle P) = 0 := by
+  have h : PairedMatchingDiscriminant.rectangle P = volumeRectangle (realPoint P) := by
+    funext I J
+    rw [PairedMatchingDiscriminant.rectangle_eq_volume, volumeRectangle,
+      volume_realPoint P I, volume_realPoint P J]
+  rw [h,quartic_volume_zero]
+
+end OMA.MDO4.GaleVolumeQuartic
+
+namespace OMA.MDO4.GaleIndexedQuartic
+
+open scoped BigOperators
+
+open GaleMatchingCoordinates (Edge Matching matching extend linear)
+
+open GaleScoreRectangle (scoreProduct scoreRectangle)
+
+open PairedMatchingDiscriminant (Four diamond pairedDiscriminant)
+
+private def cellCodes : Fin 35 → ℕ := ![
+  0x201e0200, 0x26240806, 0x2c2a0e0c, 0x32301412, 0x38361a18, 0x4442120c, 0x4a481406,
+  0x504e0e08, 0x5654100a, 0x68661600, 0x6e6c1002, 0x74720e04, 0x8c8a0a04, 0x92900802,
+  0xb0ae0600, 0x4e48302a, 0x50423224, 0x4a442c26, 0x4c462e28, 0x6e60341e, 0x68622e20,
+  0x6a642c22, 0x86802822, 0x88822620, 0xa6a0241e, 0x705a523c, 0x6a5c4c3e, 0x685e4a40,
+  0x887a4640, 0x867c443e, 0xa49a423c, 0x827c645e, 0x807a625c, 0x9e98605a, 0x9c967e78
+]
+
+private def termCodes : Fin 48 → ℕ := ![
+  0x888906c00, 0xd16d9508a, 0xe1ae9910c, 0x808904b81, 0xc96d9300b, 0xe1cf1910f,
+  0x786882a01, 0xc98e12f8d, 0xd9cf17091, 0x784802980, 0xd18e14f8e, 0xd9ae97010,
+  0x89090ef01, 0xa16a95083, 0xb1ab99105, 0x81090ce80, 0x996a93002, 0xb1cc19106,
+  0x78e88ad00, 0x998b12f84, 0xa9cc17088, 0x78c80ac81, 0xa18b14f87, 0xa9ab97009,
+  0x1008f86c81, 0xb96b1480b, 0xa9aa1878d, 0x1088f84d00, 0xc16b1288a, 0xa9c99878e,
+  0x1107002e80, 0xc18a9290c, 0xb1c996810, 0x1105082f01, 0xb98a9490f, 0xb1aa16891,
+  0x1010f8e980, 0xe96e14802, 0xd9ad18784, 0x1090f8ca01, 0xf16e12883, 0xd9cc98787,
+  0x110f00ab81, 0xf18d92905, 0xe1cc96809, 0x110d08ac00, 0xe98d94906, 0xe1ad16888
+]
+
+private def transferCodes : Fin 48 → ℕ := ![
+  0x11d48a4d12098b189a074558273a4432386e742712f8947d88200910f80, 0x105417db9b81083637143f565d746a081ce4e85adaf16d8610c8632308b,
+  0xfd39f631d820545461841547b9272041121246ad2e9e5fe20d83413f8d, 0x11930a0b928688159705435625384030346c70230af09c8578281919081,
+  0x1012979a1b000b3334123d585b76660a28e6ec5ee2f9758e00c0932b18a, 0xf5226ea9e8285d45519405599b070000d5d6072d6ee5e7628e84504e8f,
+  0x1553cdcc4f0b099a188658453a27461612524e0dd98ce08548281919081, 0x10146d741b0006e6e81c3d43b8c27a0a1f81845d6d86daf218588dd5e11,
+  0xf54de2399828c45c71940467a8870003b0b10497991f209f030dbfc10c, 0x15124d8acf88069715845643382542140e504a09d184e87d38200910f80,
+  0x1052ed329b8109e3e51a3f45b6c476082b838859758ee2fa0850bdddf10, 0xfd365ab1a820cd4d618414798a6720437474c517d966a81f840eced00e,
+  0xa4d11d492848e27a90f273a455846162caab0470ae10cf5e8280201e81, 0x8cc995c15818d36b81521386376520a28e6ec5ef2d9856e185832f2d83,
+  0x84c20e397828c45c719233681945a062523286eead1fde6288863e3c85, 0xa0b919312038d24a60d25384356421420a8ac4312d914fdd8201209f80,
+  0x88b191a95008e33b5131f3a61744e081ce4e85afae18d76085042fae82, 0x7caa86b18820cd4d61822379fb25802195f6476eed6765e20b894d4b87,
+  0xdcc5553cf8e04a9278e3a2758454432268e8a2dd17558fda8201209f80, 0x88ceef3950083e6671d1f25bec462082b838859856ef2da10c8dda5b09,
+  0x7cd5fa31382054546182228808658022f090c4d917a09f1f8608bcbe04, 0xd8ad5124f0d03a6248c3825564340301a8c8629d96d60f598280201e81,
+  0x8cb6eb2158184e3641b2127bcc25e0a1f81845d8d76fae200c0edadc08, 0x84be72a948285d4551923299ea45a0623454855957e8269f090bcbcd06,
+  0x196817e69f090bcbcd0663be5db880303b6b7021d9616cf598280201e81, 0x8e78a69168188d1521521bc27c25e0a1f81845ce158950d00c06a3218a,
+  0x8670bea948285d4551923ba2dc85606138d906cd950ad24f0d03a6248c, 0x1920979f1f8608bcbe0461bc5bb6843237696c25d15974fda8201209f80,
+  0x8a00a2196008bc243131fbe25c462082b838858e9609d1510c89a3a28b, 0x7df8d6313820545461822bb33ce54020f999c74dd54c53cf8e04a9278e,
+  0x2ee76d65e20b894d4b87be63b85d821410beba0b1116d8fdd8201209f80, 0x8a7cdec96008657d91d1f613a744e081ce4e858950ce159085082a2b10,
+  0x7e84aab18820cd4d61822642c6a540238ced44ca118b9312038d24a60d, 0x2e9fed1e6288863e3c85bc61b65b86160cbcb60f090ee0f5e8280201e81,
+  0x8e04da516818948ca1b21633876520a28e6ec5c9d14e9611858b2aac11, 0x860cc2397828c45c71923653270560634dae054a51cd1492848e27a90f,
+  0x17e699681f840eced00e5db863be82142f777c41d0e9847d38200910f80, 0x106611e99c810dd1d3143fb645c476082b83885958e10c9508503941282,
+  0xfe5936b1a820cd4d61841b44bca6e04278f946950d924acf8806971584, 0x179f19209f030dbfc10c5bb661bc861623757845d8e18c8548281919081,
+  0x101e91a21c000ec2c4123db843c27a0a1f81845d60e9149d18584949383, 0xf5e14e399828c45c71940b551d06c001b9ba07154dd3cc4f0b099a1886,
+  0x2d65eee7628e84504e8fb85dbe63803024cac62b089ef08578281919081, 0x1026556c1c000357581c3d5b5876660a28e6ec5d0c9558e100c0d1b1c08,
+  0xf66d22a9e8285d45519405e4a686c002cccd04918a130b928688159705, 0x2d1e6e9fe20d83413f8db65bbc61843218c8c22f1096f87d88200910f80,
+  0x105ed5249c810448491a3f5d56746a081ce4e859149d60e910c8e1b9d09, 0xfdf53a31d8205454618415f506e6e0420d8dc511ca548d12098b189a07
+]
+
+private def termNumber : Fin 48 → Fin 48 := ![
+  0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 11, 10, 12, 13, 14, 15,
+  16, 17, 18, 20, 19, 21, 23, 22, 24, 25, 26, 27, 28, 29, 30, 32,
+  31, 33, 35, 34, 36, 37, 38, 39, 40, 41, 42, 44, 43, 45, 47, 46
+]
+
+private def digit (n width i : ℕ) : ℕ := (n >>> (width*i)) % 2^width
+
+private def toFin (n : ℕ) (h : 0 < n) (a : ℕ) : Fin n := ⟨a % n, Nat.mod_lt _ h⟩
+
+private abbrev Code := Bool × Fin 105
+
+private def decodeCell (n : ℕ) : Code := (n.testBit 0, toFin 105 (by decide) (n/2))
+
+private def canonicalCodes (j : Fin 35) (i : Fin 4) : Code := decodeCell (digit (cellCodes j) 8 i.val)
+
+def cells (j : Fin 35) (i : Fin 4) : Fin 105 := (canonicalCodes j i).2
+
+private def sign (negative : Bool) : ℤ := if negative then -1 else 1
+
+def termSign (r : Fin 48) : ℤ := sign ((termCodes r).testBit 0)
+
+def termIndices (r : Fin 48) (i : Fin 6) : Fin 35 :=
+  toFin 35 (by decide) (digit (termCodes r / 2) 6 i.val)
+
+def rectangleValues {K : Type*} [CommRing K] (x : Fin 14 → K) (j : Fin 35) : K :=
+  let y := fun i => extend x (cells j i)
+  y 1 * y 2 - y 0 * y 3
+
+private def discriminant {K : Type*} [CommRing K] (a b c : K) : K :=
+  (a-b-c)^2 - 4*b*c
+
+private def triple {K : Type*} [CommRing K] (f : Fin 6 → K) : K :=
+  discriminant (f 0*f 1) (f 2*f 3) (f 4*f 5)
+
+private def indexedTerm {K : Type*} [CommRing K] (v : Fin 35 → K) (r : Fin 48) : K :=
+  (termSign r : K) * triple (v ∘ termIndices r)
+
+def indexedQuartic {K : Type*} [CommRing K] (x : Fin 14 → K) : K :=
+  ∑ r, indexedTerm (rectangleValues x) r
+
+private def orient (e : Edge) : Edge := if e.1 ≤ e.2 then e else e.swap
+
+private def edgeSign (e : Edge) : ℤ := if e.1 ≤ e.2 then 1 else -1
+
+private def direction (m : Matching) : ℤ := (m.map edgeSign).prod
+
+private def lookup (m : Matching) : Option (Fin 105) :=
+  (List.finRange 105).find? fun j => (m.map orient).isPerm (matching j)
+
+private def encodeCell (m : Matching) : Option Code :=
+  (lookup m).map fun j => (direction m == -1, j)
+
+private def cellValue {K : Type*} [CommRing K] (x : Fin 14 → K) (c : Code) : K :=
+  (sign c.1 : K) * extend x c.2
+
+private theorem direction_sign (m : Matching) : direction m = 1 ∨ direction m = -1 := by
+  induction m with
+  | nil => simp [direction]
+  | cons e m ih =>
+    change edgeSign e * direction m = 1 ∨ edgeSign e * direction m = -1
+    by_cases he : e.1 ≤ e.2 <;> rcases ih with h | h <;> simp [edgeSign, he, h]
+
+private theorem scoreProduct_eq_cell {K : Type*} [CommRing K] (x : Fin 14 → K)
+    (m : Matching) (c : Code) (h : encodeCell m = some c) :
+    scoreProduct x m = cellValue x c := by
+  change (direction m : K) * ((lookup m).map (extend x)).getD 0 = _
+  cases hm : lookup m with
+  | none => simp [encodeCell, hm] at h
+  | some j =>
+    have hc : (direction m == -1, j) = c := by simpa [encodeCell, hm] using h
+    subst c
+    rcases direction_sign m with s | s <;> simp [cellValue, sign, s]
+
+private def pairs (I : Four (Fin 8)) (second : Bool) : Matching :=
+  if second then [(I 0,I 2),(I 1,I 3)] else [(I 0,I 1),(I 2,I 3)]
+
+private def edges (I J : Four (Fin 8)) (s t : Bool) : Matching := pairs I s ++ pairs J t
+
+private def encodeRectangle (I J : Four (Fin 8)) (i : Fin 4) : Option Code :=
+  encodeCell (edges I J (i.val.testBit 1) (i.val.testBit 0))
+
+private def evalRectangle {K : Type*} [CommRing K] (x : Fin 14 → K) (c : Fin 4 → Code) : K :=
+  cellValue x (c 1) * cellValue x (c 2) - cellValue x (c 0) * cellValue x (c 3)
+
+private theorem scoreRectangle_eq_code {K : Type*} [CommRing K] (x : Fin 14 → K)
+    (I J : Four (Fin 8)) (c : Fin 4 → Code) (hc : ∀ i, encodeRectangle I J i = some (c i)) :
+    scoreRectangle x I J = evalRectangle x c := by
+  change scoreProduct x (edges I J false true) * scoreProduct x (edges I J true false) -
+    scoreProduct x (edges I J false false) * scoreProduct x (edges I J true true) = _
+  have h (i : Fin 4) :
+      scoreProduct x (edges I J (i.val.testBit 1) (i.val.testBit 0)) = cellValue x (c i) :=
+    scoreProduct_eq_cell x _ _ (hc i)
+  exact congrArg₂ (· - ·) (congrArg₂ (· * ·) (h 1) (h 2)) (congrArg₂ (· * ·) (h 0) (h 3))
+
+private theorem canonical_positive (j : Fin 35) (i : Fin 4) : (canonicalCodes j i).1 = false := by
+  revert j i
+  decide +kernel
+
+private theorem canonical_eq_eval {K : Type*} [CommRing K] (x : Fin 14 → K) (j : Fin 35) :
+    rectangleValues x j = evalRectangle x (canonicalCodes j) := by
+  simp [rectangleValues, evalRectangle, cellValue, sign, cells, canonical_positive]
+
+private def coefficient (c : Code) (i : Fin 14) : ℤ := sign c.1 * linear c.2 i
+
+private def bilinear (c : Fin 4 → Code) (i j : Fin 14) : ℤ :=
+  coefficient (c 1) i * coefficient (c 2) j - coefficient (c 0) i * coefficient (c 3) j
+
+private def symmetric (c : Fin 4 → Code) (i j : Fin 14) : ℤ := bilinear c i j + bilinear c j i
+
+private theorem cellValue_eq_sum {K : Type*} [CommRing K] (x : Fin 14 → K) (c : Code) :
+    cellValue x c = ∑ i, (coefficient c i : K) * x i := by
+  simp [cellValue, coefficient, extend, Finset.mul_sum, mul_assoc]
+
+private theorem product_linear {K : Type*} [CommRing K] (x : Fin 14 → K) (a b : Fin 14 → ℤ) :
+    (∑ i, (a i : K) * x i) * (∑ j, (b j : K) * x j) =
+      ∑ i, ∑ j, (↑(a i * b j) : K) * x i * x j := by
+  rw [Finset.sum_mul]
+  simp only [Finset.mul_sum, Int.cast_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+private theorem evalRectangle_eq_sum {K : Type*} [CommRing K] (x : Fin 14 → K) (c : Fin 4 → Code) :
+    evalRectangle x c = ∑ i, ∑ j, (bilinear c i j : K) * x i * x j := by
+  simp only [evalRectangle, cellValue_eq_sum, product_linear, ← Finset.sum_sub_distrib,
+    bilinear, Int.cast_sub, sub_mul]
+
+private theorem twice_evalRectangle {K : Type*} [CommRing K] (x : Fin 14 → K) (c : Fin 4 → Code) :
+    2 * evalRectangle x c = ∑ i, ∑ j, (symmetric c i j : K) * x i * x j := by
+  have reverse : evalRectangle x c = ∑ i, ∑ j, (bilinear c j i : K) * x i * x j := by
+    rw [evalRectangle_eq_sum, Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  calc
+    _ = evalRectangle x c + evalRectangle x c := two_mul _
+    _ = _ := by
+      nth_rw 1 [evalRectangle_eq_sum]
+      rw [reverse]
+      simp only [symmetric, Int.cast_add, add_mul, Finset.sum_add_distrib]
+
+private def ordered (i : Fin 3) (v : Four (Fin 8)) : Four (Fin 8) :=
+  (![v, ![v 0,v 2,v 1,v 3], ![v 0,v 3,v 1,v 2]] : Fin 3 → Four (Fin 8)) i
+
+private def chosen (r : Fin 48) (i : Fin 4) : Bool := (r.val / 3).testBit (3-i.val)
+
+private def pairing (r : Fin 48) : Fin 3 := toFin 3 (by decide) r.val
+
+private def rawSign (r : Fin 48) : ℤ := sign (chosen r 0) * sign (chosen r 1) * sign (chosen r 2) * sign (chosen r 3)
+
+private def selected (r : Fin 48) : Four (Fin 8) :=
+  ordered (pairing r) (fun i => GaleVolumeQuartic.matching (i, chosen r i))
+
+private def other (r : Fin 48) : Four (Fin 8) :=
+  fun i => GaleVolumeQuartic.matching (i, !chosen r i)
+
+private def query (r : Fin 48) (k : Fin 6) : Four (Fin 8) × Four (Fin 8) :=
+  let u := selected r
+  let v := ordered (toFin 3 (by decide) (k.val/2)) (other r)
+  if k.val.testBit 0 then (diamond (u 0) (u 1) (v 2) (v 3), diamond (u 2) (u 3) (v 0) (v 1))
+  else (diamond (u 0) (u 1) (v 0) (v 1), diamond (u 2) (u 3) (v 2) (v 3))
+
+private def canonicalIndex (r : Fin 48) (i : Fin 6) : Fin 35 :=
+  toFin 35 (by decide) (digit (transferCodes r) 39 i.val / 2 % 64)
+
+private def orientation (r : Fin 48) (i : Fin 6) : ℤ :=
+  sign ((digit (transferCodes r) 39 i.val).testBit 0)
+
+private def rawCodes (r : Fin 48) (i : Fin 6) (j : Fin 4) : Code :=
+  decodeCell (digit (digit (transferCodes r) 39 i.val / 128) 8 j.val)
+
+set_option maxRecDepth 32000 in
+set_option maxHeartbeats 200000000 in
+private theorem raw_lookup (r : Fin 48) (i : Fin 6) (j : Fin 4) :
+    encodeRectangle (query r i).1 (query r i).2 j = some (rawCodes r i j) := by
+  revert i j
+  fin_cases r <;> decide +kernel
+
+set_option maxRecDepth 32000 in
+set_option maxHeartbeats 200000000 in
+private theorem raw_coefficients (r : Fin 48) (i : Fin 6) (p q : Fin 14) :
+    symmetric (rawCodes r i) p q = orientation r i * symmetric (canonicalCodes (canonicalIndex r i)) p q := by
+  revert i p q
+  fin_cases r <;> decide +kernel
+
+private theorem raw_rectangle (x : Fin 14 → ℝ) (r : Fin 48) (i : Fin 6) :
+    scoreRectangle x (query r i).1 (query r i).2 =
+      (orientation r i : ℝ) * rectangleValues x (canonicalIndex r i) := by
+  rw [scoreRectangle_eq_code x _ _ _ (raw_lookup r i), canonical_eq_eval]
+  have htarget : 2 * evalRectangle x (rawCodes r i) =
+      (orientation r i : ℝ) * (2 * evalRectangle x (canonicalCodes (canonicalIndex r i))) := by
+    rw [twice_evalRectangle, twice_evalRectangle]
+    simp only [raw_coefficients, Int.cast_mul, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    ring
+  linarith only [htarget]
+
+private def rawTerm (f : Four (Fin 8) → Four (Fin 8) → ℝ) (r : Fin 48) : ℝ :=
+  triple (fun i => f (query r i).1 (query r i).2)
+
+private theorem rawTerm_eq_paired (f : Four (Fin 8) → Four (Fin 8) → ℝ) (r : Fin 48) :
+    rawTerm f r = pairedDiscriminant f (selected r 0) (selected r 1) (selected r 2) (selected r 3)
+      (other r 0) (other r 1) (other r 2) (other r 3) := by
+  simp [rawTerm, triple, query, ordered, toFin, pairedDiscriminant, discriminant,
+    PairedMatchingDiscriminant.discriminant, Matrix.cons_val]
+  ring
+
+private def diff (f : Bool → ℝ) : ℝ := f false - f true
+
+private theorem diff_eq_sum (f : Bool → ℝ) : diff f = ∑ b : Bool, (sign b : ℝ) * f b := by
+  simp [diff, sign, sub_eq_add_neg, add_comm]
+
+private abbrev Label := Bool × Bool × Bool × Bool × Fin 3
+
+private def bit (b : Bool) : ℕ := if b then 1 else 0
+
+private def labelIndex (v : Label) : Fin 48 :=
+  toFin 48 (by decide) (24 * bit v.1 + 12 * bit v.2.1 + 6 * bit v.2.2.1 +
+    3 * bit v.2.2.2.1 + v.2.2.2.2.val)
+
+private theorem labelIndex_bijective : Function.Bijective labelIndex := by decide +kernel
+
+private theorem labelIndex_data (v : Label) :
+    chosen (labelIndex v) 0 = v.1 ∧ chosen (labelIndex v) 1 = v.2.1 ∧
+    chosen (labelIndex v) 2 = v.2.2.1 ∧ chosen (labelIndex v) 3 = v.2.2.2.1 ∧
+    pairing (labelIndex v) = v.2.2.2.2 := by
+  revert v
+  decide +kernel
+
+set_option maxRecDepth 32000 in
+set_option maxHeartbeats 15000000 in
+private theorem alternate_indexed (f : Bool → Bool → Bool → Bool → Fin 3 → ℝ) :
+    GaleVolumeQuartic.alternate (fun a b c d => f a b c d 0 + f a b c d 1 + f a b c d 2) =
+      ∑ r : Fin 48, (rawSign r : ℝ) * f (chosen r 0) (chosen r 1) (chosen r 2) (chosen r 3) (pairing r) := by
+  change (diff fun a => diff fun b => diff fun c => diff fun d =>
+    f a b c d 0 + f a b c d 1 + f a b c d 2) = _
+  let term (r : Fin 48) := (rawSign r : ℝ) *
+    f (chosen r 0) (chosen r 1) (chosen r 2) (chosen r 3) (pairing r)
+  have ht (v : Label) : term (labelIndex v) =
+      ((sign v.1 * sign v.2.1 * sign v.2.2.1 * sign v.2.2.2.1 : ℤ) : ℝ) *
+        f v.1 v.2.1 v.2.2.1 v.2.2.2.1 v.2.2.2.2 := by
+    obtain ⟨h0,h1,h2,h3,h4⟩ := labelIndex_data v
+    simp only [term, rawSign, h0, h1, h2, h3, h4]
+  let term' (v : Label) :=
+    ((sign v.1 * sign v.2.1 * sign v.2.2.1 * sign v.2.2.2.1 : ℤ) : ℝ) *
+      f v.1 v.2.1 v.2.2.1 v.2.2.2.1 v.2.2.2.2
+  change _ = ∑ r, term r
+  calc
+    _ = ∑ v, term' v := by
+      simp only [term', Fintype.sum_prod_type]
+      simp_rw [diff_eq_sum, ← Fin.sum_univ_three, Finset.mul_sum]
+      simp only [Int.cast_mul, mul_assoc]
+    _ = ∑ v : Label, term (labelIndex v) := Finset.sum_congr rfl fun v _ => (ht v).symm
+    _ = _ := (Equiv.ofBijective labelIndex labelIndex_bijective).sum_comp term
+
+private theorem quartic_as_raw (f : Four (Fin 8) → Four (Fin 8) → ℝ) :
+    GaleVolumeQuartic.quartic f = ∑ r, (rawSign r : ℝ) * rawTerm f r := by
+  let g (a b c d : Bool) (p : Fin 3) :=
+    let u := ordered p (fun i => GaleVolumeQuartic.matching (i, (![a,b,c,d] : Fin 4 → Bool) i))
+    let v := fun i => GaleVolumeQuartic.matching (i, ! (![a,b,c,d] : Fin 4 → Bool) i)
+    pairedDiscriminant f (u 0) (u 1) (u 2) (u 3) (v 0) (v 1) (v 2) (v 3)
+  change GaleVolumeQuartic.alternate (fun a b c d => g a b c d 0 + g a b c d 1 + g a b c d 2) = _
+  rw [alternate_indexed]
+  apply Finset.sum_congr rfl
+  intro r _
+  rw [rawTerm_eq_paired]
+  have hchoice : (![chosen r 0, chosen r 1, chosen r 2, chosen r 3] : Fin 4 → Bool) = chosen r := by
+    funext i
+    fin_cases i <;> rfl
+  simp only [g, hchoice, selected, other]
+
+private def canonicalPair (a b : Fin 35) : Fin 35 × Fin 35 := (min a b,max a b)
+
+private def products (f : Fin 6 → Fin 35) : List (Fin 35 × Fin 35) :=
+  [canonicalPair (f 0) (f 1), canonicalPair (f 2) (f 3), canonicalPair (f 4) (f 5)]
+
+private def discList (v : List ℝ) : ℝ := 2 * (v.map fun a => a^2).sum - v.sum^2
+
+private theorem discList_perm {v w : List ℝ} (h : v.Perm w) : discList v = discList w := by
+  rw [discList, discList, h.sum_eq, (h.map fun a => a^2).sum_eq]
+
+private theorem evalPair_minmax (v : Fin 35 → ℝ) (a b : Fin 35) :
+    v (min a b) * v (max a b) = v a * v b := by
+  rcases le_total a b with h | h
+  · rw [min_eq_left h, max_eq_right h]
+  · rw [min_eq_right h, max_eq_left h, mul_comm]
+
+private theorem triple_eq_products (v : Fin 35 → ℝ) (i : Fin 6 → Fin 35) :
+    triple (v ∘ i) = discList ((products i).map fun ab => v ab.1 * v ab.2) := by
+  simp only [triple, discriminant, Function.comp_apply, discList, products, canonicalPair, List.map_cons,
+    List.map_nil, List.sum_cons, List.sum_nil, evalPair_minmax]
+  ring
+
+private theorem product_indices (r : Fin 48) :
+    (products (canonicalIndex r)).Perm (products (termIndices (termNumber r))) := by
+  revert r
+  decide +kernel
+
+private theorem raw_directions (r : Fin 48) :
+    let e := orientation r 0*orientation r 1
+    orientation r 2*orientation r 3 = e ∧ orientation r 4*orientation r 5 = e ∧ e^2 = 1 := by
+  revert r
+  decide +kernel
+
+private theorem raw_sign_eq (r : Fin 48) : rawSign r = termSign (termNumber r) := by
+  revert r
+  decide +kernel
+
+private theorem termNumber_bijective : Function.Bijective termNumber := by decide +kernel
+
+private theorem triple_eq_of_products_perm (v : Fin 35 → ℝ) (k l : Fin 6 → Fin 35)
+    (h : (products k).Perm (products l)) : triple (v ∘ k) = triple (v ∘ l) := by
+  rw [triple_eq_products v k, triple_eq_products v l]
+  exact discList_perm (h.map (fun ab => v ab.1 * v ab.2))
+
+private theorem discriminant_scaled (e a b c : ℝ) :
+    discriminant (e*a) (e*b) (e*c) = e^2 * discriminant a b c := by
+  unfold discriminant
+  ring
+
+set_option maxHeartbeats 2000000 in
+private theorem rawTerm_eq_indexed (x : Fin 14 → ℝ) (r : Fin 48) :
+    rawTerm (scoreRectangle x) r = triple (rectangleValues x ∘ termIndices (termNumber r)) := by
+  have product_perm := triple_eq_of_products_perm (rectangleValues x) _ _ (product_indices r)
+  rw [← product_perm]
+  obtain ⟨h₁,h₂,hs⟩ := raw_directions r
+  let e : ℤ := orientation r 0 * orientation r 1
+  have he : (e : ℝ)^2 = 1 := by exact_mod_cast hs
+  have h (a b : Fin 6) (hab : orientation r a * orientation r b = e) :
+      scoreRectangle x (query r a).1 (query r a).2 * scoreRectangle x (query r b).1 (query r b).2 =
+        (e : ℝ) * (rectangleValues x (canonicalIndex r a) * rectangleValues x (canonicalIndex r b)) := by
+    simp only [raw_rectangle]
+    rw [← hab, Int.cast_mul]
+    ring
+  simp only [rawTerm, triple, h 0 1 rfl, h 2 3 h₁, h 4 5 h₂, Function.comp_apply,
+    discriminant_scaled, he, one_mul]
+
+theorem indexedQuartic_eq_quartic (x : Fin 14 → ℝ) :
+    indexedQuartic x = GaleVolumeQuartic.quartic (scoreRectangle x) := by
+  rw [quartic_as_raw]
+  simp only [raw_sign_eq, rawTerm_eq_indexed, indexedQuartic]
+  exact ((Equiv.ofBijective termNumber termNumber_bijective).sum_comp (indexedTerm (rectangleValues x))).symm
+
+end OMA.MDO4.GaleIndexedQuartic
+
+namespace OMA.MDO4.GaleQuarticHeight
+
+open Matrix SpectralCubic
+
+open scoped Matrix
+
+def pairCoefficients {R : Type*} [CommRing R] (a b c d : R) : Fin 3 → R :=
+  ![a*c, a*d+b*c, b*d]
+
+theorem pair_eval {R : Type*} [CommRing R] (a b c d m : R) :
+    let v := pairCoefficients a b c d
+    (a+m*b)*(c+m*d) = v 0 + m*v 1 + m^2*v 2 := by
+  dsimp [pairCoefficients]
+  ring
+
+def discriminantCoefficients {R : Type*} [CommRing R] (x y z : Fin 3 → R) : Fin 5 → R :=
+  let s := fun i => x i - y i - z i
+  ![s 0 ^ 2 - 4*y 0*z 0,
+    2*s 0*s 1 - 4*(y 0*z 1+y 1*z 0),
+    s 1 ^ 2 + 2*s 0*s 2 - 4*(y 0*z 2+y 1*z 1+y 2*z 0),
+    2*s 1*s 2 - 4*(y 1*z 2+y 2*z 1),
+    s 2 ^ 2 - 4*y 2*z 2]
+
+theorem discriminant_eval {R : Type*} [CommRing R] (x y z : Fin 3 → R) (m : R) :
+    let atHeight := fun v : Fin 3 → R => v 0 + m*v 1 + m^2*v 2
+    let c := discriminantCoefficients x y z
+    (atHeight x - atHeight y - atHeight z)^2 - 4*atHeight y*atHeight z =
+      c 0 + m*c 1 + m^2*c 2 + m^3*c 3 + m^4*c 4 := by
+  dsimp [discriminantCoefficients]
+  ring
+
+theorem height_of_rank_two (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2)
+    (g : Fin 14 → ℝ) (m : ℝ)
+    (hs : (fun i => (coordinates A i).re) = m • ones - g) :
+    cubic g / 6 = (quadratic g / 2) * m := by
+  have hc := (real_constraints_of_rank_le_two A hA).1
+  change cubic (fun i => (coordinates A i).re) = 0 at hc
+  rw [hs, cubic_negShift] at hc
+  linarith only [hc, mul_comm m (quadratic g)]
+
+end OMA.MDO4.GaleQuarticHeight
+
+namespace OMA.MDO4.GaleCubicHeight
+
+open GaleIndexedQuartic (termSign termIndices)
+
+open scoped BigOperators Matrix
+
+private def termIndexTable : Fin 48 → Fin 6 → Fin 35 :=
+![
+  ![0,24,3,18,4,17],
+  ![5,33,10,27,11,26],
+  ![6,34,12,29,13,28],
+  ![0,23,2,18,4,16],
+  ![5,32,9,27,11,25],
+  ![7,34,12,30,14,28],
+  ![0,20,1,17,3,15],
+  ![6,31,9,28,12,25],
+  ![8,33,11,30,14,27],
+  ![0,19,1,16,2,15],
+  ![7,31,10,28,12,26],
+  ![8,32,11,29,13,27],
+  ![0,30,7,18,8,17],
+  ![1,33,10,21,11,20],
+  ![2,34,12,23,13,22],
+  ![0,29,6,18,8,16],
+  ![1,32,9,21,11,19],
+  ![3,34,12,24,14,22],
+  ![0,26,5,17,7,15],
+  ![2,31,9,22,12,19],
+  ![4,33,11,24,14,21],
+  ![0,25,5,16,6,15],
+  ![3,31,10,22,12,20],
+  ![4,32,11,23,13,21],
+  ![0,25,3,31,4,32],
+  ![5,16,10,22,11,23],
+  ![6,15,12,20,13,21],
+  ![0,26,2,31,4,33],
+  ![5,17,9,22,11,24],
+  ![7,15,12,19,14,21],
+  ![0,29,1,32,3,34],
+  ![6,18,9,21,12,24],
+  ![8,16,11,19,14,22],
+  ![0,30,1,33,2,34],
+  ![7,18,10,21,12,23],
+  ![8,17,11,20,13,22],
+  ![0,19,7,31,8,32],
+  ![1,16,10,28,11,29],
+  ![2,15,12,26,13,27],
+  ![0,20,6,31,8,33],
+  ![1,17,9,28,11,30],
+  ![3,15,12,25,14,27],
+  ![0,23,5,32,7,34],
+  ![2,18,9,27,12,30],
+  ![4,16,11,25,14,28],
+  ![0,24,5,33,6,34],
+  ![3,18,10,27,12,29],
+  ![4,17,11,26,13,28]]
+
+private def termSignTable : Fin 48 → ℤ := ![1,1,1,-1,-1,-1,-1,-1,-1,1,1,1,-1,-1,-1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,1,1,1,1,1,1,-1,-1,-1,1,1,1,-1,-1,-1,-1,-1,-1,1,1,1]
+
+set_option maxHeartbeats 8000000 in
+private theorem termIndices_eq (r : Fin 48) (i : Fin 6) :
+    termIndices r i = termIndexTable r i := by
+  revert r i
+  decide +kernel
+
+private theorem termSign_eq (r : Fin 48) : termSign r = termSignTable r := by
+  revert r
+  decide +kernel
+
+variable {R : Type*} [CommRing R]
+
+def slopes (a b c d : R) : Fin 35 → R :=
+  ![0,0,0,0,0,0,0,0,0, 2*(a+c+d),2*(d-b),-2*(a+b+c),-2*(a+b+c),2*(d-b),2*(a+c+d),
+    0,0,0,0, 2*(a+b+d),2*(a-c),-2*(b+c+d),-2*(b+c+d),2*(a-c),2*(a+b+d),
+    2*(b-c),2*(a+b-c-d),2*(a-d),2*(a-d),2*(a+b-c-d),2*(b-c), 0,0,0,0]
+
+def weight : Fin 35 → ℤ :=
+  ![0,0,0,0,0,0,0,0,0,-1,1,-1,-1,1,-1,0,0,0,0,1,-1,1,1,-1,1,-1,1,-1,-1,1,-1,0,0,0,0]
+
+def κ (a b c d : R) : R :=
+  a^2+a*b+b^2-c^2-c*d-d^2
+
+def addConst (u : Fin 35 → R) : R :=
+  ∑ i, (weight i : R) * u i
+
+private def at3 (u v : Fin 6 → R) : R :=
+  let t := fun i j => u i*v j+v i*u j
+  let r := fun i j => v i*v j
+  2*(t 0 1-t 2 3-t 4 5)*(r 0 1-r 2 3-r 4 5)
+    -4*(t 2 3*r 4 5+r 2 3*t 4 5)
+
+def cubicCoefficient (u v : Fin 35 → R) : R :=
+  ∑ j, (termSign j : R) * at3 (u ∘ termIndices j) (v ∘ termIndices j)
+
+def fourthCoefficient (v : Fin 35 → R) : R :=
+  ∑ j, let w := v ∘ termIndices j
+       (termSign j : R)*((w 0*w 1-w 2*w 3-w 4*w 5)^2-4*(w 2*w 3)*(w 4*w 5))
+
+open GaleQuarticHeight (pairCoefficients discriminantCoefficients)
+
+private def pairAt (u v : Fin 35 → R) (i j : Fin 35) : Fin 3 → R :=
+  pairCoefficients (u i) (v i) (u j) (v j)
+
+private def atHeight (u v : Fin 35 → R) (r : Fin 48) : Fin 5 → R :=
+  let index := termIndices r
+  discriminantCoefficients (pairAt u v (index 0) (index 1))
+    (pairAt u v (index 2) (index 3)) (pairAt u v (index 4) (index 5))
+
+def heightCoefficient (u v : Fin 35 → R) (i : Fin 5) : R :=
+  ∑ r, (termSign r : R)*atHeight u v r i
+
+theorem heightCoefficient_three (u v : Fin 35 → R) :
+    heightCoefficient u v 3 = cubicCoefficient u v := by
+  rfl
+
+theorem heightCoefficient_four (u v : Fin 35 → R) :
+    heightCoefficient u v 4 = fourthCoefficient v := by
+  rfl
+
+theorem indexedQuartic_affine (x : Fin 14 → R) (u v : Fin 35 → R) (t : R)
+    (h : ∀ i, GaleIndexedQuartic.rectangleValues x i = u i+t*v i) :
+    GaleIndexedQuartic.indexedQuartic x =
+      heightCoefficient u v 0 + t*heightCoefficient u v 1 +
+      t^2*heightCoefficient u v 2 + t^3*heightCoefficient u v 3 +
+      t^4*heightCoefficient u v 4 := by
+  let Y (r : Fin 48) (i : Fin 6) := GaleIndexedQuartic.rectangleValues x (termIndices r i)
+  let c := atHeight u v
+  have hp (i j : Fin 35) : (u i+t*v i)*(u j+t*v j) =
+      pairAt u v i j 0+t*pairAt u v i j 1+t^2*pairAt u v i j 2 :=
+    GaleQuarticHeight.pair_eval (u i) (v i) (u j) (v j) t
+  change (∑ r, (termSign r : R) *
+    ((Y r 0*Y r 1-Y r 2*Y r 3-Y r 4*Y r 5)^2-4*(Y r 2*Y r 3)*(Y r 4*Y r 5))) = _
+  calc
+    _ = ∑ r, (termSign r : R)*(c r 0+t*c r 1+t^2*c r 2+t^3*c r 3+t^4*c r 4) := by
+      apply Finset.sum_congr rfl
+      intro r _
+      simp only [Y, h, hp]
+      exact congrArg (fun z : R => (termSign r : R) * z)
+        (GaleQuarticHeight.discriminant_eval _ _ _ t)
+    _ = ∑ r, ((termSign r : R)*c r 0+t*((termSign r : R)*c r 1)+
+        t^2*((termSign r : R)*c r 2)+t^3*((termSign r : R)*c r 3)+t^4*((termSign r : R)*c r 4)) :=
+      Finset.sum_congr rfl fun _ _ => by ring
+    _ = _ := by simp only [heightCoefficient, c, Finset.sum_add_distrib, ← Finset.mul_sum]
+
+set_option maxRecDepth 25000 in
+set_option maxHeartbeats 12000000 in
+theorem fourth_from_slopes (a b c d : R) :
+    fourthCoefficient (slopes a b c d) = 0 := by
+  simp only [fourthCoefficient, Fin.sum_univ_succ, Fin.sum_univ_zero, Function.comp_apply, termSign_eq, termIndices_eq,
+    termSignTable, termIndexTable, slopes, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val,
+    Int.cast_one, Int.cast_neg, one_mul, zero_mul, mul_zero, add_zero, sub_zero, zero_sub]
+  ring!
+
+set_option maxRecDepth 25000 in
+set_option maxHeartbeats 12000000 in
+theorem cubic_from_slopes (u : Fin 35 → R) (a b c d : R) :
+    cubicCoefficient u (slopes a b c d) = 64*(a+b+c)*κ a b c d*addConst u := by
+  simp only [cubicCoefficient, addConst, Fin.sum_univ_succ, Fin.sum_univ_zero, at3, Function.comp_apply,
+    termSign_eq, termIndices_eq, termSignTable, termIndexTable, weight, slopes, κ, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val,
+    Int.cast_one, Int.cast_neg, Int.cast_zero, one_mul, zero_mul, mul_zero,
+    add_zero, zero_add, sub_zero, zero_sub]
+  ring!
+
+end OMA.MDO4.GaleCubicHeight
+
+namespace OMA.MDO4.GalePackedHomogeneous
+
+open scoped BigOperators Polynomial
+
+variable {n d : ℕ} {R : Type*} [CommRing R]
+
+inductive Expr (n : ℕ) : ℕ → Type
+  | zero (d : ℕ) : Expr n d
+  | constant : ℤ → Expr n 0
+  | var : Fin n → Expr n 1
+  | add {k : ℕ} : Expr n k → Expr n k → Expr n k
+  | scale {k : ℕ} : ℤ → Expr n k → Expr n k
+  | mul {k l : ℕ} : Expr n k → Expr n l → Expr n (k+l)
+
+namespace Expr
+
+instance : Add (Expr n d) := ⟨.add⟩
+
+instance : Zero (Expr n d) := ⟨.zero d⟩
+
+instance : Sub (Expr n d) := ⟨fun a b => .add a (.scale (-1) b)⟩
+
+instance : SMul ℤ (Expr n d) := ⟨.scale⟩
+
+def eval (x : Fin n → R) : {k : ℕ} → Expr n k → R
+  | _, .zero _ => 0
+  | _, .constant c => c
+  | _, .var i => x i
+  | _, .add a b => a.eval x+b.eval x
+  | _, .scale c a => (c : R)*a.eval x
+  | _, .mul a b => a.eval x*b.eval x
+
+@[simp] theorem eval_zero (x : Fin n → R) : (0 : Expr n d).eval x = 0 := rfl
+
+@[simp] theorem eval_sub (x : Fin n → R) (a b : Expr n d) :
+    (a-b).eval x = a.eval x-b.eval x := by
+  change a.eval x + ((-1:ℤ) : R)*b.eval x = _
+  simp [sub_eq_add_neg]
+
+@[simp] theorem eval_listSum (x : Fin n → R) (p : List (Expr n d)) :
+    p.sum.eval x = (p.map (eval x)).sum := by
+  induction p with
+  | nil => exact eval_zero x
+  | cons a p ih => simp only [List.sum_cons, List.map_cons, eval_add, ih]
+
+def mass : {k : ℕ} → Expr n k → ℕ
+  | _, .zero _ => 0
+  | _, .constant c => c.natAbs
+  | _, .var _ => 1
+  | _, .add a b => a.mass+b.mass
+  | _, .scale c a => c.natAbs*a.mass
+  | _, .mul a b => a.mass*b.mass
+
+end Expr
+
+private structure Term (n : ℕ) where
+  coefficient : ℤ
+  word : List (Fin n)
+
+private def Term.scale (c : ℤ) (t : Term n) : Term n := ⟨c*t.coefficient,t.word⟩
+
+private def Term.mul (a b : Term n) : Term n :=
+  ⟨a.coefficient*b.coefficient,a.word++b.word⟩
+
+private def terms : {k : ℕ} → Expr n k → List (Term n)
+  | _, .zero _ => []
+  | _, .constant c => [⟨c,[]⟩]
+  | _, .var i => [⟨1,[i]⟩]
+  | _, .add a b => terms a ++ terms b
+  | _, .scale c a => (terms a).map (Term.scale c)
+  | _, .mul a b => (terms a).flatMap fun t => (terms b).map (Term.mul t)
+
+private theorem word_length (e : Expr n d) (t : Term n) (ht : t ∈ terms e) :
+    t.word.length = d := by
+  induction e generalizing t with
+  | zero => simp [terms] at ht
+  | constant =>
+    have h := List.mem_singleton.mp ht
+    rw [h]
+    rfl
+  | var =>
+    have h := List.mem_singleton.mp ht
+    rw [h]
+    rfl
+  | add a b ha hb =>
+    rcases List.mem_append.mp ht with h | h
+    · exact ha _ h
+    · exact hb _ h
+  | scale c a ha =>
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp ht
+    exact ha s hs
+  | mul a b ha hb =>
+    obtain ⟨p,hp,ht⟩ := List.mem_flatMap.mp ht
+    obtain ⟨q,hq,rfl⟩ := List.mem_map.mp ht
+    simp only [Term.mul, List.length_append, ha _ hp, hb _ hq]
+
+private def sumTerms {A : Type*} [AddMonoid A] (f : Term n → A) (l : List (Term n)) : A :=
+  (l.map f).sum
+
+private theorem sumTerms_map_mul {A : Type*} [Semiring A] (f : Term n → A)
+    (hf : ∀ a b, f (a.mul b) = f a*f b) (a : Term n) (l : List (Term n)) :
+    sumTerms f (l.map (a.mul ·)) = f a*sumTerms f l := by
+  induction l with
+  | nil => simp [sumTerms]
+  | cons b l ih =>
+    change f (a.mul b)+sumTerms f (l.map (a.mul ·)) = f a*(f b+sumTerms f l)
+    rw [hf, ih, mul_add]
+
+private theorem sumTerms_append {A : Type*} [AddMonoid A] (f : Term n → A)
+    (p q : List (Term n)) :
+    sumTerms f (p++q) = sumTerms f p + sumTerms f q := by
+  simp [sumTerms]
+
+private theorem sumTerms_mul {A : Type*} [Semiring A] (f : Term n → A)
+    (hf : ∀ a b, f (a.mul b) = f a*f b) (p q : List (Term n)) :
+    sumTerms f (p.flatMap fun a => q.map (a.mul ·)) = sumTerms f p*sumTerms f q := by
+  induction p with
+  | nil => simp [sumTerms]
+  | cons a p ih =>
+    rw [List.flatMap_cons, sumTerms_append, sumTerms_map_mul f hf, ih]
+    simp [sumTerms, add_mul]
+
+private theorem sumTerms_scale {A : Type*} [Semiring A] (f : Term n → A) (c : ℤ) (y : A)
+    (hf : ∀ a, f (a.scale c) = y*f a) (p : List (Term n)) :
+    sumTerms f (p.map (Term.scale c)) = y*sumTerms f p := by
+  induction p with
+  | nil => simp [sumTerms]
+  | cons a p ih =>
+    change f (a.scale c)+sumTerms f (p.map (Term.scale c)) = y*(f a+sumTerms f p)
+    rw [hf, ih, mul_add]
+
+private def termValue (x : Fin n → R) (t : Term n) : R :=
+  (t.coefficient : R)*(t.word.map x).prod
+
+private theorem eval_terms (e : Expr n d) (x : Fin n → R) :
+    sumTerms (termValue x) (terms e) = e.eval x := by
+  induction e with
+  | zero => rfl
+  | constant | var => simp [terms, sumTerms, termValue, Expr.eval]
+  | add a b ha hb => rw [terms, sumTerms_append, ha, hb, Expr.eval]
+  | scale c a ha =>
+    rw [terms, sumTerms_scale (termValue x) c (c : R), ha, Expr.eval]
+    intro t
+    simp only [termValue, Term.scale, Int.cast_mul, mul_assoc]
+  | mul a b ha hb =>
+    rw [terms, sumTerms_mul, ha, hb, Expr.eval]
+    intro r s
+    simp only [termValue, Term.mul, Int.cast_mul, List.map_append, List.prod_append]
+    ring
+
+private def termMass (t : Term n) : ℕ := t.coefficient.natAbs
+
+private theorem mass_terms (e : Expr n d) : sumTerms termMass (terms e) = e.mass := by
+  induction e with
+  | zero => rfl
+  | constant | var => simp [terms, sumTerms, termMass, Expr.mass]
+  | add a b ha hb => rw [terms, sumTerms_append, ha, hb, Expr.mass]
+  | scale c a ha =>
+    rw [terms, sumTerms_scale termMass c c.natAbs, ha, Expr.mass]
+    intro t
+    exact Int.natAbs_mul _ _
+  | mul a b ha hb =>
+    rw [terms, sumTerms_mul, ha, hb, Expr.mass]
+    intro a b
+    exact Int.natAbs_mul _ _
+
+def wordIndex (w : Fin n → ℕ) (l : List (Fin n)) : ℕ := (l.map w).sum
+
+def Separates (w : Fin n → ℕ) (d : ℕ) : Prop :=
+  ∀ p q : List (Fin n), p.length=d → q.length=d → wordIndex w p=wordIndex w q → p.Perm q
+
+private noncomputable def poly (w : Fin n → ℕ) (e : Expr n d) : ℤ[X] :=
+  sumTerms (fun t => Polynomial.monomial (wordIndex w t.word) t.coefficient) (terms e)
+
+private theorem product_packed (w : Fin n → ℕ) (b : ℤ) (l : List (Fin n)) :
+    (l.map (fun i => b^w i)).prod = b^wordIndex w l := by
+  induction l with
+  | nil => simp [wordIndex]
+  | cons i l ih =>
+    simp only [wordIndex, List.map_cons, List.sum_cons, List.prod_cons, pow_add] at ih ⊢
+    rw [ih]
+
+private theorem eval_poly (w : Fin n → ℕ) (b : ℤ) (e : Expr n d) :
+    (poly w e).eval b = e.eval (fun i => b^w i) := by
+  rw [← eval_terms]
+  simp only [poly, sumTerms, Polynomial.eval_listSum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t _
+  change (Polynomial.monomial (wordIndex w t.word) t.coefficient).eval b =
+    t.coefficient*(t.word.map (fun i => b^w i)).prod
+  rw [Polynomial.eval_monomial, product_packed]
+
+private theorem coeff_poly (w : Fin n → ℕ) (e : Expr n d) (k : ℕ) :
+    (poly w e).coeff k =
+      sumTerms (fun t => if wordIndex w t.word=k then t.coefficient else 0) (terms e) := by
+  rw [← Polynomial.lcoeff_apply k (poly w e)]
+  simp only [poly, sumTerms, map_list_sum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t _
+  change Polynomial.lcoeff ℤ k (Polynomial.monomial (wordIndex w t.word) t.coefficient) = _
+  rw [Polynomial.lcoeff_apply, Polynomial.coeff_monomial]
+
+private theorem mass_bound (w : Fin n → ℕ) (e : Expr n d) (k : ℕ) :
+    |(poly w e).coeff k| ≤ (e.mass : ℤ) := by
+  rw [coeff_poly, ← mass_terms e]
+  generalize terms e = l
+  induction l with
+  | nil => simp [sumTerms]
+  | cons a p ih =>
+    change |(if wordIndex w a.word = k then a.coefficient else 0) +
+        sumTerms (fun t => if wordIndex w t.word=k then t.coefficient else 0) p| ≤
+      ((termMass a+sumTerms termMass p : ℕ) : ℤ)
+    rw [Nat.cast_add]
+    refine (abs_add_le _ _).trans (add_le_add ?_ ih)
+    by_cases h : wordIndex w a.word=k
+    · rw [if_pos h, termMass, Int.abs_eq_natAbs]
+    · simp [h, termMass]
+
+private noncomputable def decoded (w : Fin n → ℕ) (x : Fin n → R) (d k : ℕ) : R :=
+  open Classical in
+  if h : ∃ p : List (Fin n), p.length=d ∧ wordIndex w p=k then (h.choose.map x).prod else 0
+
+private theorem decoded_index (hs : Separates w d) (x : Fin n → R) (l : List (Fin n))
+    (hl : l.length=d) : decoded w x d (wordIndex w l) = (l.map x).prod := by
+  classical
+  have h : ∃ p : List (Fin n), p.length=d ∧ wordIndex w p=wordIndex w l := ⟨l,hl,rfl⟩
+  rw [decoded, dif_pos h]
+  exact ((hs h.choose l h.choose_spec.1 hl h.choose_spec.2).map x).prod_eq
+
+private noncomputable def decodeHom (w : Fin n → ℕ) (x : Fin n → R) (d : ℕ)
+    (s : Finset ℕ) : ℤ[X] →+ R where
+  toFun p := ∑ k ∈ s, (p.coeff k : R)*decoded w x d k
+  map_zero' := by simp
+  map_add' a b := by simp [Polynomial.coeff_add, Int.cast_add, add_mul, Finset.sum_add_distrib]
+
+private theorem decode_poly (hs : Separates w d) (x : Fin n → R) (e : Expr n d)
+    (s : Finset ℕ) (hc : ∀ t ∈ terms e, wordIndex w t.word ∈ s) :
+    decodeHom w x d s (poly w e) = e.eval x := by
+  rw [← eval_terms]
+  simp only [poly, sumTerms, map_list_sum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t ht
+  change (∑ k ∈ s, (((Polynomial.monomial (wordIndex w t.word)) t.coefficient).coeff k : R)*
+    decoded w x d k) = termValue x t
+  simp [Polynomial.coeff_monomial, apply_ite Int.cast, ite_mul, hc t ht,
+    termValue, decoded_index hs x t.word (word_length e t ht)]
+
+def check (w : Fin n → ℕ) (b : ℤ) (p q : Expr n d) : Bool :=
+  decide (0 < b) && decide ((p.mass : ℤ)+(q.mass : ℤ) < b) &&
+    decide (p.eval (fun i => b^w i) = q.eval (fun i => b^w i))
+
+private theorem poly_eq_of_check (w : Fin n → ℕ) (b : ℤ) (p q : Expr n d)
+    (h : check w b p q = true) : poly w p = poly w q := by
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨hb, hm⟩, hv⟩ := h
+  apply sub_eq_zero.mp
+  exact KroneckerCertificate.polynomial_eq_zero_of_eval_zero _ hb
+      (fun k => by
+        rw [Polynomial.coeff_sub]
+        exact ((abs_sub _ _).trans (add_le_add (mass_bound w p k) (mass_bound w q k))).trans_lt hm)
+      (by simpa only [Polynomial.eval_sub, eval_poly] using sub_eq_zero.mpr hv)
+
+theorem eval_eq_of_check (hs : Separates w d) (b : ℤ) (p q : Expr n d)
+    (h : check w b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
+  let s := ((terms p ++ terms q).map fun t => wordIndex w t.word).toFinset
+  have hs₀ (t : Term n) (ht : t ∈ terms p) : wordIndex w t.word ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_left _ ht,rfl⟩)
+  have hs₁ (t : Term n) (ht : t ∈ terms q) : wordIndex w t.word ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_right _ ht,rfl⟩)
+  rw [← decode_poly hs x p s hs₀, ← decode_poly hs x q s hs₁, poly_eq_of_check w b p q h]
+
+private def bucket (l : Multiset (Fin n)) (ts : List (Term n)) : ℤ :=
+  sumTerms (fun t => if (t.word : Multiset (Fin n)) = l then t.coefficient else 0) ts
+
+private theorem eval_buckets (x : Fin n → R) (s : Finset (Multiset (Fin n))) (ts : List (Term n))
+    (hs : ∀ t ∈ ts, (t.word : Multiset (Fin n)) ∈ s) :
+    sumTerms (termValue x) ts = ∑ l ∈ s, (bucket l ts : R)*(l.map x).prod := by
+  classical
+  induction ts with
+  | nil => simp [bucket, sumTerms]
+  | cons t ts ih =>
+    have ht := hs t List.mem_cons_self
+    have hrest := ih (fun u hu => hs u (List.mem_cons_of_mem _ hu))
+    simp only [bucket, sumTerms, List.map_cons, List.sum_cons, Int.cast_add, add_mul,
+      Finset.sum_add_distrib] at hrest ⊢
+    rw [← hrest]
+    simp [apply_ite Int.cast, ite_mul, ht, termValue]
+
+def SeparatesSubsets {m : ℕ} (w : Fin m → Fin n → ℕ) (d : ℕ) : Prop :=
+  ∀ S : Finset (Multiset (Fin n)), (∀ l ∈ S, l.card=d) → S.Nonempty →
+    ∃ l ∈ S, ∃ j, ∀ u ∈ S, (u.map (w j)).sum = (l.map (w j)).sum → u=l
+
+private theorem weighted_buckets (f : Multiset (Fin n) → ℤ) (s : Finset (Multiset (Fin n)))
+    (ts : List (Term n)) (hs : ∀ t ∈ ts, (t.word : Multiset (Fin n)) ∈ s) :
+    sumTerms (fun t => t.coefficient*f t.word) ts = ∑ l ∈ s, bucket l ts*f l := by
+  classical
+  induction ts with
+  | nil => simp [bucket, sumTerms]
+  | cons t ts ih =>
+    have ht := hs t List.mem_cons_self
+    have hrest := ih (fun u hu => hs u (List.mem_cons_of_mem _ hu))
+    simp only [bucket, sumTerms, List.map_cons, List.sum_cons, add_mul, Finset.sum_add_distrib] at hrest ⊢
+    rw [← hrest]
+    simp [ite_mul, ht]
+
+private theorem coeff_buckets (w : Fin n → ℕ) (e : Expr n d) (k : ℕ) (s : Finset (Multiset (Fin n)))
+    (hs : ∀ t ∈ terms e, (t.word : Multiset (Fin n)) ∈ s) :
+    (poly w e).coeff k =
+      ∑ l ∈ s, bucket l (terms e)*(if (l.map w).sum=k then 1 else 0) := by
+  rw [coeff_poly, ← weighted_buckets _ s _ hs]
+  apply congrArg (fun f : Term n → ℤ => sumTerms f (terms e))
+  funext t
+  change (if wordIndex w t.word=k then t.coefficient else 0) =
+    t.coefficient*(if wordIndex w t.word=k then 1 else 0)
+  by_cases hk : wordIndex w t.word=k <;> simp [hk]
+
+theorem eval_eq_of_subset_checks {m : ℕ} {w : Fin m → Fin n → ℕ}
+    (hs : SeparatesSubsets w d) (b : ℤ) (p q : Expr n d)
+    (h : ∀ j, check (w j) b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
+  classical
+  let s := ((terms p ++ terms q).map fun t => (t.word : Multiset (Fin n))).toFinset
+  have hp (t : Term n) (ht : t ∈ terms p) : (t.word : Multiset (Fin n)) ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_left _ ht,rfl⟩)
+  have hq (t : Term n) (ht : t ∈ terms q) : (t.word : Multiset (Fin n)) ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_right _ ht,rfl⟩)
+  let diff (l : Multiset (Fin n)) := bucket l (terms p)-bucket l (terms q)
+  have cz (j : Fin m) (k : ℕ) :
+      (∑ l ∈ s, diff l*(if (l.map (w j)).sum=k then 1 else 0)) = 0 := by
+    simp only [diff, sub_mul, Finset.sum_sub_distrib, ← coeff_buckets _ _ _ s hp,
+      ← coeff_buckets _ _ _ s hq, poly_eq_of_check _ b _ _ (h j), sub_self]
+  have eq (l : Multiset (Fin n)) (hl : l ∈ s) : diff l = 0 := by
+    by_contra ne
+    let bad := s.filter fun u => diff u ≠ 0
+    have hd (u : Multiset (Fin n)) (hu : u ∈ bad) : u.card=d := by
+      have hm := (Finset.mem_filter.mp hu).1
+      obtain ⟨t,ht,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hm)
+      exact (List.mem_append.mp ht).elim (word_length p t) (word_length q t)
+    obtain ⟨v,hv,j,hiso⟩ := hs bad hd ⟨l,Finset.mem_filter.mpr ⟨hl,ne⟩⟩
+    have hv' := Finset.mem_filter.mp hv
+    have z := cz j (v.map (w j)).sum
+    rw [Finset.sum_eq_single v] at z
+    · exact hv'.2 (by simpa only [if_true, mul_one] using z)
+    · intro u hu hne
+      by_cases hb : diff u = 0
+      · simp [hb]
+      · have hk : (u.map (w j)).sum ≠ (v.map (w j)).sum :=
+          fun hkey => hne (hiso u (Finset.mem_filter.mpr ⟨hu,hb⟩) hkey)
+        simp [hk]
+    · exact fun hn => False.elim (hn hv'.1)
+  rw [← eval_terms, ← eval_terms, eval_buckets x s _ hp, eval_buckets x s _ hq]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [show bucket l (terms p) = bucket l (terms q) from sub_eq_zero.mp (eq l hl)]
+
+end OMA.MDO4.GalePackedHomogeneous
+
+namespace OMA.MDO4.GalePackedHomogeneous
+
+def quadraticWeight (i : Fin 35) : ℕ := 74*i.val+i.val^2%37
+
+private instance : Fact (Nat.Prime 37) := ⟨by decide⟩
+
+private theorem cast_remainder (n : ℕ) : ((n%37 : ℕ) : ZMod 37) = (n : ZMod 37) := by
+  rw [← ZMod.val_natCast 37 n, ZMod.natCast_zmod_val]
+
+private theorem cast_injective (i j : Fin 35)
+    (h : (i.val : ZMod 37) = (j.val : ZMod 37)) : i=j := by
+  have hi : i.val < 37 := i.isLt.trans (by decide)
+  have hj : j.val < 37 := j.isLt.trans (by decide)
+  apply Fin.ext
+  simpa only [ZMod.val_natCast_of_lt hi, ZMod.val_natCast_of_lt hj] using congrArg ZMod.val h
+
+theorem quadraticWeight_separates : Separates quadraticWeight 2 := by
+  intro p q hp hq h
+  obtain ⟨i,j,rfl⟩ := List.length_eq_two.mp hp
+  obtain ⟨k,l,rfl⟩ := List.length_eq_two.mp hq
+  simp only [wordIndex, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    add_zero, quadraticWeight] at h
+  have hsum : i.val+j.val = k.val+l.val := by
+    have ha := Nat.mod_lt (i.val^2) (show 0 < 37 by decide)
+    have hb := Nat.mod_lt (j.val^2) (show 0 < 37 by decide)
+    have hc := Nat.mod_lt (k.val^2) (show 0 < 37 by decide)
+    have hd := Nat.mod_lt (l.val^2) (show 0 < 37 by decide)
+    omega
+  have hres : i.val^2%37+j.val^2%37 = k.val^2%37+l.val^2%37 := by omega
+  have hs : (i.val : ZMod 37)+(j.val : ZMod 37) =
+      (k.val : ZMod 37)+(l.val : ZMod 37) := by
+    simpa only [Nat.cast_add] using congrArg (fun a : ℕ => (a : ZMod 37)) hsum
+  have hs₂ : (i.val : ZMod 37)^2+(j.val : ZMod 37)^2 =
+      (k.val : ZMod 37)^2+(l.val : ZMod 37)^2 := by
+    simpa only [Nat.cast_add, cast_remainder, Nat.cast_pow] using
+      congrArg (fun a : ℕ => (a : ZMod 37)) hres
+  have h₂ : 2*((i.val : ZMod 37)*(j.val : ZMod 37) -
+      (k.val : ZMod 37)*(l.val : ZMod 37)) = 0 := by
+    linear_combination ((i.val : ZMod 37)+(j.val : ZMod 37)+
+      (k.val : ZMod 37)+(l.val : ZMod 37))*hs-hs₂
+  have hprod := sub_eq_zero.mp ((mul_eq_zero.mp h₂).resolve_left (by decide : (2 : ZMod 37) ≠ 0))
+  have hroot : ((i.val : ZMod 37)-(k.val : ZMod 37))*
+      ((i.val : ZMod 37)-(l.val : ZMod 37)) = 0 := by
+    linear_combination (i.val : ZMod 37)*hs-hprod
+  rcases mul_eq_zero.mp hroot with hk | hl
+  · have hik := cast_injective i k (sub_eq_zero.mp hk)
+    have hjl : j=l := Fin.ext (by simpa only [hik, Nat.add_left_cancel_iff] using hsum)
+    rw [hik, hjl]
+  · have hil := cast_injective i l (sub_eq_zero.mp hl)
+    have hjk : j=k := Fin.ext (by simpa only [hil, Nat.add_comm l.val j.val,
+      Nat.add_right_cancel_iff] using hsum)
+    rw [hil, hjk]
+    exact List.Perm.swap _ _ _
+
+end OMA.MDO4.GalePackedHomogeneous
+
+namespace OMA.MDO4.GalePackedHomogeneous
+
+private def sortedWords (n : ℕ) : ℕ → List (List (Fin n))
+  | 0 => [[]]
+  | d+1 =>
+    let tail := sortedWords n d
+    (List.finRange n).flatMap fun a =>
+      (tail.filter fun t => t.all fun i => decide (a ≤ i)).map (a :: ·)
+
+private theorem mem_sortedWords {n d : ℕ} (l : List (Fin n)) (hl : l.length = d)
+    (hs : l.Pairwise (· ≤ ·)) : l ∈ sortedWords n d := by
+  induction d generalizing l with
+  | zero =>
+    have hl' := List.length_eq_zero_iff.mp hl
+    simp [hl', sortedWords]
+  | succ d ih =>
+    cases l with
+    | nil => simp at hl
+    | cons a t =>
+      obtain ⟨h₀,h₁⟩ := List.pairwise_cons.mp hs
+      have ht := ih t (Nat.succ.inj hl) h₁
+      have htest : (t.all fun i => decide (a ≤ i)) = true :=
+        List.all_eq_true.mpr fun i hi => decide_eq_true (h₀ i hi)
+      exact List.mem_flatMap.mpr ⟨a, List.mem_finRange a,
+        List.mem_map.mpr ⟨t, List.mem_filter.mpr ⟨ht,htest⟩,rfl⟩⟩
+
+private def noCollisions (used : ℕ) : List ℕ → Bool
+  | [] => true
+  | k :: ks => !used.testBit k && noCollisions (used ||| 2^k) ks
+
+private theorem noCollisions_spec (used : ℕ) (keys : List ℕ)
+    (h : noCollisions used keys = true) :
+    keys.Nodup ∧ ∀ k ∈ keys, used.testBit k = false := by
+  induction keys generalizing used with
+  | nil => simp
+  | cons k ks ih =>
+    have hk : (!used.testBit k) = true ∧ noCollisions (used ||| 2^k) ks = true := by
+      simpa only [noCollisions, Bool.and_eq_true] using h
+    have hfalse : used.testBit k = false := Bool.eq_false_of_not_eq_true' hk.1
+    obtain ⟨hs, hm⟩ := ih _ hk.2
+    refine ⟨List.nodup_cons.mpr ⟨?_,hs⟩,?_⟩
+    · intro hmem
+      have hbit := hm k hmem
+      simp only [Nat.testBit_lor, Nat.testBit_two_pow_self, Bool.or_true] at hbit
+      contradiction
+    · intro j hj
+      rcases List.mem_cons.mp hj with rfl | hmem
+      · exact hfalse
+      · have hbit := hm j hmem
+        rw [Nat.testBit_lor, Bool.or_eq_false_iff] at hbit
+        exact hbit.1
+
+def separatesCheck {n : ℕ} (w : Fin n → ℕ) (d : ℕ) : Bool :=
+  noCollisions 0 ((sortedWords n d).map (wordIndex w))
+
+theorem separates_of_check {n : ℕ} (w : Fin n → ℕ) (d : ℕ)
+    (h : separatesCheck w d = true) : Separates w d := by
+  intro p q hp hq he
+  let p' := p.mergeSort (fun a b => decide (a≤b))
+  let q' := q.mergeSort (fun a b => decide (a≤b))
+  have hp' : p'.Perm p := List.mergeSort_perm p _
+  have hq' : q'.Perm q := List.mergeSort_perm q _
+  have hmp : p' ∈ sortedWords n d :=
+    mem_sortedWords p' (hp'.length_eq.trans hp) (List.pairwise_mergeSort' (·≤·) p)
+  have hmq : q' ∈ sortedWords n d :=
+    mem_sortedWords q' (hq'.length_eq.trans hq) (List.pairwise_mergeSort' (·≤·) q)
+  have he' : wordIndex w p' = wordIndex w q' :=
+    (hp'.map w).sum_eq.trans (he.trans (hq'.map w).sum_eq.symm)
+  have hkeys := (noCollisions_spec 0 _ h).1
+  have h' : p' = q' := List.inj_on_of_nodup_map hkeys hmp hmq he'
+  exact hp'.symm.trans (by simpa only [h'] using hq')
+
+def fourierQuarticWeight : Fin 13 → ℕ :=
+  open scoped Matrix in
+  ![0,1,5,21,55,153,368,856,1424,2603,4967,8194,13663]
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 20000000 in
+theorem fourierQuarticWeight_separates : Separates fourierQuarticWeight 4 :=
+  separates_of_check _ _ (by decide +kernel)
+
+def checkShifted {n d : ℕ} (w : Fin n → ℕ) (bits : ℕ) (p q : Expr n d) : Bool :=
+  let point : Fin n → ℤ := fun i => Nat.shiftLeft 1 (bits*w i)
+  decide (p.mass+q.mass < 2^bits) && decide (p.eval point = q.eval point)
+
+private theorem check_of_shifted {n d : ℕ} (w : Fin n → ℕ) (bits : ℕ) (p q : Expr n d)
+    (h : checkShifted w bits p q = true) : check w ((2 : ℤ)^bits) p q = true := by
+  simp only [checkShifted, Bool.and_eq_true, decide_eq_true_eq] at h
+  have hpoint : (fun i => (((2 : ℤ)^bits)^w i)) =
+      (fun i => ((Nat.shiftLeft 1 (bits*w i) : ℕ) : ℤ)) := by
+    funext i
+    change ((2 : ℤ)^bits)^w i = ((1 <<< (bits*w i) : ℕ) : ℤ)
+    rw [Nat.shiftLeft_eq, one_mul, Nat.cast_pow, Nat.cast_ofNat, pow_mul]
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq, hpoint]
+  exact ⟨⟨pow_pos (by decide) _, by exact_mod_cast h.1⟩, h.2⟩
+
+theorem eval_eq_of_shifted_check {n d : ℕ} {R : Type*} [CommRing R]
+    {w : Fin n → ℕ} (hs : Separates w d) (bits : ℕ) (p q : Expr n d)
+    (h : checkShifted w bits p q = true) (x : Fin n → R) : p.eval x = q.eval x :=
+  eval_eq_of_check hs _ _ _ (check_of_shifted _ _ _ _ h) x
+
+theorem eval_eq_of_shifted_subset_checks {m n d : ℕ} {R : Type*} [CommRing R]
+    {w : Fin m → Fin n → ℕ} (hs : SeparatesSubsets w d) (bits : ℕ) (p q : Expr n d)
+    (h : ∀ j, checkShifted (w j) bits p q = true) (x : Fin n → R) : p.eval x = q.eval x :=
+  eval_eq_of_subset_checks hs _ _ _ (fun j => check_of_shifted _ _ _ _ (h j)) x
+
+private def repeatedKeys (seen repeated : ℕ) : List ℕ → ℕ
+  | [] => repeated
+  | k :: ks => repeatedKeys (seen ||| (1 <<< k))
+      (if seen.testBit k then repeated ||| (1 <<< k) else repeated) ks
+
+private theorem clear_key (keys : List ℕ) (seen repeated k : ℕ)
+    (h : (repeatedKeys seen repeated keys).testBit k = false) :
+    repeated.testBit k = false ∧ keys.count k + (if seen.testBit k then 1 else 0) ≤ 1 := by
+  induction keys generalizing seen repeated with
+  | nil => cases hs : seen.testBit k <;> simp_all [repeatedKeys]
+  | cons a l ih =>
+    unfold repeatedKeys at h
+    obtain ⟨hb,hn⟩ := ih _ _ h
+    by_cases ha : a = k
+    · subst a
+      cases hs : seen.testBit k <;> simp_all [Nat.shiftLeft_eq]
+    · have hz : (1 <<< a : ℕ).testBit k = false := by simp [Nat.shiftLeft_eq, ha]
+      cases hs : seen.testBit a <;> simp_all
+
+private theorem unique_preimage {α : Type*} (f : α → ℕ) (l : List α) (a c : α)
+    (ha : a ∈ l) (hc : c ∈ l) (he : f c = f a) (hn : (l.map f).count (f a) ≤ 1) : c = a := by
+  classical
+  by_contra h
+  obtain ⟨left,right,rfl⟩ := List.append_of_mem ha
+  have hc' : c ∈ left ∨ c ∈ right := by simpa [h] using hc
+  simp only [List.map_append, List.map_cons, List.count_append, List.count_cons_self] at hn
+  rcases hc' with hm | hm
+  · have hp := List.count_pos_iff.mpr (List.mem_map.mpr ⟨c,hm,he⟩ : f a ∈ left.map f)
+    omega
+  · have hp := List.count_pos_iff.mpr (List.mem_map.mpr ⟨c,hm,he⟩ : f a ∈ right.map f)
+    omega
+
+def listRepeated (xs : List ℕ) : ℕ := repeatedKeys 0 0 xs
+
+theorem listRepeated_of_collision {α : Type*} (key : α → ℕ) (xs : List α) {a b : α}
+    (ha : a ∈ xs) (hb : b ∈ xs) (hne : b ≠ a) (he : key b = key a) :
+    (listRepeated (xs.map key)).testBit (key a) = true := by
+  cases hbit : (listRepeated (xs.map key)).testBit (key a) with
+  | true => rfl
+  | false =>
+    have hc := (clear_key _ _ _ _ hbit).2
+    exact False.elim (hne (unique_preimage key xs a b ha hb he (by simpa using hc)))
+
+end OMA.MDO4.GalePackedHomogeneous
+
+namespace OMA.MDO4.GaleQuadraticPacked
+
+open scoped BigOperators Matrix
+
+open GaleCubicHeight (heightCoefficient slopes κ)
+
+open GaleIndexedQuartic (termSign termIndices)
+
+open GalePackedHomogeneous (Expr checkShifted eval_eq_of_shifted_check quadraticWeight quadraticWeight_separates)
+
+variable {R : Type*} [CommRing R]
+
+private structure Term where
+  coefficient : ℤ
+  left : Fin 35
+  right : Fin 35
+
+private def formTerms : Fin 5 → List Term :=
+  ![
+  [⟨4,1,16⟩, ⟨4,1,17⟩, ⟨4,1,32⟩, ⟨4,1,33⟩, ⟨4,2,15⟩, ⟨4,2,18⟩, ⟨4,2,31⟩, ⟨4,2,34⟩,
+   ⟨4,3,15⟩, ⟨4,3,18⟩, ⟨4,3,31⟩, ⟨4,3,34⟩, ⟨4,4,16⟩, ⟨4,4,17⟩, ⟨4,4,32⟩, ⟨4,4,33⟩,
+   ⟨4,5,16⟩, ⟨4,5,17⟩, ⟨4,5,32⟩, ⟨4,5,33⟩, ⟨4,6,15⟩, ⟨4,6,18⟩, ⟨4,6,31⟩, ⟨4,6,34⟩,
+   ⟨4,7,15⟩, ⟨4,7,18⟩, ⟨4,7,31⟩, ⟨4,7,34⟩, ⟨4,8,16⟩, ⟨4,8,17⟩, ⟨4,8,32⟩, ⟨4,8,33⟩,
+   ⟨-32,9,19⟩, ⟨-16,9,21⟩, ⟨-32,9,25⟩, ⟨-16,9,27⟩, ⟨32,10,20⟩, ⟨-16,10,21⟩, ⟨32,10,26⟩, ⟨-16,10,27⟩,
+   ⟨-16,11,19⟩, ⟨-16,11,20⟩, ⟨-16,11,25⟩, ⟨-16,11,26⟩, ⟨32,19,19⟩, ⟨32,19,21⟩, ⟨-32,20,20⟩, ⟨32,20,21⟩,
+   ⟨-32,25,25⟩, ⟨-32,25,27⟩, ⟨32,26,26⟩, ⟨-32,26,27⟩, ⟨32,24,24⟩, ⟨-32,23,23⟩, ⟨-32,30,30⟩, ⟨32,29,29⟩],
+  [⟨4,1,16⟩, ⟨4,1,17⟩, ⟨-4,1,32⟩, ⟨-4,1,33⟩, ⟨4,2,15⟩, ⟨4,2,18⟩, ⟨-4,2,31⟩, ⟨-4,2,34⟩,
+   ⟨4,3,15⟩, ⟨4,3,18⟩, ⟨-4,3,31⟩, ⟨-4,3,34⟩, ⟨4,4,16⟩, ⟨4,4,17⟩, ⟨-4,4,32⟩, ⟨-4,4,33⟩,
+   ⟨-4,5,16⟩, ⟨-4,5,17⟩, ⟨4,5,32⟩, ⟨4,5,33⟩, ⟨-4,6,15⟩, ⟨-4,6,18⟩, ⟨4,6,31⟩, ⟨4,6,34⟩,
+   ⟨-4,7,15⟩, ⟨-4,7,18⟩, ⟨4,7,31⟩, ⟨4,7,34⟩, ⟨-4,8,16⟩, ⟨-4,8,17⟩, ⟨4,8,32⟩, ⟨4,8,33⟩,
+   ⟨-32,9,9⟩, ⟨-32,9,11⟩, ⟨32,9,19⟩, ⟨16,9,21⟩, ⟨-32,9,25⟩, ⟨-16,9,27⟩, ⟨32,10,10⟩, ⟨-32,10,11⟩,
+   ⟨-32,10,20⟩, ⟨16,10,21⟩, ⟨32,10,26⟩, ⟨-16,10,27⟩, ⟨16,11,19⟩, ⟨16,11,20⟩, ⟨-16,11,25⟩, ⟨-16,11,26⟩,
+   ⟨-32,14,14⟩, ⟨32,13,13⟩],
+  [⟨-4,1,16⟩, ⟨4,1,17⟩, ⟨4,1,32⟩, ⟨-4,1,33⟩, ⟨-4,2,15⟩, ⟨4,2,18⟩, ⟨4,2,31⟩, ⟨-4,2,34⟩,
+   ⟨4,3,15⟩, ⟨-4,3,18⟩, ⟨-4,3,31⟩, ⟨4,3,34⟩, ⟨4,4,16⟩, ⟨-4,4,17⟩, ⟨-4,4,32⟩, ⟨4,4,33⟩,
+   ⟨-4,5,16⟩, ⟨4,5,17⟩, ⟨4,5,32⟩, ⟨-4,5,33⟩, ⟨-4,6,15⟩, ⟨4,6,18⟩, ⟨4,6,31⟩, ⟨-4,6,34⟩,
+   ⟨4,7,15⟩, ⟨-4,7,18⟩, ⟨-4,7,31⟩, ⟨4,7,34⟩, ⟨4,8,16⟩, ⟨-4,8,17⟩, ⟨-4,8,32⟩, ⟨4,8,33⟩,
+   ⟨-16,9,21⟩, ⟨-16,9,27⟩, ⟨16,10,21⟩, ⟨16,10,27⟩, ⟨-16,11,19⟩, ⟨16,11,20⟩, ⟨-32,11,21⟩, ⟨-16,11,25⟩,
+   ⟨16,11,26⟩, ⟨-32,11,27⟩, ⟨32,19,21⟩, ⟨-32,20,21⟩, ⟨32,21,21⟩, ⟨-32,25,27⟩, ⟨32,26,27⟩, ⟨-32,27,27⟩,
+   ⟨32,22,22⟩, ⟨-32,28,28⟩],
+  [⟨16,0,0⟩, ⟨4,1,16⟩, ⟨-4,1,17⟩, ⟨4,1,32⟩, ⟨-4,1,33⟩, ⟨4,2,15⟩, ⟨-4,2,18⟩, ⟨4,2,31⟩,
+   ⟨-4,2,34⟩, ⟨-4,3,15⟩, ⟨4,3,18⟩, ⟨-4,3,31⟩, ⟨4,3,34⟩, ⟨-4,4,16⟩, ⟨4,4,17⟩, ⟨-4,4,32⟩,
+   ⟨4,4,33⟩, ⟨-4,5,16⟩, ⟨4,5,17⟩, ⟨-4,5,32⟩, ⟨4,5,33⟩, ⟨-4,6,15⟩, ⟨4,6,18⟩, ⟨-4,6,31⟩,
+   ⟨4,6,34⟩, ⟨4,7,15⟩, ⟨-4,7,18⟩, ⟨4,7,31⟩, ⟨-4,7,34⟩, ⟨4,8,16⟩, ⟨-4,8,17⟩, ⟨4,8,32⟩,
+   ⟨-4,8,33⟩, ⟨32,9,11⟩, ⟨-16,9,21⟩, ⟨16,9,27⟩, ⟨-32,10,11⟩, ⟨16,10,21⟩, ⟨-16,10,27⟩, ⟨32,11,11⟩,
+   ⟨-16,11,19⟩, ⟨16,11,20⟩, ⟨-32,11,21⟩, ⟨16,11,25⟩, ⟨-16,11,26⟩, ⟨32,11,27⟩, ⟨32,12,12⟩],
+  [⟨96,9,21⟩, ⟨-96,9,27⟩, ⟨-96,10,21⟩, ⟨96,10,27⟩, ⟨-96,11,19⟩, ⟨96,11,20⟩, ⟨96,11,25⟩, ⟨-96,11,26⟩]]
+
+def expanded {S : Type*} [Add S] [Sub S] (x : Fin 35 → S) : Fin 35 → S :=
+  ![x 0, x 1, x 2, x 3, x 4, x 5, x 6, x 7, x 8, x 9+x 14, x 10+x 13, x 11+x 12, x 11-x 12, x 10-x 13, x 9-x 14, x 15, x 16, x 17, x 18, x 19+x 24, x 20+x 23, x 21+x 22, x 21-x 22, x 20-x 23, x 19-x 24, x 25+x 30, x 26+x 29, x 27+x 28, x 27-x 28, x 26-x 29, x 25-x 30, x 31, x 32, x 33, x 34]
+
+def form (i : Fin 5) (x : Fin 35 → R) : R :=
+  ((formTerms i).map fun t => (t.coefficient : R)*(x t.left*x t.right)).sum
+
+def formCode {n d : ℕ} (i : Fin 5) (u : Fin 35 → Expr n d) : Expr n (d+d) :=
+  ((formTerms i).map fun t => t.coefficient • ((u t.left).mul (u t.right))).sum
+
+@[simp] theorem formCode_eval {n d : ℕ} (i : Fin 5) (u : Fin 35 → Expr n d) (x : Fin n → R) :
+    (formCode i u).eval x = form i (fun j => (u j).eval x) := by
+  simp only [formCode, form, Expr.eval_listSum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t _
+  simp only [Function.comp_apply, Expr.eval_scale, Expr.eval_mul]
+
+def coefficientWeights (a b c d : R) : Fin 5 → R :=
+  let l := a+b+c
+  ![l^2, l*(a-b-c-2*d), l*(a-b+c+2*d),
+     a^2+4*a*b+b^2-c^2+2*c*d+2*d^2, κ a b c d]
+
+private def at2 (u v : Fin 6 → R) : R :=
+  let m := fun i j => u i*u j
+  let t := fun i j => u i*v j+v i*u j
+  let r := fun i j => v i*v j
+  (t 0 1-t 2 3-t 4 5)^2 + 2*(m 0 1-m 2 3-m 4 5)*(r 0 1-r 2 3-r 4 5) -
+    4*(m 2 3*r 4 5+t 2 3*t 4 5+r 2 3*m 4 5)
+
+private def quadraticCoefficient (u v : Fin 35 → R) : R :=
+  ∑ r, (termSign r : R)*at2 (u ∘ termIndices r) (v ∘ termIndices r)
+
+private theorem quadraticCoefficient_eq (u v : Fin 35 → R) :
+    heightCoefficient u v 2 = quadraticCoefficient u v := rfl
+
+theorem heightCoefficient_smul (u v : Fin 35 → R) (c : R) :
+    heightCoefficient (c • u) v 2 = c^2 * heightCoefficient u v 2 := by
+  simp only [quadraticCoefficient_eq, quadraticCoefficient, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro r _
+  simp only [at2, Function.comp_apply, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private def scaled {n d : ℕ} (c : ℤ) (p : Expr n d) : Expr n d :=
+  if c = 0 then 0 else c • p
+
+@[simp] private theorem eval_scaled {n d : ℕ} (c : ℤ) (p : Expr n d) (x : Fin n → R) :
+    (scaled c p).eval x = (c : R)*p.eval x := by
+  by_cases h : c=0 <;> simp [scaled,h]
+
+private def at2Code (u : Fin 6 → Expr 35 1) (v : Fin 6 → ℤ) : Expr 35 2 :=
+  let m := fun i j => (u i).mul (u j)
+  let t := fun i j => scaled (v j) (u i) + scaled (v i) (u j)
+  let r := fun i j => v i*v j
+  let td := t 0 1 - t 2 3 - t 4 5
+  td.mul td + scaled (2*(r 0 1-r 2 3-r 4 5)) (m 0 1-m 2 3-m 4 5) -
+    (4:ℤ) • (scaled (r 4 5) (m 2 3)+(t 2 3).mul (t 4 5)+scaled (r 2 3) (m 4 5))
+
+private theorem at2Code_eval (u : Fin 6 → Expr 35 1) (v : Fin 6 → ℤ) (x : Fin 35 → R) :
+    (at2Code u v).eval x = at2 (fun j => (u j).eval x) (fun j => (v j : R)) := by
+  simp only [at2Code, at2, Expr.eval_mul, Expr.eval_add, Expr.eval_sub,
+    Expr.eval_scale, eval_scaled, Int.cast_mul, Int.cast_sub, Int.cast_ofNat]
+  ring
+
+private theorem expanded_eval (u : Fin 35 → Expr 35 1) (x : Fin 35 → R) (j : Fin 35) :
+    (expanded u j).eval x = expanded (fun i => (u i).eval x) j := by
+  fin_cases j <;> simp [expanded]
+
+private theorem slopes_cast (a b c d : ℤ) (j : Fin 35) :
+    ((slopes a b c d j : ℤ) : R) = slopes (a:R) (b:R) (c:R) (d:R) j := by
+  fin_cases j <;> simp [slopes]
+
+private theorem weights_cast (a b c d : ℤ) (i : Fin 5) :
+    ((coefficientWeights a b c d i : ℤ) : R) = coefficientWeights (a:R) (b:R) (c:R) (d:R) i := by
+  fin_cases i <;> simp [coefficientWeights, κ]
+
+private def leftCode (v : Fin 4 → ℤ) : Expr 35 2 :=
+  let s := slopes (v 0) (v 1) (v 2) (v 3)
+  ((List.finRange 48).map fun r => termSign r •
+    at2Code (expanded Expr.var ∘ termIndices r) (s ∘ termIndices r)).sum
+
+private def rightCode (v : Fin 4 → ℤ) : Expr 35 2 :=
+  ((List.finRange 5).map fun i => scaled (coefficientWeights (v 0) (v 1) (v 2) (v 3) i)
+    (formCode i Expr.var)).sum
+
+private theorem leftCode_eval (v : Fin 4 → ℤ) (x : Fin 35 → R) :
+    (leftCode v).eval x =
+      heightCoefficient (expanded x) (slopes (v 0 : R) (v 1 : R) (v 2 : R) (v 3 : R)) 2 := by
+  simp only [leftCode, Expr.eval_listSum, List.map_map, quadraticCoefficient_eq,
+    quadraticCoefficient, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [Function.comp_apply, Expr.eval_scale, at2Code_eval, expanded_eval, Expr.eval_var]
+  exact congrArg (fun s : Fin 6 → R => (termSign j : R)*at2 (expanded x ∘ termIndices j) s)
+    (funext fun i => slopes_cast (v 0) (v 1) (v 2) (v 3) (termIndices j i))
+
+private theorem rightCode_eval (v : Fin 4 → ℤ) (x : Fin 35 → R) :
+    (rightCode v).eval x =
+      ∑ i, coefficientWeights (v 0 : R) (v 1 : R) (v 2 : R) (v 3 : R) i*form i x := by
+  simp only [rightCode, Expr.eval_listSum, List.map_map,
+    ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Function.comp_apply, eval_scaled, formCode_eval, Expr.eval_var]
+  exact congrArg (fun c : R => c * form i x) (weights_cast (v 0) (v 1) (v 2) (v 3) i)
+
+private abbrev Quad := QuadraticForm ℝ (Fin 4 → ℝ)
+
+private def slopeLinear (j : Fin 35) : (Fin 4 → ℝ) →ₗ[ℝ] ℝ :=
+  let a : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 0
+  let b : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 1
+  let c : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 2
+  let d : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 3
+  let w₀ := (2:ℝ) • (a+c+d)
+  let w₁ := (2:ℝ) • (d-b)
+  let w₂ := (-2:ℝ) • (a+b+c)
+  let w₃ := (2:ℝ) • (a+b+d)
+  let w₄ := (2:ℝ) • (a-c)
+  let w₅ := (-2:ℝ) • (b+c+d)
+  let w₆ := (2:ℝ) • (b-c)
+  let w₇ := (2:ℝ) • (a+b-c-d)
+  let w₈ := (2:ℝ) • (a-d)
+  ![0,0,0,0,0,0,0,0,0,w₀,w₁,w₂,w₂,w₁,w₀,0,0,0,0,
+    w₃,w₄,w₅,w₅,w₄,w₃,w₆,w₇,w₈,w₈,w₇,w₆,0,0,0,0] j
+
+private theorem slopeLinear_apply (j : Fin 35) (v : Fin 4 → ℝ) :
+    slopeLinear j v = slopes (v 0) (v 1) (v 2) (v 3) j := by
+  fin_cases j <;> rfl
+
+private def termForm (x : Fin 35 → ℝ) (r : Fin 48) : Quad :=
+  let label := termIndices r
+  let u i := expanded x (label i)
+  let v i := slopeLinear (label i)
+  let m i j := u i * u j
+  let l i j := u i • v j + u j • v i
+  let q i j := QuadraticMap.linMulLin (v i) (v j)
+  let t := l 0 1 - l 2 3 - l 4 5
+  (termSign r : ℝ) • (QuadraticMap.linMulLin t t +
+    (2*(m 0 1-m 2 3-m 4 5)) • (q 0 1-q 2 3-q 4 5) -
+    (4 : ℝ) • (m 2 3 • q 4 5+QuadraticMap.linMulLin (l 2 3) (l 4 5)+m 4 5 • q 2 3))
+
+private def heightForm (x : Fin 35 → ℝ) : Quad := ∑ r, termForm x r
+
+private theorem heightForm_apply (x : Fin 35 → ℝ) (v : Fin 4 → ℝ) :
+    heightForm x v = heightCoefficient (expanded x) (slopes (v 0) (v 1) (v 2) (v 3)) 2 := by
+  rw [quadraticCoefficient_eq]
+  simp only [heightForm, sum_apply, quadraticCoefficient]
+  apply Finset.sum_congr rfl
+  intro r _
+  simp only [termForm, at2, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
+    smul_apply, add_apply, sub_apply, smul_eq_mul, QuadraticMap.linMulLin_apply,
+    slopeLinear_apply, Function.comp_apply]
+  ring
+
+private def weightForm (k : Fin 5) : Quad :=
+  let a : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 0
+  let b : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 1
+  let c : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 2
+  let d : (Fin 4 → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj 3
+  let l := a+b+c
+  let q := QuadraticMap.linMulLin (R := ℝ)
+  ![q l l, q l (a-b-c-(2:ℝ) • d), q l (a-b+c+(2:ℝ) • d),
+    q a a + (4:ℝ) • q a b + q b b - q c c + (2:ℝ) • q c d + (2:ℝ) • q d d,
+    q a a + q a b + q b b - q c c - q c d - q d d] k
+
+private theorem weightForm_apply (i : Fin 5) (v : Fin 4 → ℝ) :
+    weightForm i v = coefficientWeights (v 0) (v 1) (v 2) (v 3) i := by
+  fin_cases i <;> simp [weightForm, coefficientWeights, κ, smul_eq_mul,
+    QuadraticMap.linMulLin_apply] <;> ring
+
+private def rightForm (x : Fin 35 → ℝ) : Quad := ∑ i, form i x • weightForm i
+
+private theorem rightForm_apply (x : Fin 35 → ℝ) (v : Fin 4 → ℝ) :
+    rightForm x v = ∑ i, coefficientWeights (v 0) (v 1) (v 2) (v 3) i*form i x := by
+  simp only [rightForm, sum_apply]
+  exact Finset.sum_congr rfl fun i _ => by simp [weightForm_apply, smul_eq_mul, mul_comm]
+
+private def point (i j : Fin 4) : Fin 4 → ℤ :=
+  fun k => (if i=k then 1 else 0) + (if i≠j ∧ j=k then 1 else 0)
+
+private theorem point_eq (i j : Fin 4) :
+    (fun k => (point i j k : ℝ)) =
+      (if i=j then (Pi.basisFun ℝ (Fin 4)) i else
+        (Pi.basisFun ℝ (Fin 4)) i+(Pi.basisFun ℝ (Fin 4)) j) := by
+  funext k
+  by_cases h : i=j <;> simp [point,h,Pi.single_apply,eq_comm]
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 20000000 in
+private theorem point_checked (i j : Fin 4) :
+    checkShifted quadraticWeight 28 (leftCode (point i j)) (rightCode (point i j)) = true := by
+  revert j
+  fin_cases i <;> decide +kernel
+
+private noncomputable def basis (i : Fin 4) : Fin 4 → ℝ := (Pi.basisFun ℝ (Fin 4)) i
+
+private def checkedAt (x : Fin 35 → ℝ) (i j : Fin 4) : Prop :=
+  let v := if i=j then basis i else basis i+basis j
+  heightForm x v = rightForm x v
+
+set_option maxRecDepth 8000 in
+private theorem checked (x : Fin 35 → ℝ) (i j : Fin 4) : checkedAt x i j := by
+  let v := fun k => (point i j k : ℝ)
+  have hv : heightForm x v = rightForm x v := calc
+    _ = (leftCode (point i j)).eval x := (heightForm_apply x v).trans (leftCode_eval _ _).symm
+    _ = (rightCode (point i j)).eval x :=
+      eval_eq_of_shifted_check quadraticWeight_separates _ _ _ (point_checked i j) x
+    _ = _ := (rightCode_eval _ _).trans (rightForm_apply x v).symm
+  simpa only [v, point_eq, checkedAt, basis] using hv
+
+set_option maxRecDepth 8000 in
+private theorem forms_eq (x : Fin 35 → ℝ) : heightForm x = rightForm x := by
+  have h : (heightForm x).polarBilin = (rightForm x).polarBilin := by
+    apply LinearMap.BilinForm.ext_basis (b := Pi.basisFun ℝ (Fin 4))
+    intro i j
+    change (heightForm x).polarBilin (basis i) (basis j) =
+      (rightForm x).polarBilin (basis i) (basis j)
+    have diagonal (k : Fin 4) : heightForm x (basis k) = rightForm x (basis k) := by
+      have h := checked x k k
+      unfold checkedAt at h
+      rw [if_pos rfl] at h
+      exact h
+    have hi := diagonal i
+    by_cases hij : i=j
+    · subst j
+      simp only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar_self, hi]
+    · have hj := diagonal j
+      have hij' := checked x i j
+      unfold checkedAt at hij'
+      rw [if_neg hij] at hij'
+      simp only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar, hi, hj, hij']
+  apply QuadraticMap.ext
+  intro v
+  have h' := congrArg (fun (B : LinearMap.BilinForm ℝ (Fin 4 → ℝ)) => B v v) h
+  simp only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar_self, two_smul] at h'
+  linarith only [h']
+
+theorem quadratic_of_expanded (x : Fin 35 → ℝ) (v : Fin 4 → ℝ) :
+    heightCoefficient (expanded x) (slopes (v 0) (v 1) (v 2) (v 3)) 2 =
+      ∑ i, coefficientWeights (v 0) (v 1) (v 2) (v 3) i*form i x := by
+  rw [← heightForm_apply, ← rightForm_apply, forms_eq]
+
+end OMA.MDO4.GaleQuadraticPacked
+
+namespace OMA.MDO4.GaleFourierChart
+
+open scoped BigOperators Matrix
+
+def basisData : Fin 14 → Fin 13 → ℤ :=
+![
+  ![1,0,0,0,1,0,0,0,1,0,0,0,1],
+  ![0,0,-1,-1,0,0,1,0,1,0,1,0,0],
+  ![0,0,0,1,0,1,0,1,0,0,0,0,1],
+  ![0,1,0,0,0,1,0,0,0,1,1,0,0],
+  ![-1,-1,0,0,0,0,1,1,0,0,0,1,0],
+  ![0,0,-1,-1,0,0,-1,0,1,0,-1,0,0],
+  ![1,0,0,0,-1,0,0,0,1,0,0,0,-1],
+  ![-1,-1,0,0,0,0,-1,1,0,0,0,-1,0],
+  ![0,0,1,0,-1,0,0,0,0,1,0,-1,0],
+  ![0,0,0,1,0,-1,0,1,0,0,0,0,-1],
+  ![0,1,0,0,0,1,0,0,0,-1,-1,0,0],
+  ![0,0,0,1,0,1,0,-1,0,0,0,0,-1],
+  ![1,0,0,0,1,0,0,0,-1,0,0,0,-1],
+  ![0,0,1,0,-1,0,0,0,0,-1,0,1,0]]
+
+def chart {R : Type*} [CommRing R] (u : Fin 13 → R) (i : Fin 14) : R :=
+  ∑ j, (basisData i j : R)*u j
+
+private def augmented : Matrix (Fin 14) (Fin 14) ℤ :=
+  Matrix.of fun i => Fin.cons 1 (basisData i)
+
+def reverseTimesTwelve : Matrix (Fin 14) (Fin 14) ℤ :=
+  Matrix.of ![
+  ![0,3,2,-1,-1,3,-4,-1,3,2,-1,2,2,3],
+  ![0,0,4,-2,-2,0,4,-2,0,-2,-2,-2,4,0],
+  ![0,0,-2,4,-2,0,-2,-2,0,4,4,-2,-2,0],
+  ![6,-6,-8,4,4,-6,4,4,0,-2,4,-2,-2,0],
+  ![0,0,4,-2,-2,0,-2,-2,0,4,-2,4,-2,0],
+  ![6,-3,-6,3,3,-3,0,3,-3,0,3,0,0,-3],
+  ![0,-3,0,3,3,-3,6,3,-3,-6,3,0,0,-3],
+  ![0,3,0,-3,3,-3,0,-3,3,0,3,0,0,-3],
+  ![0,-3,0,3,3,-3,6,3,-3,0,3,-6,0,-3],
+  ![6,-3,-6,3,3,-3,6,3,-3,0,3,0,-6,-3],
+  ![0,-3,0,3,3,3,0,-3,3,0,-3,0,0,-3],
+  ![0,3,0,3,-3,-3,0,3,-3,0,-3,0,0,3],
+  ![0,-3,0,3,3,3,0,-3,-3,0,-3,0,0,3],
+  ![0,3,6,-3,-3,3,-6,-3,3,0,-3,0,0,3]]
+
+set_option maxHeartbeats 12000000 in
+private theorem product_entry (i j : Fin 14) :
+    ((List.finRange 14).map fun k => augmented i k*reverseTimesTwelve k j).sum =
+      12*(if i=j then 1 else 0) := by
+  revert i j
+  decide +kernel
+
+private theorem product_integer : augmented * reverseTimesTwelve =
+    (12 : ℤ) • (1 : Matrix (Fin 14) (Fin 14) ℤ) := by
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
+  simpa only [← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange] using
+    product_entry i j
+
+variable {R : Type*} [CommRing R]
+
+private theorem product_cast :
+    augmented.map (Int.castRingHom R) * reverseTimesTwelve.map (Int.castRingHom R) =
+      (12 : R) • (1 : Matrix (Fin 14) (Fin 14) R) := by
+  rw [← Matrix.map_mul, product_integer]
+  ext i j
+  by_cases h : i = j <;> simp [Matrix.map_apply, Matrix.ofNat_apply, h]
+
+private theorem forward_chart (x : Fin 14 → R) (i : Fin 14) :
+    (augmented.map (Int.castRingHom R) *ᵥ x) i = x 0 + chart (x ∘ Fin.succ) i := by
+  simp only [augmented, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, chart,
+    Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ, Int.coe_castRingHom, Int.cast_one, one_mul,
+    Function.comp_apply]
+
+private def inverseCoordinates (g : Fin 14 → R) : Fin 14 → R :=
+  reverseTimesTwelve.map (Int.castRingHom R) *ᵥ g
+
+def constantTimesTwelve (g : Fin 14 → R) : R := inverseCoordinates g 0
+
+def parametersTimesTwelve (g : Fin 14 → R) (j : Fin 13) : R := inverseCoordinates g j.succ
+
+theorem recover_timesTwelve (g : Fin 14 → R) (i : Fin 14) :
+    12 * g i = constantTimesTwelve g + chart (parametersTimesTwelve g) i := by
+  have h : augmented.map (Int.castRingHom R) *ᵥ inverseCoordinates g = (12 : R) • g := by
+    rw [inverseCoordinates, Matrix.mulVec_mulVec, product_cast, Matrix.smul_mulVec, Matrix.one_mulVec]
+  exact (congrFun h i).symm.trans (forward_chart (inverseCoordinates g) i)
+
+theorem chart_smul (s : R) (u : Fin 13 → R) : chart (s • u) = s • chart u := by
+  funext i
+  simp only [chart, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem decompose (g : Fin 14 → ℝ) (i : Fin 14) :
+    g i = constantTimesTwelve g / 12 + chart ((1/12 : ℝ) • parametersTimesTwelve g) i := by
+  rw [chart_smul, Pi.smul_apply, smul_eq_mul]
+  linarith only [recover_timesTwelve g i]
+
+end OMA.MDO4.GaleFourierChart
+
+namespace OMA.MDO4.GaleFourierChart
+
+open scoped BigOperators Matrix
+
+open GaleIndexedQuartic (cells rectangleValues indexedQuartic)
+
+open GaleMatchingCoordinates (linear extend)
+
+open GaleCubicHeight (slopes heightCoefficient)
+
+private def active (j : Fin 35) : Bool :=
+  (9 ≤ j.val && j.val ≤ 14) || (19 ≤ j.val && j.val ≤ 30)
+
+private def heightUnit (m : Fin 105) : ℤ := ((List.finRange 14).map fun i => linear m i).sum
+
+private theorem heightUnit_eq (m : Fin 105) : heightUnit m = ∑ i, linear m i := by
+  simp only [heightUnit, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 14000000 in
+private theorem heightCells (j : Fin 35) (i : Fin 4) :
+    heightUnit (cells j i) = if active j && i.val == 3 then 1 else 0 := by
+  revert i
+  fin_cases j <;> decide +kernel
+
+variable {R : Type*} [CommRing R]
+
+private theorem extend_shift (g : Fin 14 → R) (t : R) (m : Fin 105) :
+    extend (fun i => t-g i) m = t*(heightUnit m : R)-extend g m := by
+  rw [heightUnit_eq]
+  simp only [extend, Int.cast_sum, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
+  congr 1
+  exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+
+def actualSlope (g : Fin 14 → R) (j : Fin 35) : R :=
+  if active j then extend g (cells j 0) else 0
+
+theorem rectangle_affine (g : Fin 14 → R) (t : R) (j : Fin 35) :
+    rectangleValues (fun i => t-g i) j = rectangleValues g j+t*actualSlope g j := by
+  simp only [rectangleValues, extend_shift, heightCells, Fin.val_zero, Fin.val_one,
+    actualSlope]
+  cases active j
+  · simp
+  · simp
+    ring
+
+private def slopeCoeff (j : Fin 35) (i : Fin 13) : ℤ :=
+  if active j then ((List.finRange 14).map fun k => linear (cells j 0) k*basisData k i).sum else 0
+
+private def unit (i j : Fin 13) : ℤ := if i.val=j.val then 1 else 0
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 28000000 in
+private theorem slopeCoeff_eq (j : Fin 35) (i : Fin 13) :
+    slopeCoeff j i = slopes (unit i 0) (unit i 1) (unit i 2) (unit i 3) j := by
+  revert i
+  fin_cases j <;> decide +kernel
+
+private theorem slopeCoeff_sum (j : Fin 35) (u : Fin 13 → R) :
+    actualSlope (chart u) j = ∑ i, (slopeCoeff j i : R)*u i := by
+  by_cases hj : active j
+  · simp only [actualSlope, slopeCoeff, if_pos hj, extend, chart, Finset.mul_sum,
+      ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [Int.cast_sum, Finset.sum_mul, Int.cast_mul]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  · simp [actualSlope, slopeCoeff, hj]
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8000 in
+theorem actualSlope_chart (u : Fin 13 → R) (j : Fin 35) :
+    actualSlope (chart u) j = slopes (u 0) (u 1) (u 2) (u 3) j := by
+  rw [slopeCoeff_sum]
+  simp only [slopeCoeff_eq]
+  fin_cases j <;>
+    norm_num [slopes, unit, Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_succ] <;>
+    ring!
+
+theorem matching_of_chart (u : Fin 13 → R) :
+    extend (chart u) 2 = -2*(u 0+u 1+u 2) := by
+  have h := actualSlope_chart u 11
+  change extend (chart u) 2 = -2*(u 0+u 1+u 2) at h
+  exact h
+
+theorem rectangle_of_chart (u : Fin 13 → R) (t : R) (j : Fin 35) :
+    rectangleValues (fun i => t-chart u i) j =
+      rectangleValues (chart u) j+t*slopes (u 0) (u 1) (u 2) (u 3) j := by
+  rw [rectangle_affine, actualSlope_chart]
+
+theorem indexedQuartic_of_chart (u : Fin 13 → R) (t : R) :
+    let v := slopes (u 0) (u 1) (u 2) (u 3)
+    let r := rectangleValues (chart u)
+    let coeff := heightCoefficient r v
+    indexedQuartic (fun i => t-chart u i) =
+      coeff 0+t*coeff 1+t^2*coeff 2+
+      t^3*(64*(u 0+u 1+u 2)*GaleCubicHeight.κ (u 0) (u 1) (u 2) (u 3)*GaleCubicHeight.addConst r) := by
+  dsimp only
+  rw [GaleCubicHeight.indexedQuartic_affine _ _ _ t (rectangle_of_chart u t),
+    GaleCubicHeight.heightCoefficient_three, GaleCubicHeight.cubic_from_slopes,
+    GaleCubicHeight.heightCoefficient_four, GaleCubicHeight.fourth_from_slopes, mul_zero, add_zero]
+
+end OMA.MDO4.GaleFourierChart
+
+namespace OMA.MDO4.GaleFourierChart
+
+open scoped BigOperators Matrix
+
+set_option maxRecDepth 15000 in
+set_option maxHeartbeats 15000000 in
+theorem quadratic_of_chart {R : Type*} [CommRing R] (u : Fin 13 → R) :
+    SpectralCubic.quadratic (chart u) =
+      8*(u 0^2+u 0*u 1+u 1^2-u 2^2-u 2*u 3-u 3^2) := by
+  simp only [SpectralCubic.quadratic, SpectralCubic.polar, SpectralCubic.ones,
+    SpectralMatching.hessian, Matrix.mulVec, dotProduct, Matrix.of_apply, chart, basisData,
+    Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
+    Matrix.cons_val_succ, Int.cast_zero, Int.cast_neg, Int.cast_one, zero_mul,
+    one_mul, mul_one, add_zero, zero_add]
+  ring!
+
+end OMA.MDO4.GaleFourierChart
+
+namespace OMA.MDO4.GaleFourierChart
+
+open scoped BigOperators Matrix
+
+open GaleIndexedQuartic (cells rectangleValues)
+
+open GaleMatchingCoordinates (linear extend)
+
+open GaleCubicHeight (addConst)
+
+private def extensionCodes : Fin 105 → ℕ := ![
+  0x124924ca48b, 0x126524922d2, 0x1265245a2d9, 0xa4d24cb44b, 0xa4924d348a, 0x1245249a4d1, 0xa4d2493452, 0xa492493492,
+  0x124524924d2, 0xa2d24d364a, 0xa2d24cb64b, 0x1249248a493, 0x122924d268a, 0x12292492692, 0x1249245249a, 0x1249a2914d2,
+  0x13452299319, 0x1344a49a2d9, 0xa4d24ca492, 0xa4924d2492, 0x1245249a492, 0xa4ca6cb452, 0xa48a4d3492, 0x1245229a4d2,
+  0x94d26cb60b, 0x94d24cb64b, 0x124922924d2, 0x1149a49264b, 0x1149249364b, 0x1248a493492, 0x1249a2594d9, 0x132922994d9,
+  0x1328a4d2492, 0xa4d2492492, 0xa2d24d2492, 0x122924d2492, 0xa4ca6cb44b, 0xa2c970b64b, 0x122914d2692, 0x94d26cb44b,
+  0x94d16cb64b, 0x12491492692, 0x1149a492492, 0x114916cb64b, 0x124896cb64b, 0x124924914d9, 0x1249249149a, 0x12492492453,
+  0x124924914d2, 0x124924912da, 0x1249249229a, 0x1249249248b, 0x12492492493, 0x1249249249a, 0x124924922d2, 0x124924924d2,
+  0x12492492692, 0x124924922d9, 0x12492493492, 0x1249249364b, 0x1248a6ca492, 0x1248a4d2492, 0x1249229a492, 0x1248a692492,
+  0x124896d2492, 0x124914d2492, 0x1249245a492, 0x1249249a492, 0x124924d2492, 0x12491692492, 0x12492692492, 0x12493492492,
+  0x124916ca492, 0x1249a492492, 0x1249b25a492, 0x1169268a453, 0x11692492492, 0x1249229a4d1, 0x114d268a453, 0x114d16ca64b,
+  0x124914d268a, 0x122d2492492, 0x124d2492492, 0x12692492492, 0x122d16ca64b, 0x124d268a453, 0x1269345229a, 0x124916ca64b,
+  0x13492492492, 0x1349325a2d9, 0x1169a452453, 0x1169249344b, 0x1248a4d348a, 0x114da48a453, 0x114d16cb60b, 0x124896d364a,
+  0x122d24ca492, 0x1a492492492, 0x1a65245a492, 0x122d16ca652, 0x1a49a45149a, 0x1a65b2192da, 0x12491692652, 0x1b4524594d9,
+  0x1b453259319
+]
+
+private def cellsTable : Fin 35 → Fin 4 → Fin 105 :=
+![
+  ![0,1,15,16],
+  ![3,4,18,19],
+  ![6,7,21,22],
+  ![9,10,24,25],
+  ![12,13,27,28],
+  ![6,9,33,34],
+  ![3,10,36,37],
+  ![4,7,39,40],
+  ![5,8,42,43],
+  ![0,11,51,52],
+  ![1,8,54,55],
+  ![2,7,57,58],
+  ![2,5,69,70],
+  ![1,4,72,73],
+  ![0,3,87,88],
+  ![21,24,36,39],
+  ![18,25,33,40],
+  ![19,22,34,37],
+  ![20,23,35,38],
+  ![15,26,48,55],
+  ![16,23,49,52],
+  ![17,22,50,53],
+  ![17,20,64,67],
+  ![16,19,65,68],
+  ![15,18,80,83],
+  ![30,41,45,56],
+  ![31,38,46,53],
+  ![32,37,47,52],
+  ![32,35,61,68],
+  ![31,34,62,67],
+  ![30,33,77,82],
+  ![47,50,62,65],
+  ![46,49,61,64],
+  ![45,48,76,79],
+  ![60,63,75,78]]
+
+private theorem extensionCode_eq (i : Fin 105) (j : Fin 14) :
+    linear i j = (((extensionCodes i / 2^(3*j.val)) % 8 : ℕ) : ℤ) - 2 := by
+  rw [← Nat.shiftRight_eq_div_pow]
+  rfl
+
+private theorem cellsTable_eq (i : Fin 35) (j : Fin 4) :
+    cells i j = cellsTable i j := by
+  revert i j
+  decide +kernel
+
+set_option maxRecDepth 25000 in
+set_option maxHeartbeats 20000000 in
+theorem weighted_rectangles {R : Type*} [CommRing R] (g : Fin 14 → R) :
+    2 * addConst (rectangleValues g) = 3 * SpectralCubic.quadratic g := by
+  simp only [addConst, rectangleValues, GaleCubicHeight.weight, extend, cellsTable_eq, cellsTable,
+    extensionCode_eq, extensionCodes, SpectralCubic.quadratic, SpectralCubic.polar,
+    SpectralCubic.ones, SpectralMatching.hessian, Matrix.mulVec, dotProduct, Matrix.of_apply,
+    Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val, Matrix.cons_val_zero,
+    Matrix.cons_val_succ, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_sub,
+    Fin.val_succ, Fin.val_zero, zero_mul, mul_zero, one_mul, mul_one, add_zero, zero_add]
+  norm_num
+  ring!
+
+theorem indexedQuartic_cubic (u : Fin 13 → ℝ) (t : ℝ) :
+    let g := chart u
+    let v := GaleCubicHeight.slopes (u 0) (u 1) (u 2) (u 3)
+    let coeff := GaleCubicHeight.heightCoefficient (rectangleValues g) v
+    let ell := extend g 2
+    let k := SpectralCubic.quadratic g / 2
+    GaleIndexedQuartic.indexedQuartic (fun i => t-g i) =
+      coeff 0+t*coeff 1+t^2*coeff 2+t^3*(-24*ell*k^2) := by
+  dsimp only
+  let q := GaleCubicHeight.κ (u 0) (u 1) (u 2) (u 3)
+  have hk : SpectralCubic.quadratic (chart u) = 8*q := quadratic_of_chart u
+  have hw := weighted_rectangles (chart u)
+  rw [hk] at hw
+  have hw' : addConst (rectangleValues (chart u)) = 12*q := by linarith only [hw]
+  rw [indexedQuartic_of_chart, matching_of_chart, hk, hw']
+  ring
+
+end OMA.MDO4.GaleFourierChart
+
+namespace OMA.MDO4.GaleFourierChart
+
+open scoped BigOperators Matrix
+
+open GaleCubicHeight (heightCoefficient slopes κ)
+
+open GaleIndexedQuartic (cells rectangleValues)
+
+open GaleMatchingCoordinates (linear extend)
+
+open GalePackedHomogeneous (Expr checkShifted eval_eq_of_shifted_check fourierQuarticWeight fourierQuarticWeight_separates)
+
+open GaleQuadraticPacked (expanded form formCode formCode_eval coefficientWeights)
+
+variable {R : Type*} [CommRing R]
+
+private def splitDoubled {S : Type*} [Add S] [Sub S] (x : Fin 35 → S) : Fin 35 → S :=
+  ![x 0+x 0, x 1+x 1, x 2+x 2, x 3+x 3, x 4+x 4, x 5+x 5, x 6+x 6, x 7+x 7, x 8+x 8, x 9+x 14, x 10+x 13, x 11+x 12, x 11-x 12, x 10-x 13, x 9-x 14, x 15+x 15, x 16+x 16, x 17+x 17, x 18+x 18, x 19+x 24, x 20+x 23, x 21+x 22, x 21-x 22, x 20-x 23, x 19-x 24, x 25+x 30, x 26+x 29, x 27+x 28, x 27-x 28, x 26-x 29, x 25-x 30, x 31+x 31, x 32+x 32, x 33+x 33, x 34+x 34]
+
+private theorem expanded_splitDoubled (x : Fin 35 → R) :
+    expanded (splitDoubled x) = (2:R) • x := by
+  funext i
+  fin_cases i <;> simp [expanded, splitDoubled, smul_eq_mul] <;> ring
+
+private def matchingCoefficient (m : Fin 105) (j : Fin 13) : ℤ :=
+  ((List.finRange 14).map fun i => linear m i * basisData i j).sum
+
+private def linearTerm (j : Fin 13) (c : ℤ) : Expr 13 1 :=
+  if c = 0 then 0 else c • Expr.var j
+
+@[simp] private theorem linearTerm_eval (j : Fin 13) (c : ℤ) (u : Fin 13 → R) :
+    (linearTerm j c).eval u = (c : R) * u j := by
+  by_cases h : c = 0 <;> simp [linearTerm, h]
+
+private def matchingCode (m : Fin 105) : Expr 13 1 :=
+  ((List.finRange 13).map fun j => linearTerm j (matchingCoefficient m j)).sum
+
+private theorem matchingCode_eval (m : Fin 105) (u : Fin 13 → R) :
+    (matchingCode m).eval u = extend (chart u) m := by
+  simp only [matchingCode, extend, chart, Expr.eval_listSum, List.map_map, Function.comp_apply,
+    linearTerm_eval, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange,
+    Finset.mul_sum, matchingCoefficient, Int.cast_sum, Finset.sum_mul, Int.cast_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => mul_assoc _ _ _
+
+private def rectangleCode (j : Fin 35) : Expr 13 2 :=
+  let e i := matchingCode (cells j i)
+  (e 1).mul (e 2) - (e 0).mul (e 3)
+
+private theorem rectangleCode_eval (j : Fin 35) (u : Fin 13 → R) :
+    (rectangleCode j).eval u = rectangleValues (chart u) j := by
+  simp only [rectangleCode, rectangleValues, Expr.eval_sub, Expr.eval_mul, matchingCode_eval]
+
+private theorem splitCode_eval (u : Fin 13 → R) (j : Fin 35) :
+    (splitDoubled rectangleCode j).eval u = splitDoubled (rectangleValues (chart u)) j := by
+  fin_cases j <;> simp [splitDoubled, rectangleCode_eval]
+
+private structure FormTerm where
+  coefficient : ℤ
+  left : Fin 13
+  right : Fin 13
+
+private def formData : Fin 5 → List FormTerm :=
+  ![
+  [⟨1,0,0⟩, ⟨1,1,1⟩, ⟨1,2,2⟩, ⟨-2,3,3⟩, ⟨-1,4,4⟩, ⟨2,5,5⟩, ⟨-1,6,6⟩, ⟨-1,7,7⟩, ⟨2,8,8⟩, ⟨-1,9,9⟩, ⟨2,10,10⟩, ⟨-4,11,11⟩, ⟨2,12,12⟩, ⟨4,0,1⟩, ⟨-2,2,3⟩],
+  [⟨1,0,0⟩, ⟨-1,1,1⟩, ⟨-1,2,2⟩, ⟨-1,4,4⟩, ⟨1,6,6⟩, ⟨-1,7,7⟩, ⟨1,9,9⟩, ⟨2,10,10⟩, ⟨-2,12,12⟩, ⟨-2,2,3⟩],
+  [⟨1,0,0⟩, ⟨-1,1,1⟩, ⟨1,2,2⟩, ⟨-1,4,4⟩, ⟨2,5,5⟩, ⟨-1,6,6⟩, ⟨1,7,7⟩, ⟨-2,8,8⟩, ⟨1,9,9⟩, ⟨2,2,3⟩],
+  [⟨3,0,0⟩, ⟨3,1,1⟩, ⟨-3,2,2⟩, ⟨-2,3,3⟩, ⟨1,4,4⟩, ⟨-1,6,6⟩, ⟨-1,7,7⟩, ⟨1,9,9⟩, ⟨4,0,1⟩, ⟨-2,2,3⟩],
+  [⟨1,0,0⟩, ⟨1,1,1⟩, ⟨-1,2,2⟩, ⟨2,3,3⟩, ⟨3,4,4⟩, ⟨-3,6,6⟩, ⟨-3,7,7⟩, ⟨3,9,9⟩, ⟨4,0,1⟩, ⟨2,2,3⟩]]
+
+private def targetForm (i : Fin 5) (u : Fin 13 → R) : R :=
+  ((formData i).map fun t => (t.coefficient : R) * (u t.left*u t.right)).sum
+
+private def targetFormCode (i : Fin 5) : Expr 13 2 :=
+  ((formData i).map fun t => t.coefficient • ((Expr.var t.left).mul (.var t.right))).sum
+
+private theorem targetFormCode_eval (i : Fin 5) (u : Fin 13 → R) :
+    (targetFormCode i).eval u = targetForm i u := by
+  simp only [targetFormCode, targetForm, Expr.eval_listSum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t _
+  simp only [Function.comp_apply, Expr.eval_scale, Expr.eval_mul, Expr.eval_var]
+
+private def kappaCode : Expr 13 2 :=
+  let f : Fin 13 → Expr 13 1 := Expr.var
+  (f 0).mul (f 0)+(f 0).mul (f 1)+(f 1).mul (f 1)-
+    (f 2).mul (f 2)-(f 2).mul (f 3)-(f 3).mul (f 3)
+
+private theorem kappaCode_eval (u : Fin 13 → R) :
+    kappaCode.eval u = κ (u 0) (u 1) (u 2) (u 3) := by
+  simp only [kappaCode, κ, Expr.eval_add, Expr.eval_sub, Expr.eval_mul, Expr.eval_var, pow_two]
+
+private def targetScale (i : Fin 5) : ℤ := ![384,-384,-384,384,768] i
+
+private def leftCode (i : Fin 5) : Expr 13 4 := formCode i (splitDoubled rectangleCode)
+
+private def rightCode (i : Fin 5) : Expr 13 4 :=
+  targetScale i • kappaCode.mul (targetFormCode i)
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 48000000 in
+private theorem checked_chart (i : Fin 5) :
+    checkShifted fourierQuarticWeight 25 (leftCode i) (rightCode i) = true := by
+  fin_cases i <;> decide +kernel
+
+private theorem form_of_chart (i : Fin 5) (u : Fin 13 → R) :
+    form i (splitDoubled (rectangleValues (chart u))) =
+      (targetScale i : R)*(κ (u 0) (u 1) (u 2) (u 3)*targetForm i u) := by
+  have h := eval_eq_of_shifted_check fourierQuarticWeight_separates _ _ _ (checked_chart i) u
+  simpa only [leftCode, rightCode, formCode_eval, splitCode_eval, Expr.eval_scale,
+    Expr.eval_mul, targetFormCode_eval, kappaCode_eval] using h
+
+def S (u : Fin 13 → R) : R :=
+  κ (u 0) (u 1) (u 2) (u 3) + 3*(u 0*u 1+u 3*(u 2+u 3)) +
+    u 4^2-u 6^2-u 7^2+u 9^2
+
+def T (u : Fin 13 → R) : R :=
+  let a := u 0
+  let b := u 1
+  let c := u 2
+  let d := u 3
+  3*((a+b)*a*b-c*d*(c+d)) + (a-c)*u 4^2 + (b-d)*u 5^2 +
+    (-a-b+c+d)*u 6^2 + (-a-b-d)*u 7^2 + (a+c+d)*u 8^2 +
+    (b-c)*u 9^2 + (b+c+d)*u 10^2 + (-a-b-c)*u 11^2 + (a-d)*u 12^2
+
+private theorem combine_forms (u : Fin 13 → ℝ) :
+    (∑ i, coefficientWeights (u 0) (u 1) (u 2) (u 3) i *
+      ((targetScale i : ℝ)*(κ (u 0) (u 1) (u 2) (u 3)*targetForm i u))) =
+      let k := 4*κ (u 0) (u 1) (u 2) (u 3)
+      let ell := -2*(u 0+u 1+u 2)
+      4*(k*(24*k*S u-48*ell*T u)) := by
+  simp only [coefficientWeights, targetScale, κ, targetForm, S, T, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, formData, Matrix.cons_val_succ, Matrix.cons_val_zero,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  norm_num
+  ring!
+
+theorem heightCoefficient_two (u : Fin 13 → ℝ) :
+    let g := chart u
+    let k := SpectralCubic.quadratic g / 2
+    let ell := extend g 2
+    heightCoefficient (rectangleValues g) (slopes (u 0) (u 1) (u 2) (u 3)) 2 =
+      k*(24*k*S u-48*ell*T u) := by
+  let v : Fin 4 → ℝ := ![u 0,u 1,u 2,u 3]
+  have h := GaleQuadraticPacked.quadratic_of_expanded (splitDoubled (rectangleValues (chart u))) v
+  rw [expanded_splitDoubled, GaleQuadraticPacked.heightCoefficient_smul] at h
+  simp only [v, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons, form_of_chart] at h
+  rw [combine_forms] at h
+  dsimp only
+  rw [matching_of_chart, quadratic_of_chart]
+  have hk : (8*(u 0^2+u 0*u 1+u 1^2-u 2^2-u 2*u 3-u 3^2):ℝ)/2 =
+      4*κ (u 0) (u 1) (u 2) (u 3) := by simp only [κ]; ring
+  rw [hk]
+  linarith only [h]
+
+end OMA.MDO4.GaleFourierChart
+
+namespace OMA.MDO4.GaleSpectralQuartic
+
+open Matrix SpectralCubic
+
+open PairedMatchingDiscriminant (Four pairedDiscriminant)
+
+open GaleScoreRectangle (scoreRectangle)
+
+open GaleVolumeQuartic (quartic)
+
+theorem quartic_congr_cover (t u : Four (Fin 8) → Four (Fin 8) → ℝ)
+    (h : ∀ I J, Function.Surjective (Fin.append I J) → t I J = u I J) :
+    quartic t = quartic u := by
+  unfold quartic
+  congr 1
+  funext a b c d
+  cases a <;> cases b <;> cases c <;> cases d <;>
+    simp (disch := decide +kernel) only [pairedDiscriminant, h]
+
+noncomputable def scoreQuartic (x : Fin 14 → ℝ) : ℝ := quartic (scoreRectangle x)
+
+theorem scoreQuartic_zero (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2) :
+    scoreQuartic (fun i => (coordinates A i).re) = 0 := by
+  obtain ⟨P,hP⟩ := GaleScoreRectangle.exists_score_rectangles A hA rfl
+  exact (quartic_congr_cover _ _ hP).trans (GaleVolumeQuartic.quartic_rectangle_zero P)
+
+end OMA.MDO4.GaleSpectralQuartic
+
+namespace OMA.MDO4.GaleIndexedGap
+
+open scoped BigOperators
+
+open Matrix SpectralCubic
+
+open GaleIndexedQuartic (indexedQuartic indexedQuartic_eq_quartic)
+
+theorem zero_on_scores (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2) :
+    indexedQuartic (fun i => (coordinates A i).re) = 0 :=
+  (indexedQuartic_eq_quartic _).trans (GaleSpectralQuartic.scoreQuartic_zero A hA)
+
+theorem exists_normalized (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2)
+    (M μ : ℝ) (hμ : μ ≠ 0) (g : Fin 14 → ℝ)
+    (hg : ∀ j, M - (coordinates A j).re = μ*g j) :
+    ∃ B : Matrix (Fin 4) (Fin 4) ℂ, B.rank ≤ 2 ∧
+      (fun i => (coordinates B i).re) = (M/μ) • ones - g := by
+  let B : Matrix (Fin 4) (Fin 4) ℂ :=
+    Matrix.diagonal (fun i : Fin 4 => if i = 0 then (↑(μ⁻¹) : ℂ) else 1) * A
+  refine ⟨B, (Matrix.rank_mul_le_right _ _).trans hA, ?_⟩
+  funext j
+  have he : coordinates B j = (↑(μ⁻¹) : ℂ) * coordinates A j := by
+    simp [B, coordinates, products, Matrix.diagonal_mul, Fin.prod_univ_four, mul_assoc]
+  simp only [he, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+    Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ones, mul_one]
+  field_simp [hμ]
+  linarith only [hg j, mul_comm (g j) μ]
+
+end OMA.MDO4.GaleIndexedGap
+
+namespace OMA.MDO4.GaleHeightNumerator
+
+open scoped BigOperators Matrix
+
+open GaleCubicHeight (heightCoefficient κ slopes)
+
+open GaleFourierChart (chart basisData constantTimesTwelve parametersTimesTwelve S T)
+
+open GaleIndexedQuartic (indexedQuartic rectangleValues cells termSign termIndices)
+
+open GaleMatchingCoordinates (extend linear)
+
+open SpectralCubic (coordinates cubic ones quadratic)
+
+variable {R : Type*} [CommRing R]
+
+def halfQuadratic (u : Fin 13 → R) : R := 4 * κ (u 0) (u 1) (u 2) (u 3)
+
+def matchingFactor (u : Fin 13 → R) : R := -2 * (u 0+u 1+u 2)
+
+def height (u : Fin 13 → R) : R :=
+  4*(u 4*(u 8*u 12-u 9*u 11)-u 5*(u 7*u 12-u 9*u 10)+u 6*(u 7*u 11-u 8*u 10))+
+    4*((u 0+u 1)*u 0*u 1-u 2*u 3*(u 2+u 3))-2*T u
+
+theorem quadratic_eq (u : Fin 13 → R) : quadratic (chart u) = 2*halfQuadratic u := by
+  rw [GaleFourierChart.quadratic_of_chart]
+  simp only [halfQuadratic, κ]
+  ring
+
+theorem matching_eq (u : Fin 13 → R) : extend (chart u) 2 = matchingFactor u :=
+  GaleFourierChart.matching_of_chart u
+
+private def cubicTerms (x : Fin 14 → R) : R :=
+  -x 0^2*x 6+x 0*x 1*x 5+x 0*x 1*x 6+2*x 0*x 2*x 6-x 0*x 3*x 6
+  -x 0*x 4*x 6+x 0*x 5*x 6-x 0*x 6^2-x 0*x 6*x 7+x 0*x 6*x 8
+  -x 0*x 6*x 10+x 0*x 6*x 12+x 0*x 6*x 13-x 0*x 8*x 13-x 1^2*x 5
+  -x 1*x 2*x 5-x 1*x 2*x 6+x 1*x 3*x 5+x 1*x 4*x 5-x 1*x 5^2
+  +x 1*x 5*x 6+x 1*x 5*x 7-x 1*x 5*x 8+x 1*x 5*x 10-x 1*x 5*x 12
+  -x 1*x 5*x 13-x 1*x 7*x 10+x 1*x 7*x 13+x 1*x 8*x 10-x 2^2*x 6
+  +x 2*x 3*x 6+x 2*x 4*x 6-x 2*x 5*x 6+x 2*x 6^2+x 2*x 6*x 7
+  -x 2*x 6*x 8+x 2*x 6*x 10-x 2*x 6*x 13+x 2*x 8*x 13-x 2*x 9*x 11
+  -x 3*x 4*x 5+x 3*x 5*x 13-x 3*x 6*x 10-x 3*x 7*x 13+x 3*x 9*x 10
+  +x 4*x 5*x 8-x 4*x 6*x 7+x 4*x 7*x 11-x 4*x 8*x 10
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 5000000 in
+private theorem cubic_terms_eq (x : Fin 14 → R) : cubic x = 6*cubicTerms x := by
+  simp [cubic, SpectralCubic.polar, SpectralMatching.hessian, Matrix.mulVec, dotProduct,
+    SpectralMatching.sum14, cubicTerms]
+  ring!
+
+private theorem chart_entries (u : Fin 13 → R) : chart u =
+    ![u 0+u 4+u 8+u 12, -u 2-u 3+u 6+u 8+u 10, u 3+u 5+u 7+u 12,
+      u 1+u 5+u 9+u 10, -u 0-u 1+u 6+u 7+u 11, -u 2-u 3-u 6+u 8-u 10,
+      u 0-u 4+u 8-u 12, -u 0-u 1-u 6+u 7-u 11, u 2-u 4+u 9-u 11,
+      u 3-u 5+u 7-u 12, u 1+u 5-u 9-u 10, u 3+u 5-u 7-u 12,
+      u 0+u 4-u 8-u 12, u 2-u 4-u 9+u 11] := by
+  funext i
+  fin_cases i <;> norm_num [chart, basisData, Fin.sum_univ_succ, Fin.sum_univ_zero] <;> ring!
+
+set_option maxRecDepth 15000 in
+set_option maxHeartbeats 6000000 in
+theorem cubic_eq (u : Fin 13 → R) : cubic (chart u) = 6*height u := by
+  rw [cubic_terms_eq, chart_entries]
+  simp [cubicTerms, height, T]
+  ring!
+
+def chartCoefficient (u : Fin 13 → R) (i : Fin 5) : R :=
+  heightCoefficient (rectangleValues (chart u)) (slopes (u 0) (u 1) (u 2) (u 3)) i
+
+def middle (u : Fin 13 → R) : R := 24*halfQuadratic u*S u-48*matchingFactor u*T u
+
+def leading (u : Fin 13 → R) : R := -24*matchingFactor u
+
+def chartNumerator (u : Fin 13 → R) : R :=
+  halfQuadratic u*chartCoefficient u 0+height u*chartCoefficient u 1+
+    height u^2*middle u+height u^3*leading u
+
+def numerator (g : Fin 14 → R) : R := chartNumerator (parametersTimesTwelve g)
+
+theorem chart_pencil (u : Fin 13 → ℝ) (t : ℝ) :
+    indexedQuartic (t • ones - chart u) = chartCoefficient u 0+t*chartCoefficient u 1+
+      t^2*(halfQuadratic u*middle u)+t^3*(halfQuadratic u^2*leading u) := by
+  have hshift : t • ones - chart u = fun i => t-chart u i := by
+    funext i
+    simp [ones]
+  have hc := GaleFourierChart.heightCoefficient_two u
+  dsimp only at hc
+  rw [quadratic_eq, matching_eq, show 2*halfQuadratic u/2=halfQuadratic u by ring] at hc
+  rw [hshift, GaleFourierChart.indexedQuartic_cubic, hc, quadratic_eq, matching_eq]
+  simp only [chartCoefficient, middle, leading]
+  ring
+
+theorem chartNumerator_eq_mul_quartic (u : Fin 13 → ℝ) (t : ℝ)
+    (hh : height u = halfQuadratic u*t) :
+    chartNumerator u = halfQuadratic u * indexedQuartic (t • ones - chart u) := by
+  rw [chartNumerator, chart_pencil, hh]
+  ring
+
+private def constantTerm (x : Fin 6 → R) : R :=
+  let a := x 0*x 1
+  let b := x 2*x 3
+  let c := x 4*x 5
+  (a-b-c)^2-4*b*c
+
+private def linearTerm (x y : Fin 6 → R) : R :=
+  let a := x 0*x 1
+  let b := x 2*x 3
+  let c := x 4*x 5
+  let m := fun i j => x i*y j+y i*x j
+  2*(a-b-c)*(m 0 1-m 2 3-m 4 5)-4*(b*m 4 5+m 2 3*c)
+
+private theorem constant_scale (x y : Fin 35 → R) (a : R) :
+    heightCoefficient (a^2 • x) (a • y) 0 = a^8*heightCoefficient x y 0 := by
+  simp only [coefficient_zero, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro r _
+  simp only [constantTerm, Function.comp_apply, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem linear_scale (x y : Fin 35 → R) (a : R) :
+    heightCoefficient (a^2 • x) (a • y) 1 = a^7*heightCoefficient x y 1 := by
+  simp only [coefficient_one, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro r _
+  simp only [linearTerm, Function.comp_apply, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem extend_scale (g : Fin 14 → R) (a : R) (m : Fin 105) :
+    extend (a • g) m = a*extend g m := by
+  simp only [extend, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+private theorem rectangle_scale (g : Fin 14 → R) (a : R) :
+    rectangleValues (a • g) = a^2 • rectangleValues g := by
+  funext i
+  simp only [rectangleValues, extend_scale, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem slopes_scale (u : Fin 13 → R) (a : R) :
+    slopes ((a • u) 0) ((a • u) 1) ((a • u) 2) ((a • u) 3) = a • slopes (u 0) (u 1) (u 2) (u 3) := by
+  funext i
+  fin_cases i <;> simp [slopes, smul_eq_mul] <;> ring
+
+private theorem halfQuadratic_scale (u : Fin 13 → R) (a : R) :
+    halfQuadratic (a • u) = a^2*halfQuadratic u := by
+  simp only [halfQuadratic, κ, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem height_scale (u : Fin 13 → R) (a : R) : height (a • u) = a^3*height u := by
+  simp only [height, T, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem middle_scale (u : Fin 13 → R) (a : R) : middle (a • u) = a^4*middle u := by
+  simp only [middle, halfQuadratic_scale, matchingFactor, S, T, κ, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem leading_scale (u : Fin 13 → R) (a : R) : leading (a • u) = a*leading u := by
+  simp only [leading, matchingFactor, Pi.smul_apply, smul_eq_mul]
+  ring
+
+theorem chartNumerator_smul (u : Fin 13 → R) (a : R) :
+    chartNumerator (a • u) = a^10*chartNumerator u := by
+  simp only [chartNumerator, chartCoefficient, GaleFourierChart.chart_smul, rectangle_scale,
+    slopes_scale, constant_scale, linear_scale, halfQuadratic_scale, height_scale, middle_scale,
+    leading_scale]
+  ring
+
+theorem numerator_eq_scaled (g : Fin 14 → ℝ) :
+    numerator g = (12:ℝ)^10*chartNumerator ((1/12:ℝ) • parametersTimesTwelve g) := by
+  have h : (12:ℝ) • ((1/12:ℝ) • parametersTimesTwelve g) = parametersTimesTwelve g := by
+    rw [smul_smul, show (12:ℝ)*(1/12)=1 by norm_num, one_smul]
+  exact (congrArg chartNumerator h.symm).trans (chartNumerator_smul _ _)
+
+theorem numerator_zero_of_equations (g : Fin 14 → ℝ) (t : ℝ)
+    (hh : cubic g/6 = (quadratic g/2)*t) (hz : indexedQuartic (t • ones - g) = 0) :
+    numerator g = 0 := by
+  let s := constantTimesTwelve g / 12
+  let u := (1/12:ℝ) • parametersTimesTwelve g
+  have heq : t • ones - g = (t-s) • ones - chart u := by
+    funext i
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ones, mul_one]
+    rw [GaleFourierChart.decompose g i]
+    change t-(s+chart u i)=t-s-chart u i
+    ring
+  have hc : cubic (t • ones - g) = 0 := by
+    rw [SpectralCubic.cubic_negShift]
+    linear_combination -6*hh
+  rw [heq, SpectralCubic.cubic_negShift, quadratic_eq, cubic_eq] at hc
+  have hchart : height u = halfQuadratic u*(t-s) := by linear_combination -hc/6
+  rw [heq] at hz
+  rw [numerator_eq_scaled]
+  change (12:ℝ)^10 * chartNumerator u = 0
+  rw [chartNumerator_eq_mul_quartic u (t-s) hchart, hz, mul_zero, mul_zero]
+
+theorem numerator_zero_of_rank_two (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.rank ≤ 2)
+    (g : Fin 14 → ℝ) (t : ℝ) (hs : (fun i => (coordinates A i).re) = t • ones - g) :
+    numerator g = 0 :=
+  numerator_zero_of_equations g t (GaleQuarticHeight.height_of_rank_two A hA g t hs)
+    (hs ▸ GaleIndexedGap.zero_on_scores A hA)
+
+section Map
+
+variable {K : Type*} [CommRing K]
+
+end Map
+
+end OMA.MDO4.GaleHeightNumerator
+
+namespace OMA.MDO4.GaleNumeratorSection
+
+open scoped BigOperators Matrix
+
+open GalePackedHomogeneous (Expr)
+
+open GaleCubicHeight (heightCoefficient slopes κ)
+
+open GaleFourierChart (chart actualSlope S T)
+
+open GaleHeightNumerator (chartNumerator halfQuadratic height chartCoefficient middle leading matchingFactor)
+
+open GaleIndexedQuartic (rectangleValues cells termSign termIndices)
+
+open GaleMatchingCoordinates (extend)
+
+variable {n d : ℕ} {R : Type*} [CommRing R]
+
+def sumCode {m : ℕ} (f : Fin m → Expr n d) : Expr n d := ((List.finRange m).map f).sum
+
+theorem eval_sumCode {m : ℕ} (f : Fin m → Expr n d) (x : Fin n → R) :
+    (sumCode f).eval x = ∑ i, (f i).eval x := by
+  simp only [sumCode, Expr.eval_listSum, List.map_map, Function.comp_apply,
+    ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+
+private def rectangleCode (g : Fin 105 → Expr n 1) (j : Fin 35) : Expr n 2 :=
+  let w i := g (cells j i)
+  (w 1).mul (w 2) - (w 0).mul (w 3)
+
+private def active (j : Fin 35) : Bool :=
+  (9 ≤ j.val && j.val ≤ 14) || (19 ≤ j.val && j.val ≤ 30)
+
+private def slopeCode (g : Fin 105 → Expr n 1) (j : Fin 35) : Expr n 1 :=
+  if active j then g (cells j 0) else 0
+
+private theorem eval_rectangle (g : Fin 105 → Expr n 1) (x : Fin n → R)
+    (w : Fin 14 → R) (hg : ∀ j, (g j).eval x = extend w j) (j : Fin 35) :
+    (rectangleCode g j).eval x = rectangleValues w j := by
+  simp only [rectangleCode, rectangleValues, Expr.eval_mul, Expr.eval_sub, hg]
+
+private theorem eval_slope (g : Fin 105 → Expr n 1) (x : Fin n → R)
+    (w : Fin 14 → R) (hg : ∀ j, (g j).eval x = extend w j) (j : Fin 35) :
+    (slopeCode g j).eval x = actualSlope w j := by
+  change (if active j then g (cells j 0) else 0).eval x =
+    (if active j then extend w (cells j 0) else 0)
+  split <;> simp [hg]
+
+private def term0 (u : Fin 6 → Expr n 2) : Expr n 8 :=
+  let a := (u 0).mul (u 1)
+  let b := (u 2).mul (u 3)
+  let c := (u 4).mul (u 5)
+  let t := a-b-c
+  t.mul t - (4:ℤ) • (b.mul c)
+
+private def term1 (u : Fin 6 → Expr n 2) (v : Fin 6 → Expr n 1) : Expr n 7 :=
+  let a := (u 0).mul (u 1)
+  let b := (u 2).mul (u 3)
+  let c := (u 4).mul (u 5)
+  let m i j := (u i).mul (v j) + (v i).mul (u j)
+  (2:ℤ) • ((a-b-c).mul (m 0 1-m 2 3-m 4 5)) -
+    (4:ℤ) • ((b.mul (m 4 5)) + (m 2 3).mul c)
+
+private def coefficient0 (u : Fin 35 → Expr n 2) : Expr n 8 :=
+  sumCode fun j => termSign j • term0 (u ∘ termIndices j)
+
+private def coefficient1 (u : Fin 35 → Expr n 2) (v : Fin 35 → Expr n 1) : Expr n 7 :=
+  sumCode fun j => termSign j • term1 (u ∘ termIndices j) (v ∘ termIndices j)
+
+private theorem eval_coefficient0 (u : Fin 35 → Expr n 2) (v : Fin 35 → R) (x : Fin n → R) :
+    (coefficient0 u).eval x = heightCoefficient (fun j => (u j).eval x) v 0 := by
+  let w := fun j => (u j).eval x
+  change _ = ∑ j, (termSign j : R)*(((w (termIndices j 0)*w (termIndices j 1)-
+    w (termIndices j 2)*w (termIndices j 3)-w (termIndices j 4)*w (termIndices j 5))^2)-
+      4*(w (termIndices j 2)*w (termIndices j 3))*(w (termIndices j 4)*w (termIndices j 5)))
+  rw [coefficient0, eval_sumCode]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [term0, Expr.eval_scale, Expr.eval_mul, Expr.eval_sub, Function.comp_apply, w,
+    Int.cast_ofNat]
+  ring
+
+private theorem eval_coefficient1 (u : Fin 35 → Expr n 2) (v : Fin 35 → Expr n 1) (x : Fin n → R) :
+    (coefficient1 u v).eval x = heightCoefficient (fun j => (u j).eval x) (fun j => (v j).eval x) 1 := by
+  let c j a b := GaleQuarticHeight.pairCoefficients ((u (termIndices j a)).eval x)
+      ((v (termIndices j a)).eval x) ((u (termIndices j b)).eval x) ((v (termIndices j b)).eval x)
+  change _ = ∑ j, (termSign j : R)*GaleQuarticHeight.discriminantCoefficients (c j 0 1) (c j 2 3) (c j 4 5) 1
+  rw [coefficient1, eval_sumCode]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [term1, Expr.eval_scale, Expr.eval_mul, Expr.eval_add, Expr.eval_sub, Function.comp_apply,
+    c, GaleQuarticHeight.pairCoefficients, GaleQuarticHeight.discriminantCoefficients,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Int.cast_ofNat]
+  ring
+
+private def κCode (u : Fin 13 → Expr n 1) : Expr n 2 :=
+  (u 0).mul (u 0)+(u 0).mul (u 1)+(u 1).mul (u 1)-
+    (u 2).mul (u 2)-(u 2).mul (u 3)-(u 3).mul (u 3)
+
+private def kCode (u : Fin 13 → Expr n 1) : Expr n 2 := (4:ℤ) • κCode u
+
+private def matchingFactorCode (u : Fin 13 → Expr n 1) : Expr n 1 := (-2:ℤ) • (u 0+u 1+u 2)
+
+private def sCode (u : Fin 13 → Expr n 1) : Expr n 2 :=
+  κCode u + (3:ℤ) • ((u 0).mul (u 1)+(u 3).mul (u 2+u 3))+
+    (u 4).mul (u 4)-(u 6).mul (u 6)-(u 7).mul (u 7)+(u 9).mul (u 9)
+
+private def h₀Code (u : Fin 13 → Expr n 1) : Expr n 3 :=
+  (((u 0+u 1).mul (u 0)).mul (u 1))-(((u 2).mul (u 3)).mul (u 2+u 3))
+
+private def tCode (u : Fin 13 → Expr n 1) : Expr n 3 :=
+  let a := u 0
+  let b := u 1
+  let c := u 2
+  let d := u 3
+  let term (p : Expr n 1) (i : Fin 13) := p.mul ((u i).mul (u i))
+  (3:ℤ) • h₀Code u + term (a-c) 4 + term (b-d) 5 + term ((-1:ℤ) • a-b+c+d) 6 +
+    term ((-1:ℤ) • a-b-d) 7 + term (a+c+d) 8 + term (b-c) 9 + term (b+c+d) 10 +
+    term ((-1:ℤ) • a-b-c) 11 + term (a-d) 12
+
+private def hCode (u : Fin 13 → Expr n 1) : Expr n 3 :=
+  let det := (u 4).mul ((u 8).mul (u 12)-(u 9).mul (u 11))-
+    (u 5).mul ((u 7).mul (u 12)-(u 9).mul (u 10))+(u 6).mul ((u 7).mul (u 11)-(u 8).mul (u 10))
+  (4:ℤ) • det + (4:ℤ) • h₀Code u - (2:ℤ) • tCode u
+
+private def dCode (u : Fin 13 → Expr n 1) : Expr n 4 :=
+  (24:ℤ) • ((kCode u).mul (sCode u)) - (48:ℤ) • ((matchingFactorCode u).mul (tCode u))
+
+private def eCode (u : Fin 13 → Expr n 1) : Expr n 1 := (-24:ℤ) • matchingFactorCode u
+
+private theorem eval_kCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (kCode u).eval x = halfQuadratic (fun i => (u i).eval x) := by
+  simp only [kCode, κCode, halfQuadratic, κ, Expr.eval_scale, Expr.eval_mul, Expr.eval_add,
+    Expr.eval_sub, Int.cast_ofNat, pow_two]
+
+private theorem eval_matchingFactorCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (matchingFactorCode u).eval x = matchingFactor (fun i => (u i).eval x) := by
+  simp [matchingFactorCode, matchingFactor]
+
+private theorem eval_sCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (sCode u).eval x = S (fun i => (u i).eval x) := by
+  simp only [sCode, κCode, S, κ, Expr.eval_scale, Expr.eval_mul, Expr.eval_add, Expr.eval_sub,
+    Int.cast_ofNat, pow_two]
+
+private theorem eval_tCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (tCode u).eval x = T (fun i => (u i).eval x) := by
+  simp [tCode, h₀Code, T, pow_two]
+
+private theorem eval_hCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (hCode u).eval x = height (fun i => (u i).eval x) := by
+  simp [hCode, h₀Code, height, eval_tCode]
+
+private theorem eval_dCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (dCode u).eval x = middle (fun i => (u i).eval x) := by
+  simp only [dCode, middle, Expr.eval_scale, Expr.eval_mul, Expr.eval_sub, Int.cast_ofNat,
+    eval_kCode, eval_matchingFactorCode, eval_sCode, eval_tCode]
+  ring
+
+private theorem eval_eCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (eCode u).eval x = leading (fun i => (u i).eval x) := by
+  simp [eCode, leading, eval_matchingFactorCode]
+
+def numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) : Expr n 10 :=
+  let a := coefficient0 (rectangleCode m)
+  let b := coefficient1 (rectangleCode m) (slopeCode m)
+  let h := hCode u
+  let h₂ := h.mul h
+  (kCode u).mul a + h.mul b + h₂.mul (dCode u) + (h₂.mul h).mul (eCode u)
+
+theorem eval_numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) (x : Fin n → R)
+    (hm : ∀ j, (m j).eval x = extend (chart (fun i => (u i).eval x)) j) :
+    (numeratorCode u m).eval x = chartNumerator (fun i => (u i).eval x) := by
+  let v := fun i => (u i).eval x
+  have hv : (fun j => (slopeCode m j).eval x) = slopes (v 0) (v 1) (v 2) (v 3) := by
+    funext j
+    rw [eval_slope m x (chart v) hm, GaleFourierChart.actualSlope_chart]
+  simp only [numeratorCode, Expr.eval_add, Expr.eval_mul, eval_kCode, eval_hCode, eval_dCode,
+    eval_eCode, eval_coefficient0 (rectangleCode m) (slopes (v 0) (v 1) (v 2) (v 3)) x,
+    eval_coefficient1, funext (eval_rectangle m x (chart v) hm), hv, v, chartNumerator,
+    chartCoefficient, pow_succ, pow_zero, one_mul]
+
+private theorem mass_sub (a b : Expr n d) : (a-b).mass = a.mass+b.mass := by
+  change a.mass+1*b.mass = a.mass+b.mass
+  rw [one_mul]
+
+private theorem mass_list (l : List (Expr n d)) : l.sum.mass = (l.map Expr.mass).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => simp only [List.map_cons, List.sum_cons, mass_add, ih]
+
+private theorem mass_sumCode {k : ℕ} (f : Fin k → Expr n d) :
+    (sumCode f).mass = ((List.finRange k).map fun i => (f i).mass).sum := by
+  simp only [sumCode, mass_list, List.map_map, Function.comp_def]
+
+def rectangleMass (m : Fin 105 → ℕ) (i : Fin 35) : ℕ :=
+  m (cells i 1)*m (cells i 2)+m (cells i 0)*m (cells i 3)
+
+def slopeMass (m : Fin 105 → ℕ) (i : Fin 35) : ℕ :=
+  if active i then m (cells i 0) else 0
+
+def numeratorMassOfRectangles (u : Fin 13 → ℕ) (r v : Fin 35 → ℕ) : ℕ :=
+  let pair (j : Fin 48) (i k : Fin 6) := r (termIndices j i)*r (termIndices j k)
+  let mixed (j : Fin 48) (i k : Fin 6) :=
+    r (termIndices j i)*v (termIndices j k)+v (termIndices j i)*r (termIndices j k)
+  let A := ((List.finRange 48).map fun j =>
+    let b := pair j 2 3
+    let c := pair j 4 5
+    (termSign j).natAbs*((pair j 0 1+b+c)^2+4*(b*c))).sum
+  let B := ((List.finRange 48).map fun j =>
+    let b := pair j 2 3
+    let c := pair j 4 5
+    let y := mixed j 2 3
+    let z := mixed j 4 5
+    (termSign j).natAbs*(2*((pair j 0 1+b+c)*(mixed j 0 1+y+z))+4*(b*z+y*c))).sum
+  let a := u 0
+  let b := u 1
+  let c := u 2
+  let d := u 3
+  let κ₀ := a^2+a*b+b^2+c^2+c*d+d^2
+  let k := 4*κ₀
+  let ell := 2*(a+b+c)
+  let s := κ₀+3*(a*b+d*(c+d))+u 4^2+u 6^2+u 7^2+u 9^2
+  let h₀ := (a+b)*a*b+c*d*(c+d)
+  let t := 3*h₀+(a+c)*u 4^2+(b+d)*u 5^2+(a+b+c+d)*u 6^2+
+    (a+b+d)*u 7^2+(a+c+d)*u 8^2+(b+c)*u 9^2+(b+c+d)*u 10^2+(a+b+c)*u 11^2+(a+d)*u 12^2
+  let det := u 4*(u 8*u 12+u 9*u 11)+u 5*(u 7*u 12+u 9*u 10)+u 6*(u 7*u 11+u 8*u 10)
+  let h := 4*det+4*h₀+2*t
+  k*A+h*B+h^2*(24*(k*s)+48*(ell*t))+h^3*(24*ell)
+
+def numeratorMass (u : Fin 13 → ℕ) (m : Fin 105 → ℕ) : ℕ :=
+  numeratorMassOfRectangles u (rectangleMass m) (slopeMass m)
+
+set_option maxRecDepth 12000 in
+theorem mass_numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) :
+    (numeratorCode u m).mass = numeratorMass (fun i => (u i).mass) (fun i => (m i).mass) := by
+  have hs (i : Fin 35) : (slopeCode m i).mass = if active i then (m (cells i 0)).mass else 0 := by
+    unfold slopeCode
+    split <;> rfl
+  simp only [numeratorMass, numeratorMassOfRectangles, rectangleMass, slopeMass, numeratorCode,
+    coefficient0, coefficient1, term0, term1, rectangleCode, kCode, κCode, sCode, tCode, h₀Code,
+    hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub, mass_scale, mass_mul, mass_sumCode,
+    Function.comp_apply, hs, pow_succ, pow_zero, one_mul,
+    show (-1:ℤ).natAbs=1 by rfl, show (-2:ℤ).natAbs=2 by rfl, show (-24:ℤ).natAbs=24 by rfl,
+    show (2:ℤ).natAbs=2 by rfl, show (3:ℤ).natAbs=3 by rfl, show (4:ℤ).natAbs=4 by rfl,
+    show (24:ℤ).natAbs=24 by rfl, show (48:ℤ).natAbs=48 by rfl]
+
+end OMA.MDO4.GaleNumeratorSection
+
+namespace OMA.MDO4.GaleSectionValue
+
+abbrev Row := Matching
+
+abbrev cachedRows : Array Row := rows
+
+abbrev rowBase (r : Row) : ℤ := r.base
+
+abbrev rowHeight (r : Row) : ℤ := r.height
+
+abbrev rowAxes (r : Row) : Array ℤ := r.axes
+
+end OMA.MDO4.GaleSectionValue
+
+namespace OMA.MDO4.GaleEvaluationCorrect
+
+open scoped BigOperators
+
+open GaleSectionValue GaleIndexedGap SpectralCubic
+
+open GaleIndexedQuartic (cells termSign termIndices rectangleValues indexedQuartic)
+
+open GaleMatchingCoordinates (extend)
+
+open SpectralMatching (basisIndex)
+
+open BlockGapCoordinates (exceptionalInt ordinaryInt)
+
+private def axisVector (a : Fin 13) (j : Fin 14) : ℤ := ordinaryInt a (basisIndex j)
+
+set_option maxRecDepth 15000 in
+set_option maxHeartbeats 60000000 in
+private theorem row_axis (m : Fin 105) (a : Fin 13) :
+    (rowAxes cachedRows[m.val]!)[a.val]! = extend (axisVector a) m := by
+  revert a
+  fin_cases m <;> decide +kernel
+
+theorem ordinary_matching (a : Fin 13) (m : Fin 105) :
+    (rowAxes cachedRows[m.val]!)[a.val]! = extend (fun j => ordinaryInt a (basisIndex j)) m :=
+  row_axis m a
+
+end OMA.MDO4.GaleEvaluationCorrect
+
+namespace OMA.MDO4.GaleNumeratorSection
+
+open scoped BigOperators
+
+open BlockGapCoordinates (exceptionalInt ordinaryInt exceptional ordinary)
+
+open GaleFourierChart (chart parametersTimesTwelve constantTimesTwelve)
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open GalePackedHomogeneous (Expr)
+
+open GaleSectionValue (cachedRows rowBase rowAxes rowHeight)
+
+open SpectralCubic (ones)
+
+open SpectralMatching (basisIndex)
+
+variable {s : ℕ} {R : Type*} [CommRing R]
+
+private def basis (a : Fin 14) (j : Fin 14) : ℤ :=
+  Fin.lastCases (exceptionalInt (basisIndex j)) (fun i => ordinaryInt i (basisIndex j)) a
+
+def homogeneousGap (axes : Fin s → Fin 13) (x : Fin (s+1) → R) : Fin 14 → R :=
+  x (Fin.last s) • (fun j => (basis (Fin.last 13) j : R)) +
+    ∑ i, x i.castSucc • (fun j => (basis (axes i).castSucc j : R))
+
+def sectionGap (axes : Fin s → Fin 13) (x : Fin s → R) : Fin 14 → R :=
+  homogeneousGap axes (Fin.snoc x 1)
+
+theorem sectionGap_apply (axes : Fin s → Fin 13) (x : Fin s → R) (j : Fin 14) :
+    sectionGap axes x j = (exceptionalInt (basisIndex j) : R) +
+      ∑ i, x i * (ordinaryInt (axes i) (basisIndex j) : R) := by
+  simp [sectionGap, homogeneousGap, basis, smul_eq_mul]
+  rfl
+
+private def affineCode (axes : Fin s → Fin 13) (c : Fin 14 → ℤ) : Expr (s+1) 1 :=
+  c (Fin.last 13) • Expr.var (Fin.last s) + sumCode (fun i => c (axes i).castSucc • Expr.var i.castSucc)
+
+private theorem eval_affineCode (axes : Fin s → Fin 13) (c : Fin 14 → ℤ) (x : Fin (s+1) → R)
+    (L : (Fin 14 → R) →ₗ[R] R) (hL : ∀ a, (c a : R) = L (fun j => (basis a j : R))) :
+    (affineCode axes c).eval x = L (homogeneousGap axes x) := by
+  simp only [affineCode, Expr.eval_add, Expr.eval_scale, Expr.eval_var, eval_sumCode, homogeneousGap,
+    map_add, map_sum, map_smul, smul_eq_mul, hL]
+  congr 1
+  · exact mul_comm _ _
+  · exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+
+private def parametersLinear : (Fin 14 → R) →ₗ[R] (Fin 13 → R) where
+  toFun := parametersTimesTwelve
+  map_add' x y := by
+    funext j
+    simp [GaleFourierChart.parametersTimesTwelve_apply, mul_add, Finset.sum_add_distrib]
+  map_smul' a x := by
+    funext j
+    simp only [GaleFourierChart.parametersTimesTwelve_apply, Pi.smul_apply, RingHom.id_apply,
+      smul_eq_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+
+private def chartLinear : (Fin 13 → R) →ₗ[R] (Fin 14 → R) where
+  toFun := chart
+  map_add' x y := by
+    funext j
+    simp [chart, mul_add, Finset.sum_add_distrib]
+  map_smul' a x := GaleFourierChart.chart_smul a x
+
+private def extendLinear (m : Fin 105) : (Fin 14 → R) →ₗ[R] R where
+  toFun := fun x => extend x m
+  map_add' x y := by simp [extend, mul_add, Finset.sum_add_distrib]
+  map_smul' a x := by
+    simp only [extend, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+
+private theorem parameters_cast (g : Fin 14 → ℤ) (j : Fin 13) :
+    ((parametersTimesTwelve g j : ℤ) : R) = parametersTimesTwelve (fun i => (g i : R)) j := by
+  simp [GaleFourierChart.parametersTimesTwelve_apply, Int.cast_sum, Int.cast_mul]
+
+private theorem chart_cast (u : Fin 13 → ℤ) (j : Fin 14) :
+    ((chart u j : ℤ) : R) = chart (fun i => (u i : R)) j := by
+  simp [chart, Int.cast_sum, Int.cast_mul]
+
+private theorem extend_cast (g : Fin 14 → ℤ) (m : Fin 105) :
+    ((extend g m : ℤ) : R) = extend (fun i => (g i : R)) m := by
+  simp [extend, Int.cast_sum, Int.cast_mul]
+
+private def parameterRows : Array ℕ := #[
+  0x86666668888ccc, 0xecccccc8888666, 0x8cc666688886c6, 0x86666cc8888c66,
+  0xe888888bbbb8e8, 0x888882eb55b888, 0x888888855bb888, 0x8888888b55b888,
+  0xe888888bbbb88e, 0x82e88885b5b888, 0x8882e8855bb888, 0x88888885b5b888,
+  0xe888888bbbbe88]
+
+private def parameterCoefficient (j : Fin 13) (a : Fin 14) : ℤ :=
+  (((parameterRows[j.val]! >>> (4*a.val)) % 16 : ℕ) : ℤ)-8
+
+private theorem parameterCoefficient_eq (j : Fin 13) (a : Fin 14) :
+    parameterCoefficient j a = parametersTimesTwelve (basis a) j := by
+  revert a
+  fin_cases j <;> decide +kernel
+
+private def constantRow : Fin 14 → ℤ :=
+  open scoped Matrix in ![2,2,2,3,3,3,3,2,2,2,2,2,2,6]
+
+private theorem constantRow_eq (a : Fin 14) : constantRow a = constantTimesTwelve (basis a) := by
+  revert a
+  decide +kernel
+
+def parameterCode (axes : Fin s → Fin 13) (j : Fin 13) : Expr (s+1) 1 :=
+  affineCode axes (parameterCoefficient j)
+
+theorem eval_parameterCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (j : Fin 13) :
+    (parameterCode axes j).eval x = parametersTimesTwelve (homogeneousGap axes x) j :=
+  eval_affineCode axes _ x ((LinearMap.proj j).comp parametersLinear)
+    (fun a => by rw [parameterCoefficient_eq]; exact parameters_cast (basis a) j)
+
+private def sourceCoefficient (m : Fin 105) (a : Fin 14) : ℤ :=
+  let r := cachedRows[m.val]!
+  Fin.lastCases (rowBase r) (fun j => (rowAxes r)[j.val]!) a
+
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 12000000 in
+private theorem source_header (m : Fin 105) :
+    rowBase cachedRows[m.val]! = extend (basis (Fin.last 13)) m ∧
+    rowHeight cachedRows[m.val]! = extend (ones : Fin 14 → ℤ) m := by
+  revert m
+  decide +kernel
+
+private theorem sourceCoefficient_eq (m : Fin 105) (a : Fin 14) :
+    sourceCoefficient m a = extend (basis a) m := by
+  refine Fin.lastCases ?_ (fun j => ?_) a
+  · exact (source_header m).1
+  · have he : basis j.castSucc = fun i => ordinaryInt j (basisIndex i) := by
+      funext i
+      simp [basis]
+    simpa only [sourceCoefficient, Fin.lastCases_castSucc, he] using
+      GaleEvaluationCorrect.ordinary_matching j m
+
+private def centeredCoefficient (m : Fin 105) (a : Fin 14) : ℤ :=
+  12 * sourceCoefficient m a - constantRow a * rowHeight cachedRows[m.val]!
+
+private theorem centeredCoefficient_eq (m : Fin 105) (a : Fin 14) :
+    centeredCoefficient m a = extend (chart (parametersTimesTwelve (basis a))) m := by
+  let g := basis a
+  have he : chart (parametersTimesTwelve g) = (12:ℤ) • g-constantTimesTwelve g • ones := by
+    funext j
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ones, mul_one]
+    linarith only [GaleFourierChart.recover_timesTwelve g j]
+  rw [centeredCoefficient, sourceCoefficient_eq, constantRow_eq, (source_header m).2]
+  change _ = extend (chart (parametersTimesTwelve g)) m
+  rw [he]
+  change _ = extendLinear m ((12:ℤ) • g-constantTimesTwelve g • ones)
+  simp only [map_sub, map_smul, smul_eq_mul]
+  rfl
+
+def centeredCode (axes : Fin s → Fin 13) (m : Fin 105) : Expr (s+1) 1 :=
+  affineCode axes (centeredCoefficient m)
+
+theorem eval_centeredCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (m : Fin 105) :
+    (centeredCode axes m).eval x = extend (chart (parametersTimesTwelve (homogeneousGap axes x))) m := by
+  apply eval_affineCode axes _ x ((extendLinear m).comp (chartLinear.comp parametersLinear))
+  intro a
+  rw [centeredCoefficient_eq, extend_cast]
+  have h : (fun j => ((chart (parametersTimesTwelve (basis a)) j : ℤ) : R)) =
+      chart (parametersTimesTwelve (fun j => (basis a j : R))) := by
+    funext j
+    rw [chart_cast, funext (parameters_cast (basis a))]
+  rw [h]
+  rfl
+
+def selectedCode (axes : Fin s → Fin 13) : Expr (s+1) 1 := affineCode axes (sourceCoefficient 2)
+
+theorem eval_selectedCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) :
+    (selectedCode axes).eval x = extend (homogeneousGap axes x) 2 := by
+  apply eval_affineCode axes _ x (extendLinear 2)
+  intro a
+  rw [sourceCoefficient_eq, extend_cast]
+  rfl
+
+def sectionNumerator (axes : Fin s → Fin 13) : Expr (s+1) 10 :=
+  numeratorCode (parameterCode axes) (centeredCode axes)
+
+theorem eval_sectionNumerator (axes : Fin s → Fin 13) (x : Fin (s+1) → R) :
+    (sectionNumerator axes).eval x = numerator (homogeneousGap axes x) := by
+  have h : (fun j => (parameterCode axes j).eval x) = parametersTimesTwelve (homogeneousGap axes x) :=
+    funext (eval_parameterCode axes x)
+  have hcenter (j : Fin 105) : (centeredCode axes j).eval x = extend (chart (fun i => (parameterCode axes i).eval x)) j := by
+    rw [h, eval_centeredCode]
+  rw [sectionNumerator, eval_numeratorCode _ _ _ hcenter, h, numerator]
+
+theorem eval_sectionNumerator_at (axes : Fin s → Fin 13) (x : Fin s → R) :
+    (sectionNumerator axes).eval (Fin.snoc x 1) = numerator (sectionGap axes x) :=
+  eval_sectionNumerator axes (Fin.snoc x 1)
+
+end OMA.MDO4.GaleNumeratorSection
+
+namespace OMA.MDO4.GaleCanonicalMatching
+
+open scoped BigOperators
+
+open BlockGapCoordinates (exceptionalInt ordinaryInt exceptional ordinary)
+
+open GaleMatchingCoordinates (extend)
+
+open SpectralMatching (basisIndex)
+
+private theorem exceptional_int : extend (fun j => exceptionalInt (basisIndex j)) 2 = -1 := by
+  decide +kernel
+
+private theorem ordinary_int (a : Fin 13) :
+    extend (fun j => ordinaryInt a (basisIndex j)) 2 =
+      (if a = 1 then -1 else 0) + (if a = 11 then -1 else 0) + (if a = 12 then -1 else 0) := by
+  revert a
+  decide +kernel
+
+private theorem map_int {R : Type*} [CommRing R] (z : Fin 14 → ℤ) :
+    extend (fun i => (z i : R)) 2 = (↑(extend (K := ℤ) z 2) : R) := by
+  simp [extend]
+
+theorem canonical (x : Fin 13 → ℝ) :
+    extend (fun j => exceptional (basisIndex j) +
+      ∑ a, x a * ordinary a (basisIndex j)) 2 = -1 - x 1 - x 11 - x 12 := by
+  have he : extend (fun j => exceptional (basisIndex j)) 2 = -1 := by
+    simpa [exceptional, exceptional_int] using map_int (R := ℝ) (fun j => exceptionalInt (basisIndex j))
+  have ht (a : Fin 13) : extend (fun j => ordinary a (basisIndex j)) 2 =
+      (if a = 1 then -1 else 0) + (if a = 11 then -1 else 0) + (if a = 12 then -1 else 0) := by
+    simpa [ordinary, ordinary_int, apply_ite Int.cast] using
+      map_int (R := ℝ) (fun j => ordinaryInt a (basisIndex j))
+  have expand :
+      extend (fun j => exceptional (basisIndex j) + ∑ a, x a * ordinary a (basisIndex j)) 2 =
+        extend (fun j => exceptional (basisIndex j)) 2 +
+          ∑ a, x a * extend (fun j => ordinary a (basisIndex j)) 2 := by
+    simp only [extend, mul_add, Finset.mul_sum, Finset.sum_add_distrib]
+    congr 1
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  rw [expand, he]
+  simp_rw [ht]
+  simp [mul_add, Finset.sum_add_distrib, mul_ite]
+  ring
+
+theorem canonical_neg (x : Fin 13 → ℝ) (hx : ∀ a, 0 ≤ x a) :
+    extend (fun j => exceptional (basisIndex j) + ∑ a, x a * ordinary a (basisIndex j)) 2 < 0 := by
+  rw [canonical]
+  linarith only [hx 1, hx 11, hx 12]
+
+end OMA.MDO4.GaleCanonicalMatching
+
+namespace OMA.MDO4.GaleCanonicalBudget
+
+open scoped BigOperators
+
+open BlockGapCoordinates (exceptional ordinary ordinaryCost expectation)
+
+open BlockGapRelabel (Mat rankTwoGap)
+
+open GaleIndexedQuartic (indexedQuartic)
+
+open GaleMatchingCoordinates (extend)
+
+open SevenContactTarget (CanonicalBudgetSupport positiveSupport)
+
+open SpectralCubic (coordinates cubic ones quadratic)
+
+open SpectralMatching (basisIndex)
+
+open SpectralOrbit (Unitary4)
+
+noncomputable def normalizedScores (x : Fin 13 → ℝ) (j : Fin 14) : ℝ :=
+  exceptional (basisIndex j) + ∑ i, x i * ordinary i (basisIndex j)
+
+end OMA.MDO4.GaleCanonicalBudget
+
+namespace OMA.MDO4.GaleNumeratorBudget
+
+open scoped BigOperators
+
+open BlockGapCoordinates (exceptional ordinary ordinaryCost expectation)
+
+open BlockGapRelabel (Mat rankTwoGap)
+
+open BudgetSymmetry (BudgetOn)
+
+open GaleCanonicalBudget (normalizedScores)
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open GaleNumeratorSection (sectionGap)
+
+open SectionPolynomial (Term value)
+
+open SevenContactTarget (positiveSupport)
+
+open SpectralCubic (coordinates)
+
+open SpectralMatching (basisIndex)
+
+open SpectralOrbit (Unitary4)
+
+variable {s : ℕ}
+
+def SectionIdentity (axes : Fin s → Fin 13) (q : (Fin s → ℝ) → ℝ) : Prop :=
+  ∀ y, numerator (sectionGap axes y) = (-12:ℝ)*12^10*extend (sectionGap axes y) 2*q y
+
+private theorem restrict_sum (axes : Fin s ↪ Fin 13) (x : Fin 13 → ℝ)
+    (hx : ∀ i, 0 ≤ x i) (hs : positiveSupport x ⊆ Finset.univ.map axes) (f : Fin 13 → ℝ) :
+    (∑ i, x i*f i) = ∑ a, x (axes a)*f (axes a) := by
+  classical
+  calc
+    _ = ∑ i ∈ Finset.univ.map axes, x i*f i := by
+      apply Eq.symm
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro i _ hi
+      have hn : ¬ 0 < x i := fun h => hi (hs (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩))
+      rw [le_antisymm (le_of_not_gt hn) (hx i), zero_mul]
+    _ = _ := Finset.sum_map _ _ _
+
+private theorem restrict_gap (axes : Fin s ↪ Fin 13) (x : Fin 13 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hs : positiveSupport x ⊆ Finset.univ.map axes) :
+    sectionGap axes (x ∘ axes) = normalizedScores x := by
+  funext j
+  rw [GaleNumeratorSection.sectionGap_apply, normalizedScores,
+    restrict_sum axes x hx hs (fun a => ordinary a (basisIndex j))]
+  rfl
+
+theorem zero_of_realized (axes : Fin s ↪ Fin 13) {q : (Fin s → ℝ) → ℝ}
+    (hid : SectionIdentity axes q) (A : Mat) (hA : A.rank ≤ 2) (M μ : ℝ) (hμ : 0 < μ)
+    (x : Fin 13 → ℝ) (hx : ∀ i, 0 ≤ x i) (hs : positiveSupport x ⊆ Finset.univ.map axes)
+    (hg : ∀ p, rankTwoGap A M p = μ*(exceptional p+∑ i, x i*ordinary i p)) :
+    q (x ∘ axes) = 0 := by
+  have he := restrict_gap axes x hx hs
+  obtain ⟨B,hB,hscore⟩ := GaleIndexedGap.exists_normalized A hA M μ hμ.ne' (normalizedScores x)
+    (fun j => hg (basisIndex j))
+  have hz := GaleHeightNumerator.numerator_zero_of_rank_two B hB _ _ hscore
+  rw [← he, hid] at hz
+  have hsign : extend (sectionGap axes (x ∘ axes)) 2 < 0 := by
+    rw [he]
+    exact GaleCanonicalMatching.canonical_neg x hx
+  exact (mul_eq_zero.mp hz).resolve_left (mul_ne_zero (by norm_num) hsign.ne)
+
+theorem budgetOn_of_nonzero (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+    (hs : S ⊆ Finset.univ.map axes) {q : (Fin s → ℝ) → ℝ} (hid : SectionIdentity axes q)
+    (hn : ∀ (U : Unitary4) (y : Fin s → ℝ), (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
+      (∑ a, y a*ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      q y ≠ 0) : BudgetOn S := by
+  intro U A M μ x hA hμ hx hg hsupport _
+  apply le_of_not_gt
+  intro hc
+  have hsub := hsupport.symm ▸ hs
+  rw [restrict_sum axes x hx hsub] at hc
+  have hy (a : Fin s) (ha : axes a ∈ S) : 0 < x (axes a) :=
+    (Finset.mem_filter.mp (hsupport.symm ▸ ha : axes a ∈ positiveSupport x)).2
+  exact hn U (x ∘ axes) (fun a => hx (axes a)) hy hc (zero_of_realized axes hid A hA M μ hμ x hx hsub hg)
+
+theorem budgetOn_of_positive_terms (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+    (hs : S ⊆ Finset.univ.map axes) (terms : List (Term s))
+    (hid : SectionIdentity axes (fun y => value y terms))
+    (hp : SectionFactorBudget.PositiveOnBudget axes terms) : BudgetOn S := by
+  apply budgetOn_of_nonzero axes hs hid
+  intro U y hy _ hc
+  simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using (hp U y hy hc).ne'
+
+theorem budgetOn_of_excluded (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
+    (hs : S ⊆ Finset.univ.map axes) {q : (Fin s → ℝ) → ℝ} (hid : SectionIdentity axes q)
+    (hn : ∀ (U : Unitary4) (B : Mat) (m : ℝ) (y : Fin s → ℝ), B.rank ≤ 2 →
+      (∀ a, 0 ≤ y a) → (∀ a, axes a ∈ S → 0 < y a) →
+      (∑ a, y a*ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
+      (∀ p, (SpectralCubic.products B p).re = m-(exceptional p+∑ a, y a*ordinary (axes a) p)) →
+      q y = 0 → False) : BudgetOn S := by
+  intro U A M μ x hA hμ hx hg hsupport _
+  apply le_of_not_gt
+  intro hc
+  have hsub := hsupport.symm ▸ hs
+  rw [restrict_sum axes x hx hsub] at hc
+  let B : Mat := Matrix.diagonal (fun i : Fin 4 => if i = 0 then ((μ⁻¹ : ℝ) : ℂ) else 1) * A
+  refine hn U B (M/μ) (x ∘ axes) ((Matrix.rank_mul_le_right _ _).trans hA) (fun a => hx _) ?_
+    hc ?_ (zero_of_realized axes hid A hA M μ hμ x hx hsub hg)
+  · intro a ha
+    exact (Finset.mem_filter.mp (hsupport.symm ▸ ha : axes a ∈ positiveSupport x)).2
+  · intro p
+    have hp := hg p
+    change M-(SpectralCubic.products A p).re = _ at hp
+    rw [restrict_sum axes x hx hsub] at hp
+    have he : SpectralCubic.products B p = ((μ⁻¹ : ℝ) : ℂ)*SpectralCubic.products A p := by
+      simp [B,SpectralCubic.products,Matrix.diagonal_mul,Fin.prod_univ_four,mul_assoc]
+    rw [he]
+    simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,Function.comp_apply]
+    field_simp [hμ.ne']
+    linarith only [hp]
+
+end OMA.MDO4.GaleNumeratorBudget
+
+namespace OMA.MDO4.GaleNumeratorSection
+
+open scoped BigOperators
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open GalePackedHomogeneous (Expr checkShifted)
+
+variable {s n : ℕ} {R : Type*} [CommRing R]
+
+private def physicalWord (t : SectionPolynomial.Term s) : List (Fin (s+1)) :=
+  (List.finRange s).flatMap fun i => List.replicate (t.powers i) i.castSucc
+
+private def padWord (rest : Fin n) : (d : ℕ) → List (Fin n) → Expr n d
+  | 0, _ => .constant 1
+  | d+1, l => (padWord rest d l.tail).mul (.var (l.headD rest))
+
+private theorem eval_padWord (rest : Fin n) (x : Fin n → R) (hx : x rest=1)
+    (d : ℕ) (l : List (Fin n)) (hl : l.length ≤ d) :
+    (padWord rest d l).eval x = (l.map x).prod := by
+  induction d generalizing l with
+  | zero =>
+      have hnil := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero hl)
+      simp [hnil, padWord]
+  | succ d ih =>
+      cases l with
+      | nil => simp [padWord, ih [] (by simp), hx]
+      | cons i l =>
+          have htail : l.length ≤ d := Nat.le_of_succ_le_succ hl
+          simp [padWord, ih _ htail, mul_comm]
+
+private theorem eval_physicalWord (t : SectionPolynomial.Term s) (x : Fin s → R) :
+    ((physicalWord t).map (Fin.snoc x 1)).prod = ∏ i, x i ^ t.powers i := by
+  have h (l : List (Fin s)) :
+      ((l.flatMap (fun i => List.replicate (t.powers i) i.castSucc)).map (Fin.snoc x 1)).prod =
+        (l.map fun i => x i ^ t.powers i).prod := by
+    induction l with
+    | nil => rfl
+    | cons i l ih =>
+        simp only [List.flatMap_cons, List.map_append, List.prod_append, List.map_replicate,
+          List.prod_replicate, Fin.snoc_castSucc, List.map_cons, List.prod_cons, ih]
+  simpa only [physicalWord, ← List.prod_toFinset _ (List.nodup_finRange _), List.toFinset_finRange] using
+    h (List.finRange s)
+
+private def totalDegree (t : SectionPolynomial.Term s) : ℕ := ((List.finRange s).map t.powers).sum
+
+private theorem physicalWord_length (t : SectionPolynomial.Term s) : (physicalWord t).length = totalDegree t := by
+  unfold physicalWord totalDegree
+  generalize List.finRange s = l
+  induction l with
+  | nil => rfl
+  | cons i l ih => simp [List.flatMap_cons, ih]
+
+def fitsDegree (terms : List (SectionPolynomial.Term s)) : Bool :=
+  terms.all fun t => decide (totalDegree t ≤ 9)
+
+private def tableCode (terms : List (SectionPolynomial.Term s)) : Expr (s+1) 9 :=
+  (terms.map fun t => t.coefficient • padWord (Fin.last s) 9 (physicalWord t)).sum
+
+private theorem eval_tableCode (terms : List (SectionPolynomial.Term s)) (hd : fitsDegree terms = true)
+    (x : Fin s → R) : (tableCode terms).eval (Fin.snoc x 1) = SectionPolynomial.value x terms := by
+  induction terms with
+  | nil => simp [tableCode, SectionPolynomial.value]
+  | cons t ts ih =>
+      have h₀ : (physicalWord t).length ≤ 9 := by
+        rw [physicalWord_length]
+        exact of_decide_eq_true ((List.all_eq_true.mp hd) t (by simp))
+      have h₁ : fitsDegree ts = true := List.all_eq_true.mpr
+        (fun u hu => (List.all_eq_true.mp hd) u (List.mem_cons_of_mem _ hu))
+      simp only [tableCode, List.map_cons, List.sum_cons, Expr.eval_add, Expr.eval_scale,
+        SectionPolynomial.value,
+        eval_padWord (Fin.last s) (Fin.snoc x 1) (Fin.snoc_last _ _) _ _ h₀, eval_physicalWord]
+      exact congrArg (fun z => (t.coefficient : R)*(∏ i, x i ^ t.powers i)+z) (ih h₁)
+
+def comparison (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s)) : Expr (s+1) 10 :=
+  ((-12:ℤ)*12^10) • ((selectedCode axes).mul (tableCode terms))
+
+def comparisonMass (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s)) : ℕ :=
+  ((-12:ℤ)*12^10).natAbs*((selectedCode axes).mass*SectionPolynomial.mass terms)
+
+private theorem padWord_mass (rest : Fin n) (d : ℕ) (l : List (Fin n)) : (padWord rest d l).mass = 1 := by
+  induction d generalizing l with
+  | zero => rfl
+  | succ d ih =>
+      change (padWord rest d l.tail).mass*1 = 1
+      rw [mul_one, ih]
+
+private theorem tableCode_mass (terms : List (SectionPolynomial.Term s)) :
+    (tableCode terms).mass = SectionPolynomial.mass terms := by
+  induction terms with
+  | nil => rfl
+  | cons t ts ih =>
+      change t.coefficient.natAbs*(padWord (Fin.last s) 9 (physicalWord t)).mass+(tableCode ts).mass = _
+      rw [padWord_mass, mul_one, ih]
+      rfl
+
+theorem comparisonMass_eq (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s)) :
+    comparisonMass axes terms = (comparison axes terms).mass := by
+  change _ = ((-12:ℤ)*12^10).natAbs*((selectedCode axes).mass*(tableCode terms).mass)
+  rw [tableCode_mass]
+  rfl
+
+theorem eval_comparison (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s))
+    (hd : fitsDegree terms = true) (x : Fin s → R) : (comparison axes terms).eval (Fin.snoc x 1) =
+    (-12:R)*12^10*extend (sectionGap axes x) 2*SectionPolynomial.value x terms := by
+  simp only [comparison, Expr.eval_scale, Expr.eval_mul, eval_tableCode _ hd, eval_selectedCode,
+    Int.cast_mul, Int.cast_pow, Int.cast_neg, Int.cast_ofNat, sectionGap]
+  ring
+
+def integerPoint (w : Fin (s+1) → ℕ) (bits : ℕ) (i : Fin s) : ℤ :=
+  Nat.shiftLeft 1 (bits*w i.castSucc)
+
+private def encodedExponent (w : Fin (s+1) → ℕ) (t : SectionPolynomial.Term s) : ℕ :=
+  ((List.finRange s).map fun i => w i.castSucc * t.powers i).sum
+
+def encodedTableValue (w : Fin (s+1) → ℕ) (bits : ℕ) : List (SectionPolynomial.Term s) → ℤ
+  | [] => 0
+  | t :: ts => t.coefficient * (Nat.shiftLeft 1 (bits*encodedExponent w t) : ℕ) +
+    encodedTableValue w bits ts
+
+private theorem shift_eq_pow (n : ℕ) : ((Nat.shiftLeft 1 n : ℕ) : ℤ) = (2:ℤ)^n := by
+  change ((1 <<< n : ℕ) : ℤ) = (2:ℤ)^n
+  rw [Nat.shiftLeft_eq, one_mul, Nat.cast_pow, Nat.cast_ofNat]
+
+theorem encodedTableValue_eq (w : Fin (s+1) → ℕ) (bits : ℕ) (ts : List (SectionPolynomial.Term s)) :
+    encodedTableValue w bits ts = SectionPolynomial.value (integerPoint w bits) ts := by
+  induction ts with
+  | nil => rfl
+  | cons t ts ih =>
+      have hindex : encodedExponent w t = ∑ i, w i.castSucc * t.powers i := by
+        simp only [encodedExponent, ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+      simp only [SectionPolynomial.value, encodedTableValue, ih, integerPoint, shift_eq_pow,
+        Int.cast_id, hindex, Finset.mul_sum, ← Finset.prod_pow_eq_pow_sum, ← pow_mul, Nat.mul_assoc]
+
+end OMA.MDO4.GaleNumeratorSection
+
+namespace OMA.MDO4.GaleNumeratorSection
+
+open GaleCubicHeight (heightCoefficient slopes)
+
+open GaleFourierChart (actualSlope chart parametersTimesTwelve)
+
+open GaleHeightNumerator (numerator chartNumerator halfQuadratic height middle leading chartCoefficient)
+
+open GaleIndexedQuartic (rectangleValues cells)
+
+open GaleMatchingCoordinates (extend)
+
+open GalePackedHomogeneous (Expr checkShifted)
+
+private def withInt {α : Type*} (z : ℤ) (f : ℤ → α) : α :=
+  match z with
+  | .ofNat n => f (.ofNat n)
+  | .negSucc n => f (.negSucc n)
+
+private theorem withInt_eq {α : Type*} (z : ℤ) (f : ℤ → α) : withInt z f = f z := by
+  cases z <;> rfl
+
+private def withNat {α : Type*} (a : ℕ) (f : ℕ → α) : α :=
+  match a with
+  | 0 => f 0
+  | n+1 => f (n+1)
+
+private theorem withNat_eq {α : Type*} (a : ℕ) (f : ℕ → α) : withNat a f = f a := by
+  cases a <;> rfl
+
+private def withVector {α β : Type*} (force : β → (β → α) → α) :
+    (n : ℕ) → (Fin n → β) → ((Fin n → β) → α) → α
+  | 0, v, f => f v
+  | n+1, v, f => force (v 0) fun t => withVector force n (v ∘ Fin.succ) fun w => f (Fin.cons t w)
+
+private theorem withVector_eq {α β : Type*} (force : β → (β → α) → α)
+    (hf : ∀ a f, force a f = f a) (n : ℕ) (v : Fin n → β) (f : (Fin n → β) → α) :
+    withVector force n v f = f v := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [withVector, hf, ih]
+      congr 1
+      funext i
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp
+
+def fastMass {s : ℕ} (axes : Fin s → Fin 13) : ℕ :=
+  withVector withNat 13 (fun i => (parameterCode axes i).mass) fun u =>
+  withVector withNat 105 (fun i => (centeredCode axes i).mass) fun m =>
+  withVector withNat 35 (rectangleMass m) fun r =>
+  withVector withNat 35 (slopeMass m) fun v =>
+    numeratorMassOfRectangles u r v
+
+theorem fastMass_eq {s : ℕ} (axes : Fin s → Fin 13) : fastMass axes = (sectionNumerator axes).mass := by
+  simp only [fastMass, withVector_eq _ withNat_eq, sectionNumerator, mass_numeratorCode, numeratorMass]
+
+private def rect (scores : Fin 105 → ℤ) (i : Fin 35) : ℤ :=
+  let m := scores ∘ cells i
+  m 1*m 2-m 0*m 3
+
+private def slope (scores : Fin 105 → ℤ) (i : Fin 35) : ℤ :=
+  if (9 ≤ i.val && i.val ≤ 14) || (19 ≤ i.val && i.val ≤ 30) then scores (cells i 0) else 0
+
+def fastNumerator {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) : ℤ :=
+  withVector withInt (s+1) (Fin.snoc x 1) fun input =>
+  withVector withInt 13 (fun i => (parameterCode axes i).eval input) fun u =>
+  withVector withInt 105 (fun i => (centeredCode axes i).eval input) fun m =>
+  withVector withInt 35 (rect m) fun r =>
+  withVector withInt 35 (slope m) fun v =>
+  withInt (halfQuadratic u) fun k =>
+  withInt (height u) fun h =>
+    k*heightCoefficient r v 0+h*heightCoefficient r v 1+h^2*middle u+h^3*leading u
+
+theorem fastNumerator_eq {s : ℕ} (axes : Fin s → Fin 13) (x : Fin s → ℤ) :
+    fastNumerator axes x = numerator (sectionGap axes x) := by
+  let u := parametersTimesTwelve (sectionGap axes x)
+  have hr : rect (extend (chart u)) = rectangleValues (chart u) := rfl
+  have hv : slope (extend (chart u)) = slopes (u 0) (u 1) (u 2) (u 3) := by
+    change actualSlope (chart u) = _
+    exact funext (GaleFourierChart.actualSlope_chart u)
+  simp only [fastNumerator, withVector_eq _ withInt_eq, withInt_eq, eval_parameterCode, eval_centeredCode]
+  change halfQuadratic u * heightCoefficient (rect (extend (chart u))) (slope (extend (chart u))) 0 +
+    height u * heightCoefficient (rect (extend (chart u))) (slope (extend (chart u))) 1 +
+    height u^2*middle u+height u^3*leading u = chartNumerator u
+  rw [hr, hv, chartNumerator, chartCoefficient, chartCoefficient]
+
+def fastCheck {s : ℕ} (axes : Fin s → Fin 13) (terms : List (SectionPolynomial.Term s))
+    (w : Fin (s+1) → ℕ) (bits : ℕ) : Bool :=
+  let x := integerPoint w bits
+  decide (fastNumerator axes x = (-12:ℤ)*12^10*(selectedCode axes).eval (Fin.snoc x 1)*
+    encodedTableValue w bits terms)
+
+theorem checkShifted_of_fastCheck {s : ℕ} (axes : Fin s → Fin 13)
+    (terms : List (SectionPolynomial.Term s)) (w : Fin (s+1) → ℕ) (bits : ℕ)
+    (hw : w (Fin.last s)=0) (hd : fitsDegree terms = true)
+    (hm : (sectionNumerator axes).mass+(comparison axes terms).mass < 2^bits)
+    (h : fastCheck axes terms w bits = true) :
+    checkShifted w bits (sectionNumerator axes) (comparison axes terms) = true := by
+  have hp : (fun i => ((Nat.shiftLeft 1 (bits*w i) : ℕ) : ℤ)) = Fin.snoc (integerPoint w bits) 1 := by
+    funext i
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp [hw]
+    · simp only [Fin.snoc_castSucc, integerPoint]
+  simp only [GalePackedHomogeneous.checkShifted, Bool.and_eq_true, decide_eq_true_eq, hp]
+  refine ⟨hm, ?_⟩
+  rw [eval_sectionNumerator_at, eval_comparison _ _ hd]
+  simp only [fastCheck, decide_eq_true_eq, fastNumerator_eq, eval_selectedCode, encodedTableValue_eq] at h
+  exact h
+
+end OMA.MDO4.GaleNumeratorSection
+
+namespace OMA.MDO4.GaleNumeratorSection.Six
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open GalePackedHomogeneous (checkShifted)
+
+open SixSectionData (axes terms)
+
+def bits : ℕ := 69
+
+def boundsCheck (j : Fin 103) : Bool :=
+  fitsDegree (terms j) &&
+    decide (fastMass (axes j) + comparisonMass (axes j) (terms j) < 2^bits)
+
+end OMA.MDO4.GaleNumeratorSection.Six
+
+namespace OMA.MDO4.GaleNumeratorSection.Six
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open GalePackedHomogeneous (SeparatesSubsets eval_eq_of_shifted_subset_checks)
+
+open SixSectionData (axes terms)
+
+theorem identity_of_subset_checks {m : ℕ} (w : Fin m → Fin 7 → ℕ)
+    (hw : SeparatesSubsets w 10) (hz : ∀ r, w r (Fin.last 6) = 0)
+    (j : Fin 103) (hb : boundsCheck j = true)
+    (hp : ∀ r, fastCheck (axes j) (terms j) (w r) bits = true) (x : Fin 6 → ℝ) :
+    numerator (sectionGap (axes j) x) =
+      (-12:ℝ)*12^10*extend (sectionGap (axes j) x) 2*SectionPolynomial.value x (terms j) := by
+  simp only [boundsCheck, Bool.and_eq_true, decide_eq_true_eq, fastMass_eq, comparisonMass_eq] at hb
+  have he := eval_eq_of_shifted_subset_checks hw bits (sectionNumerator (axes j))
+    (comparison (axes j) (terms j))
+    (fun r => checkShifted_of_fastCheck _ _ _ _ (hz r) hb.1 hb.2 (hp r)) (Fin.snoc x 1)
+  rwa [eval_sectionNumerator_at, eval_comparison _ _ hb.1] at he
+
+end OMA.MDO4.GaleNumeratorSection.Six
+
+namespace OMA.MDO4.GaleNumeratorSection.Six
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private def VerifiedBounds (b : Fin 8) : Prop :=
+  ∀ i : Fin 13, boundsCheck (Fin.ofNat 103 (13*b.val+i.val)) = true
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group0 : VerifiedBounds 0 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group1 : VerifiedBounds 1 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group2 : VerifiedBounds 2 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group3 : VerifiedBounds 3 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group4 : VerifiedBounds 4 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group5 : VerifiedBounds 5 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group6 : VerifiedBounds 6 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group7 : VerifiedBounds 7 := by intro i; fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+private theorem group_checked (b : Fin 8) : VerifiedBounds b := by
+  fin_cases b
+  · exact group0
+  · exact group1
+  · exact group2
+  · exact group3
+  · exact group4
+  · exact group5
+  · exact group6
+  · exact group7
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem allBounds (j : Fin 103) : boundsCheck j = true := by
+  let b : Fin 8 := ⟨j.val/13, by have hj := j.isLt; omega⟩
+  let i : Fin 13 := ⟨j.val%13, Nat.mod_lt _ (by decide)⟩
+  have he : Fin.ofNat 103 (13*b.val+i.val) = j := by
+    apply Fin.ext
+    change (13*(j.val/13)+j.val%13)%103 = j.val
+    rw [Nat.div_add_mod, Nat.mod_eq_of_lt j.isLt]
+  simpa only [he] using group_checked b i
+
+end OMA.MDO4.GaleNumeratorSection.Six
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+open scoped Matrix
+
+open SixSectionData (axes terms)
+
+def weights : Fin 2 → Fin 7 → ℕ :=
+  ![![1181,1476,331,1026,167,636,0], ![678,1142,788,1186,773,1354,0]]
+
+def comparisonCheck (j : Fin 103) (r : Fin 2) : Bool :=
+  fastCheck (axes j) (terms j) (weights r) bits
+
+def RowsChecked (b : Fin 8) : Prop :=
+  ∀ (i : Fin 13) (r : Fin 2), comparisonCheck (Fin.ofNat 103 (13*b.val+i.val)) r = true
+
+theorem allRows_of_groups (h : ∀ b, RowsChecked b) (j : Fin 103) (r : Fin 2) :
+    comparisonCheck j r = true := by
+  let b : Fin 8 := ⟨j.val/13, by have hj := j.isLt; omega⟩
+  let i : Fin 13 := ⟨j.val%13, Nat.mod_lt _ (by decide)⟩
+  have he : Fin.ofNat 103 (13*b.val+i.val) = j := by
+    apply Fin.ext
+    change (13*(j.val/13)+j.val%13)%103 = j.val
+    rw [Nat.div_add_mod, Nat.mod_eq_of_lt j.isLt]
+  simpa only [he] using h b i r
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group0 : RowsChecked 0 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group1 : RowsChecked 1 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group2 : RowsChecked 2 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group3 : RowsChecked 3 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group4 : RowsChecked 4 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group5 : RowsChecked 5 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group6 : RowsChecked 6 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+set_option maxRecDepth 36000 in
+set_option maxHeartbeats 0 in
+theorem group7 : RowsChecked 7 := by
+  intro i r
+  fin_cases i <;> fin_cases r <;> decide +kernel
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+theorem comparison_checked (j : Fin 103) (r : Fin 2) : comparisonCheck j r = true := by
+  apply allRows_of_groups _ j r
+  intro b
+  fin_cases b
+  · exact group0
+  · exact group1
+  · exact group2
+  · exact group3
+  · exact group4
+  · exact group5
+  · exact group6
+  · exact group7
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open GalePackedHomogeneous (SeparatesSubsets)
+
+open SixSectionData (axes terms)
+
+private theorem last_zero (r : Fin 2) : weights r (Fin.last 6) = 0 := by
+  revert r
+  decide +kernel
+
+theorem identity (hweights : SeparatesSubsets weights 10) (j : Fin 103) (x : Fin 6 → ℝ) :
+    numerator (sectionGap (axes j) x) =
+      (-12:ℝ)*12^10*extend (sectionGap (axes j) x) 2*SectionPolynomial.value x (terms j) :=
+  identity_of_subset_checks weights hweights last_zero j (allBounds j) (comparison_checked j) x
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GalePeelingCheck
+
+open GalePackedHomogeneous (SeparatesSubsets listRepeated listRepeated_of_collision)
+
+variable {A B : Type*}
+
+private def multiplicities [AddMonoid A] (a : A) (tail : ℕ → A → List A) : ℕ → A → List A
+  | 0, base => [base]
+  | d+1, base => tail (d+1) base ++ multiplicities a tail d (base+a)
+
+private def enumerate [AddMonoid A] : List A → ℕ → A → List A
+  | [], 0, base => [base]
+  | [], _+1, _ => []
+  | a::l, d, base => multiplicities a (enumerate l) d base
+
+private theorem enumerate_zero [AddMonoid A] (l : List A) (base : A) :
+    enumerate l 0 base = [base] := by cases l <;> rfl
+
+private theorem enumerate_succ [AddMonoid A] (a : A) (l : List A) (d : ℕ) (base : A) :
+    enumerate (a::l) (d+1) base = enumerate l (d+1) base ++ enumerate (a::l) d (base+a) := rfl
+
+private theorem map_multiplicities [AddMonoid A] [AddMonoid B] (f : A →+ B) (a : A)
+    (p : ℕ → A → List A) (q : ℕ → B → List B)
+    (h : ∀ d base, (p d base).map f = q d (f base)) (d : ℕ) (base : A) :
+    (multiplicities a p d base).map f = multiplicities (f a) q d (f base) := by
+  induction d generalizing base with
+  | zero => rfl
+  | succ d ih => simp only [multiplicities, List.map_append, h, ih, map_add]
+
+private theorem map_enumerate [AddMonoid A] [AddMonoid B] (f : A →+ B)
+    (l : List A) (d : ℕ) (base : A) :
+    (enumerate l d base).map f = enumerate (l.map f) d (f base) := by
+  induction l generalizing d base with
+  | nil => cases d <;> rfl
+  | cons a l ih => exact map_multiplicities f a _ _ ih d base
+
+private theorem mem_enumerate (xs : List A) (d : ℕ) (s base : Multiset A)
+    (hd : s.card = d) (hs : ∀ a ∈ s, a ∈ xs) :
+    base+s ∈ enumerate (xs.map fun a => ({a} : Multiset A)) d base := by
+  classical
+  induction d generalizing xs s base with
+  | zero =>
+    rw [Multiset.card_eq_zero.mp hd, add_zero, enumerate_zero]
+    exact List.mem_singleton_self base
+  | succ d ih =>
+    induction xs with
+    | nil =>
+      obtain ⟨a,ha⟩ := Multiset.card_pos_iff_exists_mem.mp (by omega : 0 < s.card)
+      exact False.elim (List.not_mem_nil (hs a ha))
+    | cons a xs ihxs =>
+      rw [List.map_cons, enumerate_succ, List.mem_append]
+      by_cases ha : a ∈ s
+      · right
+        have hc : (s.erase a).card = d := by
+          simpa only [hd, Nat.pred_succ] using Multiset.card_erase_of_mem ha
+        have h := ih (a::xs) (s.erase a) (base+{a}) hc
+          (fun x hx => hs x (Multiset.mem_of_mem_erase hx))
+        simpa only [List.map_cons, add_assoc, Multiset.singleton_add, Multiset.cons_erase ha] using h
+      · left
+        exact ihxs fun x hx =>
+          (List.mem_cons.mp (hs x hx)).resolve_left (fun eq => ha (eq ▸ hx))
+
+private abbrev Key := ℕ × ℕ
+
+private def key {n : ℕ} (w : Fin 2 → Fin n → ℕ) : Multiset (Fin n) →+ Key where
+  toFun s := ((s.map (w 0)).sum, (s.map (w 1)).sum)
+  map_zero' := rfl
+  map_add' a b := by simp only [Multiset.map_add, Multiset.sum_add, Prod.mk_add_mk]
+
+private def labelled (n d : ℕ) : List (Multiset (Fin n)) :=
+  enumerate ((List.finRange n).map fun a => ({a} : Multiset (Fin n))) d 0
+
+private def keys {n : ℕ} (w : Fin 2 → Fin n → ℕ) (d : ℕ) : List Key :=
+  enumerate ((List.finRange n).map fun i => (w 0 i, w 1 i)) d 0
+
+private theorem labelled_keys {n : ℕ} (w : Fin 2 → Fin n → ℕ) (d : ℕ) :
+    (labelled n d).map (key w) = keys w d := by
+  rw [labelled, map_enumerate, map_zero, List.map_map, keys]
+  congr 1
+
+private def forceNat (x : ℕ) (f : ℕ → A) : A :=
+  match x with
+  | 0 => f 0
+  | n+1 => f (n+1)
+
+@[simp] private theorem forceNat_eq (x : ℕ) (f : ℕ → A) : forceNat x f = f x := by
+  cases x <;> rfl
+
+private def peel (f : A → Key) (xs : List A) : List A :=
+  forceNat (listRepeated (xs.map fun x => (f x).1)) fun left =>
+    forceNat (listRepeated (xs.map fun x => (f x).2)) fun right =>
+      xs.filter fun x => left.testBit (f x).1 && right.testBit (f x).2
+
+private theorem map_peel (f : A → Key) (xs : List A) :
+    (peel f xs).map f = peel id (xs.map f) := by
+  simp only [peel, forceNat_eq, List.filter_map, List.map_map, Function.comp_def, id_eq]
+
+private def peelAll (f : A → Key) : ℕ → List A → List A
+  | 0, xs => xs
+  | rounds+1, xs => peelAll f rounds (peel f xs)
+
+private theorem map_peelAll (f : A → Key) (rounds : ℕ) (xs : List A) :
+    (peelAll f rounds xs).map f = peelAll id rounds (xs.map f) := by
+  induction rounds generalizing xs with
+  | zero => rfl
+  | succ rounds ih => rw [peelAll, ih, map_peel, peelAll]
+
+private theorem peel_preserves (f : A → Key) (S : Finset A)
+    (left : ∀ a ∈ S, ∃ b ∈ S, b ≠ a ∧ (f b).1 = (f a).1)
+    (right : ∀ a ∈ S, ∃ b ∈ S, b ≠ a ∧ (f b).2 = (f a).2)
+    (rounds : ℕ) (xs : List A) (h : ∀ a ∈ S, a ∈ xs) :
+    ∀ a ∈ S, a ∈ peelAll f rounds xs := by
+  induction rounds generalizing xs with
+  | zero => exact h
+  | succ rounds ih =>
+    apply ih
+    intro a ha
+    obtain ⟨b,hb,hne,hkey⟩ := left a ha
+    obtain ⟨c,hc,hne',hkey'⟩ := right a ha
+    simpa only [peel, forceNat_eq, List.mem_filter, Bool.and_eq_true] using
+      ⟨h a ha, listRepeated_of_collision (fun x => (f x).1) xs (h a ha) (h b hb) hne hkey,
+        listRepeated_of_collision (fun x => (f x).2) xs (h a ha) (h c hc) hne' hkey'⟩
+
+private theorem separates_of_empty {n : ℕ} (w : Fin 2 → Fin n → ℕ) (d rounds : ℕ)
+    (h : peelAll id rounds (keys w d) = []) : SeparatesSubsets w d := by
+  classical
+  intro S hd hnonempty
+  by_contra hn
+  have coll (a : Multiset (Fin n)) (ha : a ∈ S) (j : Fin 2) :
+      ∃ b ∈ S, b ≠ a ∧ (b.map (w j)).sum = (a.map (w j)).sum := by
+    by_contra hb
+    apply hn
+    refine ⟨a,ha,j,?_⟩
+    intro b hs hk
+    by_contra ne
+    exact hb ⟨b,hs,ne,hk⟩
+  obtain ⟨a,ha⟩ := hnonempty
+  have hin := peel_preserves (key w) S (fun a ha => coll a ha 0) (fun a ha => coll a ha 1)
+    rounds (labelled n d) (fun a ha => by
+      simpa only [labelled, zero_add] using
+        mem_enumerate (List.finRange n) d a 0 (hd a ha) (fun i _ => List.mem_finRange i)) a ha
+  have hmap : key w a ∈ (peelAll (key w) rounds (labelled n d)).map (key w) :=
+    List.mem_map.mpr ⟨a,hin,rfl⟩
+  rw [map_peelAll, labelled_keys, h] at hmap
+  exact List.not_mem_nil hmap
+
+def weights : Fin 2 → Fin 7 → ℕ :=
+  ![![1181,1476,331,1026,167,636,0], ![678,1142,788,1186,773,1354,0]]
+
+set_option maxRecDepth 80000 in
+set_option maxHeartbeats 0 in
+private theorem empty_after_peeling : peelAll id 10 (keys weights 10) = [] := by
+  decide +kernel
+
+theorem separatesSubsets : SeparatesSubsets weights 10 :=
+  separates_of_empty weights 10 10 empty_after_peeling
+
+end OMA.MDO4.GalePeelingCheck
+
+namespace OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+open GaleHeightNumerator (numerator)
+
+open GaleMatchingCoordinates (extend)
+
+open SixSectionData (axes terms)
+
+theorem verified_identity (j : Fin 103) (x : Fin 6 → ℝ) :
+    numerator (sectionGap (axes j) x) =
+      (-12:ℝ)*12^10*extend (sectionGap (axes j) x) 2*SectionPolynomial.value x (terms j) :=
+  identity GalePeelingCheck.separatesSubsets j x
+
+end OMA.MDO4.GaleNumeratorSection.Six.Peeling
+
+namespace OMA.MDO4.GaleSixBudget
+
+open scoped BigOperators
+
+open BlockGapCoordinates (ordinaryCost expectation exceptional)
+
+open BudgetSymmetry (BudgetOn)
+
+open SixSectionData (axes terms)
+
+open SpectralOrbit (Unitary4)
+
+theorem budgetOn_closed (j : Fin 103) {S : Finset (Fin 13)} (hs : S ⊆ Finset.univ.map (axes j))
+    (hp : SectionFactorBudget.PositiveOnBudget (axes j) (terms j)) : BudgetOn S :=
+  GaleNumeratorBudget.budgetOn_of_positive_terms (axes j) hs (terms j)
+    (GaleNumeratorSection.Six.Peeling.verified_identity j) hp
+
+theorem budgetOn_interior (j : Fin 103) (hp : ∀ (U : Unitary4) (x : Fin 6 → ℝ),
+    (∀ i, 0 < x i) →
+    (∑ a, x a * ordinaryCost (weight U) (axes j a)) < -expectation (weight U) exceptional →
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms j))) :
+    BudgetOn (Finset.univ.map (axes j)) := by
+  apply GaleNumeratorBudget.budgetOn_of_nonzero (axes j) (Finset.Subset.refl _)
+    (GaleNumeratorSection.Six.Peeling.verified_identity j)
+  intro U x _ hx hc
+  have hp' := hp U x (fun a => hx a (Finset.mem_map.mpr ⟨a, Finset.mem_univ _, rfl⟩)) hc
+  simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using hp'.ne'
+
+end OMA.MDO4.GaleSixBudget
+
+namespace OMA.MDO4.RectangleBudgetCover
+
+open BudgetSymmetry (BudgetOn)
+
+open SectionSupportTable (activeSet)
+
+open SixSectionData (axes)
+
+def cases : Finset (Fin 103) := ContactRectangleRows.cases ∪ RectangleRemainderSigns.cases
+
+theorem budgetOn_subset (j : Fin 103) (hj : j ∈ cases) {S : Finset (Fin 13)}
+    (hs : S ⊆ activeSet (axes j)) : BudgetOn S := by
+  rcases Finset.mem_union.mp hj with hr | hp
+  · exact ContactRectangleRows.budgetOn_subset j hr hs
+  · exact GaleSixBudget.budgetOn_closed j hs (RectangleRemainderSigns.evaluate_pos j hp)
+
+end OMA.MDO4.RectangleBudgetCover
+
+namespace OMA.MDO4.CompactSupportCoverCertified
+
+open CompactSupportCover (selectedRows ClosedRows)
+
+open BudgetSymmetry (BudgetOn)
+
+open SectionSupportTable (activeSet)
+
+open SevenContactTarget (CanonicalBudgetSupport)
+
+open SixSectionData (axes)
+
+set_option maxRecDepth 58000 in
+set_option maxHeartbeats 32000000 in
+private theorem selected_checked : selectedRows ⊆ RectangleBudgetCover.cases := by
+  decide +kernel
+
+theorem closed : ClosedRows := fun j hj _ hs =>
+  RectangleBudgetCover.budgetOn_subset j (selected_checked hj) hs
+
+theorem canonical_of_rows
+    (six : ∀ j : Fin 103, BudgetOn (activeSet (axes j))) : CanonicalBudgetSupport := by
+  apply CompactSupportCover.canonical_of_six closed
+  intro S hS
+  obtain ⟨j,rfl⟩ := SixBudgetTable.row_of_residual S hS
+  exact six j
+
+theorem remaining_H2_of_rows
+    (six : ∀ j : Fin 103, BudgetOn (activeSet (axes j))) :
+    R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2 :=
+  SevenContactTarget.remaining_H2_of_canonical_budget_support CurveContactGrowth.grow_below_seven
+    (canonical_of_rows six)
+
+end OMA.MDO4.CompactSupportCoverCertified
 
 namespace OMA.MDO4.PairedMatchingReference
 
@@ -38342,11 +36978,9 @@ theorem of_exclusion (j : Fin 103) {S : Finset (Fin 13)} (hs : S ⊆ Finset.univ
       (∀ i, 0 ≤ x i) → (∀ i, axes j i ∈ S → 0 < x i) →
       (∑ i, x i*ordinaryCost (weight U) (axes j i)) < -expectation (weight U) exceptional →
       (∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes j i) p)) →
-      SectionPolynomial.value x (terms j) = 0 → False) : BudgetOn S := by
-  apply SectionBudget.budgetOn_of_square_exclusion (axes j) hs _ (SixKroneckerValue.square j)
-  intro U A m x hA hx hp hc h hz
-  exact hn U A m x hA hx hp hc h (by
-    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using hz)
+      SectionPolynomial.value x (terms j) = 0 → False) : BudgetOn S :=
+  GaleNumeratorBudget.budgetOn_of_excluded (axes j) hs
+    (GaleNumeratorSection.Six.Peeling.verified_identity j) hn
 
 theorem principal {S : Finset (Fin 13)} (hs : S ⊆ Finset.univ.map (axes 10)) : BudgetOn S := by
   apply of_exclusion 10 hs
@@ -38433,7 +37067,6 @@ theorem either_order (axes : Fin 6 ↪ Fin 13) (r : Equiv.Perm (Fin 6))
     simp only [haxis,ContactOrbitData.ordinary_vertex,z,Function.comp_apply]
 
 end OMA.MDO4.GaleTwoPrincipalBudget
-
 
 namespace OMA.MDO4.LaurentFastValue
 
@@ -40572,8 +39205,6 @@ namespace OMA.MDO4.MixedCycleThirdValues
 
 open SpectralCubic (quadratic)
 
-open TripleKroneckerValue (point gap)
-
 def axes : Fin 6 → Fin 13 := ![0, 7, 8, 9, 11, 12]
 
 def heightPart {R : Type*} [CommRing R] (b c e f : R) : R :=
@@ -40611,7 +39242,7 @@ open PairedMatchingReference (rectangleValue scoreDiscriminant)
 
 open RelaxedOrders (permutation)
 
-open SectionBudget (evaluate evaluate_sectionGap)
+open SectionBudget (evaluate)
 
 open SevenContactTarget (positiveSupport)
 
@@ -42517,6 +41148,8 @@ open BudgetSymmetry (BudgetOn stabilizerMatrix stabilizerUnitary)
 
 open ContactOrbitData (axis vertex)
 
+open GaleNumeratorBudget (SectionIdentity)
+
 open SevenContactTarget (positiveSupport)
 
 open SectionPolynomial (value)
@@ -42551,6 +41184,41 @@ private theorem order (x : Fin 6 → ℝ) : ∃ r, x (reorder r 2) ≤ x (reorde
     · rcases le_total (x 2) (x 1) with h₃|h₃
       · exact ⟨3,h₂,h₃⟩
       · exact ⟨5,h₁,h₃⟩
+
+private def lift (x : Fin 6 → ℝ) (a : Fin 13) : ℝ := ∑ i, if axes i = a then x i else 0
+
+private theorem lift_at (x : Fin 6 → ℝ) (i : Fin 6) : lift x (axes i) = x i := by
+  simp [lift,axes.injective.eq_iff]
+
+private theorem lift_dot (x : Fin 6 → ℝ) (f : Fin 13 → ℝ) : (∑ a, lift x a*f a) = ∑ i, x i*f (axes i) := by
+  simp only [lift,Finset.sum_mul,ite_mul,zero_mul]
+  rw [Finset.sum_comm]
+  simp
+
+private theorem zero_of_matching (hid : SectionIdentity axes (fun y => value y terms)) (A : Mat) (hA : A.rank ≤ 2)
+    (m : ℝ) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : value x terms = 0 := by
+  have hl (i : Fin 13) : 0 ≤ lift x i := Finset.sum_nonneg fun j _ => by
+    split
+    · exact hx j
+    · exact le_rfl
+  have hs : positiveSupport (lift x) ⊆ Finset.univ.map axes := by
+    intro i hi
+    by_contra hp
+    have hz : lift x i = 0 := by
+      apply Finset.sum_eq_zero
+      intro j _
+      exact if_neg fun he => hp (Finset.mem_map.mpr ⟨j,Finset.mem_univ _,he⟩)
+    have ht := (Finset.mem_filter.mp hi).2
+    rw [hz] at ht
+    exact (lt_irrefl _ ht)
+  have hg (p : Fin 24) : rankTwoGap A m p = 1*(exceptional p+∑ i, lift x i*ordinary i p) := by
+    change m-(products A p).re = _
+    rw [h, lift_dot]
+    ring
+  have hq := GaleNumeratorBudget.zero_of_realized axes hid A hA m 1 zero_lt_one (lift x) hl hs hg
+  have he : lift x ∘ axes = x := funext (lift_at x)
+  rwa [he] at hq
 
 def MatchingRoot : Prop := ∀ (A : Mat) (m : ℝ) (x : Fin 6 → ℝ), A.rank ≤ 2 → (∀ i, 0 ≤ x i) →
   (∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) → value x terms = 0
@@ -42597,6 +41265,21 @@ theorem excluded_of_charts_from_root (hSigns : ∀ c, Paired96Comparison.GaugeMo
   rw [Paired96Polynomial.margin_value,hz] at hp
   linarith only [hp,hn]
 
+theorem excluded_of_charts (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
+    (hid : SectionIdentity axes (fun y => value y terms)) (U : Unitary4) (A : Mat) (m : ℝ)
+    (x : Fin 6 → ℝ) (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
+    (hU : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : False :=
+  excluded_of_charts_from_root hSigns (fun B t y hB hy hs => zero_of_matching hid B hB t y hy hs)
+    U A m x hA hx hU h
+
+theorem budgetOn_of_charts (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
+    (hid : SectionIdentity axes (fun y => value y terms)) {S : Finset (Fin 13)}
+    (hS : S ⊆ Finset.univ.map axes) : BudgetOn S := by
+  apply GaleNumeratorBudget.budgetOn_of_excluded axes hS hid
+  intro U A m x hA hx _ hc hm _
+  exact excluded_of_charts hSigns hid U A m x hA hx hc hm
+
 end OMA.MDO4.Paired96Budget
 
 namespace OMA.MDO4.Paired96Certified
@@ -42607,6 +41290,8 @@ open BlockGapRelabel (Mat)
 
 open BudgetSymmetry (BudgetOn)
 
+open GaleNumeratorBudget (SectionIdentity)
+
 open SixRow96Radial (axes terms)
 
 open SpectralCubic (products)
@@ -42615,11 +41300,9 @@ open SpectralOrbit (Unitary4)
 
 open scoped BigOperators
 
-theorem no_matching_of_root (hroot : Paired96Budget.MatchingRoot) (U : Unitary4) (A : Mat) (m : ℝ)
-    (x : Fin 6 → ℝ) (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
-    (hU : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
-    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : False :=
-  Paired96Budget.excluded_of_charts_from_root Paired96Signs.monotone hroot U A m x hA hx hU h
+theorem budgetOn (hid : SectionIdentity axes (fun y => SectionPolynomial.value y terms))
+    {S : Finset (Fin 13)} (hS : S ⊆ Finset.univ.map axes) : BudgetOn S :=
+  Paired96Budget.budgetOn_of_charts Paired96Signs.monotone hid hS
 
 end OMA.MDO4.Paired96Certified
 
@@ -43285,9 +41968,6 @@ theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i)
   rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial, Row5Polynomial.value_eq]
   exact Row5Positivity.positive hstars (hx 3).le (hx 4).le (hx 5).le
     (harmonic_cost (hx 3) (hx 5) left) (harmonic_cost (hx 3) (hx 4) right)
-
-theorem budgetOn : BudgetSymmetry.BudgetOn (SectionSupportTable.activeSet (SixSectionData.axes 5)) :=
-  SectionBudget.budgetOn_of_interior_square axes _ (SixKroneckerValue.square 5) evaluate_pos
 
 end OMA.MDO4.Row5Budget
 
@@ -45918,9 +44598,6 @@ theorem evaluate_pos (U : Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i) (h
   · exact SixPrincipalSingletonHarmonic.evaluate_pos U x hx h ha
   · exact SixPrincipalSingletonCcf.evaluate_pos faceBound U x hx h (lt_of_not_ge ha)
 
-theorem budgetOn : BudgetSymmetry.BudgetOn (SectionSupportTable.activeSet (axes 2)) :=
-  SectionBudget.budgetOn_of_interior_square (axes 2) _ (SixKroneckerValue.square 2) evaluate_pos
-
 end OMA.MDO4.SixPrincipalSingleton
 
 namespace OMA.MDO4.HarmonicSection
@@ -48227,16 +46904,12 @@ def interiorRows : Finset (Fin 103) := {1,2,5,6,24,28}
 theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (activeSet (axes j)) := by
   simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
-      (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
-  · exact SixPrincipalSingleton.budgetOn
-  · exact Row5Budget.budgetOn
-  · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
-      (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
-  · exact SectionBudget.budgetOn_of_interior_square (axes 24) _
-      (SixKroneckerValue.square_of_mem 24 (by decide +kernel)) DisjointConeRow24.evaluate_pos
-  · exact SectionBudget.budgetOn_of_interior_square (axes 28) _
-      (SixKroneckerValue.square_of_mem 28 (by decide +kernel)) DisjointConeRow28.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 1 SixHarmonicRow1.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 2 SixPrincipalSingleton.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 5 Row5Budget.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 6 SixHarmonicRow6.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 24 DisjointConeRow24.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 28 DisjointConeRow28.evaluate_pos
 
 def spectralRows : Finset (Fin 103) := {10,38,46,63,87,96,101,102}
 
@@ -48250,12 +46923,8 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
     exact he ▸ PairedTwoPrincipalSquare.cycles
   · exact PairedSectionBudget.singleton
   · exact PairedSectionBudget.cycle
-  · apply PairedSectionBudget.of_exclusion 96 (Finset.Subset.refl _)
-    intro U A m x hA hx _ hU hm _
-    apply Paired96Certified.no_matching_of_root _ U A m x hA hx hU hm
-    intro B t y hB _ hs
-    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using
-      SectionBudget.evaluate_zero_of_matching (axes 96) _ (SixKroneckerValue.square 96) B hB t y hs
+  · exact Paired96Certified.budgetOn (GaleNumeratorSection.Six.Peeling.verified_identity 96)
+      (Finset.Subset.refl _)
   · exact PairedCrossSectionBudget.singleton (Finset.Subset.refl _)
   · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
     exact he ▸ PairedPureCycles.budgetOn

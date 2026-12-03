@@ -1,0 +1,44 @@
+{
+  "lean": "4.33.1",
+  "threads": 1,
+  "local_memory_limit_mb": 10500,
+  "source_cap_bytes": 524288,
+  "hypotheses": [
+    "CompactSupportCover.ClosedRows",
+    "∀ j : Fin 103, BudgetSymmetry.BudgetOn (SectionSupportTable.activeSet (SixSectionData.axes j))"
+  ],
+  "covered_closed_rows": 18,
+  "full_six_axis_rows": 103,
+  "h2_trial_at_6500_mb": "Lean interpreter memory limit after 252.25 seconds",
+  "status": "Conditional reductions checked locally. The finite hypotheses remain explicit.",
+  "files": {
+    "H2": {
+      "file": "candidates/conditional-sections/ConditionalFiniteH2.lean",
+      "theorem": "OMA.MDO4.FiniteSectionBridge.originalH2",
+      "conclusion": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2",
+      "bytes": 273011,
+      "remaining_under_512_kib": 251277,
+      "sha256": "db4ab1ea82ed2744207395d30eb3bc5e831615f6ba1c1809fb7a23fa6e487010",
+      "audit_seconds": 312.24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Parent": {
+      "file": "candidates/conditional-sections/ConditionalFiniteParent.lean",
+      "theorem": "OMA.MDO4.FiniteSectionBridge.parent",
+      "conclusion": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1",
+      "bytes": 316640,
+      "remaining_under_512_kib": 207648,
+      "sha256": "b52e9e2dbc012fe3b138071a04de92f646f6f9d5c77b1588a6fb190e89df3f4b",
+      "audit_seconds": 262.51,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  }
+}
