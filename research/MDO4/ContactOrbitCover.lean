@@ -316,14 +316,51 @@ theorem representative_unique (S : Finset (Fin 13)) {r s : Fin 24}
   mask_injective (le_antisymm (representative_is_canonical S hs r)
     (representative_is_canonical S hr s))
 
-set_option maxRecDepth 64000 in
-set_option maxHeartbeats 24000000 in
+private theorem decode_card (m : Mask) : (decode m).card = m.val.bitIndices.length := by
+  simpa only [Finset.card_map, List.toFinset_card_of_nodup m.val.bitIndices_nodup]
+    using congrArg Finset.card (decode_bits m)
+
+set_option maxRecDepth 12000 in
+private theorem row_sizes_check :
+    representativeRows.zipIdx.all
+      (fun (ms, k) => ms.all (fun m => decide (m.val.bitIndices.length = k))) = true := by
+  decide +kernel
+
+private theorem bits_of_row {k : ℕ} (hk : k < representativeRows.length)
+    {m : Mask} (hm : m ∈ representativeRows[k]) : m.val.bitIndices.length = k := by
+  have hp : (representativeRows[k], k) ∈ representativeRows.zipIdx :=
+    List.mk_mem_zipIdx_iff_getElem?.mpr (List.getElem?_eq_getElem hk)
+  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp row_sizes_check _ hp) m hm)
+
+private theorem filter_masks_eq_row (k : ℕ) (hk : k < representativeRows.length) :
+    (representativeMasks.toFinset.filter fun m => m.val.bitIndices.length = k) =
+      representativeRows[k].toFinset := by
+  ext m
+  simp only [Finset.mem_filter, List.mem_toFinset, representativeMasks, List.mem_flatten]
+  constructor
+  · rintro ⟨⟨ms, hms, hm⟩, hb⟩
+    obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hms
+    obtain rfl : j = k := (bits_of_row hj hm).symm.trans hb
+    exact hm
+  · intro hm
+    exact ⟨⟨_, List.getElem_mem hk, hm⟩, bits_of_row hk hm⟩
+
+private theorem count_of_mask_list (k count : ℕ) (hk : k < representativeRows.length)
+    (h : representativeRows[k].IsChain (· > ·) ∧ representativeRows[k].length = count) :
+    (representativesOfSize k).card = count := by
+  have hn : representativeRows[k].Nodup := h.1.pairwise.imp (fun hlt => ne_of_gt hlt)
+  simp only [representativesOfSize, representatives, Finset.filter_map, Finset.card_map]
+  change (representativeMasks.toFinset.filter fun m => (decode m).card = k).card = count
+  simp only [decode_card, filter_masks_eq_row k hk]
+  exact (List.toFinset_card_of_nodup hn).trans h.2
+
 /-- The four-, five-, and six-axis orbit counts. -/
 theorem representative_counts :
     (representativesOfSize 4).card = 51 ∧
     (representativesOfSize 5).card = 81 ∧
     (representativesOfSize 6).card = 106 := by
-  simp only [representativesOfSize, representatives, Finset.filter_map, Finset.card_map]
-  decide +kernel
+  exact ⟨count_of_mask_list 4 51 (by decide) (by decide +kernel),
+    count_of_mask_list 5 81 (by decide) (by decide +kernel),
+    count_of_mask_list 6 106 (by decide) (by decide +kernel)⟩
 
 end OMA.MDO4.ContactOrbitCover
