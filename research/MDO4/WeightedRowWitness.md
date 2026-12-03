@@ -9,6 +9,8 @@ Let \(U\) be unitary, \(w_\sigma\) its real signed determinant weights and \(B_{
 
 The weighted sum is the real part of \(\det(T\circ U)\overline{\det U}\), with \(\circ\) denoting entrywise multiplication. Its square is at most \(|\det(T\circ U)|^2\). Hadamard's inequality bounds the latter by the product of the squared row norms. For a zero row both sides vanish. For nonzero rows the formal proof normalizes them and applies \(\lambda\leq\exp(\lambda-1)\) to the nonnegative eigenvalues of their Gram matrix. Its trace equals the number of rows. Testing with the incidence matrix of one permutation recovers the individual atom-square bound. [Unitary row test](WeightedRowBound.lean) · [Marginal identity](Weights.lean)
 
+For complex entries write \(D(T)=\det(T\circ U)\overline{\det U}\). The weighted sum of the complex permutation products is \((D(T)+\overline{D(\overline T)})/2\). Both terms satisfy the same Hadamard bound. Thus the squared modulus of the weighted sum is at most \(\prod_i\sum_j B_{ij}|t_{ij}|^2\). Multiplying column \(j\) by \(d_j\) multiplies every permutation product by \(\prod_jd_j\), so the estimate holds for all column amplitudes as well. The lifted products in H2 use the four rows \(c,\ 1+c,\ \alpha+\beta c,\ 1\), where \(\alpha,\beta\) represent its real-linear functional. This gives a direct bound on their complex weighted mean. [Complex test and column scaling](WeightedRowBound.lean)
+
 For the all-orders relaxed law with denominator \(D=10000\), take
 
 \[

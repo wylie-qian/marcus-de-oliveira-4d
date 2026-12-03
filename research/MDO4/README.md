@@ -26,7 +26,7 @@ For distinct rows $i,j$, the mass assigning them to $a,b$ in that order minus th
 
 For any real array $t$, the signed variance of the assignment cost $\sum_i t_{i,\sigma(i)}$ is half a sum of squared moduli. The PR #44345 law gives variance $-2/3$ for a sum of two indicators. The all-orders example below satisfies the full covariance condition, as verified by a rank-nine integer Gram certificate. [Variance identity and exact certificates](AssignmentVariance.md)
 
-For arbitrary real entry multipliers \(t_{ij}\), the square of the signed mean of \(\prod_i t_{i,\sigma(i)}\) is at most \(\prod_i\sum_j B_{ij}t_{ij}^2\). A three-row integer test violates this bound for the all-orders relaxed law, for any choice of deleted row. It uses one conditional assignment and six permutations. [Weighted Hadamard inequality and exact test](WeightedRowWitness.md)
+For arbitrary complex entry multipliers \(t_{ij}\), the squared modulus of the signed mean of \(\prod_i t_{i,\sigma(i)}\) is at most \(\prod_i\sum_j B_{ij}|t_{ij}|^2\), including after independent column scaling. A three-row integer test violates this bound for the all-orders relaxed law, for any choice of deleted row. It uses one conditional assignment and six permutations. [Weighted Hadamard inequality and exact test](WeightedRowWitness.md)
 
 ## An exact test of the joint nonlinear relaxation
 
