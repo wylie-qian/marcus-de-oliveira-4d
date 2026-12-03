@@ -1,6 +1,7 @@
 """Verify the symmetric singleton slice of six-axis section 2."""
 
 from functools import lru_cache
+from itertools import product as cartesian_product
 
 from BlockCone import row_reduce
 from HoldenTriples import BLOCKS
@@ -210,6 +211,18 @@ def positive_coefficients(p):
     require(bool(p) and all(z>0 for z in p.terms.values()), 'Strict positivity from nonnegative coefficients')
 
 
+def positive_at_faces(p, degrees, ordered=False):
+    positive_coefficients(p)
+    # The three bounded coordinates may be zero, strictly interior, or one.
+    # In their homogeneous charts these choices select the lowest, all, or highest exponents.
+    for face in cartesian_product(range(3), repeat=3):
+        if ordered and face[1]==2 and face[2]!=0:
+            # When the smaller coordinate is one, both are one and z=0 suffices.
+            continue
+        require(any(all(s==1 or exp(m,j)==(0 if s==0 else degrees[j]) for j,s in enumerate(face))
+                    for m in p.terms), f'Maintain strict positivity at face {face}')
+
+
 def ordered_sign(p, swapped):
     """Order b,c and write d as one plus their minimum and a positive parameter."""
     x,y,z,t = a,b,c,d
@@ -221,14 +234,17 @@ def ordered_sign(p, swapped):
         small_den,large_den = large_den,small_den
     numerators=(x,small,large,1+2*y+(1+y)*t)
     denominators=(1+x,small_den,large_den,1+y)
-    cleared = substitute(p,numerators,denominators,size(p,4))
-    positive_coefficients(cleared)
-    require(any(exp(m,2)==0 for m in cleared.terms), 'Maintain strict positivity when b=c')
+    degrees = size(p,4)
+    cleared = substitute(p,numerators,denominators,degrees)
+    positive_at_faces(cleared,(degrees[0],sum(degrees[1:]),degrees[1 if swapped else 2]),ordered=True)
 
 
 def verify_root():
     axes,terms = read_sections()[6][2]
     require(axes==(0,1,2,3,4,9), 'The canonical coefficient order of row 2 must match')
+    coefficients=dict(terms)
+    require(len(coefficients)==len(terms) and all(
+        coefficients.get(m[:3]+(m[4],m[3],m[5]))==z for m,z in terms), 'The full section is symmetric in d,e')
     q = sum((k*product(x**e for x,e in zip((a,b,c,d,d,f),powers,strict=True))
              for powers,k in terms), ZERO)
     s,p = b+c,b*c
@@ -241,7 +257,8 @@ def verify_root():
     R+=d*d*(6+5*a-a*(a+1)*s-p)+(4+2*a)*d**3+d**4
     R+=f*((1+a*a-a)*(D*D-p)+a*(2*D-s))
     require(not (q-L*R), 'The d=e section factors as L times R')
-    positive_coefficients(substitute(R,(a,b,c,d,f),(1+a,1+b,1+c,ONE,ONE),size(R,5)))
+    degrees=size(R,5)
+    positive_at_faces(substitute(R,(a,b,c,d,f),(1+a,1+b,1+c,ONE,ONE),degrees),degrees[:3])
     return axes,fd,fn
 
 
@@ -272,6 +289,8 @@ def verify():
     require(not any(apply(J,u)), 'The explicit vector is height neutral')
     require(not any(substitute(p,(*X[:4],fn,P),(ONE,ONE,ONE,ONE,fd,K),(3,3,3,4,1,1))
                     for p in apply(H,u)), 'The explicit vector is in the Hessian kernel')
+    Hf=[[z.derivative(4) for z in row] for row in Hg]
+    require(not (bilinear(Hf,u,u)+2*fd**2), 'Strictly negative crossed derivative on the neutral vector')
 
     # Use the elementary height pivot and its eight neutral directions in coordinates 0 to 11.
     core=(0,2,3,6)
