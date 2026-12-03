@@ -170,7 +170,12 @@ calculation. [All 216 section certificates](GaleSectionValueChecks.lean)
 
 Let \(e\) be one of the thirteen ordinary block directions and \(Y_j\)
 one of the 35 rectangles. All 455 values \(Y_j(e)\) are zero, so
-\(Y_j(g+t e)=Y_j(g)+t v_j\). The 35 linear forms \(v_j\) have rank
+\(Y_j(g+t e)=Y_j(g)+t v_j\). Fixed Lean verifies the 455 null values
+and derives the five coefficients of \(R(g+t e)\) over every commutative
+ring and for every base score \(g\). The module compiled in 28.36 seconds
+and all four public results passed the three-axiom audit. [Ordinary-axis theorem](GaleAxisDegree.lean)
+
+The 35 linear forms \(v_j\) have rank
 four for each choice of \(e\). Choose the first four independent rows
 in the stored order and call their values \(u_0,u_1,u_2,u_3\). The
 other rows are integral linear combinations with coefficients in
@@ -204,6 +209,7 @@ public dependencies, use the repository-pinned Lean toolchain and run
 ```sh
 python -B research/MDO4/verify.py --lean-only GaleCanonicalMatching GaleQuarticContinuity
 python -B research/MDO4/verify.py --lean-only GaleSectionValueChecks GaleCanonicalBudget
+python -B research/MDO4/verify.py --lean-only GaleAxisDegree
 ```
 
 The ordered coefficient lists for all 276 sections have SHA-256

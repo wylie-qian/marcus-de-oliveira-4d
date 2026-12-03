@@ -37,6 +37,11 @@ private theorem row_axis (m : Fin 105) (a : Fin 13) :
   revert a
   fin_cases m <;> decide +kernel
 
+/-- The stored coefficient of a physical ordinary block is its actual matching coordinate. -/
+theorem ordinary_matching (a : Fin 13) (m : Fin 105) :
+    (rowAxes cachedRows[m.val]!)[a.val]! = extend (fun j => ordinaryInt a (basisIndex j)) m :=
+  row_axis m a
+
 private theorem cached_cell (j : Fin 35) (i : Fin 4) :
     (cachedCells[j.val]!)[i.val]! = (cells j i).val := by
   revert j i
