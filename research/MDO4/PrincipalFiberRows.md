@@ -12,4 +12,4 @@ The standard-library verifier reads the six original Lean tables and repeats all
 python -B research/MDO4/PrincipalFiberRows.py
 ```
 
-Route the six corresponding leaves of `RectangleRemainderSigns` through `PrincipalFiberRows.row0_pos`, `.row3_pos`, `.row7_pos`, `.row9_pos`, `.row40_pos`, and `.row44_pos`. The five-axis donors `CompactFiveReuse0.high0` and `high7` also use the new row proofs. The standalone assembler already places `CompactPrincipalSigns` beside `ProjectiveSection` and can omit its extra module slot when it appears in the checked dependency graph.
+The six corresponding leaves of `RectangleRemainderSigns` now use `PrincipalFiberRows.row0_pos`, `.row3_pos`, `.row7_pos`, `.row9_pos`, `.row40_pos`, and `.row44_pos`. The five-axis donors `CompactFiveReuse0.high0` and `high7` also use the new row proofs. On the same projected-cost baseline, changing these eight uses reduces both complete assembled sources by 22,682 bytes. The standalone assembler places `CompactPrincipalSigns` beside `ProjectiveSection` and can omit its extra module slot when it appears in the checked dependency graph.

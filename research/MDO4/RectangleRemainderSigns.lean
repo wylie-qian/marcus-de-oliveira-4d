@@ -1,4 +1,5 @@
 import MDO4.CompactOrdinarySigns
+import MDO4.PrincipalFiberRows
 
 /-! The ordinary section signs used outside the fifteen sections with a complete matching rectangle. -/
 namespace OMA.MDO4.RectangleRemainderSigns
@@ -26,12 +27,12 @@ set_option maxHeartbeats 70000000 in
 private theorem group0_pos (j : Fin 103) (hj : j ∈ group0) : PositiveOnBudget (axes j) (terms j) := by
   simp only [group0,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact SixPrincipalRow0.evaluate_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace0.Row3.row3_pos
+  · exact PrincipalFiberRows.row0_pos
+  · exact PrincipalFiberRows.row3_pos
   · exact SixPrincipalDFFCap.evaluate_pos
-  · exact SixPrincipalRow7.evaluate_pos
+  · exact PrincipalFiberRows.row7_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.SixCrossedRow8.evaluate_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight1.row9_pos
+  · exact PrincipalFiberRows.row9_pos
   · exact from_principal 11 1 5 (by decide +kernel) (by decide +kernel)
   · exact from_principal 12 0 1 (by decide +kernel) (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace2.Row13.row13_pos
@@ -74,11 +75,11 @@ set_option maxHeartbeats 70000000 in
 private theorem group2_pos (j : Fin 103) (hj : j ∈ group2) : PositiveOnBudget (axes j) (terms j) := by
   simp only [group2,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row40_pos
+  · exact PrincipalFiberRows.row40_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberDFF41.evaluate_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberDFF42.evaluate_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight1.row43_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row44_pos
+  · exact PrincipalFiberRows.row44_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected1.row45_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace0.Row48.row48_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected2.row50_pos

@@ -1,8 +1,7 @@
 import MDO4.CompactFiveProjection
 import MDO4.CompactFiveBase
-import MDO4.SixPrincipalRow0
+import MDO4.PrincipalFiberRows
 import MDO4.SixPrincipalDFFCap
-import MDO4.SixPrincipalRow7
 import MDO4.SixHarmonicPair
 import MDO4.CompactProductCrossed54
 
@@ -20,7 +19,7 @@ set_option maxHeartbeats 160000000
 
 private theorem high0 : PositiveOnBudget (SixSectionData.axes 0)
     (SixSectionData.terms 0) :=
-  SixPrincipalRow0.evaluate_pos
+  PrincipalFiberRows.row0_pos
 
 private theorem high4 : PositiveOnBudget (SixSectionData.axes 4)
     (SixSectionData.terms 4) :=
@@ -28,7 +27,7 @@ private theorem high4 : PositiveOnBudget (SixSectionData.axes 4)
 
 private theorem high7 : PositiveOnBudget (SixSectionData.axes 7)
     (SixSectionData.terms 7) :=
-  SixPrincipalRow7.evaluate_pos
+  PrincipalFiberRows.row7_pos
 
 private theorem high35 : PositiveOnBudget (SixSectionData.axes 35)
     (SixSectionData.terms 35) :=

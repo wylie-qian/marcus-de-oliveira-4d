@@ -14,9 +14,9 @@ GROUPS = (
     {52: 62, 59: 43, 62: 84, 68: 91, 70: 62},
 )
 PROVIDERS = {
-    0: ("SixPrincipalRow0", "evaluate_pos", ()),
+    0: ("PrincipalFiberRows", "row0_pos", ()),
     4: ("SixPrincipalDFFCap", "evaluate_pos", ()),
-    7: ("SixPrincipalRow7", "evaluate_pos", ()),
+    7: ("PrincipalFiberRows", "row7_pos", ()),
     14: ("CompactCheckedProjected0", "row14_pos_of_lower", (7,)),
     35: ("SixHarmonicPair", "evaluate_pos", ()),
     37: ("CompactChamberDFF37", "evaluate_pos_of_lower", (18,)),
