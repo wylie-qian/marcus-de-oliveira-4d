@@ -1,0 +1,286 @@
+import MDO4.KroneckerCertificate
+
+/-! A packed integer verifies an identity between homogeneous arithmetic expressions. -/
+namespace OMA.MDO4.GalePackedHomogeneous
+
+open scoped BigOperators Polynomial
+
+variable {n d : ℕ} {R : Type*} [CommRing R]
+
+/-- The degree is part of the expression type. -/
+inductive Expr (n : ℕ) : ℕ → Type
+  | zero (d : ℕ) : Expr n d
+  | constant : ℤ → Expr n 0
+  | var : Fin n → Expr n 1
+  | add {k : ℕ} : Expr n k → Expr n k → Expr n k
+  | scale {k : ℕ} : ℤ → Expr n k → Expr n k
+  | mul {k l : ℕ} : Expr n k → Expr n l → Expr n (k+l)
+
+namespace Expr
+
+instance : Add (Expr n d) := ⟨.add⟩
+instance : Zero (Expr n d) := ⟨.zero d⟩
+instance : Sub (Expr n d) := ⟨fun a b => .add a (.scale (-1) b)⟩
+
+/-- An explicit scalar multiplication keeps the homogeneous degree. -/
+instance : SMul ℤ (Expr n d) := ⟨.scale⟩
+
+def eval (x : Fin n → R) : {k : ℕ} → Expr n k → R
+  | _, .zero _ => 0
+  | _, .constant c => c
+  | _, .var i => x i
+  | _, .add a b => a.eval x+b.eval x
+  | _, .scale c a => (c : R)*a.eval x
+  | _, .mul a b => a.eval x*b.eval x
+
+@[simp] theorem eval_zero (x : Fin n → R) : (0 : Expr n d).eval x = 0 := rfl
+@[simp] theorem eval_constant (x : Fin n → R) (c : ℤ) :
+    (Expr.constant (n := n) c).eval x = (c : R) := rfl
+@[simp] theorem eval_var (x : Fin n → R) (i : Fin n) : (Expr.var i).eval x = x i := rfl
+@[simp] theorem eval_add (x : Fin n → R) (a b : Expr n d) :
+    (a+b).eval x = a.eval x+b.eval x := rfl
+@[simp] theorem eval_sub (x : Fin n → R) (a b : Expr n d) :
+    (a-b).eval x = a.eval x-b.eval x := by
+  change a.eval x + ((-1:ℤ) : R)*b.eval x = _
+  simp [sub_eq_add_neg]
+@[simp] theorem eval_scale (x : Fin n → R) (c : ℤ) (a : Expr n d) :
+    (c • a).eval x = (c : R)*a.eval x := rfl
+@[simp] theorem eval_mul (x : Fin n → R) (a : Expr n d) (b : Expr n e) :
+    (a.mul b).eval x = a.eval x*b.eval x := rfl
+
+@[simp] theorem eval_listSum (x : Fin n → R) (p : List (Expr n d)) :
+    p.sum.eval x = (p.map (eval x)).sum := by
+  induction p with
+  | nil => exact eval_zero x
+  | cons a p ih => simp only [List.sum_cons, List.map_cons, eval_add, ih]
+
+def mass : {k : ℕ} → Expr n k → ℕ
+  | _, .zero _ => 0
+  | _, .constant c => c.natAbs
+  | _, .var _ => 1
+  | _, .add a b => a.mass+b.mass
+  | _, .scale c a => c.natAbs*a.mass
+  | _, .mul a b => a.mass*b.mass
+
+end Expr
+
+private structure Term (n : ℕ) where
+  coefficient : ℤ
+  word : List (Fin n)
+
+private def Term.scale (c : ℤ) (t : Term n) : Term n := ⟨c*t.coefficient,t.word⟩
+private def Term.mul (a b : Term n) : Term n :=
+  ⟨a.coefficient*b.coefficient,a.word++b.word⟩
+
+private def terms : {k : ℕ} → Expr n k → List (Term n)
+  | _, .zero _ => []
+  | _, .constant c => [⟨c,[]⟩]
+  | _, .var i => [⟨1,[i]⟩]
+  | _, .add a b => terms a ++ terms b
+  | _, .scale c a => (terms a).map (Term.scale c)
+  | _, .mul a b => (terms a).flatMap fun t => (terms b).map (Term.mul t)
+
+private theorem word_length (e : Expr n d) (t : Term n) (ht : t ∈ terms e) :
+    t.word.length = d := by
+  induction e generalizing t with
+  | zero => simp [terms] at ht
+  | constant =>
+    have h := List.mem_singleton.mp ht
+    rw [h]
+    rfl
+  | var =>
+    have h := List.mem_singleton.mp ht
+    rw [h]
+    rfl
+  | add a b ha hb =>
+    rcases List.mem_append.mp ht with h | h
+    · exact ha _ h
+    · exact hb _ h
+  | scale c a ha =>
+    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp ht
+    exact ha s hs
+  | mul a b ha hb =>
+    obtain ⟨p,hp,ht⟩ := List.mem_flatMap.mp ht
+    obtain ⟨q,hq,rfl⟩ := List.mem_map.mp ht
+    simp only [Term.mul, List.length_append, ha _ hp, hb _ hq]
+
+private def sumTerms {A : Type*} [AddMonoid A] (f : Term n → A) (l : List (Term n)) : A :=
+  (l.map f).sum
+
+private theorem sumTerms_map_mul {A : Type*} [Semiring A] (f : Term n → A)
+    (hf : ∀ a b, f (a.mul b) = f a*f b) (a : Term n) (l : List (Term n)) :
+    sumTerms f (l.map (a.mul ·)) = f a*sumTerms f l := by
+  induction l with
+  | nil => simp [sumTerms]
+  | cons b l ih =>
+    change f (a.mul b)+sumTerms f (l.map (a.mul ·)) = f a*(f b+sumTerms f l)
+    rw [hf, ih, mul_add]
+
+private theorem sumTerms_append {A : Type*} [AddMonoid A] (f : Term n → A)
+    (p q : List (Term n)) :
+    sumTerms f (p++q) = sumTerms f p + sumTerms f q := by
+  simp [sumTerms]
+
+private theorem sumTerms_mul {A : Type*} [Semiring A] (f : Term n → A)
+    (hf : ∀ a b, f (a.mul b) = f a*f b) (p q : List (Term n)) :
+    sumTerms f (p.flatMap fun a => q.map (a.mul ·)) = sumTerms f p*sumTerms f q := by
+  induction p with
+  | nil => simp [sumTerms]
+  | cons a p ih =>
+    rw [List.flatMap_cons, sumTerms_append, sumTerms_map_mul f hf, ih]
+    simp [sumTerms, add_mul]
+
+private theorem sumTerms_scale {A : Type*} [Semiring A] (f : Term n → A) (c : ℤ) (y : A)
+    (hf : ∀ a, f (a.scale c) = y*f a) (p : List (Term n)) :
+    sumTerms f (p.map (Term.scale c)) = y*sumTerms f p := by
+  induction p with
+  | nil => simp [sumTerms]
+  | cons a p ih =>
+    change f (a.scale c)+sumTerms f (p.map (Term.scale c)) = y*(f a+sumTerms f p)
+    rw [hf, ih, mul_add]
+
+private def termValue (x : Fin n → R) (t : Term n) : R :=
+  (t.coefficient : R)*(t.word.map x).prod
+
+private theorem eval_terms (e : Expr n d) (x : Fin n → R) :
+    sumTerms (termValue x) (terms e) = e.eval x := by
+  induction e with
+  | zero => rfl
+  | constant | var => simp [terms, sumTerms, termValue, Expr.eval]
+  | add a b ha hb => rw [terms, sumTerms_append, ha, hb, Expr.eval]
+  | scale c a ha =>
+    rw [terms, sumTerms_scale (termValue x) c (c : R), ha, Expr.eval]
+    intro t
+    simp only [termValue, Term.scale, Int.cast_mul, mul_assoc]
+  | mul a b ha hb =>
+    rw [terms, sumTerms_mul, ha, hb, Expr.eval]
+    intro r s
+    simp only [termValue, Term.mul, Int.cast_mul, List.map_append, List.prod_append]
+    ring
+
+private def termMass (t : Term n) : ℕ := t.coefficient.natAbs
+
+private theorem mass_terms (e : Expr n d) : sumTerms termMass (terms e) = e.mass := by
+  induction e with
+  | zero => rfl
+  | constant | var => simp [terms, sumTerms, termMass, Expr.mass]
+  | add a b ha hb => rw [terms, sumTerms_append, ha, hb, Expr.mass]
+  | scale c a ha =>
+    rw [terms, sumTerms_scale termMass c c.natAbs, ha, Expr.mass]
+    intro t
+    exact Int.natAbs_mul _ _
+  | mul a b ha hb =>
+    rw [terms, sumTerms_mul, ha, hb, Expr.mass]
+    intro a b
+    exact Int.natAbs_mul _ _
+
+/-- A monomial uses the sum of the weights of its variables. -/
+def wordIndex (w : Fin n → ℕ) (l : List (Fin n)) : ℕ := (l.map w).sum
+
+/-- Equal encoded exponents identify the variables of two monomials up to order. -/
+def Separates (w : Fin n → ℕ) (d : ℕ) : Prop :=
+  ∀ p q : List (Fin n), p.length=d → q.length=d → wordIndex w p=wordIndex w q → p.Perm q
+
+private noncomputable def poly (w : Fin n → ℕ) (e : Expr n d) : ℤ[X] :=
+  sumTerms (fun t => Polynomial.monomial (wordIndex w t.word) t.coefficient) (terms e)
+
+private theorem product_packed (w : Fin n → ℕ) (b : ℤ) (l : List (Fin n)) :
+    (l.map (fun i => b^w i)).prod = b^wordIndex w l := by
+  induction l with
+  | nil => simp [wordIndex]
+  | cons i l ih =>
+    simp only [wordIndex, List.map_cons, List.sum_cons, List.prod_cons, pow_add] at ih ⊢
+    rw [ih]
+
+private theorem eval_poly (w : Fin n → ℕ) (b : ℤ) (e : Expr n d) :
+    (poly w e).eval b = e.eval (fun i => b^w i) := by
+  rw [← eval_terms]
+  simp only [poly, sumTerms, Polynomial.eval_listSum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t _
+  change (Polynomial.monomial (wordIndex w t.word) t.coefficient).eval b =
+    t.coefficient*(t.word.map (fun i => b^w i)).prod
+  rw [Polynomial.eval_monomial, product_packed]
+
+private theorem coeff_poly (w : Fin n → ℕ) (e : Expr n d) (k : ℕ) :
+    (poly w e).coeff k =
+      sumTerms (fun t => if wordIndex w t.word=k then t.coefficient else 0) (terms e) := by
+  rw [← Polynomial.lcoeff_apply k (poly w e)]
+  simp only [poly, sumTerms, map_list_sum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t _
+  change Polynomial.lcoeff ℤ k (Polynomial.monomial (wordIndex w t.word) t.coefficient) = _
+  rw [Polynomial.lcoeff_apply, Polynomial.coeff_monomial]
+
+private theorem mass_bound (w : Fin n → ℕ) (e : Expr n d) (k : ℕ) :
+    |(poly w e).coeff k| ≤ (e.mass : ℤ) := by
+  rw [coeff_poly, ← mass_terms e]
+  generalize terms e = l
+  induction l with
+  | nil => simp [sumTerms]
+  | cons a p ih =>
+    change |(if wordIndex w a.word = k then a.coefficient else 0) +
+        sumTerms (fun t => if wordIndex w t.word=k then t.coefficient else 0) p| ≤
+      ((termMass a+sumTerms termMass p : ℕ) : ℤ)
+    rw [Nat.cast_add]
+    refine (abs_add_le _ _).trans (add_le_add ?_ ih)
+    by_cases h : wordIndex w a.word=k
+    · rw [if_pos h, termMass, Int.abs_eq_natAbs]
+    · simp [h, termMass]
+
+private noncomputable def decoded (w : Fin n → ℕ) (x : Fin n → R) (d k : ℕ) : R :=
+  open Classical in
+  if h : ∃ p : List (Fin n), p.length=d ∧ wordIndex w p=k then (h.choose.map x).prod else 0
+
+private theorem decoded_index (hs : Separates w d) (x : Fin n → R) (l : List (Fin n))
+    (hl : l.length=d) : decoded w x d (wordIndex w l) = (l.map x).prod := by
+  classical
+  have h : ∃ p : List (Fin n), p.length=d ∧ wordIndex w p=wordIndex w l := ⟨l,hl,rfl⟩
+  rw [decoded, dif_pos h]
+  exact ((hs h.choose l h.choose_spec.1 hl h.choose_spec.2).map x).prod_eq
+
+private noncomputable def decodeHom (w : Fin n → ℕ) (x : Fin n → R) (d : ℕ)
+    (s : Finset ℕ) : ℤ[X] →+ R where
+  toFun p := ∑ k ∈ s, (p.coeff k : R)*decoded w x d k
+  map_zero' := by simp
+  map_add' a b := by simp [Polynomial.coeff_add, Int.cast_add, add_mul, Finset.sum_add_distrib]
+
+private theorem decode_poly (hs : Separates w d) (x : Fin n → R) (e : Expr n d)
+    (s : Finset ℕ) (hc : ∀ t ∈ terms e, wordIndex w t.word ∈ s) :
+    decodeHom w x d s (poly w e) = e.eval x := by
+  rw [← eval_terms]
+  simp only [poly, sumTerms, map_list_sum, List.map_map]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t ht
+  change (∑ k ∈ s, (((Polynomial.monomial (wordIndex w t.word)) t.coefficient).coeff k : R)*
+    decoded w x d k) = termValue x t
+  simp [Polynomial.coeff_monomial, apply_ite Int.cast, ite_mul, hc t ht,
+    termValue, decoded_index hs x t.word (word_length e t ht)]
+
+/-- Check a coefficient mass bound and the equality at one encoded integer point. -/
+def check (w : Fin n → ℕ) (b : ℤ) (p q : Expr n d) : Bool :=
+  decide (0 < b) && decide ((p.mass : ℤ)+(q.mass : ℤ) < b) &&
+    decide (p.eval (fun i => b^w i) = q.eval (fun i => b^w i))
+
+/-- A checked comparison proves the identity over every commutative ring. -/
+theorem eval_eq_of_check (hs : Separates w d) (b : ℤ) (p q : Expr n d)
+    (h : check w b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨hb, hm⟩, hv⟩ := h
+  have hzero : poly w p - poly w q = 0 :=
+    KroneckerCertificate.polynomial_eq_zero_of_eval_zero _ hb
+      (fun k => by
+        rw [Polynomial.coeff_sub]
+        exact ((abs_sub _ _).trans (add_le_add (mass_bound w p k) (mass_bound w q k))).trans_lt hm)
+      (by simpa only [Polynomial.eval_sub, eval_poly] using sub_eq_zero.mpr hv)
+  let s := ((terms p ++ terms q).map fun t => wordIndex w t.word).toFinset
+  have hs₀ (t : Term n) (ht : t ∈ terms p) : wordIndex w t.word ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_left _ ht,rfl⟩)
+  have hs₁ (t : Term n) (ht : t ∈ terms q) : wordIndex w t.word ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_right _ ht,rfl⟩)
+  rw [← decode_poly hs x p s hs₀, ← decode_poly hs x q s hs₁, sub_eq_zero.mp hzero]
+
+end OMA.MDO4.GalePackedHomogeneous
