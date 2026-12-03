@@ -132,7 +132,7 @@ def make_open_filter(sources, required):
     return filter_open
 
 
-def selected_modules(build, inventory, ordinary, parent, include_solution=True):
+def selected_modules(build, inventory, ordinary, parent, include_solution=True, *, root_module="FourDimensional"):
     src = build / "MDO4"
     source_rows = inventory.read_text(encoding="utf8").splitlines()
     required = {line.split("\t")[1] for line in source_rows}
@@ -167,7 +167,7 @@ def selected_modules(build, inventory, ordinary, parent, include_solution=True):
 
     if parent:
         visit("ChildReduction")
-    visit("FourDimensional")
+    visit(root_module)
     if set(order) != selected:
         raise ValueError(f"Missing modules in source order: {selected-set(order)}")
     stages = [(mod, early[mod], False) for mod in order if mod in early]
