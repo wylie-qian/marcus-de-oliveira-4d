@@ -1,0 +1,12 @@
+import OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1
+import MDO4.PrincipalCrossedCatalogProjected14Budget
+import MDO4.PrincipalCrossedDirectRestBudget
+
+/-! Compose the two smaller checked providers at the exact closed catalog signature. -/
+theorem OMA.solution : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H2_R1.H1 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H2_R1_H1_R1.main
+    OMA.MDO4.PrincipalCrossedCatalogProjected14Budget.budget
+    OMA.MDO4.PrincipalCrossedDirectRestBudget.budget
+
+#check _root_.OMA.solution
+#print axioms _root_.OMA.solution

@@ -1,0 +1,22 @@
+{
+  "seconds": 393.97,
+  "bytes": 521578,
+  "sha256": "a64b79a34a6ccf1a1c167b683839d3ebb1a725d857ae581103a5834418d510e3",
+  "verdict": {
+    "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+    "type": "step",
+    "problem": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+    "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    "needsReduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMASubmission_1129.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMASubmission_1129.lean:5557:55: warning: This simp argument is unused:\n  Complex.star_def\n\nHint: Omit it from the simp argument list.\n  [apply] simp [rectangle, volume, Complex.mul_re, Complex.mul_im]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMA_AUDIT_7d6f0bce06121fcb77d957e1ae383ad3\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+}

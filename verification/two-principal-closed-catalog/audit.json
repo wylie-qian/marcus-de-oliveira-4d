@@ -1,0 +1,35 @@
+{
+  "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H2_R1.H1",
+  "theorem": "OMA.solution",
+  "seconds": 29.62,
+  "source_sha256": "d4811c9640415b0b8a6b8d8e7a3a14041010375073d2358fc406f1eaf5fcb698",
+  "log_sha256": "329cbc6a133d50e51358d5ec342e460c1147210a8341f2cc6b17f7224e4a1dfe",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+  "files": {
+    "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.lean": {
+      "bytes": 469992,
+      "seconds": 663.41,
+      "sha256": "3a7e38add886bd3ceb63bc17ac07c911a9b439e1a408293312c21624303dbb65",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.lean"
+    },
+    "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.lean": {
+      "bytes": 519055,
+      "seconds": 415.42,
+      "sha256": "de592b90884b8cdd85c422fb353e684e8263281ce9b1f67fbd5c860062adff3e",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.lean"
+    },
+    "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean": {
+      "bytes": 4123,
+      "seconds": 59.19,
+      "sha256": "caeed3671d4c9d0a7fe053432924c2a1bf369ea30bff72f818a9424ba3af51a9",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean"
+    }
+  },
+  "providers": {
+    "PrincipalCrossedCatalogProjected14Budget.lean": "e580fc0a8e2518a5af600a08d3491bf864a69288b51a64892eedfceb592431a2",
+    "PrincipalCrossedDirectRestBudget.lean": "e471e6968a410c49d18663a417bc05bb30230e69d30379ba8296c828c408c3a0",
+    "PrincipalCrossedDirectRestSigns.lean": "53c071f9ef74c3683e5c9fd2d793332b8d23caa49ba19a5ba463cf3bb94185e9",
+    "PrincipalCrossedFaceProduct.lean": "dd0cfd720aa473c809db6f89e0d1fd0b6326df5d30696478d5bce3edc7144b12"
+  }
+}

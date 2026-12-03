@@ -1,0 +1,2 @@
+OMA.MDO4.OnePrincipalClosedEntireCatalog.budget: 2757 local constants in 92 modules. All referenced constants resolve.
+'OMA.MDO4.OnePrincipalClosedEntireCatalog.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
