@@ -324,6 +324,97 @@
       "seconds": 195.14,
       "sha256": "8a1d15cfa31a8df133185c514374a6ba654f0ad8c8f452619b1eee165aa79ece",
       "git_blob": "52c58c92ffc4a8881e356897e9a080f53a836cfc"
+    },
+    "principal_many_row94": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.H2",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.lean",
+      "bytes": 467298,
+      "seconds": 464.17,
+      "sha256": "9db75f5895870881c9370a47260ac63eb0ef5e3052ee5d125125de06ff37b99b",
+      "git_blob": "3bf0d2abb1d75452027f3147f12e6afa8044d08c"
+    },
+    "three_principal_one_crossed_orbits": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1.H1",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H1_R1.main",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+      "bytes": 7277,
+      "seconds": 44.2,
+      "sha256": "71e13f2a8ef52caf592171f0fc634a0c4f840e610335e53981c78a31fde0a5f4",
+      "git_blob": "80c30414dbd39d296a1ce86f73ea3a7231575324"
+    },
+    "three_principal_two_crossed_orbits": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1.H2",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H2_R1.main",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
+      "bytes": 7417,
+      "seconds": 49.95,
+      "sha256": "22f2ab590400d5cd98fb28aa4a9137636a7f6a41e4773d79ae75eb865c842066",
+      "git_blob": "89c8d89ad98cc8b0f3a9384fb3c405d16b506559"
+    },
+    "principal_many_row93": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.lean",
+      "bytes": 519565,
+      "seconds": 353.52,
+      "sha256": "126a2b6a4f4bb7ad8ea5fe7ee3129187bb6053edabf877e842bdb1fd2101723c",
+      "git_blob": "d63aa142f69f97c0aeae92e905b15bd8e395c4be"
+    },
+    "three_principal_two_crossed_normalization": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H2_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1.lean",
+      "bytes": 32000,
+      "seconds": 117.64,
+      "sha256": "fa99648054c70dae7f732781600c27ae49ea813eec7d313514ac3d09ede9728d",
+      "git_blob": "5046557395f35708c4d74d371e161d0593c28ea9"
+    },
+    "three_principal_saturated_row9": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.R1.H3.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H3_R1.H3",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.R1.H3.lean",
+      "bytes": 392013,
+      "seconds": 522.48,
+      "sha256": "17cd2bf5cb1c0a21a3a8f2bc407bd6df72856e45b51858cc3e33d0ec2dc843a0",
+      "git_blob": "12fda0eb10fefb7dc1bd8b392ba518efe5cb2383"
+    },
+    "three_principal_saturated_row10": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.R1.H4.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H3_R1.H4",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H3.R1.H4.lean",
+      "bytes": 427007,
+      "seconds": 401.92,
+      "sha256": "ed831540e693117357ec8fb2a2b385c9c2ee8c83f83b3c27299233ba4a6c6f41",
+      "git_blob": "0ed88ee03be4da2fc92daeeeb38f5f522b3c04b3"
     }
   },
   "completed_subtrees": {
@@ -339,7 +430,75 @@
       "proofs_total_bytes": 1600101,
       "including_reduction_bytes": 1607384,
       "largest_file_bytes": 518568,
-      "verification": "local unmodified registry checker at the exact reduction and four child types"
+      "verification": "local unmodified registry checker at the exact reduction and four child types",
+      "composed_entry": {
+        "theorem": "OMA.solution",
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2",
+        "seconds": 28.56,
+        "exit": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "files": {
+          "PrincipalPairComposition.lean": {
+            "archived": "verification/principal-pair-composition/PrincipalPairComposition.lean",
+            "bytes": 863,
+            "sha256": "968e4e0f02b8ce136146595e440107a8eda1d79a9f5b80fa592ec5c1a72f9664"
+          },
+          "lean.log": {
+            "archived": "verification/principal-pair-composition/lean.log",
+            "bytes": 188,
+            "sha256": "ffcf13480a15f645881039152533d0814a8ad9ce88deed9b623d5f8ab1b28e34"
+          },
+          "MDO4/PrincipalPairRegistry.lean": {
+            "archived": "verification/principal-pair-composition/MDO4/PrincipalPairRegistry.lean",
+            "bytes": 1228,
+            "sha256": "0218a243eb7628fe4d18d64f6423976145329ea39f543b5a1e0fb9a48d540a00"
+          }
+        }
+      }
+    },
+    "principal_free": {
+      "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+      "locally_closed": true,
+      "accepted_proofs": 10,
+      "accepted_reductions": 4,
+      "proof_bytes": 3796049,
+      "all_files_bytes": 3820441,
+      "largest_file_bytes": 519565,
+      "pending_steps": [],
+      "entry_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1.H1",
+      "composed_entry": {
+        "theorem": "OMA.solution",
+        "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1.H1",
+        "seconds": 41.91,
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "exit": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "files": {
+          "PrincipalFreeComposition.lean": {
+            "archived": "verification/principal-free-composition/PrincipalFreeComposition.lean",
+            "bytes": 4198,
+            "sha256": "18fe6a40f9558bd94645af58427a65e05c8fe0122426b1ff0b31c3438bddaa43"
+          },
+          "lean.log": {
+            "archived": "verification/principal-free-composition/lean.log",
+            "bytes": 180,
+            "sha256": "33bbc6f8c651d3024d9a1478f1cbb95ccd56cb3cf9d4cfa10c1ca15dc0cec5e8"
+          },
+          "MDO4/Row96ClosedLeaf.lean": {
+            "archived": "verification/principal-free-composition/MDO4/Row96ClosedLeaf.lean",
+            "bytes": 1999,
+            "sha256": "9fa0327384afd5213e1671b1da565b574ee135d6aeb27fc546d19de635132a9e"
+          }
+        }
+      }
     }
   }
 }
