@@ -1,0 +1,11 @@
+# One singleton and five four-cycles
+
+`PairedMixedSingleton.budgetOn` covers the six-axis section `(3,7,8,9,10,11)` (row 101 of `SixSectionData`). The argument keeps the exact signed-factor identity for this section and uses one paired Plücker discriminant in place of the root-family and Hessian-signature argument.
+
+Write the six section coefficients as $(a,b,c,d,e,f)$ in this order. The signed factor is a cubic in $a$ whose three positive-power coefficients are nonnegative on the nonnegative orthant. Set $N=2ce$ and $D=ce+c+e$. Multiplying the factor at $a=N/D$ by $D^3$ gives 749 positive coefficients. The monomial $e^3$ makes the bound strict. As a result, every nonnegative root satisfies $a<N/D$ and admits $a=Nu/(D(1+u))$ for $u\geq 0$.
+
+The matching cubic identifies the common height through $mK=P_0+a(1+c)(1+e)$, with $K=(1+b+c)(1+d+e+f)+(d+e)f$. On eliminating $m$, the pairing with distinguished pairs $(0,3)$ and $(6,7)$ has three products $A,B,C$ as in `PairedMixedSingletonSigns`. Its discriminant equals $(A-B-C)^2-4BC$. In the chart above, multiplying the negative of this discriminant by $D^2(1+u)^2$ gives 816 positive coefficients, including the strict monomial $cde^2f$. Any rank-two matching lift would give a nonnegative discriminant by `PairedMatchingReference.nonneg_of_rank_two`.
+
+Run `python -B PairedRow101Cap.py` to expand both signs with integer arithmetic from the section table and the 105 matching coordinates. The two Lean modules independently certify the signs with the packed coefficient checker and combine them with the exact section square. The fixed Lean runs took 91.89 seconds for the sign module and 25.67 seconds for the budget module. The public budget and both original entry declarations passed the axiom audit with `propext`, `Classical.choice`, and `Quot.sound`.
+
+An isolated assembly comparison changed only the row-101 route and used the same pure-cycle, section-decoding, and chart-remainder changes on both sides. The resulting H2 and parent candidates measured 2,490,557 and 2,534,032 bytes, saving 15,856 bytes each. The original entry types were checked in separate modules. The assembled candidates remain above the 512 KiB single-file limit.

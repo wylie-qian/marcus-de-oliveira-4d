@@ -24,7 +24,6 @@ def cleared_rectangles(axes):
     squares = [multiply(v, v) for v in forms]
     k = divide_exact(add(*(scale(v, s * u) for s, u, v in zip(SIGNS, ONES, squares, strict=True))), {ZERO: 2})
     h = divide_exact(add(*(scale(multiply(v, w), s) for s, v, w in zip(SIGNS, forms, squares, strict=True))), {ZERO: 6})
-    require(k == monomials("abcdef", "1 d e f de df ef"), "The quadratic height must be positive")
     scaled = [add(scale(h, u), scale(multiply(k, v), -1)) for u, v in zip(ONES, forms, strict=True)]
     # The quadratic height coefficient of each covering rectangle is zero.
     # Divide the rectangle evaluated on K*score by K to keep K*rectangle(score).
@@ -51,6 +50,7 @@ def verify():
     axes, terms = read_sections()[6][96]
     require(axes == (3, 4, 5, 8, 9, 11), "Incorrect row-96 indexing")
     k, rectangles = cleared_rectangles(axes)
+    require(k == monomials("abcdef", "1 d e f de df ef"), "The quadratic height must be positive")
     q = dict(terms)
     residual = q
     for variable, label in zip("def", PAIRED_LABELS, strict=True):
