@@ -779,6 +779,32 @@
       "seconds": 105.0,
       "sha256": "54e7e152855d47f87e7855adc1e153fbae47943b13a73afe072e41399f53a49b",
       "git_blob": "8dc6282b582b839fdec4e3f72171fc66977b0342"
+    },
+    "one_principal_dense_matching_87_88": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H4_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.lean",
+      "bytes": 384369,
+      "seconds": 345.75,
+      "sha256": "8767609885730fefc4ecaf3689005fa34cf79449c965c7dabecf771c1d022b4d",
+      "git_blob": "68c6d62e383540ebcd97ab936177bf471f35446a"
+    },
+    "two_principal_dense_matching_38_46": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.lean",
+      "bytes": 516238,
+      "seconds": 978.94,
+      "sha256": "ae2d9b59a9acb6467df76cad153cbd5abe2b6f000da6df2a08abb5d82a4f3590",
+      "git_blob": "44d7db040d599486aea096e7603bf4718c35140c"
     }
   },
   "completed_subtrees": {
