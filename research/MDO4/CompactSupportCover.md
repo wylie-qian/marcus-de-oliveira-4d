@@ -37,6 +37,8 @@ determinant certificates, and the reverse H2 implications. It checks
 the lower-support theorem and the two forward wrappers, whose
 full-size six-axis budgets are parameters.
 
+The 103 full six-axis entries and three explicitly listed five-cycle faces exhaust the 106 six-axis representatives. Their masks are distinct, and all have six axes. In the original zero-based axis labels the three faces are `{3,4,7,8,10,11}`, `{3,4,7,8,11,12}`, and `{3,7,8,9,10,12}`. Symmetries 10, 10, and 7 carry them into the five-cycle support. The forward implication uses these witnesses directly. [Coverage and witnesses](SixBudgetTable.lean) · [Application to H2](CompactSupportCoverCertified.lean)
+
 The standard-library checker reconstructs every witness from the
 24 Lean permutations and the six-axis section table.
 

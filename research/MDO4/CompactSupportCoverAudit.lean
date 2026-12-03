@@ -33,10 +33,14 @@ private def audit : CommandElabM Unit := do
       ``OMA.MDO4.CompactSupportCoverCertified.four_of_rows]
   let seen := declarationDependencies env entries
   let deps := seen.toArray
-  unless seen.contains ``OMA.MDO4.SixSignCases.evaluate_pos &&
+  unless seen.contains ``OMA.MDO4.RectangleRemainderSigns.evaluate_pos &&
       seen.contains ``OMA.MDO4.SixKroneckerValue.square_of_mem &&
       seen.contains ``OMA.MDO4.NineMaximizers.evaluate_pos_table do
     throwError "The declaration traversal did not reach the expected six-axis and face signs"
+  unless seen.contains ``OMA.MDO4.SixBudgetTable.row_of_residual do
+    throwError "The forward cover did not use the 103 rows and three explicit five-cycle witnesses"
+  if seen.contains ``OMA.MDO4.FiniteBudgetTarget.residual_counts then
+    throwError "The forward cover still computes the four residual cardinalities"
   if seen.contains ``OMA.MDO4.SevenContactTarget.canonical_budget_support_of_remaining_H2 ||
       seen.contains ``OMA.MDO4.remaining_H2_iff_four then
     throwError "The positive implications still import a reverse implication"

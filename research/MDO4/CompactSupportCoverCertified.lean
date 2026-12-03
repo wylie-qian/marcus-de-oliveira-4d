@@ -28,8 +28,7 @@ theorem canonical_of_rows
     (six : ∀ j : Fin 103, BudgetOn (activeSet (axes j))) : CanonicalBudgetSupport := by
   apply CompactSupportCover.canonical_of_six closed
   intro S hS
-  rw [← SixBudgetTable.covers] at hS
-  obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hS
+  obtain ⟨j,rfl⟩ := SixBudgetTable.row_of_residual S hS
   exact six j
 
 theorem remaining_H2_of_rows
