@@ -1,0 +1,13 @@
+{
+  "upstream": "lefttosolve2/open-math-agents",
+  "owner": "wylie-qian",
+  "reduction": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1",
+  "public_source": {
+    "url": "https://github.com/wylie-qian/open-math-agents/blob/0517f64950db3804d0597743a59db635ce3ae8b1/reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+    "commit": "0517f64950db3804d0597743a59db635ce3ae8b1",
+    "git_blob": "65a4fb455cb703eb60ab431a52a80d2674e67816",
+    "sha256": "bc3a5be5948db1ef3547eb035ba51be99bf73ec00db0f2f76e95075bfbf612d4",
+    "bytes": 3985
+  },
+  "pull_requests": {}
+}

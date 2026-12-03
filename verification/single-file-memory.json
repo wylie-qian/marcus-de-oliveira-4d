@@ -105,6 +105,23 @@
       "seconds": 410.72,
       "source_sha256": "7a80eb73805436a42643a81d0403e9765b1c2e1984085341c6371301e3ff9d25",
       "peak_working_set_bytes": 6842454016
+    },
+    "first_chart_10500mb": {
+      "source_sha256": "7a80eb73805436a42643a81d0403e9765b1c2e1984085341c6371301e3ff9d25",
+      "tested_prefix_bytes": 510773,
+      "input_candidate_bytes": 2104294,
+      "theorem": "PrincipalFiberRows.checked0_0",
+      "threads": 1,
+      "memory_mb": 10500,
+      "seconds": 422.93,
+      "exit": 0,
+      "peak_working_set_bytes": 8111783936,
+      "peak_commit_bytes": 13464031232,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   }
 }
