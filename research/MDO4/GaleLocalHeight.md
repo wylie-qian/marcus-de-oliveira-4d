@@ -43,10 +43,18 @@ nonzero or direct exclusion checks is still needed to supply `LocalCases`
 through this route. The existing unconditional modular proof supplies the
 canonical unitary budget by a separate finite argument. [Unconditional branch and official checker results](OriginalEntries.md)
 
+The Lean expressions `squaredMoment`, `cubedMoment` and `octic` calculate
+the original \(K,C,R\) from any homogeneous linear expressions for the 105
+matching coordinates. Their evaluation theorems hold over every commutative
+ring. The `eval_shifted` theorem gives the coordinates at a variable height.
+These results connect the packed homogeneous identity checker to the actual
+spectral equations. [Circuit and evaluation theorems](GaleSectionCircuit.lean) · [Packed homogeneous checker](GalePackedHomogeneous.lean)
+
 From the repository root, using its pinned Lean installation and Python with
 `python-flint==0.9.0`, run
 
 ```sh
 python -B research/MDO4/verify.py --lean-only GaleLocalHeight
+python -B research/MDO4/verify.py --lean-only GaleSectionCircuit
 python -B -OO research/MDO4/GaleLocalHeight.py
 ```
