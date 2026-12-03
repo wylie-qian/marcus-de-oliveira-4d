@@ -135,7 +135,8 @@ def selected_modules(build, inventory, ordinary, parent):
     sources = {p.stem: strip_comments(p.read_text(encoding="utf8")) for p in src.glob("*.lean")}
     reduction = HERE.parents[1]/"reductions"/(PARENT+".R1.lean")
     sources["ChildReduction"] = strip_comments(reduction.read_text(encoding="utf8"))
-    filter_open = make_open_filter(sources, required)
+    early_names = {row.split("\t")[1] for row in early_rows}
+    open_filters = (make_open_filter(sources, early_names), make_open_filter(sources, required))
     seen, order = set(), []
 
     def visit(mod):
@@ -156,6 +157,7 @@ def selected_modules(build, inventory, ordinary, parent):
     stages += [(mod,late.get(mod,set()),True) for mod in order if mod in late or mod == "CompactOrdinarySigns"]
     output = {}
     for mod, chosen, later in stages:
+        filter_open = open_filters[int(later)]
         key = mod + "~late" if mod in output else mod
         if mod == "CompactOrdinarySigns":
             output[key] = PUBLIC_ENTRY + "\n"

@@ -5,6 +5,7 @@ import re
 import SparseTermEncoding as sparse
 from CompactPrincipalSigns import GROUPS, data_source, render, simplex_vertices
 from SectionTree import FAMILIES, read_sections, render_data, shared_trees, source_section
+from standalone.source import strip_comments
 from verify import HERE
 
 
@@ -15,7 +16,7 @@ DECL = re.compile(r"^(?:(?:private|noncomputable|local|protected) )*"
 
 
 def inline(body):
-    return re.sub(r"^import [^\n]+\n", "", body, flags=re.M).strip() + "\n\n"
+    return re.sub(r"^import [^\n]+\n", "", strip_comments(body), flags=re.M).strip() + "\n\n"
 
 
 def principal_modules():
@@ -84,7 +85,7 @@ def pack(modules, principals, tree):
         modules["ProjectiveSection~late"] = ""
     if tree:
         modules["SectionPolynomial"] += (inline((HERE / "SectionTree.lean").read_text(encoding="utf8")) +
-                                         re.sub(r"^import [^\n]+\n", "", tree, flags=re.M) + "\n")
+                                         inline(tree))
         for s, name, count in FAMILIES:
             owners = [m for m in modules if m.split("~")[0] == name+"SectionData" and "def terms :" in modules[m]]
             if len(owners) > 1:
