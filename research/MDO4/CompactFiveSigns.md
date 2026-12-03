@@ -57,3 +57,13 @@ The dispatcher takes 21.27 seconds and the audit takes 24.33 seconds.
 `#print axioms` reports `propext`, `Classical.choice` and `Quot.sound`
 for both `CompactFiveProjection.positive_face` and
 `CompactFiveSigns.evaluate_pos`.
+
+With the two face transfers and the finite curve parameter passed through
+the contact-growth argument, the complete H2 source falls from 2,104,294 to
+2,089,367 bytes. Its parent falls from 2,147,769 to 2,132,842 bytes.
+The original entries reach 10,309 and 10,360 local constants, respectively,
+and each reports the three axioms above. The entry for row 3 has no
+`FiveGraphPrincipal` dependency. The two-singleton proof still uses the
+coefficient inequalities from `FivePrincipalBernstein`. Both full sources
+are above the registry's 524,288-byte limit. [Curve parameter](AffineCurveDensity.md) ·
+[Original entry checks](OriginalEntries.md)
