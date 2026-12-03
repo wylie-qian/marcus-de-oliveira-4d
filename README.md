@@ -90,7 +90,7 @@ For the modular composition, build the research modules with the pinned toolchai
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `04a178f47d7f4697241baa2cb94edb366332c817`. Its 494 research commits were copied from the original working branch through `cbde46ba4ceaf4062d31d3a72d96a5d0d49e6304`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `83c80ed8c586ebcb589fec6989ab0b75da2700c2`. Its 496 research commits were copied from the original working branch through `bae03f03fd834007b6411a8178cc3f896e0921f5`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
