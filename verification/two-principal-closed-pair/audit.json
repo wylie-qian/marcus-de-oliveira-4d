@@ -1,0 +1,46 @@
+{
+  "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2",
+  "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H2_R1.H2",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "seconds": 34.84,
+  "theorem": "OMA.solution",
+  "exit": 0,
+  "source_sha256": "6848fb6de6ee3484926de45d912b39b441ac8664ab03da6a2571f8a9225b7a1b",
+  "log_sha256": "53637365c74f4060cfab26a6f5cf0768079904b345a1b585c66208b66e1601c7",
+  "files": {
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean": {
+      "bytes": 5098,
+      "sha256": "74883d8c39ccc699593b49a4500c57ba6db5a7ed4398855963f19a38a8a2a6b3",
+      "seconds": 104.92
+    },
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean": {
+      "bytes": 5481,
+      "sha256": "348a12ef828c742c3a028673d71ebbc5a22e16e2c1835df7de5920ed465db8ee",
+      "seconds": 143.03
+    },
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean": {
+      "bytes": 461839,
+      "sha256": "15e5a4c4db752a0a2fd113f6759918e9bbabb777abc0e0aebe576672fe312211",
+      "seconds": 292.72
+    },
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean": {
+      "bytes": 521484,
+      "sha256": "34c1ffa2ee552f353443e3f9f3d94764a26f58d48c0461973cbbdd3050a11afa",
+      "seconds": 290.52
+    },
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.lean": {
+      "bytes": 497204,
+      "sha256": "570879341942ce2bcc19a1eb3d4ad8c408b0d9da14594f21e4b9a716881b7f21",
+      "seconds": 349.44
+    },
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.lean": {
+      "bytes": 514303,
+      "sha256": "750c064ed8d65cc204612dc39b46a4c8001d83336fd1d9c7908b3034e539f5c3",
+      "seconds": 354.06
+    }
+  },
+  "modules": {
+    "Section41Cases": "c19b354dccd95f894c7a8f2bc6a226f80e3e9dd853a9cbd5c0e90ec424f2d46a",
+    "TwoPrincipalProjected45": "d82e2c41848bc661cceb5a8f14865190894db2a3d27bff11ef34d0650b1d7c4f"
+  }
+}
