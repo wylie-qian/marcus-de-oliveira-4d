@@ -298,6 +298,51 @@ def factor_sections(sections, splits):
     return factors
 
 
+def packed_value(p):
+    """Evaluate at the eight-bit base with row axes in decreasing place order."""
+    total = 0
+    for m,c in p.items():
+        address = 0
+        for e in m:
+            require(0 <= e < 4, "Packed quotient exponent outside the radix")
+            address = 4*address+e
+        total += c << (8*address)
+    return total
+
+
+def packed_digits(n, size):
+    p = {}
+    for address in range(4**size):
+        if not n:
+            break
+        c = (n+128)%256-128
+        n = (n-c)//256
+        if c:
+            m = tuple(reversed(decode_powers(address,size,4)))
+            p[m] = c
+    require(n == 0, "Packed quotient overflow")
+    return p
+
+
+def verify_packed_quotients(sections, factors):
+    """Replay the compact quotient candidate on every used factor in order."""
+    count = maximum = 0
+    for axes, p in sections.items():
+        ordered_factors = [f for f,n in factors[axes] for _ in range(n)]
+        for f in ordered_factors[:-1]:
+            numerator, denominator = packed_value(p), packed_value(f)
+            require(denominator != 0, "Zero packed divisor")
+            q, remainder = divmod(numerator,denominator)
+            h = packed_digits(q,len(axes))
+            require(remainder == 0 and multiply(f,h) == p, "Wrong packed quotient")
+            count += 1
+            maximum = max(maximum,max(map(abs,h.values())))
+            p = h
+        if ordered_factors:
+            require(p == ordered_factors[-1], "Wrong final packed factor")
+    return count,maximum
+
+
 def principal_slack(p, axes, a, degree=DEGREE):
     other = tuple(i for i,b in enumerate(axes) if b < 3 and b != a)
     require(a in axes and a < 3 and other, "Invalid principal substitution")
@@ -436,7 +481,10 @@ def verify():
                 all(type(c) is int and c and sum(m) <= DEGREE for m,c in p.items()), "Invalid split table")
         splits[a] = p
     require(len(splits) == 16, "Unexpected factor-split table")
-    factors = factor_sections(section_tables(),splits)
+    sections = section_tables()
+    factors = factor_sections(sections,splits)
+    quotient_count, largest_coefficient = verify_packed_quotients(sections,factors)
+    require((quotient_count,largest_coefficient) == (755,32), "Unexpected packed quotient scan")
     checker = Signs(factors,certificate["products"])
     direct = [checker.row(mask,proof) for mask,proof in certificate["recursive"]]
     conditional = [checker.row(mask,proof) for mask,proof in certificate["conditional"]]
@@ -457,6 +505,7 @@ def verify():
         if closure(direct+conditional,seed_basis-{a}) >= signed:
             seed_basis.remove(a)
     print(f"276 sections, {len(splits)} additional splits and {len(signed)} exact six-axis signs")
+    print(f"{quotient_count} exact packed divisions, maximum intermediate coefficient {largest_coefficient}")
     print(f"{len(filename.read_bytes()):,} data bytes")
     print("Strict-positive rows:", sorted(SIX_ROWS[a] for a in signed if a in SIX_ROWS))
     print("Pure supports:", sorted(signed-SIX_ROWS.keys()))

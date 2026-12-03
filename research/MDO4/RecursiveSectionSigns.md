@@ -131,7 +131,14 @@ The remaining ordinary rows are
 
 In Lean, the computed-remainder rule is already available as
 `CompactChamberTable.expression_pos` after multiplying by a positive
-common denominator. The factor and sign reconstruction here have
-an exact standard-library replay. Generating the tables from the
-quartic and checking this whole recursive registry in the Lean kernel
-are separate from that replay. [Computed-remainder rule](CompactChamberTable.lean)
+common denominator. For the cofactor rule, the same program checks all
+755 divisions from an eight-bit packed evaluation. The largest
+intermediate absolute coefficient is 32. The Lean interface computes
+a candidate by one integer division and applies the existing
+factorization check to verify the resulting product over every
+commutative ring. The audit checks the 112-term cofactor of five-axis
+row 18, supplying only its two-term divisor. The complete recursive
+sign registry has the standard-library replay above.
+[Computed-remainder rule](CompactChamberTable.lean) ·
+[Cofactor interface](RecursiveFactorValue.lean) ·
+[Lean audit](RecursiveFactorValueAudit.lean)
