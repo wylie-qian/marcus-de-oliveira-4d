@@ -166,6 +166,28 @@ three theorems in 23.13 seconds with the three axioms listed above.
 The all-point polynomial comparisons use the separate exact multivariate
 calculation. [All 216 section certificates](GaleSectionValueChecks.lean)
 
+## Varying one physical block
+
+Let \(e\) be one of the thirteen ordinary block directions and \(Y_j\)
+one of the 35 rectangles. All 455 values \(Y_j(e)\) are zero, so
+\(Y_j(g+t e)=Y_j(g)+t v_j\). The 35 linear forms \(v_j\) have rank
+four for each choice of \(e\). Choose the first four independent rows
+in the stored order and call their values \(u_0,u_1,u_2,u_3\). The
+other rows are integral linear combinations with coefficients in
+\(\{-1,0,1\}\). Direct comparison of all fourteen columns gives the
+same forms at every score \(g\). Substitution into the 48 discriminants
+gives the coefficient of \(t^4\) in \(R(g+t e)\) as
+
+\[
+12 L_{m_*}(e)(u_0u_3-u_1u_2)^2.
+\]
+
+On ten axes this coefficient vanishes identically. On axes 1, 11 and 12
+it is minus twelve times the displayed square. The thirteen physical
+directions and the constant direction form a change-of-basis matrix of
+determinant three. The exact checker tests these statements with four
+independent polynomial variables after the full matrix comparison. [Axis profiles](GaleAxisProfiles.py)
+
 ## Reproduction
 
 From the repository root with `python-flint==0.9.0`, run
@@ -173,6 +195,7 @@ From the repository root with `python-flint==0.9.0`, run
 ```
 python -B -OO research/MDO4/GaleMatchingPolynomial.py
 python -B -OO research/MDO4/GaleMatchingOrbits.py
+python -B -OO research/MDO4/GaleAxisProfiles.py
 ```
 
 To compile the spectral and canonical theorems from source and audit their
