@@ -1,5 +1,6 @@
 import MDO4.ContactRectangleIdentity
 import MDO4.BudgetSymmetry
+import MDO4.RankTwoSupport
 import MDO4.SectionSupportTable
 import MDO4.SixSectionData
 
@@ -143,41 +144,6 @@ private theorem minor_ne_zero {r : Fin 5} {A : Mat} {M μ : ℝ} {x : Fin 13 →
 
 private abbrev Left := Matrix (Fin 4) (Fin 2) ℂ
 private abbrev Right := Matrix (Fin 2) (Fin 4) ℂ
-
-private theorem exists_two_factors (A : Mat) (hA : A.rank ≤ 2) :
-    ∃ (L : Left) (R : Right), A = L * R := by
-  classical
-  let W := LinearMap.range A.mulVecLin
-  let B : Module.Basis (Fin A.rank) ℂ W := Module.finBasis ℂ W
-  let v (j : Fin 4) : W := ⟨A.col j, by
-    change A.col j ∈ LinearMap.range A.mulVecLin
-    rw [Matrix.range_mulVecLin]
-    exact Submodule.subset_span ⟨j, rfl⟩⟩
-  let L : Left := Matrix.of fun i k =>
-    if hk : k.val < A.rank then (B ⟨k.val, hk⟩).val i else 0
-  let R : Right := Matrix.of fun k j =>
-    if hk : k.val < A.rank then B.repr (v j) ⟨k.val, hk⟩ else 0
-  let e := Fin.castLEEmb hA
-  refine ⟨L, R, ?_⟩
-  ext i j
-  have hs := congrArg (fun x : W => x.val i) (B.sum_repr (v j))
-  change ((↑(∑ k, B.repr (v j) k • B k) : Fin 4 → ℂ) i) = A i j at hs
-  simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul] at hs
-  calc
-    A i j = ∑ k : Fin A.rank, (B k).val i * B.repr (v j) k := by
-      simpa only [mul_comm (B.repr (v j) _)] using hs.symm
-    _ = ∑ k ∈ Finset.univ.map e, L i k * R k j := by
-      rw [Finset.sum_map]
-      apply Finset.sum_congr rfl
-      intro k _
-      simp [L, R, e, Fin.castLEEmb]
-    _ = (L * R) i j := by
-      rw [Matrix.mul_apply]
-      apply Finset.sum_subset (Finset.subset_univ _)
-      intro k _ hk
-      have h : ¬ k.val < A.rank := fun hlt =>
-        hk (Finset.mem_map.mpr ⟨⟨k.val, hlt⟩, Finset.mem_univ _, Fin.ext rfl⟩)
-      simp [L, h]
 
 private def rowBracket (L : Left) (i j : Fin 4) : ℂ :=
   L i 0 * L j 1 - L i 1 * L j 0
@@ -455,7 +421,7 @@ private theorem no_special (L : Left) (R : Right)
 theorem no_matching_gap (r : Fin 5) (A : Mat) (M μ : ℝ) (x : Fin 13 → ℝ)
     (hA : A.rank ≤ 2) (hμ : 0 < μ) (hx : ∀ i, 0 ≤ x i) (hg : gapData A M μ x)
     (hzero : ∀ i ∉ support r, x i = 0) : False := by
-  obtain ⟨L,R,rfl⟩ := exists_two_factors A hA
+  obtain ⟨L,R,rfl⟩ := RankTwoSupport.exists_two_factors A hA
   by_cases hr : r = 1
   · subst r
     exact no_special L R hA hμ hx hg hzero
