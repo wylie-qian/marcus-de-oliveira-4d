@@ -35,7 +35,12 @@ theorem Chamber.interval (r : Chamber) (x : Fin 6 → ℝ) (h : r.admits x) :
 
 def raw (x : Fin 6 → ℝ) : Fin 6 → ℝ := ![x 2,x 0+x 1,x 0*x 1,x 3,x 4,x 5]
 
-theorem raw_nonneg {x : Fin 6 → ℝ} (hx : ∀ i, 0 ≤ x i) (i : Fin 6) : 0 ≤ raw x i := by
+private theorem raw_coordinates (x : Fin 6 → ℝ) :
+    ((∀ i, 0 ≤ x i) → ∀ i, 0 ≤ raw x i) ∧
+    raw x 0=x 2 ∧ raw x 1=x 0+x 1 ∧ raw x 2=x 0*x 1 ∧
+    raw x 3=x 3 ∧ raw x 4=x 4 ∧ raw x 5=x 5 := by
+  refine ⟨?_,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  intro hx i
   fin_cases i
   · exact hx 2
   · exact add_nonneg (hx 0) (hx 1)
@@ -44,24 +49,23 @@ theorem raw_nonneg {x : Fin 6 → ℝ} (hx : ∀ i, 0 ≤ x i) (i : Fin 6) : 0 �
   · exact hx 4
   · exact hx 5
 
-private theorem raw_zero (x : Fin 6 → ℝ) : raw x 0 = x 2 := rfl
-private theorem raw_one (x : Fin 6 → ℝ) : raw x 1 = x 0+x 1 := rfl
-private theorem raw_two (x : Fin 6 → ℝ) : raw x 2 = x 0*x 1 := rfl
-private theorem raw_three (x : Fin 6 → ℝ) : raw x 3 = x 3 := rfl
-private theorem raw_four (x : Fin 6 → ℝ) : raw x 4 = x 4 := rfl
-private theorem raw_five (x : Fin 6 → ℝ) : raw x 5 = x 5 := rfl
+theorem raw_nonneg {x : Fin 6 → ℝ} (hx : ∀ i, 0 ≤ x i) : ∀ i, 0 ≤ raw x i :=
+  (raw_coordinates x).1 hx
 
 local instance : Add (Expr 6) := ⟨Expr.add⟩
 local instance : Mul (Expr 6) := ⟨Expr.mul⟩
 local instance : Sub (Expr 6) := ⟨sub⟩
 
-private theorem eval_add (q r : Expr 6) (x : Fin 6 → ℝ) : (q+r).value x = q.value x+r.value x := rfl
-private theorem eval_mul (q r : Expr 6) (x : Fin 6 → ℝ) : (q*r).value x = q.value x*r.value x := rfl
-private theorem eval_sub (q r : Expr 6) (x : Fin 6 → ℝ) : (q-r).value x = q.value x-r.value x := sub_value _ _ _
+private theorem evaluations (x : Fin 6 → ℝ) :
+    (∀ q r : Expr 6, (q-r).value x=q.value x-r.value x) ∧
+    (∀ q r : Expr 6, (q+r).value x=q.value x+r.value x) ∧
+    (∀ q r : Expr 6, (q*r).value x=q.value x*r.value x) :=
+  ⟨fun q r => sub_value q r x,fun _ _ => rfl,fun _ _ => rfl⟩
 
 def slack : Expr 6 := constant 1-coordinate 0*coordinate 1
 
 theorem slack_value (z : Fin 6 → ℝ) : slack.value z = 1-z 0*z 1 := by
+  obtain ⟨eval_sub,_,eval_mul⟩ := evaluations z
   simp only [slack,eval_sub,eval_mul,constant_value,coordinate_value,Int.cast_one]
 
 private def crossExpr (a f g : Expr 6) : Expr 6 :=
@@ -121,6 +125,8 @@ def factor (r : Chamber) (k : Factor) : Expr 6 :=
 
 private theorem mix_value (r : Chamber) (x : Fin 6 → ℝ) :
     (factor r .mix).value (raw x) = 1-x 2*(x 0+x 1)+(2*x 2-1)*(x 0*x 1) := by
+  obtain ⟨eval_sub,eval_add,eval_mul⟩ := evaluations (raw x)
+  obtain ⟨_,raw_zero,raw_one,raw_two,_,_,_⟩ := raw_coordinates x
   simp only [factor,slack_value,eval_add,eval_mul,eval_sub,coordinate_value,constant_value,
     Int.cast_one,Int.cast_ofNat,raw_zero,raw_one,raw_two]
 
@@ -164,6 +170,8 @@ theorem factor_nonneg (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) (h : CompactRo
   have hSum : 0 ≤ (1-b*(a+c))+(1-c*(a+b)) := add_nonneg (sub_nonneg.mpr hB.le) (sub_nonneg.mpr hC'.le)
   have hD := h.dff
   change FiveDFFCosts.Signs ![a,0,x 3/u,x 4/u,x 5/u] at hD
+  obtain ⟨eval_sub,eval_add,eval_mul⟩ := evaluations (raw x)
+  obtain ⟨_,raw_zero,raw_one,raw_two,raw_three,raw_four,raw_five⟩ := raw_coordinates x
   cases k <;> simp only [factor,slack,eval_add,eval_mul,eval_sub,coordinate_value,constant_value,
     Int.cast_one,Int.cast_ofNat,raw_zero,raw_one,raw_two,raw_three,raw_four]
   · exact hu'.le
