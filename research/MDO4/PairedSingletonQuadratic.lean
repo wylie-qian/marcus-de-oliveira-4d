@@ -28,10 +28,9 @@ def midpoint (a b c D e F : ℝ) : ℝ :=
 local infixl:65 " +ₑ " => Expr.add
 local infixl:65 " -ₑ " => sub
 local infixl:70 " *ₑ " => Expr.mul
-local postfix:80 " ²ₑ" => fun z => power z 2
 
 private def factorExpr (a b c F : Expr 6) : Expr 6 :=
-  ((a -ₑ b -ₑ c) *ₑ F +ₑ c *ₑ (a +ₑ b +ₑ constant 1)) ²ₑ -ₑ
+  power ((a -ₑ b -ₑ c) *ₑ F +ₑ c *ₑ (a +ₑ b +ₑ constant 1)) 2 -ₑ
     constant 4 *ₑ b *ₑ c *ₑ F *ₑ (F -ₑ b -ₑ constant 1)
 
 private def linearExpr (a b c : Expr 6) : Expr 6 :=
@@ -42,7 +41,7 @@ private def sizeExpr (a b c : Expr 6) : Expr 6 :=
 
 private def mixedExpr (a b c D F : Expr 6) : Expr 6 :=
   let G := sizeExpr a b c
-  let H := a ²ₑ +ₑ b ²ₑ +ₑ c ²ₑ -ₑ constant 2 *ₑ (a *ₑ b +ₑ a *ₑ c +ₑ b *ₑ c)
+  let H := power a 2 +ₑ power b 2 +ₑ power c 2 -ₑ constant 2 *ₑ (a *ₑ b +ₑ a *ₑ c +ₑ b *ₑ c)
   H *ₑ D *ₑ F +ₑ (b *ₑ linearExpr a c b +ₑ constant 2 *ₑ G) *ₑ F +ₑ
     (c *ₑ linearExpr a b c +ₑ constant 2 *ₑ G) *ₑ D +ₑ
     a *ₑ b *ₑ c *ₑ (a -ₑ b -ₑ c) -ₑ (b *ₑ c +ₑ constant 2) *ₑ
@@ -60,7 +59,7 @@ private def rightExpr : Expr 6 :=
   let e := coordinate 4
   let F := coordinate 5 +ₑ constant 1
   let W := constant 2 *ₑ baseExpr *ₑ (D +ₑ b) *ₑ (F +ₑ c) +ₑ e *ₑ mixedExpr a b c D F
-  W ²ₑ -ₑ e ²ₑ *ₑ factorExpr a b c F *ₑ factorExpr a c b D
+  power W 2 -ₑ power e 2 *ₑ factorExpr a b c F *ₑ factorExpr a c b D
 
 set_option maxRecDepth 70000 in
 set_option maxHeartbeats 120000000 in
