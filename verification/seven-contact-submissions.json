@@ -9,5 +9,25 @@
     "sha256": "bc3a5be5948db1ef3547eb035ba51be99bf73ec00db0f2f76e95075bfbf612d4",
     "bytes": 3985
   },
-  "pull_requests": {}
+  "pull_requests": {
+    "reduction": {
+      "number": 186783,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/186783",
+      "title": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1",
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+      "bytes": 3985,
+      "sha256": "bc3a5be5948db1ef3547eb035ba51be99bf73ec00db0f2f76e95075bfbf612d4",
+      "git_blob": "65a4fb455cb703eb60ab431a52a80d2674e67816",
+      "base": "edd79ae9dd30e3c69495cb8f5d6612d9fce54d86",
+      "head": "0517f64950db3804d0597743a59db635ce3ae8b1",
+      "head_parent": "a555270621450d266dd63f9fe755c893deb66f4d",
+      "commit_changes": "one added file verified against its parent",
+      "github_file_list": "GitHub file comparison is unavailable",
+      "state": "open",
+      "created_at": "2026-12-03T12:15:15Z",
+      "merged_at": null,
+      "merge_commit": null,
+      "labels": []
+    }
+  }
 }
