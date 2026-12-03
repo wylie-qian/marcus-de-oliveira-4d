@@ -24,3 +24,5 @@ The joint-cost bound gives $b+c-abc\geq0$, so $B=1+a+a(b+c)+a^2c+(b+c-abc)>0$. T
 TR=B\big((1+c)C+bT(1+d)\big)+ba^2cd(ac-a-c-1)^2
 \]
 proves $R>0$. The same factor occurs on two different faces of section 43. The two singleton orders now give $q_{43}>0$ on its projected unitary budget, hence $a^2q_{43}>0$ for $a>0$. [Ordered five-variable proof](DisjointOrderedHead.lean) · [Four-coordinate identity](FourAxisFactors.md)
+
+The homogeneous chart identity can be checked by interpolating the first coordinate and evaluating the other five at mixed-radix integer points. The coordinate degree bounds are $(8,10,3,3,2,2)$ for section 24 and $(9,11,3,3,2,2)$ for section 28. The sums of the two coefficient bounds fit in 16 and 17 bits, respectively. Lean checks the degree bounds and each interpolation value separately, then applies the identity to the original unitary coordinates. Combined with the positive constant coefficient and the nonnegative higher coefficients, this proves the budget on both full supports. [Mixed-radix identities and both signed budgets](TwoPrincipalDisjointSections.lean)
