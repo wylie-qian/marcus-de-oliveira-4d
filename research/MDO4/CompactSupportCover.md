@@ -14,8 +14,9 @@ nonnegative coefficient vectors permitted. A full
 six-axis budget with a positivity proof on the open orthant can use the
 lower-support theorem on its proper faces, which have size at most five.
 
-`CompactSupportCoverCertified.lower_budget` supplies the closed rows
-from `SixSignCases` and `SixKroneckerValue`. The two original positive
+`CompactSupportCoverCertified.lower_budget` obtains the closed rows from
+the matching rectangle and signed polynomial certificates in
+`RectangleBudgetCover.budgetOn_subset`. The two original positive
 implications, `remaining_H2_of_rows` and `four_of_rows`, take exactly
 the 103 residual six-axis budgets. The five-cycle theorem supplies the
 other three six-axis representatives. The H2 wrapper uses contact growth
@@ -48,3 +49,10 @@ python -E -s -B -OO CompactSupportCover.py
 
 Run `lake env lean` on `CompactSupportCoverAudit.lean` in the fixed
 environment after compiling the two cover modules.
+
+When the fifteen rectangle rows have already been supplied, the
+conditional proof uses a cover with six of those rows and fourteen other
+closed rows. Each of these fourteen rows also supplies its own full
+support. This leaves 74 further full-support budgets. The generated Lean
+checks the 81 physical containment witnesses and both residual counts.
+[Conditional reduction](ConditionalSectionBridge.md)

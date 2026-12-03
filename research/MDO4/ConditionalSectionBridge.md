@@ -43,3 +43,35 @@ same limit the parameter-reusing H2 progressed for 252.25 seconds before
 exhausting the limit. Both parameter-reusing files passed on Lean 4.33.1 at
 10,500 MB. Remaining H2 took 312.24 seconds and the parent took 262.51 seconds.
 Both depended only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Including the matching rectangles
+
+With `--rectangles`, the generated proof discharges 15 of the 103 six-axis
+rows by the rank-two matching-rectangle theorem. A different cover of the
+81 five-axis representatives uses the five-cycle argument and twenty closed
+six-axis rows. Six of those twenty are among the fifteen rectangles. The
+remaining fourteen rows have indices 3, 4, 8, 13, 22, 29, 35, 39, 51,
+57, 78, 79, 86 and 98. The finite checks identify the physical relabeling and
+containment for each representative. [Cover generator](CompactSupportCover.py) ·
+[Rectangle argument and its scope](ContactRectangleBudget.md)
+
+The hypothesis `ClosedOutsideRectangles` gives the budget on these
+fourteen rows and their faces. The hypothesis `RemainingFullRows` gives
+the budget on the other 74 full supports. The fourteen closed budgets
+also cover their own full supports, so the counts sum to 103.
+
+```sh
+python -EsB research/MDO4/ConditionalSectionBridge.py --build PATH_TO_BUILD --output PATH_TO_OUTPUT --rectangles --check
+```
+
+| Conditional source with rectangles | Bytes | Headroom | Lean 4.33.1 time |
+| --- | ---: | ---: | ---: |
+| H2 | 289,182 | 235,106 | 271.70 s |
+| Four-dimensional parent | 332,721 | 191,567 | 279.05 s |
+
+Both standalone files passed using one thread and a 10,500 MB local
+limit. The original-type guards and the counts 88, 14 and 74 passed in
+the same runs. Both axiom reports contain only `propext`,
+`Classical.choice` and `Quot.sound`. The H2 and parent SHA-256 digests
+are `fcda6e5e568399b78a2b0a4841cdb58129d3fef1f866484dcc0db65a83e2f11d`
+and `3e93247216a11e4573a359c70cc2794545a6fbdda557d7146c225a480beae1f5`.

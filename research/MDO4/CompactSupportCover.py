@@ -41,11 +41,11 @@ def canonical(axes, actions):
     return min(move(axes, action) for action in actions)
 
 
-def cover():
+def cover(selected_rows=SELECTED_ROWS):
     actions, sections, cycle_support = data()
     representatives = sorted({canonical(axes, actions) for axes in combinations(range(13), 5)})
     cycle_set = set(cycle_support)
-    selected_sets = {i: set(sections[i]) for i in SELECTED_ROWS}
+    selected_sets = {i: set(sections[i]) for i in selected_rows}
     require(len(representatives) == 81, "Expected 81 five-axis representatives")
     records = []
     for axes in representatives:
