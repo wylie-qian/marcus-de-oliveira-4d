@@ -1,0 +1,2 @@
+OMA.MDO4.TwoPrincipalDisjointSections.budget: 2738 local constants in 105 modules. All referenced constants resolve.
+'OMA.MDO4.TwoPrincipalDisjointSections.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
