@@ -24,11 +24,35 @@ The proof commits `dd1981ceff` (the last six-axis case) and `3d8e98f3c7` (the tw
 | Public `tools/check.sh` at `00a73c6c94dc`, with direct Bernstein signs and distinct local simplification lemmas | `rejected` at 2,681,501 bytes | `rejected` at 2,724,976 bytes |
 | Public `tools/check.sh` at `fbf04ffa0be6`, with shared finite-index proofs on the 27 section-5 charts | `rejected` at 2,642,729 bytes | `rejected` at 2,686,204 bytes |
 | Public `tools/check.sh` at `f5b8921bf814`, with the signed quartic generating the 216 section tables | `rejected` at 2,596,501 bytes | `rejected` at 2,639,976 bytes |
+| Public `tools/check.sh` at `2c4bdabc626e`, same two standalone sources | `rejected` at 2,596,501 bytes | `rejected` at 2,639,976 bytes |
+| Same checker on the chart compression experiment, with certificate replay in progress | `rejected` at 2,495,878 bytes | `rejected` at 2,539,353 bytes |
 | `tools/check.sh` with two-base recovery on the independent section-38 baseline | `rejected` at 2,907,791 bytes | `rejected` at 2,951,266 bytes |
 
 The source-matched audit at commit `3d8e98f3c75183cbab14a4ad39bc48ac1697f396` checks all 1,773 public declarations in the 514 modules selected by the research verifier. Their union has the same three axioms. Following only the final H2 proof terms reaches 16,151 local constants in 472 modules. Including the parent and its deeper merged reduction reaches 16,202 constants in 475 modules. Every referenced constant resolves in the source-matched build. The referenced source ranges total 9,727,565 and 9,771,325 UTF-8 bytes respectively, with LF line endings. These counts include private, automatically generated and non-theorem declarations. They measure the current source representation. [Audit script](verify.py) · [Declaration inventory](OriginalDependencies.lean)
 
 ## Reproduction
+
+On December 3 at 05:50 UTC the Git tree at `2c4bdabc626e74474856f73e6b03d027b1ec6f34`
+contained the two reductions and the merged 30,789-byte sibling. Both target
+proof paths were absent, and the two exact-name open-PR searches returned zero
+results. The unmodified checker accepted the sibling with the permitted axioms.
+Both candidate pairs in the preceding table stopped at the size gate, before
+Lean elaboration. The experimental pair has SHA-256
+`6d67503c0eb8381a451a48f5c59550217d965e03e904ba0aa36cef78156d9c0e` and
+`df5a92b5a7e4a6184abe2fd26871188f30362433619c01732d307f82cdfd46c2`.
+[Upstream revision](https://github.com/lefttosolve2/open-math-agents/commit/2c4bdabc626e74474856f73e6b03d027b1ec6f34)
+
+A separate standalone experiment expands the quartic vanishing argument of
+`GaleCanonicalBudget`. Its H2 and parent files occupy 315,838 and 359,405
+bytes. They retain three explicit hypotheses on a proposed polynomial:
+continuity, a cleared identity for all matching scores, and the nonvanishing
+or rank-two exclusion on strict unitary budgets. Both implications passed
+pinned Lean and the three-axiom audit. Their SHA-256 digests are
+`e79b00301936dec749b1241e00f356cd4ea2b3817b9522589a05f04094d2f3e9` and
+`66c9707c6754bc536ed830a3f2f4b0791d279815fa977617f29a4f7e7029d8a7`.
+The parent leaves 164,883 bytes to discharge its hypotheses in this
+construction. The alternative local-height argument replaces them with
+checks on the sections themselves. [Normalized quartic](GaleCanonicalBudget.lean) · [Local height certificates](GaleLocalHeight.md)
 
 The environment uses Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Prepare the fixed OMA environment with the merged reductions as in the project verification guide. The first command below also checks the sibling. The second command rebuilds the research imports in an empty temporary directory before checking both entries. It may take several hours. To repeat the two entry checks in an existing matching build, pass `--checked-build PATH` to the second command. [Project verification guide](../../VERIFY.md) · [Entry verifier](OriginalEntries.py)
 

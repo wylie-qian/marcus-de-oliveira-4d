@@ -198,9 +198,7 @@ gives the displayed coefficient at every base score over any commutative
 ring. The real sign and the ten vanishing cases follow in the same file.
 The fixed build took 92.47 seconds. [Coefficient and sign theorems](GaleAxisLeading.lean) · [Axis profiles](GaleAxisProfiles.py)
 
-## Reproduction
-
-### Projecting the height restriction onto sixteen characters
+## Projecting the height restriction onto sixteen characters
 
 The four row and column translation bits fix the four intercepts and the height.
 They act on entry \(z_{ij}\), for \(1\leq i,j\leq3\), by the character with
@@ -234,7 +232,7 @@ height and 58 quadratic terms. This last comparison has an integer-polynomial
 certificate in Python. Its lift to a Lean identity at all chart coordinates
 is still required by this route. [Exact replay](GaleHeightCharacters.py) · [Height factors](GaleHeightFactors.py)
 
-### Commands
+## Reproduction
 
 From the repository root with `python-flint==0.9.0`, run
 
