@@ -71,3 +71,22 @@ Pinned Lean 4.33.1 compiled the module in 45.55 seconds with one thread and
 the 6,500 MB memory limit. The axiom audit of `no_pure_matching`,
 `no_matching_gap`, `budgetOn_subset`, and `budgetOn` reports only `propext`,
 `Classical.choice`, and `Quot.sound`.
+
+## Original entry comparison
+
+The three isolated builds start from the same compiled source snapshot and
+use the same standalone transformations. Each accepts the two original
+signatures with the same three axioms, and every referenced declaration
+resolves. Sizes are measured on the complete generated UTF-8 sources.
+
+| Route | H2 bytes | Parent bytes | H2 local declarations / modules |
+| --- | ---: | ---: | ---: |
+| Original rectangle and sign dispatch | 2,014,185 | 2,057,660 | 9,980 / 399 |
+| Nineteen matching rows and four disjoint coefficient rows | 2,015,440 | 2,058,915 | 10,020 / 398 |
+| Fifteen rectangle rows and six disjoint coefficient rows | 2,013,580 | 2,057,055 | 9,969 / 399 |
+
+The last route saves 605 bytes per original source. The nineteen-row route
+removes all three old rectangle modules from the reachable declarations.
+Both routes retain the common signed-numerator family for the residual
+rows. The axiom checks ran on the rebuilt modular entries. The generated
+single-file candidates were measured after packing.
