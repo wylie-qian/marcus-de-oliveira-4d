@@ -1,5 +1,6 @@
 """Replay recursive section-sign certificates with integer and rational arithmetic."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
@@ -7,10 +8,12 @@ from itertools import combinations, product
 import json
 from math import prod
 from pathlib import Path
+import re
 
 from CompactSupportCover import canonical, data, require
+from HoldenChambers import chamber_generators, check_chambers, verify_identity
 from HoldenFourAxes import multinomial_terms
-from HoldenSubface import multiply
+from HoldenSubface import multiply, polynomial
 from HoldenTriples import BLOCKS
 from IsoclinicGlobal import BASIS, PERMS, bracket_coordinates, exceptional_value
 from PairedProjectionObstructions import FOUR_SETS, complement, pairings
@@ -21,6 +24,18 @@ HERE = Path(__file__).resolve().parent
 ACTIONS, SIX_AXES, _ = data()
 SIX_ROWS = {tuple(sorted(axes)): j for j, axes in enumerate(SIX_AXES)}
 DEGREE = 9
+ARCHIVES = {
+    "HoldenChambers": (9,17,45,58,62,85),
+    "HoldenChambersCrossed": (54,),
+    "HoldenChambersDisjoint": (57,),
+    "HoldenChambersExtra": (61,75),
+}
+ARCHIVE_KINDS = (
+    "factor", "star", "square", "cost", "product", "shrink", "rescaled",
+    "merged_DCF", "fractional_DFF", "shifted_CCF", "two_DCF", "CFF", "shifted_DFF",
+)
+FIVE_SEEDS = (0,4,7,18,19,25,37,71)
+ORDINARY_GAP = (0,4,7,8,21,22,26,35,41,42,72)
 
 
 def representatives(size):
@@ -30,6 +45,14 @@ def representatives(size):
 def decode_support(mask):
     require(type(mask) is int and 0 < mask < 2**13, "Invalid axis set")
     return tuple(i for i in range(13) if mask >> i & 1)
+
+
+def encode_support(axes):
+    return sum(1 << i for i in axes)
+
+
+def compact(data):
+    return json.dumps(data,separators=(",",":"))
 
 
 def decode_powers(code, length, base):
@@ -298,6 +321,34 @@ def factor_sections(sections, splits):
     return factors
 
 
+def selected_factor(factors, face, code):
+    rep, image = to_face(face)
+    fs = factors[rep]
+    powers = decode_powers(code,len(fs),4)
+    require(any(powers) and all(n <= m for n,(_,m) in zip(powers,fs)), "Invalid divisor selection")
+    p = {(0,)*len(face): 1}
+    for n,(f,_) in zip(powers,fs):
+        for _ in range(n):
+            p = multiply(p,lift(f,image,face))
+    return rep,p
+
+
+def select_factor(factors, face, p):
+    """Convert a stored exact divisor to its reconstructed factor indices."""
+    rep,image = to_face(face)
+    code = 0
+    for i,(f,n) in enumerate(factors[rep]):
+        lifted = lift(f,image,face)
+        for _ in range(n):
+            q = quotient(p,lifted)
+            if q is None:
+                break
+            p = q
+            code += 4**i
+    require(p == {(0,)*len(face):1} and code > 0, "An archived divisor does not split")
+    return code
+
+
 def packed_value(p):
     """Evaluate at the eight-bit base with row axes in decreasing place order."""
     total = 0
@@ -379,15 +430,8 @@ class Signs:
             mask, exponents = divmod(-1-code, 4**DEGREE)
             face = decode_support(mask)
             require(set(face) < set(axes), "Expected a proper physical face")
-            reference, image = to_face(face)
-            fs = self.factors[reference]
-            powers = decode_powers(exponents,len(fs),4)
-            p = {(0,)*len(face): 1}
-            require(any(powers) and all(n <= m for n,(_,m) in zip(powers,fs)), "Invalid divisor selection")
-            for n,(f,_) in zip(powers,fs):
-                for _ in range(n):
-                    p = multiply(p,f)
-            return lift(p,image,axes), True, frozenset((reference,))
+            rep,p = selected_factor(self.factors,face,exponents)
+            return lift(p,face,axes), True, frozenset((rep,))
         if code >= 5*16**3:
             number = code-5*16**3
             require(number < len(self.products), "Invalid product guard")
@@ -470,7 +514,95 @@ def closure(steps, seeds=(), *, restriction=True):
             known.update(set().union(*(proper_faces(a) for a in new)))
 
 
-def verify():
+def normalize_archive(archive, row, factors):
+    """Compile one existing chamber proof without transmitting polynomial tables."""
+    axes, raw, branches = row
+    axes = tuple(axes)
+    used = []
+    refs = {}
+
+    @lru_cache(None)
+    def guide(i):
+        name,*args = archive["generators"][i]
+        if name == "factor":
+            face,terms = args
+            args = [encode_support(face),select_factor(factors,tuple(face),polynomial(terms,len(face)))]
+        elif name == "product":
+            args = list(map(guide,args))
+        elif name in ("rescaled","shrink"):
+            args[0] = guide(args[0])
+        item = [ARCHIVE_KINDS.index(name),*args]
+        key = compact(item)
+        if key not in refs:
+            refs[key] = len(used)
+            used.append(item)
+        return refs[key]
+
+    raw_factors = [[select_factor(factors,axes,polynomial(p,len(axes))),n] for p,n in raw]
+    chambers = []
+    for op, pieces in branches:
+        terms = []
+        for combo in pieces:
+            group = []
+            for i,p,n,d in combo:
+                item = [guide(i) if i >= 0 else i,p,n,d]
+                while len(item) > 2 and item[-1] == 1:
+                    item.pop()
+                group.append(item)
+            terms.append(group)
+        chambers.append([op,terms])
+    return [encode_support(axes),raw_factors,used,chambers]
+
+
+def archive_programs(factors):
+    programs = []
+    for file, ids in ARCHIVES.items():
+        source = json.loads((HERE/(file+".json")).read_text(encoding="ascii"))
+        for row in source["cases"]:
+            if SIX_ROWS.get(tuple(row[0])) in ids:
+                programs.append(normalize_archive(source,row,factors))
+    return programs
+
+
+def verify_archive(program, sections, factors, signed_lower):
+    axes_code, raw, used, branches = program
+    axes = decode_support(axes_code)
+    fs = [(selected_factor(factors,axes,code)[1], n) for code,n in raw]
+    q = {(0,)*len(axes):1}
+    for f,n in fs:
+        require(type(n) is int and n > 0, "Invalid chamber factor multiplicity")
+        for _ in range(n):
+            q = multiply(q,f)
+    require(q == sections[axes], "Incorrect chamber factor product")
+    records = []
+    slice_factors = {}
+    for i,(k,*args) in enumerate(used):
+        require(type(k) is int and 0 <= k < len(ARCHIVE_KINDS), "Invalid chamber generator label")
+        name = ARCHIVE_KINDS[k]
+        if name == "factor":
+            mask,code = args
+            face = decode_support(mask)
+            slice_factors[i] = face,selected_factor(factors,face,code)[1]
+        records.append([name,*args])
+    cost_orbits = {name:{tuple(g[i] for i in t) for g in ACTIONS}
+                   for name,t in zip(("DCF","DFF","CCF","CFF"),Signs.labels)}
+    prerequisites = set()
+
+    def proved(face):
+        k = canonical(face,ACTIONS)
+        prerequisites.add(k)
+        return k in signed_lower
+
+    check_chambers(axes,[op for op,_ in branches])
+    for op, pieces in branches:
+        require(len(fs) == len(pieces), "Incomplete chamber factors")
+        generator = chamber_generators(records,slice_factors,axes,op,cost_orbits,proved)
+        for (f,_), piece in zip(fs,pieces):
+            verify_identity(f,[(w+[1,1])[:4] for w in piece],axes,op,generator)
+    return axes,frozenset(prerequisites)
+
+
+def verify(archive_file=None, export_file=None):
     filename = HERE / "recursive-section-signs.json"
     certificate = json.loads(filename.read_text(encoding="ascii"))
     splits = {}
@@ -488,32 +620,46 @@ def verify():
     checker = Signs(factors,certificate["products"])
     direct = [checker.row(mask,proof) for mask,proof in certificate["recursive"]]
     conditional = [checker.row(mask,proof) for mask,proof in certificate["conditional"]]
-    lower_seeds = {tuple(sorted(a)) for a,_ in read_sections()[5]}
+    five_axes = [tuple(sorted(a)) for a,_ in read_sections()[5]]
+    lower_seeds = set(five_axes)
     lower_seeds.update(a for a in factors if len(a) <= 4)
     oldest = closure(direct, restriction=False)
     require(len({a for a in oldest if len(a) == 6}) == 39, "Incomplete original-coordinate recursion")
     automatic = closure(direct+conditional)
     all_known = closure(direct+conditional,lower_seeds)
-    signed = {a for a in all_known if len(a) == 6}
+    original = {a for a in all_known if len(a) == 6}
     targets = {a for a,_ in direct+conditional if len(a) == 6}
-    require(signed == targets and len(signed) == 67, "Incomplete conditional replay")
-    external = set().union(*(b for _,b in conditional)) - automatic
-    require(external <= lower_seeds, "A donor requires a lower sign outside the available results")
-    require(closure(direct+conditional,external) >= signed, "Recorded external donors are insufficient")
-    seed_basis = set(external)
-    for a in sorted(external, key=lambda a:(len(a),a)):
-        if closure(direct+conditional,seed_basis-{a}) >= signed:
-            seed_basis.remove(a)
+    require(original == targets and len(original) == 67, "Incomplete original-coordinate replay")
+    programs = (json.loads(archive_file.read_text(encoding="ascii")) if archive_file is not None
+                else archive_programs(factors))
+    packed = compact(programs)
+    branches = [verify_archive(p,sections,factors,lower_seeds) for p in json.loads(packed)]
+    require({SIX_ROWS[a] for a,_ in branches} == {j for ids in ARCHIVES.values() for j in ids}
+            and len(branches) == 10, "Incomplete chamber replay")
+    seed_basis = {five_axes[j] for j in FIVE_SEEDS}
+    signed = {a for a in closure(direct+conditional+branches,seed_basis) if len(a) == 6}
+    require(signed == original | {a for a,_ in branches} and len(signed) == 77, "Insufficient seed closure")
+    signed_ids = {SIX_ROWS[a] for a in signed if a in SIX_ROWS}
+    dispatcher = (HERE/"RectangleRemainderSigns.lean").read_text(encoding="utf8")
+    ordinary = {int(i) for line in re.findall(r"^private def group\d+.*?\{([^}]*)\}",dispatcher,re.M)
+                for i in re.findall(r"\d+",line)}
+    require(len(ordinary) == 73 and tuple(sorted(ordinary-signed_ids)) == ORDINARY_GAP,
+            "Unexpected ordinary dispatcher gap")
+    if export_file is not None:
+        export_file.write_text(packed,encoding="ascii",newline="\n")
     print(f"276 sections, {len(splits)} additional splits and {len(signed)} exact six-axis signs")
     print(f"{quotient_count} exact packed divisions, maximum intermediate coefficient {largest_coefficient}")
-    print(f"{len(filename.read_bytes()):,} data bytes")
-    print("Strict-positive rows:", sorted(SIX_ROWS[a] for a in signed if a in SIX_ROWS))
+    print(f"{len(filename.read_bytes()):,} original-coordinate data bytes, {len(packed):,} normalized archive bytes")
+    print("Strict-positive rows:", sorted(signed_ids))
     print("Pure supports:", sorted(signed-SIX_ROWS.keys()))
-    print("No lower seeds or reverse restriction:", sorted(SIX_ROWS[a] for a in oldest if a in SIX_ROWS))
-    print("No lower seeds, allowing reverse restriction:", sorted(SIX_ROWS[a] for a in automatic if a in SIX_ROWS))
-    print("Missing prerequisites:", sorted(external))
-    print("Sufficient external seeds:", sorted(seed_basis))
+    print("Strict-positive rows without lower seeds:", sorted(SIX_ROWS[a] for a in automatic if a in SIX_ROWS))
+    print("Five-axis input rows:", list(FIVE_SEEDS))
+    print("Ordinary dispatcher gap:", list(ORDINARY_GAP))
 
 
 if __name__ == "__main__":
-    verify()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--archive",type=Path,help="replay a previously normalized archive without its source tables")
+    parser.add_argument("--export-archive",type=Path,help="write the normalized archive after exact verification")
+    args = parser.parse_args()
+    verify(args.archive,args.export_archive)

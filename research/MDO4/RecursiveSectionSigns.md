@@ -1,14 +1,26 @@
-# Recursive certificates for 67 six-axis signs
+# Recursive certificates for 77 six-axis signs
 
-One exact checker proves strict positivity of 67 of the 106 canonical
-six-axis matching polynomials on their genuine unitary budget. The
-certificates include all 39 classes from the first stage of
-`ContactBudgets` and 28 further classes. They use the original
-coefficients throughout, including their zero-coordinate boundaries.
-The certificate file has 24,439 UTF-8 bytes.
+One exact checker proves strict positivity of 77 of the 106 canonical
+six-axis matching polynomials on their genuine unitary budget. It
+uses 67 proofs in the original coordinates and ten existing chamber
+proofs with their factors reconstructed from the same registry.
+Every proof includes the zero-coordinate boundaries. The primary
+certificate file has 24,439 UTF-8 bytes.
 
 ```sh
 python -E -s -S -B -OO RecursiveSectionSigns.py
+```
+
+The ten recovered chamber programs have 47,328 compact JSON bytes.
+Together the sign data use 71,767 bytes.
+They are generated from the four existing rational certificate files,
+so the repository needs a single copy of the archived weights. The
+export and replay commands check the compact form independently of
+the original archived factor tables.
+
+```sh
+python -E -s -S -B -OO RecursiveSectionSigns.py --export-archive archive.json
+python -E -s -S -B -OO RecursiveSectionSigns.py --archive archive.json
 ```
 
 ## Recovering the factors
@@ -91,6 +103,21 @@ exact fractions. Row 3 reuses the existing normalized
 `HoldenSubface` certificate and its small products of guards.
 [Row 3 source](HoldenSubface.json)
 
+For the additional archive rows, a factor reference is a subset of
+the reconstructed factors with their multiplicities. The replay checks
+the full target product and every physical donor. It decodes each
+branch and checks the coefficientwise remainder of
+\(LF-\sum_i r_ix^{m_i}G_i\), where the left multiplier \(L\) has
+constant one and nonnegative coefficients. Other cost generators and
+order substitutions use the shared chamber sign rules. Row 75 has two
+complementary weak orders. The other nine rows use the original
+coordinates.
+[Chamber rule](HoldenChambers.md) ·
+[Original chart data](HoldenChambers.json) ·
+[Crossed charts](HoldenChambersCrossed.json) ·
+[Disjoint charts](HoldenChambersDisjoint.json) ·
+[Additional charts](HoldenChambersExtra.json)
+
 ## Coverage and dependencies
 
 The original-coordinate recursion starts from the constant empty
@@ -105,15 +132,14 @@ using the cost inequalities above. Their numbered rows are
 The two other supports are `(3,4,7,8,10,11)` and
 `(3,4,7,8,11,12)`, outside the `SixSectionData` numbering.
 
-All 67 signs follow using the same program with eleven strict
-five-axis signs as additional input. Their `FiveSectionData` row IDs are
-`0, 7, 18, 19, 25, 33, 43, 44, 53, 67, 71`. The replay establishes
-that these seeds suffice using a finite dependency closure. In this
-closure, restricting a signed larger section also proves the sign
-of its proper faces, since setting coefficients to zero preserves the
-strict budget. [Five-axis input signs](FiveCompleteSigns.lean)
+All 77 signs follow from eight strict five-axis signs as input.
+Their `FiveSectionData` row IDs are `0, 4, 7, 18, 19, 25, 37, 71`.
+The finite dependency closure starts with just these inputs and the
+empty section. Restricting a signed larger section also proves the
+sign of its proper faces, since setting coefficients to zero preserves
+the strict budget. [Five-axis input signs](FiveCompleteSigns.lean)
 
-The full list of 65 proved `SixSectionData` rows is
+The original-coordinate program covers these 65 `SixSectionData` rows
 
 ```
 3 11 12 13 14 15 16 18 19 20 23 25 27 29 30 31 32 33 34 36 37
@@ -122,11 +148,12 @@ The full list of 65 proved `SixSectionData` rows is
 95 98 99 100
 ```
 
-The other two are the same pure supports listed above. Of the 73
-ordinary rows used by the rectangle-based assembly, 52 occur here.
-The remaining ordinary rows are
-`0, 4, 7, 8, 9, 17, 21, 22, 26, 35, 41, 42, 45, 54, 57, 58, 61,
-62, 72, 75, 85`. Their certificates stay outside this program.
+It also proves the two pure supports above and includes all 39
+classes from the first stage of `ContactBudgets`. The recovered
+chamber programs cover rows `9, 17, 45, 54, 57, 58, 61, 62, 75, 85`.
+Together the programs cover 62 of the 73 ordinary rows used by the
+rectangle-based assembly. The eleven remaining ordinary rows are
+`0, 4, 7, 8, 21, 22, 26, 35, 41, 42, 72`.
 [Ordinary dispatcher](RectangleRemainderSigns.lean)
 
 In Lean, the computed-remainder rule is already available as
