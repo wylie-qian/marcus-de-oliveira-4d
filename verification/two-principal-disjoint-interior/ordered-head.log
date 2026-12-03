@@ -1,0 +1,2 @@
+OMA.MDO4.DisjointOrderedHead.positive: 697 local constants in 40 modules. All referenced constants resolve.
+'OMA.MDO4.DisjointOrderedHead.positive' depends on axioms: [propext, Classical.choice, Quot.sound]

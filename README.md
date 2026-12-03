@@ -49,6 +49,8 @@ For one and two positive principal coefficients, Lean also checked the crossed-s
 
 The exceptional closed supports 41 and 45 form a complete local subtree. Four accepted proof files and two accepted reductions total 2,005,409 bytes. The largest is 521,484 bytes. Section 41 splits at the vanishing spectator and the two sides of the principal slack. Lean composed all four proofs at the parent type in 34.84 seconds. [Composed proof](verification/two-principal-closed-pair/ClosedPair.lean) · [Kernel output](verification/two-principal-closed-pair/lean.log) · [Exact file hashes](verification/two-principal-closed-pair/audit.json)
 
+On full supports 24 and 28, the shared five-variable constant coefficient has a direct proof using the two orders of the singleton coordinates. Lean verified its sign under the projected unitary cost. [Proof and polynomial identity](research/MDO4/DisjointCone.md) · [Kernel output](verification/two-principal-disjoint-interior/ordered-head.log)
+
 A standalone proof with the canonical unitary budget inequality left as an explicit hypothesis takes 213,594 bytes for H2 and 257,208 bytes for the parent. Both implications passed fixed Lean. This leaves 310,694 and 267,080 bytes, respectively, for a proof of that inequality and the additional lemmas it uses if that route can be completed within the cap. [Conditional proof and reproduction command](research/MDO4/OriginalEntries.md)
 
 The finite support reduction takes 273,011 bytes for H2 and 316,640 bytes for the parent. It assumes the budget on 103 six-axis supports and on the subfaces of 18 selected supports. Fixed Lean checked each implication as a single file at a local memory limit of 10,500 MB. The explicit hypotheses leave 251,277 and 207,648 bytes for a proof of the finite inequalities. [Conditional H2](candidates/conditional-sections/ConditionalFiniteH2.lean) · [Conditional parent](candidates/conditional-sections/ConditionalFiniteParent.lean) · [Types, timings and digests](verification/finite-section-bridge.json) · [Reproduce the two files](research/MDO4/ConditionalSectionBridge.md)
@@ -94,7 +96,7 @@ For the expanded composition, compile `ExpandedCrossedBudgets` and `AllThreePrin
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `f461a38cbace0b9736a6012d38883ddff22be3d3`. Its 497 research commits were copied from the original working branch through `57b331f54946a8b606c59f05fe57c3efb6e57230`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `6e35d4b5926c6472089d26eeb3dc2cb4a2e76062`. Its 498 research commits were copied from the original working branch through `e99083f64861ab89e32c6e0f73bc3b9c93274f65`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
