@@ -4,7 +4,7 @@ import MDO4.MixedSingleton
 import MDO4.MixedPrincipal
 import MDO4.PureSixCycles
 import MDO4.TwoPrincipalCycles
-import MDO4.PrincipalTriangle
+import MDO4.PairedPrincipalBudget
 import MDO4.TwoPrincipalTriangle
 import MDO4.SixChamberTriangle
 import MDO4.CompactTail96
@@ -50,7 +50,7 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
   simp only [spectralRows,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · have he : activeSet (axes 10) = ({0,1,2,7,9,12} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ PrincipalTriangle.budgetOn
+    exact he ▸ PairedPrincipalBudget.budgetOn
   · have he : activeSet (axes 38) = ({0,1,3,8,9,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ TwoPrincipalTriangle.budgetOn
   · have he : activeSet (axes 46) = ({0,1,9,10,11,12} : Finset (Fin 13)) := by decide +kernel
