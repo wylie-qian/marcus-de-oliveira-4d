@@ -11,15 +11,17 @@ Both modular declarations are named `OMA.solution` and are checked in separate L
 
 On 3 December 2026, the reference submission client at `5e4a62190f81` stopped both attempts at its preflight size check and created no upstream pull request. Its checker returned byte-identical verdicts to revision `11e72b0b3f3c`. It classifies both targets as reduction steps. At that revision, the per-problem size-allowance lookup only runs for targets classified as proofs. [H2 submission log](verification/remaining-submit.log) · [Parent submission log](verification/parent-submit.log) · [Registry size check](https://github.com/lefttosolve2/open-math-agents/blob/5e4a62190f817d5a05693e94978d8e48d6aeda7c/tools/lint.py#L320-L333)
 
+The request asks the registry maintainers to allow 2,560 KiB for each step. The public archive contains both candidate files and their SHA-256 digests. [Size allowance request #186411](https://github.com/lefttosolve2/open-math-agents/issues/186411) · [Public proof archive](https://gist.github.com/wylie-qian/2c6fbccaa5deb2740dfa3bcf0a1907e2/0bed4d4a259a6316d1b01e379dd86755f5759595)
+
 ## Reproduce the checks
 
-The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The following commands start in this repository and use a new sibling directory. Git, Python 3 and elan are required. The full modular build can take several hours. [Registry verification guide](https://github.com/lefttosolve2/open-math-agents/blob/11e72b0b3f3c9c92fa6747298d55af665e9067a3/VERIFY.md)
+The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The commands select the modular snapshot used for the archived candidates. They start in this repository and use a new sibling directory. Git, Python 3 and elan are required. The full modular build can take several hours. [Registry verification guide](https://github.com/lefttosolve2/open-math-agents/blob/11e72b0b3f3c9c92fa6747298d55af665e9067a3/VERIFY.md)
 
 ```sh
 git clone --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents ../mdo4-verifier
 git -C ../mdo4-verifier checkout --detach 11e72b0b3f3c9c92fa6747298d55af665e9067a3
 mkdir -p ../mdo4-verifier/research
-cp -R research/MDO4 ../mdo4-verifier/research/
+git archive 548f5ce8a77ef2221cc00e3b53c06a33abd7dbe5 research/MDO4 | tar -x -C ../mdo4-verifier
 git -C ../mdo4-verifier apply --check < verification/paired-dispatch.patch
 git -C ../mdo4-verifier apply < verification/paired-dispatch.patch
 cp candidates/*.lean ../mdo4-verifier/proofs/
@@ -40,7 +42,7 @@ tools/check.sh proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `b5a0bbc9bbb46903d6d9dd28e1a298237f7d25a7`. Its 432 research commits were copied from the original working branch through `1734a3ae91f7a8b1c496e0741df24d267593e866`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `6f1365574a0fe717e8e59b449133f52e0303ffce`. Its 435 research commits were copied from the original working branch through `c50dce97f2d0e2e1b3ec850281dc3fbfe6287a94`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
