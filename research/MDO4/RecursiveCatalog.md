@@ -54,3 +54,8 @@ UTF-8 bytes. H2 goes from 2,596,501 to 2,582,913 bytes and the
 four-dimensional parent from 2,639,976 to 2,626,388 bytes. The reference
 H2 SHA-256 is
 `4f86f7793930cd2de1fab7d510a626ee64fedddbdfb692ce565edcb9e92ab65f`.
+
+The same donor catalog also has a checked proof of row 75 on two weakly
+ordered charts. Its isolated dispatcher substitution saves another
+15,857 bytes in each candidate.
+[Ordered row 75](RecursiveCatalogOrder75.md)
