@@ -1,0 +1,60 @@
+{
+  "conditional": true,
+  "lean": "4.33.1",
+  "threads": 1,
+  "memory_mb": 10500,
+  "full_six_axis_rows_assumed": 74,
+  "closed_six_axis_rows_assumed": 14,
+  "six_axis_rows_proved_by_matching_rectangles": 15,
+  "five_axis_orbits_covered": 81,
+  "nonrectangle_closed_donors": [
+    3,
+    4,
+    8,
+    13,
+    22,
+    29,
+    35,
+    39,
+    51,
+    57,
+    78,
+    79,
+    86,
+    98
+  ],
+  "rectangle_donors_for_five_axis_faces": [
+    47,
+    49,
+    52,
+    53,
+    83,
+    91
+  ],
+  "files": {
+    "H2": {
+      "file": "candidates/conditional-rectangles/ConditionalFiniteH2WithRectangles.lean",
+      "bytes": 289182,
+      "sha256": "fcda6e5e568399b78a2b0a4841cdb58129d3fef1f866484dcc0db65a83e2f11d",
+      "remaining_under_512_kib": 235106,
+      "standalone_seconds": 271.7,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Parent": {
+      "file": "candidates/conditional-rectangles/ConditionalFiniteParentWithRectangles.lean",
+      "bytes": 332721,
+      "sha256": "3e93247216a11e4573a359c70cc2794545a6fbdda557d7146c225a480beae1f5",
+      "remaining_under_512_kib": 191567,
+      "standalone_seconds": 279.05,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

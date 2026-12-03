@@ -72,5 +72,26 @@
     "seconds": 414.83,
     "exit": 1,
     "peak_working_set_bytes": 6815895552
+  },
+  "earlier_signed_entry_row0_with_individual_charts": {
+    "input_candidate_bytes": 2104294,
+    "input_candidate_sha256": "30a044246e02b076d1e0906d1e593d90719ee09f133743ddde9d03561acf2214",
+    "diagnostic_sha256": "8cceeb6a7fc42f03487da29f578891ee25ee05f4517bf9b0775f1c6c20201d06",
+    "memory_mb": 6500,
+    "seconds": 464.97,
+    "exit": -1073740791,
+    "peak_working_set_bytes": 6817341440,
+    "failed_row0_charts": [
+      "PrincipalFiberRows.checked0_0",
+      "PrincipalFiberRows.checked0_1",
+      "PrincipalFiberRows.checked0_2",
+      "PrincipalFiberRows.checked0_3",
+      "PrincipalFiberRows.checked0_4",
+      "PrincipalFiberRows.checked0_5",
+      "PrincipalFiberRows.checked0_6"
+    ],
+    "diagnosis": "The local single-file elaborator recovered from failed chart proofs using sorryAx. The resulting terms failed the axiom audit.",
+    "independent_later_pass": "SixChamberProjection.projected_budget",
+    "last_entered_before_exit": "SixPrincipalDFFCapParameters.projected_costs"
   }
 }

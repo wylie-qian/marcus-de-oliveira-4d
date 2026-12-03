@@ -4,8 +4,8 @@ This repository contains Lean proofs for two original Left to Solve statements. 
 
 | Registry target | Modular Lean entry | Standalone source | Bytes | Registry check |
 | --- | --- | --- | ---: | --- |
-| [Remaining H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) | [RemainingH2.lean](research/MDO4/entries/RemainingH2.lean) | [H2 candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean) | 2,104,294 | [512 KiB size limit](verification/remaining-verdict.json) |
-| [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) | [FourDimensionalParent.lean](research/MDO4/entries/FourDimensionalParent.lean) | [Parent candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean) | 2,147,769 | [512 KiB size limit](verification/parent-verdict.json) |
+| [Remaining H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2) | [RemainingH2.lean](research/MDO4/entries/RemainingH2.lean) | [H2 candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean) | 2,089,367 | [512 KiB size limit](verification/remaining-verdict.json) |
+| [Four-dimensional parent](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1) | [FourDimensionalParent.lean](research/MDO4/entries/FourDimensionalParent.lean) | [Parent candidate](candidates/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean) | 2,132,842 | [512 KiB size limit](verification/parent-verdict.json) |
 
 Both modular declarations are named `OMA.solution` and are checked in separate Lean invocations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. The same unmodified registry checker accepted the previously merged sibling. The 30-minute registry check for each complete standalone candidate remains unverified. [H2 axiom output](verification/RemainingH2-axioms.log) · [Parent axiom output](verification/FourDimensionalParent-axioms.log) · [Sibling verdict](verification/sibling-verdict.json) · [Paired cycle construction](research/MDO4/PairedPureCycles.md) · [Paired mixed-singleton construction](research/MDO4/PairedMixedSingleton.md)
 
@@ -21,6 +21,10 @@ A standalone proof with the canonical unitary budget inequality left as an expli
 
 The finite support reduction takes 273,011 bytes for H2 and 316,640 bytes for the parent. It assumes the budget on 103 six-axis supports and on the subfaces of 18 selected supports. Fixed Lean checked each implication as a single file at a local memory limit of 10,500 MB. The explicit hypotheses leave 251,277 and 207,648 bytes for a proof of the finite inequalities. [Conditional H2](candidates/conditional-sections/ConditionalFiniteH2.lean) · [Conditional parent](candidates/conditional-sections/ConditionalFiniteParent.lean) · [Types, timings and digests](verification/finite-section-bridge.json) · [Reproduce the two files](research/MDO4/ConditionalSectionBridge.md)
 
+On the current complete pair, passing the finite curve parameter forward and recovering five-axis rows 3 and 18 from one six-axis boundary saves another 14,927 source bytes per entry. The complete H2 and parent use 2,089,367 and 2,132,842 bytes respectively. [Face transfer](research/MDO4/CompactFiveSigns.md) · [Original entries](verification/compression.json)
+
+A stronger conditional proof incorporates the fifteen matching rectangles. The remaining assumptions cover fourteen rows including their faces, and seventy-four other six-axis rows at full support. The twenty chosen six-axis supports and the five-cycle argument cover all eighty-one five-axis representatives. Both standalone type, count and axiom checks passed. The four-dimensional parent uses 332,721 bytes, leaving 191,567 bytes for the remaining inequalities. [Conditional H2](candidates/conditional-rectangles/ConditionalFiniteH2WithRectangles.lean) · [Conditional parent](candidates/conditional-rectangles/ConditionalFiniteParentWithRectangles.lean) · [Checked counts, timings and bytes](verification/rectangle-section-bridge.json)
+
 A local whole-file check of an earlier 2,412,333-byte H2 candidate reached its 6,500 MB Lean memory limit during the four-axis factor calculation. The replacement constructs fourteen tables from their factorizations. Lean checked their complete ordered coefficients against the original tables. A complete rerun of the 2,412,547-byte variant still reached the same memory limit. A subsequent complete run at 10,000 MB located further expensive decisions in the four- and five-axis cases. The contiguous 374,025-byte H2 prefix through the four-axis positivity argument passed in 173.31 seconds with a shared lookup table and the symbolic factor certificate. Isolated checks also passed for the five-axis classification on all 73 rows, its four factor products and its exceptional rows 7, 18 and 71. An integrated test of the three coefficient-table changes on the preceding section-96 source passed through the 455,405-byte prefix ending in the five-axis deletion theorem. At 6,500 MB it then reached the memory limit during the combined four-product check. A second run with separate product checks verified all five-axis exceptional cases through a 481,510-byte prefix. A subsequent local run on that earlier source reached the six-axis row-0 principal-fiber test and exhausted its 6,500 MB limit. The whole-file check on the current sources is still open. [Standalone memory trials](verification/single-file-memory.json) · [Factor proof](research/MDO4/FourFactoredTable.md) · [Five-axis generator](research/MDO4/GaleCachedFiveRows.py)
 
 ## Reproduce the checks
@@ -31,7 +35,7 @@ The environment uses Lean 4.33.1, formal-conjectures at `9097e2f90e66d2f6244209c
 git clone --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents ../mdo4-verifier
 git -C ../mdo4-verifier checkout --detach 11e72b0b3f3c9c92fa6747298d55af665e9067a3
 mkdir -p ../mdo4-verifier/research
-git archive 9fd57202f3a6e935bc8d39e9696c8de85e843190 research/MDO4 | tar -x -C ../mdo4-verifier
+git archive 4062137353900342ad1338fd072549848922954c research/MDO4 | tar -x -C ../mdo4-verifier
 cp candidates/*.lean ../mdo4-verifier/proofs/
 cd ../mdo4-verifier
 git clone https://github.com/google-deepmind/formal-conjectures .oma/formal-conjectures
@@ -50,11 +54,11 @@ tools/check.sh proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `5a9ea7850cc4303189997d4a19163fa755a0f29b`. Its 472 research commits were copied from the original working branch through `071433866f831f13ea85f24c2f7b0ad5a86d2100`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `e4135e7a4afe61c529e42c1de93fe788afed9175`. Its 481 research commits were copied from the original working branch through `f1e5703c5ef32c1ed2da5d65330efb028e3ca49d`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
-| H2 | `30a044246e02b076d1e0906d1e593d90719ee09f133743ddde9d03561acf2214` |
-| Four-dimensional parent | `49c41c5ef2b55dbb406fc45b326585521807a9f318495378481b0ec9d0dd034c` |
+| H2 | `c521213abd68b5b603924474ad8312d392b8e92cde21e65bd45b2462c18696b2` |
+| Four-dimensional parent | `256988a54aff63322bd7b474c4497741b9c629bccda02d639df323d52f9c15fa` |
 
 The upstream statements and reductions retain their original attribution. [Apache License 2.0](LICENSE) · [Upstream notices](NOTICE)

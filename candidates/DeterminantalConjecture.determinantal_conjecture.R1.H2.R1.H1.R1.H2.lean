@@ -1954,10 +1954,6 @@ theorem harmonic_root_budget {τ A B F s t : ℝ} (hτ : 0 ≤ τ) (hA : 0 ≤ A
   nlinarith only [mul_le_mul_of_nonneg_left root (mul_nonneg hs ht),
     mul_le_mul_of_nonneg_left hcs (sq_nonneg A)]
 
-def threePrincipalCrossedFactor (x y c d e : ℝ) : ℝ :=
-  (1+c)*(1-y-c*x+2*y*c)+(d+e)*(1+c+c^2-y*(c^2-c+1)-c*x)+
-    d*e*(1-c)*(1+2*c-y-c*x)
-
 theorem crossed_pair_cost_pos {τ A F G a d e : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d)
     (he : 0 ≤ e) (hmatrix : 2*τ ≤ A^2+2*A*(F+G)+2*F*G)
     (hcost : a*A^2+d*F^2+e*G^2 < 2*τ) :
@@ -2011,46 +2007,6 @@ theorem reciprocal_mixed_budget {τ A X F a x f : ℝ}
   rw [← mul_div_assoc,div_lt_iff₀ hsum] at hratio
   rw [div_add_div _ _ hx.ne' hf.ne',lt_div_iff₀ (mul_pos hx hf)]
   linarith only [hratio]
-
-theorem three_principal_crossed_pos {a b c d e : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e)
-    (h₁ : a*(b+c) < 1) (h₂ : b*(a+c) < 1) (h₃ : c*(a+b) < 1)
-    (hfour : 0 < threePrincipalCrossedFactor (a+b) 0 c d e)
-    (hpair : 0 < (1+d)*(1+e)+c*(1-d*e)) :
-    0 < threePrincipalCrossedFactor (a+b) (a*b) c d e := by
-  have hy : a*b < 1 := by nlinarith only [h₁,mul_nonneg ha hc]
-  by_cases hx : a+b ≤ 2
-  · have identity : threePrincipalCrossedFactor (a+b) (a*b) c d e =
-        (1-a*b)*threePrincipalCrossedFactor (a+b) 0 c d e+
-        a*b*c*(2-(a+b))*((1+d)*(1+e)+c*(1-d*e)) := by
-      unfold threePrincipalCrossedFactor
-      ring
-    rw [identity]
-    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr hy) hfour)
-      (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg ha hb) hc)
-        (sub_nonneg.mpr hx)) hpair.le)
-  · have hc' : c < 1 := by
-      by_contra! h
-      nlinarith only [h₃, mul_le_mul_of_nonneg_right h (add_nonneg ha hb),hx]
-    have main {A B : ℝ} (hA : 1 ≤ A) (hB : 0 ≤ B) (hAB : A*B < 1)
-        (hstar : A*(B+c) < 1) : 0 < threePrincipalCrossedFactor (A+B) (A*B) c d e := by
-      have hB' : B < 1 := by nlinarith only [hAB,mul_le_mul_of_nonneg_right hA hB]
-      have hbase : 0 < 1-A*B-c*(A+B)+2*(A*B)*c := by
-        nlinarith only [hstar,mul_nonneg (show 0 ≤ 2*A-1 by linarith) (mul_nonneg hB hc)]
-      have hmid : 0 < 1+c+c^2-A*B*(c^2-c+1)-c*(A+B) := by
-        nlinarith only [hstar,mul_nonneg hc (sub_nonneg.mpr hB'.le),
-          mul_nonneg (sq_nonneg c) (sub_nonneg.mpr hAB.le),
-          mul_nonneg (mul_nonneg (by linarith : 0 ≤ A) hB) hc]
-      have hlast : 0 < 1+2*c-A*B-c*(A+B) := by
-        nlinarith only [hstar,mul_nonneg hc (show 0 ≤ 2-B by linarith)]
-      unfold threePrincipalCrossedFactor
-      exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg
-        (mul_pos (by linarith) hbase) (mul_nonneg (add_nonneg hd he) hmid.le))
-        (mul_nonneg (mul_nonneg (mul_nonneg hd he) (sub_nonneg.mpr hc'.le)) hlast.le)
-    rcases le_total a b with h | h
-    · simpa only [add_comm b a,mul_comm b a] using
-        main (A := b) (B := a) (by linarith) ha (by simpa [mul_comm] using hy) h₂
-    · exact main (by linarith) hb hy h₁
 
 end OMA.MDO4.SpectralOrbit
 
@@ -9762,948 +9718,6 @@ theorem evaluate_pos (U : Unitary4) (j : Fin 73) (hj : j ∈ cases)
 
 end OMA.MDO4.FiveSectionProjection
 
-namespace OMA.MDO4.FivePrincipalBernstein
-
-open scoped BigOperators Matrix
-
-open SpectralOrbit (Unitary4)
-
-open BlockGapCoordinates (ordinaryCost ordinaryCost_nonneg expectation exceptional)
-
-open SectionPolynomial (Term value value_nonneg polynomial)
-
-open FiveSectionData (axes terms)
-
-variable {R : Type*} [CommRing R]
-
-private def delta (a d f : R) : R := (1+d)*(1+f)+a*(1-d*f)
-
-private def joint (a c d : R) : R := c+d-a*c*d
-
-private def psi (a d f : R) : R :=
-  (a^2+a+1)*(d+f)+1+a+(1+a-2*a^2)*d*f
-
-private def base (a c d f u : R) : R :=
-  let W := 1+c+d
-  let L₀ := (2-u)*c^2*(1+f)+c*d*(1+f)+(3-u)*c*f+(2+u-u^2)*c+
-    (u^2-2*u+2)*d*f+d+f+2*u-u^2
-  let L₁ := c*(1+f)*(1-d)+u*d*f+(2-u)*(d+f)+u
-  let L₂ := c*(d^2*f-d*f+d+f)+(1+d)*(d+f-2*d*f)
-  W*L₀+a*(1+c)*W*L₁+a^2*(1+c)*L₂
-
-private def tailWeight (c d f u : R) : R := (c+u)*(1+f)*(1+c+d)^2
-
-private def factor (a b c d f : R) : R :=
-  let u := 1-a*b
-  (1+f)*(base a c d f u+b*tailWeight c d f u)
-
-private def remainderTerms : Fin 4 → List (Term 4) := ![
-  OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xe180a7f27181838580e0e6d3818007f,
-  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x187d2750540e7f6d2b600190047f182501b4027f019c027f540c7f60087f2b2b0288047f0e2a6150019c0c7f6d180e78087f180e48007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xe49276078067f582b600e7f380e21800e01f0027f02a0027f0288047f2b2101c0027f01a8027f600c7f6d216002a0047f0e6002a0027f01f0027f03b0047f0e2101a8027f2b01a80c7f38181878047f0e180190027f2b01a8047f0e182b1848007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2628067f795a027f5a067f2725240c7f0e300a7f0188027f01b8067f2401ae027f01d2027f01ba047f1f11502a240a7f187d181801a8027f01f0067f6101d8027f01ba027f0282047f00113e253c0a7f0e491f1f4238067f215d2148047f001f1f0e18007f
-]
-
-def bernsteinRow (j : Fin 5) (a c d f : R) : R :=
-  let r (j : Fin 4) := value (![a,c,d,f] : Fin 4 → R) (remainderTerms j)
-  let Δ := delta a d f
-  let J := joint a c d
-  let Ψ := psi a d f
-  match j.val with
-  | 0 => r 0
-  | 1 => r 1+6*a*Ψ
-  | 2 => r 2+12*a*d*Δ+(24*a+12*a*d+12*a*c)*Ψ
-  | 3 => r 3+3*c*d*Δ+(3*d+3*a*d+12*a*c*d+12*a*c^2+4*a^2*c*f)*J+
-      (8*d+9*c*d+8*c^2+30*a+24*a*d+27*a*c+6*a*c*d+4*a*c^2)*Ψ+
-      4*d^2*f*(1-a)^2
-  | _ => 12*a*base a c d f 1
-
-private theorem vector_four {T : Type*} (a c d f : T) :
-    let x : Fin 4 → T := ![a,c,d,f]
-    x 0 = a ∧ x 1 = c ∧ x 2 = d ∧ x 3 = f := ⟨rfl, rfl, rfl, rfl⟩
-
-private theorem powers_four (a b c d : ℕ) :
-    let p : Fin 4 → ℕ := Fin.cons a (Fin.cons b (Fin.cons c (Fin.cons d (Fin.elim0 : Fin 0 → ℕ))))
-    p 0 = a ∧ p 1 = b ∧ p 2 = c ∧ p 3 = d := ⟨rfl, rfl, rfl, rfl⟩
-
-private def bernstein (a c d f u : R) : R :=
-  let P (j : Fin 5) := bernsteinRow j a c d f
-  let V := 1-u
-  P 0*V^4 + P 1*u*V^3 + P 2*u^2*V^2 + P 3*u^3*V + P 4*u^4
-
-private theorem powers_five (a b c d f : ℕ) :
-    let p : Fin 5 → ℕ :=
-      Fin.cons a (Fin.cons b (Fin.cons c (Fin.cons d (Fin.cons f (Fin.elim0 : Fin 0 → ℕ)))))
-    p 0 = a ∧ p 1 = b ∧ p 2 = c ∧ p 3 = d ∧ p 4 = f :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
-
-set_option maxHeartbeats 28000000 in
-set_option maxRecDepth 24000 in
-private theorem bernstein_identity (a c d f u : R) :
-    12*(a*base a (u*c) (u*d) (u*f) u+(1-u)*tailWeight (u*c) (u*d) (u*f) u) =
-      u*bernstein a c d f u := by
-  unfold bernstein bernsteinRow
-  simp only [show ((0 : Fin 5).val) = 0 from rfl, show ((1 : Fin 5).val) = 1 from rfl,
-    show ((2 : Fin 5).val) = 2 from rfl, show ((3 : Fin 5).val) = 3 from rfl,
-    show ((4 : Fin 5).val) = 4 from rfl]
-  conv_rhs =>
-    pattern remainderTerms 0
-    cbv
-  conv_rhs =>
-    pattern remainderTerms 1
-    cbv
-  conv_rhs =>
-    pattern remainderTerms 2
-    cbv
-  conv_rhs =>
-    pattern remainderTerms 3
-    cbv
-  norm_num [Int.toNat, base, tailWeight, delta, joint, psi,
-    value, Fin.prod_univ_four, vector_four, powers_four]
-  ring
-
-set_option maxHeartbeats 16000000 in
-set_option maxRecDepth 24000 in
-private theorem value_row18 (x : Fin 5 → R) :
-    value x (terms 18) = factor (x 0) (x 1) (x 2) (x 3) (x 4) := by
-  conv_lhs =>
-    arg 2
-    cbv
-  norm_num [Int.toNat, Nat.shiftRight_eq_div_pow, value, Fin.prod_univ_five, powers_five]
-  simp only [factor, base, tailWeight]
-  ring
-
-private theorem remainder_checked : ∀ j : Fin 4,
-    (remainderTerms j).all (fun t => decide (0 ≤ t.coefficient)) = true := by decide +kernel
-
-private theorem remainder_nonneg (j : Fin 4) (a c d f : ℝ)
-    (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d) (hf : 0 ≤ f) :
-    0 ≤ value (![a,c,d,f] : Fin 4 → ℝ) (remainderTerms j) := by
-  have hx (i : Fin 4) : 0 ≤ (![a,c,d,f] : Fin 4 → ℝ) i := by
-    fin_cases i
-    · exact ha
-    · exact hc
-    · exact hd
-    · exact hf
-  exact value_nonneg _ hx _ (by simpa only [List.all_eq_true, decide_eq_true_eq] using remainder_checked j)
-
-set_option maxRecDepth 24000 in
-set_option maxHeartbeats 2000000 in
-private theorem bernstein_pos {a c d f u : ℝ} (ha : 0 < a) (hc : 0 ≤ c) (hd : 0 ≤ d) (hf : 0 ≤ f)
-    (hu : 0 < u) (hu1 : u ≤ 1) (hΔ : 0 < delta a d f) (hJ : 0 ≤ joint a c d)
-    (hΨ : 0 < psi a d f) (hbase : 0 < base a c d f 1) : 0 < bernstein a c d f u := by
-  have hR₀ := remainder_nonneg 0 a c d f ha.le hc hd hf
-  have hR₁ := remainder_nonneg 1 a c d f ha.le hc hd hf
-  have hR₂ := remainder_nonneg 2 a c d f ha.le hc hd hf
-  have hR₃ := remainder_nonneg 3 a c d f ha.le hc hd hf
-  have hV : 0 ≤ 1-u := sub_nonneg.mpr hu1
-  simp only [bernstein, bernsteinRow, show ((0 : Fin 5).val) = 0 from rfl,
-    show ((1 : Fin 5).val) = 1 from rfl, show ((2 : Fin 5).val) = 2 from rfl,
-    show ((3 : Fin 5).val) = 3 from rfl, show ((4 : Fin 5).val) = 4 from rfl]
-  positivity
-
-private theorem base_face (a c d f : ℝ) :
-    base a c d f 1 = (1+c)*FourAxisFactors.signedFactor 9 a c d f := by
-  simp [OMA.MDO4.FourAxisFactors.factoredPolynomial, OMA.MDO4.FourAxisFactors.positiveFactor, OMA.MDO4.FourAxisFactors.signedFactor, OMA.MDO4.FourAxisFactors.threePrincipalsSingleton, OMA.MDO4.FourAxisFactors.twoPrincipalsTwoPairs, OMA.MDO4.FourAxisFactors.shiftedSingletons, OMA.MDO4.FourAxisFactors.singletonTwoPairs, OMA.MDO4.FourAxisFactors.principalTriple, OMA.MDO4.FourAxisFactors.principalSingletonPair, OMA.MDO4.FourAxisFactors.principalTwoPairs, OMA.MDO4.FourAxisFactors.twoSingletonsPair]
-  simp only [base]
-  ring
-
-private theorem joint_nonneg (U : Unitary4) {a c d : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d)
-    (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+d*ordinaryCost (weight U) 9 <
-      -expectation (weight U) exceptional) : 0 ≤ joint a c d := by
-  rcases hc.eq_or_lt with he | hc'
-  · simp [joint, ← he, hd]
-  rcases hd.eq_or_lt with he | hd'
-  · simp [joint, ← he, hc]
-  have h₂ : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+d*ordinaryCost (weight U) 9 <
-      2*CanonicalMatrixBudget.canonicalObstruction (weight U) := by
-    unfold CanonicalMatrixBudget.canonicalObstruction
-    linarith only [h]
-  have hu := CanonicalMatrixBudget.unitary_dcf_reciprocal U a c d ha hc' hd' h₂
-  rw [div_add_div _ _ hc'.ne' hd'.ne', lt_div_iff₀ (mul_pos hc' hd')] at hu
-  unfold joint
-  nlinarith only [hu]
-
-private theorem delta_pos (U : Unitary4) {a d f : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d) (hf : 0 ≤ f)
-    (h : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
-      -expectation (weight U) exceptional) : 0 < delta a d f := by
-  unfold delta
-  apply SpectralOrbit.crossed_pair_cost_pos (A := Real.sqrt (ordinaryCost (weight U) 0))
-    (F := Real.sqrt (ordinaryCost (weight U) 9)) (G := Real.sqrt (ordinaryCost (weight U) 10)) ha hd hf
-  · simpa only [Real.sq_sqrt (ordinaryCost_nonneg U 0)] using CanonicalCrossedBudget.unitary_dff U
-  · simp only [Real.sq_sqrt (ordinaryCost_nonneg U 0), Real.sq_sqrt (ordinaryCost_nonneg U 9),
-      Real.sq_sqrt (ordinaryCost_nonneg U 10)]
-    unfold CanonicalMatrixBudget.canonicalObstruction
-    linarith only [h]
-
-private theorem psi_pos (U : Unitary4) {a d f : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d) (hf : 0 ≤ f)
-    (h : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
-      -expectation (weight U) exceptional) : 0 < psi a d f := by
-  have H := ThreeAxisPositivity.mixedFactor_pos U 6 a d f ha hd hf h
-  change 0 < (a*a+a+1)*(d+f)+a+1-(2*a*a-a-1)*d*f at H
-  unfold psi
-  nlinarith only [H]
-
-private theorem base_pos (U : Unitary4) {a c d f : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d)
-    (hf : 0 ≤ f) (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
-      d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
-        -expectation (weight U) exceptional) : 0 < base a c d f 1 := by
-  rw [base_face]
-  apply mul_pos (by positivity)
-  let y : Fin 4 → ℝ := ![a,c,d,f]
-  have hy (i : Fin 4) : 0 ≤ y i := by
-    fin_cases i
-    · exact ha
-    · exact hc
-    · exact hd
-    · exact hf
-  apply FourAxisFactors.signedFactor_pos U 9 y hy
-  rw [Fin.sum_univ_four]
-  exact h
-
-private theorem axes_row18 : ∀ i : Fin 5, axes 18 i = (![0, 1, 3, 9, 10] : Fin 5 → Fin 13) i := by
-  decide +kernel
-
-theorem evaluate_pos (U : Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hcost : (∑ i, x i * ordinaryCost (weight U) (axes 18 i)) <
-      -expectation (weight U) exceptional) :
-    0 < SectionBudget.evaluate x (polynomial (terms 18)) := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  let d := x 3
-  let f := x 4
-  let m := ordinaryCost (weight U)
-  have ha : 0 ≤ a := hx 0
-  have hb : 0 ≤ b := hx 1
-  have hc : 0 ≤ c := hx 2
-  have hd : 0 ≤ d := hx 3
-  have hf : 0 ≤ f := hx 4
-  have hm (i : Fin 13) : 0 ≤ m i := ordinaryCost_nonneg U i
-  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial, value_row18]
-  change 0 < factor a b c d f
-  rcases ha.eq_or_lt with hz | ha'
-  · rw [← hz]
-    simp only [factor, zero_mul, sub_zero, base, tailWeight]
-    ring_nf
-    positivity
-  let E := c*m 3+d*m 9+f*m 10
-  have hE : 0 ≤ E := add_nonneg (add_nonneg (mul_nonneg hc (hm 3)) (mul_nonneg hd (hm 9)))
-    (mul_nonneg hf (hm 10))
-  have hsum : a*m 0+b*m 1+E < -expectation (weight U) exceptional := by
-    simp only [Fin.sum_univ_five, axes_row18] at hcost
-    change a*m 0+b*m 1+c*m 3+d*m 9+f*m 10 < -expectation (weight U) exceptional at hcost
-    dsimp only [E]
-    linarith only [hcost]
-  let u := 1-a*b
-  obtain ⟨hu, hbudget⟩ := FiveSectionProjection.compress_principal_pair U ha hb hE hsum
-  have hu' : 0 < u := hu
-  have hu1 : u ≤ 1 := sub_le_self 1 (mul_nonneg ha hb)
-  let C := c/u
-  let D := d/u
-  let F := f/u
-  have hC : 0 ≤ C := div_nonneg hc hu.le
-  have hD : 0 ≤ D := div_nonneg hd hu.le
-  have hF : 0 ≤ F := div_nonneg hf hu.le
-  have hval : C*m 3+D*m 9+F*m 10 = E/u := by dsimp only [C,D,F,E]; ring
-  have hsum' : a*m 0+C*m 3+D*m 9+F*m 10 < -expectation (weight U) exceptional := by
-    change a*m 0+E/u < -expectation (weight U) exceptional at hbudget
-    linarith only [hval,hbudget]
-  have hDCF : a*m 0+C*m 3+D*m 9 < -expectation (weight U) exceptional := by
-    linarith only [hsum', mul_nonneg hF (hm 10)]
-  have hDFF : a*m 0+D*m 9+F*m 10 < -expectation (weight U) exceptional := by
-    linarith only [hsum', mul_nonneg hC (hm 3)]
-  have hbase := base_pos U ha hC hD hF hsum'
-  have hB := bernstein_pos ha' hC hD hF hu' hu1 (delta_pos U ha hD hF hDFF)
-    (joint_nonneg U ha hC hD hDCF) (psi_pos U ha hD hF hDFF) hbase
-  have hmul (z : ℝ) : u*(z/u) = z := by field_simp [hu'.ne']
-  have hidentity := bernstein_identity a C D F u
-  rw [show u*C=c from hmul c, show u*D=d from hmul d, show u*F=f from hmul f] at hidentity
-  have hroot : 12*a*factor a b c d f = u*(1+f)*bernstein a C D F u := by
-    have hr : 1-u=a*b := by dsimp only [u]; ring
-    calc
-      12*a*factor a b c d f =
-          (1+f)*(12*(a*base a c d f u+(1-u)*tailWeight c d f u)) := by
-        simp only [factor, hr, u]
-        ring
-      _ = u*(1+f)*bernstein a C D F u := by rw [hidentity]; ring
-  have ht : 0 < 12*a*factor a b c d f := by rw [hroot]; positivity
-  exact (mul_pos_iff_of_pos_left (show 0 < 12*a by positivity)).1 ht
-
-end OMA.MDO4.FivePrincipalBernstein
-
-namespace OMA.MDO4.FiveGraphPrincipal
-
-open scoped BigOperators Matrix
-
-open SpectralOrbit (Unitary4 threePrincipalCrossedFactor three_principal_crossed_pos)
-
-open BlockGapCoordinates (ordinaryCost expectation exceptional)
-
-open BudgetSymmetry (stabilizerUnitary ordinaryCost_stabilizer exceptional_stabilizer)
-
-open SectionPolynomial (value polynomial)
-
-open FiveSectionData (terms axes)
-
-private theorem powers_at_literal (a b c d e : ℕ) :
-    let p : Fin 5 → ℕ :=
-      Fin.cons a (Fin.cons b (Fin.cons c (Fin.cons d (Fin.cons e (Fin.elim0 : Fin 0 → ℕ)))))
-    p 0 = a ∧ p 1 = b ∧ p 2 = c ∧ p 3 = d ∧ p 4 = e :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
-
-set_option maxHeartbeats 16000000 in
-set_option maxRecDepth 24000 in
-private theorem value_row3 (x : Fin 5 → ℝ) :
-    value x (terms 3) = (1+x 0)*(1+x 1)*(1+x 3)*(1+x 4) *
-      threePrincipalCrossedFactor (x 0+x 1) (x 0*x 1) (x 2) (x 3) (x 4) := by
-  conv_lhs =>
-    arg 2
-    cbv
-  norm_num [Int.toNat, Nat.shiftRight_eq_div_pow, value, Fin.prod_univ_five, powers_at_literal, threePrincipalCrossedFactor]
-  ring
-
-private theorem face_pos (U : Unitary4) {a c d e : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
-    (hd : 0 ≤ d) (he : 0 ≤ e)
-    (hcost : c*ordinaryCost (weight U) 0+a*ordinaryCost (weight U) 1+
-      d*ordinaryCost (weight U) 9+e*ordinaryCost (weight U) 10 <
-      -expectation (weight U) exceptional) :
-    0 < threePrincipalCrossedFactor a 0 c d e := by
-  let x : Fin 4 → ℝ := ![c,a,d,e]
-  have hx (i : Fin 4) : 0 ≤ x i := by
-    fin_cases i
-    · exact hc
-    · exact ha
-    · exact hd
-    · exact he
-  have hp := FourAxisFactors.factoredPolynomial_pos U 3 x hx (by
-    rw [Fin.sum_univ_four]
-    exact hcost)
-  change 0 < FourAxisFactors.factoredPolynomial 3 c a d e at hp
-  have hid : FourAxisFactors.factoredPolynomial 3 c a d e =
-      (1+a)*(1+d)*(1+e)*threePrincipalCrossedFactor a 0 c d e := by
-    simp [OMA.MDO4.FourAxisFactors.factoredPolynomial, OMA.MDO4.FourAxisFactors.positiveFactor, OMA.MDO4.FourAxisFactors.signedFactor, OMA.MDO4.FourAxisFactors.threePrincipalsSingleton, OMA.MDO4.FourAxisFactors.twoPrincipalsTwoPairs, OMA.MDO4.FourAxisFactors.shiftedSingletons, OMA.MDO4.FourAxisFactors.singletonTwoPairs, OMA.MDO4.FourAxisFactors.principalTriple, OMA.MDO4.FourAxisFactors.principalSingletonPair, OMA.MDO4.FourAxisFactors.principalTwoPairs, OMA.MDO4.FourAxisFactors.twoSingletonsPair]
-    unfold threePrincipalCrossedFactor
-    ring_nf
-    simp
-  rw [hid] at hp
-  exact (mul_pos_iff_of_pos_left (show 0 < (1+a)*(1+d)*(1+e) by positivity)).1 hp
-
-private theorem axes_row3 : ∀ i : Fin 5, axes 3 i = (![0, 1, 2, 7, 8] : Fin 5 → Fin 13) i := by
-  decide +kernel
-
-theorem evaluate_pos (U : Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hcost : (∑ i, x i * ordinaryCost (weight U) (axes 3 i)) <
-      -expectation (weight U) exceptional) :
-    0 < SectionBudget.evaluate x (polynomial (terms 3)) := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  let d := x 3
-  let e := x 4
-  let m := ordinaryCost (weight U)
-  have ha : 0 ≤ a := hx 0
-  have hb : 0 ≤ b := hx 1
-  have hc : 0 ≤ c := hx 2
-  have hd : 0 ≤ d := hx 3
-  have he : 0 ≤ e := hx 4
-  have h₁ : a*(b+c) < 1 := sub_pos.mp (by
-    simpa only [Finset.sum_pair (by decide : (1 : Fin 5) ≠ 2)] using
-      PrincipalSectionPositivity.unitary_slack_pos U (axes 3) 0 {1,2}
-        (by decide) (by decide) (by decide) x hx hcost)
-  have h₂ : b*(a+c) < 1 := sub_pos.mp (by
-    simpa only [Finset.sum_pair (by decide : (0 : Fin 5) ≠ 2)] using
-      PrincipalSectionPositivity.unitary_slack_pos U (axes 3) 1 {0,2}
-        (by decide) (by decide) (by decide) x hx hcost)
-  have h₃ : c*(a+b) < 1 := sub_pos.mp (by
-    simpa only [Finset.sum_pair (by decide : (0 : Fin 5) ≠ 1)] using
-      PrincipalSectionPositivity.unitary_slack_pos U (axes 3) 2 {0,1}
-        (by decide) (by decide) (by decide) x hx hcost)
-  simp only [Fin.sum_univ_five, axes_row3] at hcost
-  change a*m 0+b*m 1+c*m 2+d*m 7+e*m 8 < -expectation (weight U) exceptional at hcost
-  have hface : 0 < threePrincipalCrossedFactor (a+b) 0 c d e := by
-    rcases le_total (m 0) (m 1) with hm | hm
-    · apply face_pos (stabilizerUnitary 4 U) (add_nonneg ha hb) hc hd he
-      simp only [ordinaryCost_stabilizer, exceptional_stabilizer]
-      change c*m 2+(a+b)*m 0+d*m 7+e*m 8 < -expectation (weight U) exceptional
-      nlinarith only [hcost, mul_le_mul_of_nonneg_left hm hb]
-    · apply face_pos (stabilizerUnitary 5 U) (add_nonneg ha hb) hc hd he
-      simp only [ordinaryCost_stabilizer, exceptional_stabilizer]
-      change c*m 2+(a+b)*m 1+d*m 7+e*m 8 < -expectation (weight U) exceptional
-      nlinarith only [hcost, mul_le_mul_of_nonneg_left hm ha]
-  have hpair : 0 < FiveChamberCosts.crossed c d e := by
-    apply FiveChamberCosts.dff_pos (stabilizerUnitary 4 U) hc hd he
-    simp only [ordinaryCost_stabilizer, exceptional_stabilizer]
-    change c*m 2+d*m 7+e*m 8 < -expectation (weight U) exceptional
-    linarith only [hcost, mul_nonneg ha (BlockGapCoordinates.ordinaryCost_nonneg U 0),
-      mul_nonneg hb (BlockGapCoordinates.ordinaryCost_nonneg U 1)]
-  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial, value_row3]
-  exact mul_pos (show 0 < (1+a)*(1+b)*(1+d)*(1+e) by positivity)
-    (three_principal_crossed_pos ha hb hc hd he h₁ h₂ h₃ hface hpair)
-
-end OMA.MDO4.FiveGraphPrincipal
-
-namespace OMA.MDO4.CompactFiveBase
-
-open FiveSectionData (axes terms)
-
-open SectionFactorBudget (PositiveOnBudget)
-
-abbrev Sign (j : Fin 73) : Prop := PositiveOnBudget (axes j) (terms j)
-
-def cases : Finset (Fin 73) := FiveSectionPositivity.covered ∪ FiveSectionDeletion.cases ∪
-  FiveFactorBudget.cases ∪ FiveSectionProjection.cases ∪ {3, 18}
-
-theorem evaluate_pos (j : Fin 73) (h : j ∈ cases) : Sign j := by
-  simp only [cases, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at h
-  rcases h with (((h | h) | h) | h) | (rfl | rfl)
-  · exact fun U => FiveSectionPositivity.evaluate_pos U j h
-  · exact fun U => FiveSectionDeletion.evaluate_pos U j h
-  · exact FiveFactorBudget.evaluate_pos j h
-  · exact fun U => FiveSectionProjection.evaluate_pos U j h
-  · exact FiveGraphPrincipal.evaluate_pos
-  · exact FivePrincipalBernstein.evaluate_pos
-
-theorem seed37 : Sign 37 := CompactFiveFractional.evaluate_pos
-
-end OMA.MDO4.CompactFiveBase
-
-namespace OMA.MDO4.ProjectiveSection
-
-open scoped BigOperators
-
-open SectionExpression (Expr)
-
-open SectionPolynomial (Term value)
-
-open FiveChamberCertificate (constant)
-
-open FiveChamberCoordinates (power)
-
-variable {n : ℕ}
-
-structure Chart (n : ℕ) where
-  denominator : Expr n
-  numerator : Fin n → Expr n
-
-def Represents (c : Chart n) (x y : Fin n → ℝ) : Prop :=
-  0 < c.denominator.value y ∧ ∀ i, (c.numerator i).value y = c.denominator.value y * x i
-
-private def productExpr : List (Expr n) → Expr n
-  | [] => constant 1
-  | e :: es => .mul e (productExpr es)
-
-private theorem productExpr_value (es : List (Expr n)) (y : Fin n → ℝ) :
-    (productExpr es).value y = (es.map (fun p => p.value y)).prod := by
-  induction es with
-  | nil => simp [productExpr]
-  | cons e es ih => simp only [productExpr, Expr.value, ih, List.map_cons, List.prod_cons]
-
-private def substituted (c : Chart n) (D : ℕ) (t : Term n) : Expr n :=
-  .mul (constant t.coefficient) (.mul
-    (productExpr (List.ofFn fun i => power (c.numerator i) (t.powers i)))
-    (power c.denominator (D-∑ i, t.powers i)))
-
-private def transformed (c : Chart n) (D : ℕ) : List (Term n) → Expr n
-  | [] => constant 0
-  | t :: l => .add (substituted c D t) (transformed c D l)
-
-private theorem term_identity (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
-    (D : ℕ) (t : Term n) (hd : ∑ i, t.powers i ≤ D) :
-    (substituted c D t).value y =
-      c.denominator.value y ^ D * ((t.coefficient : ℝ)*∏ i, x i ^ t.powers i) := by
-  simp only [substituted, Expr.value, FiveChamberCertificate.constant_value, productExpr_value,
-    List.map_ofFn, FiveChamberCoordinates.power_value, hc.2, mul_pow, Function.comp_def,
-    List.prod_ofFn, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
-  rw [show c.denominator.value y ^ D =
-    c.denominator.value y^(∑ i, t.powers i) * c.denominator.value y^(D-∑ i, t.powers i) from by
-      rw [← pow_add, Nat.add_sub_of_le hd]]
-  ring
-
-private theorem identity (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
-    (D : ℕ) (l : List (Term n)) (hd : ∀ t ∈ l, ∑ i, t.powers i ≤ D) :
-    (transformed c D l).value y = c.denominator.value y ^ D * value x l := by
-  induction l with
-  | nil => simp [transformed, value]
-  | cons t l ih =>
-    simp only [transformed, Expr.value, value, mul_add, term_identity c x y hc D t (hd _ List.mem_cons_self)]
-    exact congrArg (_ + ·) (ih fun u hu => hd _ (List.mem_cons_of_mem _ hu))
-
-def homogeneousNumerator (c : Chart n) (D : ℕ) (l : List (Term n)) : Expr n := transformed c D l
-
-theorem homogeneousNumerator_value (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
-    (D : ℕ) (l : List (Term n)) (hd : ∀ t ∈ l, ∑ i, t.powers i ≤ D) :
-    (homogeneousNumerator c D l).value y = c.denominator.value y ^ D * value x l :=
-  identity c x y hc D l hd
-
-def natTable (radix : ℕ) (codes : List ℕ) : List (Term n) :=
-  codes.map fun z => ⟨((z/radix^n : ℕ) : ℤ),fun i => z/radix^i.val%radix⟩
-
-theorem natTable_nonneg (radix : ℕ) (codes : List ℕ) : ∀ t ∈ natTable (n := n) radix codes, 0 ≤ t.coefficient := by
-  intro t ht
-  obtain ⟨z,_,rfl⟩ := List.mem_map.mp ht
-  exact Int.natCast_nonneg _
-
-end OMA.MDO4.ProjectiveSection
-
-namespace OMA.MDO4.CompactPrincipalSigns
-
-open ProjectiveSection (Chart Represents homogeneousNumerator homogeneousNumerator_value)
-open SectionPolynomial (Term value)
-open FiveChamberCertificate (constant sub)
-
-variable {n k : ℕ}
-
-abbrev NonnegativeOn (charts : Fin k → Chart n) (p : List (Term n)) : Prop :=
-  ∀ x : Fin n → ℝ, (∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) → 0 ≤ value x p
-
-abbrev PositiveOn (charts : Fin k → Chart n) (p : List (Term n)) : Prop :=
-  ∀ x : Fin n → ℝ, (∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) → 0 < value x p
-
- 
-def check (D width margin : ℕ) (box : Fin n → ℕ) (c : Chart n) (p : List (Term n)) : Bool :=
-  p.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
-    SectionExpression.checkNonnegativeAt box width (sub (homogeneousNumerator c D p) (constant margin))
-
-theorem bound (D width margin : ℕ) (box : Fin n → ℕ) (c : Chart n) (p : List (Term n))
-    (test : check D width margin box c p = true) (x y : Fin n → ℝ)
-    (hy : ∀ i, 0 ≤ y i) (h : Represents c x y) : (margin : ℝ) ≤ c.denominator.value y ^ D * value x p := by
-  simp only [check, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at test
-  have hh := SectionExpression.nonneg_of_checkNonnegativeAt box width _ test.2 y hy
-  simpa only [FiveChamberCertificate.sub_value, FiveChamberCertificate.constant_value, Int.cast_natCast,
-    homogeneousNumerator_value c x y h D p test.1, sub_nonneg] using hh
-
-theorem nonneg (charts : Fin k → Chart n) (D width : ℕ) (box : Fin n → ℕ) (p : List (Term n))
-    (test : ∀ c, check D width 0 box (charts c) p = true) (x : Fin n → ℝ)
-    (cover : ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) : 0 ≤ value x p := by
-  obtain ⟨c,y,hy,h⟩ := cover
-  exact (mul_nonneg_iff_of_pos_left (pow_pos h.1 D)).mp (by simpa using bound D width 0 box _ p (test c) x y hy h)
-
-theorem pos (charts : Fin k → Chart n) (D width : ℕ) (box : Fin n → ℕ) (p : List (Term n))
-    (test : ∀ c, check D width 1 box (charts c) p = true) (x : Fin n → ℝ)
-    (cover : ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) : 0 < value x p := by
-  obtain ⟨c,y,hy,h⟩ := cover
-  apply (mul_pos_iff_of_pos_left (pow_pos h.1 D)).mp
-  have hb := bound D width 1 box _ p (test c) x y hy h
-  exact lt_of_lt_of_le (by norm_num) hb
-
-end OMA.MDO4.CompactPrincipalSigns
-
-namespace OMA.MDO4.PrincipalCharts
-
-open scoped BigOperators
-
-open SectionExpression (Expr)
-
-open FiveChamberCertificate (constant coordinate)
-
-open ProjectiveSection (Chart Represents)
-
-open BlockGapCoordinates (ordinaryCost ordinaryCost_nonneg expectation exceptional)
-
-open CanonicalMatrixBudget (canonicalObstruction unitary_principal_product)
-
-open SpectralOrbit (Unitary4)
-
-variable {n : ℕ}
-
-private def addList : List (Expr n) → Expr n
-  | [] => constant 0
-  | a :: l => .add a (addList l)
-
-private theorem addList_value (l : List (Expr n)) (y : Fin n → ℝ) :
-    (addList l).value y = (l.map fun a => a.value y).sum := by
-  induction l with
-  | nil => simp [addList]
-  | cons a l ih => simp [addList, Expr.value, ih]
-
-private def sumVariables (s : Finset (Fin n)) : Expr n :=
-  addList (List.ofFn fun i : Fin n => if i ∈ s then coordinate i else constant 0)
-
-@[simp] private theorem sumVariables_value (s : Finset (Fin n)) (y : Fin n → ℝ) :
-    (sumVariables s).value y = ∑ i ∈ s, y i := by
-  simp only [sumVariables, addList_value, List.map_ofFn, Function.comp_def, List.sum_ofFn]
-  have h (i : Fin n) : (if i ∈ s then coordinate i else constant 0).value y =
-      (if i ∈ s then y i else 0) := by split <;> simp_all
-  simp only [h, Finset.sum_ite_mem, Finset.univ_inter]
-
-def simplex (v : Fin n → Fin n → Bool) : Chart n where
-  denominator := .add (constant 1) (sumVariables Finset.univ)
-  numerator i := sumVariables (Finset.univ.filter fun j => v j i)
-
-def large (s : Fin n) : Chart n :=
-  let a : Expr n := .add (constant 1) (coordinate s)
-  let d : Expr n := .mul a (.add (constant 1) (sumVariables (Finset.univ.erase s)))
-  ⟨d, fun i => if i = s then .mul a d else coordinate i⟩
-
-private theorem simplex_rep (v : Fin n → Fin n → Bool) (x w : Fin n → ℝ)
-    (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i < 1)
-    (hx : ∀ i, x i = ∑ j ∈ Finset.univ.filter (fun j => v j i), w j) :
-    ∃ y, (∀ i, 0 ≤ y i) ∧ Represents (simplex v) x y := by
-  let δ := 1-∑ i, w i
-  have hp : 0 < δ := sub_pos.mpr hs
-  let y := fun i => w i / δ
-  have hd : (simplex v).denominator.value y = 1/δ := by
-    change (constant 1 : Expr n).value y + (sumVariables Finset.univ).value y = _
-    simp only [FiveChamberCertificate.constant_value, Int.cast_one, sumVariables_value, y, ← Finset.sum_div]
-    field_simp [hp.ne']
-    dsimp only [δ]
-    ring
-  refine ⟨y,fun i => div_nonneg (hw i) hp.le,?_,?_⟩
-  · rw [hd]
-    positivity
-  · intro i
-    rw [hd, hx i]
-    change (sumVariables (Finset.univ.filter fun j => v j i)).value y = _
-    rw [sumVariables_value]
-    change (∑ j ∈ Finset.univ.filter (fun j => v j i), w j/δ) = _
-    rw [← Finset.sum_div]
-    ring
-
-private theorem large_rep (s : Fin n) (x : Fin n → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (ha : 1 ≤ x s) (hs : x s * (∑ i ∈ Finset.univ.erase s, x i) < 1) :
-    ∃ y, (∀ i, 0 ≤ y i) ∧ Represents (large s) x y := by
-  let δ := 1-x s*(∑ i ∈ Finset.univ.erase s, x i)
-  have hp : 0 < δ := sub_pos.mpr hs
-  let y := fun i => if i = s then x s-1 else x s*x i/δ
-  have hys : 1+y s = x s := by simp [y]
-  have hsum : (∑ i ∈ Finset.univ.erase s, y i) =
-      x s*(∑ i ∈ Finset.univ.erase s, x i)/δ := by
-    rw [Finset.mul_sum, Finset.sum_div]
-    exact Finset.sum_congr rfl (fun i hi => if_neg (Finset.mem_erase.mp hi).1)
-  have hsum' : 1+(∑ i ∈ Finset.univ.erase s, y i) = 1/δ := by
-    rw [hsum]
-    field_simp [hp.ne']
-    dsimp only [δ]
-    ring
-  have hd : (large s).denominator.value y = x s/δ := by
-    simp only [large, Expr.value, FiveChamberCertificate.constant_value, Int.cast_one,
-      FiveChamberCertificate.coordinate_value, sumVariables_value, hys, hsum', div_eq_mul_inv, one_mul]
-  refine ⟨y,fun i => ?_,?_,?_⟩
-  · dsimp only [y]
-    split
-    · exact sub_nonneg.mpr ha
-    · exact div_nonneg (mul_nonneg (hx s) (hx i)) hp.le
-  · rw [hd]
-    exact div_pos (zero_lt_one.trans_le ha) hp
-  · intro i
-    by_cases hi : i = s
-    · subst i
-      simp only [large, if_true, Expr.value, FiveChamberCertificate.constant_value,
-        FiveChamberCertificate.coordinate_value, Int.cast_one, hys]
-      ring
-    · rw [hd]
-      change Expr.value (if i = s then _ else coordinate i) y = _
-      rw [if_neg hi, FiveChamberCertificate.coordinate_value]
-      simp [y, hi, div_mul_eq_mul_div]
-
-private abbrev v30 : Fin 3 → Fin 3 → Bool :=
-  ![![true,false,false],![true,false,true],![true,true,false]]
-
-private abbrev v31 : Fin 3 → Fin 3 → Bool :=
-  ![![false,true,false],![false,true,true],![true,true,false]]
-
-private abbrev v32 : Fin 3 → Fin 3 → Bool :=
-  ![![false,false,true],![false,true,true],![true,false,true]]
-
-private abbrev v33 : Fin 3 → Fin 3 → Bool :=
-  ![![false,true,true],![true,false,true],![true,true,false]]
-
-@[local simp] private theorem cons_val_two_in_chart_0 : type_of% @Matrix.cons_val_two := @Matrix.cons_val_two
-@[local simp] private theorem cons_val_one_in_chart_1 : type_of% @Matrix.cons_val_one := @Matrix.cons_val_one
-@[local simp] private theorem cons_val_zero_in_chart_2 : type_of% @Matrix.cons_val_zero := @Matrix.cons_val_zero
-
-def three : Fin 7 → Chart 3 := ![simplex v30,simplex v31,simplex v32,simplex v33,large 0,large 1,large 2]
-
-private theorem small_three (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hs : ∀ i, x i < 1) (hS : ∑ i, x i < 2) :
-    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  have ha : 0 ≤ a := hx 0
-  have hb : 0 ≤ b := hx 1
-  have hc : 0 ≤ c := hx 2
-  have h₁ : a < 1 := hs 0
-  have h₂ : b < 1 := hs 1
-  have h₃ : c < 1 := hs 2
-  have ht : a+b+c<2 := by simpa [a,b,c,Fin.sum_univ_three] using hS
-  by_cases hA : b+c ≤ a
-  · refine ⟨0,simplex_rep v30 x ![a-b-c,c,b] ?_ ?_ ?_⟩
-    · intro i; fin_cases i <;> simp <;> linarith
-    · simp [Fin.sum_univ_three]; linarith
-    · intro i; fin_cases i <;> norm_num [v30,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
-  by_cases hB : a+c ≤ b
-  · refine ⟨1,simplex_rep v31 x ![b-a-c,c,a] ?_ ?_ ?_⟩
-    · intro i; fin_cases i <;> simp <;> linarith
-    · simp [Fin.sum_univ_three]; linarith
-    · intro i; fin_cases i <;> norm_num [v31,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
-  by_cases hC : a+b ≤ c
-  · refine ⟨2,simplex_rep v32 x ![c-a-b,b,a] ?_ ?_ ?_⟩
-    · intro i; fin_cases i <;> simp <;> linarith
-    · simp [Fin.sum_univ_three]; linarith
-    · intro i; fin_cases i <;> norm_num [v32,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
-  · refine ⟨3,simplex_rep v33 x ![(b+c-a)/2,(a+c-b)/2,(a+b-c)/2] ?_ ?_ ?_⟩
-    · intro i; fin_cases i <;> simp <;> linarith
-    · simp [Fin.sum_univ_three]; linarith
-    · intro i; fin_cases i <;> norm_num [v33,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
-
-theorem covers_three (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hs : ∀ s, x s*(∑ i ∈ Finset.univ.erase s, x i) < 1) (hS : (∀ i, x i < 1) → ∑ i, x i < 2) :
-    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y := by
-  by_cases h : ∀ i, x i < 1
-  · exact small_three x hx h (hS h)
-  push Not at h
-  obtain ⟨s,ha⟩ := h
-  have hrep := large_rep s x hx ha (hs s)
-  fin_cases s
-  · exact ⟨4,hrep⟩
-  · exact ⟨5,hrep⟩
-  · exact ⟨6,hrep⟩
-
-def firstThree : Fin 3 ↪ Fin 13 := ⟨![0,1,2], by decide +kernel⟩
-
-private theorem unitary_stars (U : Unitary4) (axes : Fin n ↪ Fin 13)
-    (hp : ∀ i, (axes i).val < 3) (x : Fin n → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : (∑ i, x i * ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
-    (s : Fin n) : x s*(∑ i ∈ Finset.univ.erase s, x i) < 1 :=
-  sub_pos.mp (PrincipalSectionPositivity.unitary_slack_pos U axes s (Finset.univ.erase s)
-    (hp s) (fun i _ => hp i) (Finset.notMem_erase s _) x hx hc)
-
-theorem unitary_three_sum (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional)
-    (hsmall : ∀ i, x i < 1) : ∑ i, x i < 2 := by
-  let τ := canonicalObstruction (weight U)
-  let m := ordinaryCost (weight U)
-  have hm (i : Fin 13) : 0 ≤ m i := ordinaryCost_nonneg U i
-  have hcost : x 0*m 0+x 1*m 1+x 2*m 2 < 2*τ := by
-    have h : x 0*m 0+x 1*m 1+x 2*m 2 < -expectation (weight U) exceptional := by
-      simpa [Fin.sum_univ_three,firstThree,m] using hc
-    dsimp only [τ,canonicalObstruction]
-    linarith
-  have ht : 0 < τ := by
-    linarith only [hcost,mul_nonneg (hx 0) (hm 0),mul_nonneg (hx 1) (hm 1),mul_nonneg (hx 2) (hm 2)]
-  have hab : τ^2 ≤ m 0*m 1 := unitary_principal_product U 1 2 (by decide) (by decide) (by decide) ht.le
-  have hac : τ^2 ≤ m 0*m 2 := unitary_principal_product U 1 3 (by decide) (by decide) (by decide) ht.le
-  have hbc : τ^2 ≤ m 1*m 2 := unitary_principal_product U 2 3 (by decide) (by decide) (by decide) ht.le
-  have pair {A B : ℝ} (hA : 0 ≤ A) (hp : τ^2 ≤ A*B) : 2*τ ≤ A+B := by
-    have hA' : 0 < A := by
-      rcases hA.eq_or_lt with hz | h
-      · rw [← hz,zero_mul] at hp
-        exact False.elim ((not_lt_of_ge hp) (sq_pos_of_pos ht))
-      · exact h
-    simpa using SpectralOrbit.reserve_principal_pair hA' hp 1
-  rw [Fin.sum_univ_three]
-  by_contra! hsum
-  have h₀ : 0 ≤ x 0+x 1-x 2 := by linarith only [hsum,hsmall 2]
-  have h₁ : 0 ≤ x 0+x 2-x 1 := by linarith only [hsum,hsmall 1]
-  have h₂ : 0 ≤ x 1+x 2-x 0 := by linarith only [hsum,hsmall 0]
-  nlinarith only [hcost,mul_le_mul_of_nonneg_right (pair (hm 0) hab) h₀,
-    mul_le_mul_of_nonneg_right (pair (hm 0) hac) h₁,mul_le_mul_of_nonneg_right (pair (hm 1) hbc) h₂,
-    mul_le_mul_of_nonneg_left hsum ht.le]
-
-theorem unitary_three (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional) :
-    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y :=
-  covers_three x hx (unitary_stars U firstThree (by decide +kernel) x hx hc) (unitary_three_sum U x hx hc)
-
-end OMA.MDO4.PrincipalCharts
-
-namespace OMA.MDO4.PrincipalFiberSigns
-
-open scoped BigOperators
-
-open SectionPolynomial (Term value)
-
-open ProjectiveSection (Chart Represents)
-
-variable {m n k : ℕ}
-
-private def tail (p : Fin m ↪ Fin n) (t : Term n) (i : Fin n) : ℕ :=
-  if i ∈ Finset.univ.map p then 0 else t.powers i
-
-private abbrev Piece (m : ℕ) := List ℕ × List (Term m)
-
-private def zeroKey (n : ℕ) : List ℕ := List.replicate n 0
-
-private def insertTerm (e : List ℕ) (t : Term m) : List (Piece m) → List (Piece m)
-  | [] => [(e, [t])]
-  | (f, ts) :: rest =>
-    if e = f then (f, t :: ts) :: rest else (f, ts) :: insertTerm e t rest
-
-private def group (p : Fin m ↪ Fin n) : List (Term n) → List (Piece m)
-  | [] => [(zeroKey n, [])]
-  | t :: l => insertTerm (List.ofFn (tail p t)) ⟨t.coefficient, t.powers ∘ p⟩ (group p l)
-
-private def monomial {R : Type*} [CommRing R] (x : Fin n → R) (e : Fin n → ℕ) : R :=
-  ∏ i, x i ^ e i
-
-private def keyMonomial {R : Type*} [CommRing R] (x : Fin n → R) (e : List ℕ) : R :=
-  monomial x fun i => e[i.val]?.getD 0
-
-private theorem monomial_split {R : Type*} [CommRing R] (p : Fin m ↪ Fin n) (t : Term n) (x : Fin n → R) :
-    monomial x t.powers = monomial x (tail p t) * monomial (x ∘ p) (t.powers ∘ p) := by
-  let S := Finset.univ.map p
-  let f (i : Fin n) := x i ^ (if i ∈ S then t.powers i else 0)
-  have hf : (∏ i ∈ S, f i) = ∏ i, f i :=
-    Finset.prod_subset (Finset.subset_univ _) (fun i _ hi => by simp [f, hi])
-  have hS : (∏ i, f i) = monomial (x ∘ p) (t.powers ∘ p) := by
-    rw [← hf]
-    simp only [S, Finset.prod_map, monomial, Function.comp_apply]
-    exact Finset.prod_congr rfl (fun i _ => by simp [f, S])
-  rw [← hS]
-  simp only [monomial, ← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl (fun i _ => by
-    change x i ^ t.powers i = x i ^ (if i ∈ S then 0 else t.powers i) * f i
-    by_cases hi : i ∈ S <;> simp [f, hi])
-
-private def contribution {R : Type*} [CommRing R] (x : Fin n → R) (y : Fin m → R) (z : Piece m) : R :=
-  keyMonomial x z.1 * value y z.2
-
-private theorem insert_value {R : Type*} [CommRing R] (x : Fin n → R) (y : Fin m → R)
-    (e : List ℕ) (t : Term m) (g : List (Piece m)) :
-    ((insertTerm e t g).map (contribution x y)).sum =
-      keyMonomial x e * ((t.coefficient : R) * monomial y t.powers) + (g.map (contribution x y)).sum := by
-  induction g with
-  | nil => simp [insertTerm, contribution, value, monomial]
-  | cons z zs ih =>
-    rcases z with ⟨f, ts⟩
-    by_cases h : e = f
-    · subst f
-      simp [insertTerm, contribution, value, monomial, mul_add, add_assoc]
-    · simp [insertTerm, h, contribution, ih, add_left_comm]
-
-private theorem value_group {R : Type*} [CommRing R] (p : Fin m ↪ Fin n) (l : List (Term n))
-    (x : Fin n → R) : value x l = ((group p l).map (contribution x (x ∘ p))).sum := by
-  induction l with
-  | nil => simp [group, contribution, value]
-  | cons t l ih =>
-    rw [group, insert_value, ← ih, value]
-    have h : keyMonomial x (List.ofFn (tail p t)) = monomial x (tail p t) := by
-      simp [keyMonomial, monomial]
-    rw [h]
-    replace h := monomial_split p t x
-    unfold monomial at *
-    rw [h]
-    ac_rfl
-
-private theorem zero_head (p : Fin m ↪ Fin n) (l : List (Term n)) :
-    ∃ ts rest, group p l = (zeroKey n, ts) :: rest := by
-  induction l with
-  | nil => exact ⟨[], [], rfl⟩
-  | cons t l ih =>
-    obtain ⟨ts, rest, hg⟩ := ih
-    rw [group, hg, insertTerm]
-    split
-    · exact ⟨_, _, rfl⟩
-    · exact ⟨_, _, rfl⟩
-
-private def degree (l : List (Term m)) : ℕ := l.foldl (fun d t => max d (∑ i, t.powers i)) 0
-
-private def box (bounds : Fin m → ℕ) (d : ℕ) (i : Fin m) : ℕ := d * bounds i
-
-private def checkOnChart (width r : ℕ) (c : Chart m) (bounds : Fin m → ℕ) (l : List (Term m)) : Bool :=
-  CompactPrincipalSigns.check (degree l) width r (box bounds (degree l)) c l
-
-private def checkPiece (n width : ℕ) (c : Chart m) (bounds : Fin m → ℕ) (z : Piece m) : Bool :=
-  if z.1 = zeroKey n then checkOnChart width 1 c bounds z.2
-  else z.2.all (fun t => decide (0 ≤ t.coefficient)) ||
-    checkOnChart width 0 c bounds z.2
-
-def check (p : Fin m ↪ Fin n) (width : ℕ) (c : Chart m) (bounds : Fin m → ℕ) (l : List (Term n)) : Bool :=
-  (group p l).all (checkPiece n width c bounds)
-
-theorem value_pos (p : Fin m ↪ Fin n) (charts : Fin k → Chart m) (bounds : Fin k → Fin m → ℕ)
-    (width : ℕ) (l : List (Term n))
-    (hc : ∀ j, check p width (charts j) (bounds j) l = true) (x : Fin n → ℝ) (hx : ∀ i, 0 ≤ x i)
-    (cover : ∃ j y, (∀ i, 0 ≤ y i) ∧ Represents (charts j) (x ∘ p) y) : 0 < value x l := by
-  obtain ⟨j,y,hy,h⟩ := cover
-  have hden (ts : List (Term m)) := pow_pos h.1 (degree ts)
-  have hcert := List.all_eq_true.mp (hc j)
-  have hb (r : ℕ) (ts : List (Term m)) (hh : checkOnChart width r (charts j) (bounds j) ts = true) :=
-    CompactPrincipalSigns.bound (degree ts) width r (box (bounds j) (degree ts)) (charts j) ts hh (x ∘ p) y hy h
-  have hnn (z : Piece m) (hz : z ∈ group p l) : 0 ≤ contribution x (x ∘ p) z := by
-    have hm : 0 ≤ keyMonomial x z.1 := by
-      unfold keyMonomial monomial
-      exact Finset.prod_nonneg (fun i _ => pow_nonneg (hx i) _)
-    unfold contribution
-    apply mul_nonneg hm
-    have ht := hcert z hz
-    by_cases he : z.1 = zeroKey n
-    · have hk := hb 1 z.2 (by simpa only [checkPiece, if_pos he] using ht)
-      exact (mul_nonneg_iff_of_pos_left (hden z.2)).mp (le_trans (by norm_num) hk)
-    · simp only [checkPiece, if_neg he, Bool.or_eq_true] at ht
-      rcases ht with hterm | hchart
-      · exact SectionPolynomial.value_nonneg (x ∘ p) (fun i => hx (p i)) _ (by
-          simpa only [List.all_eq_true, decide_eq_true_eq] using hterm)
-      · apply (mul_nonneg_iff_of_pos_left (hden z.2)).mp
-        simpa using hb 0 z.2 hchart
-  obtain ⟨ts, rest, hg⟩ := zero_head p l
-  have ht := hcert (zeroKey n, ts) (by rw [hg]; exact List.mem_cons_self)
-  have hpos : 0 < value (x ∘ p) ts := by
-    apply (mul_pos_iff_of_pos_left (hden ts)).mp
-    have hh := hb 1 ts (by simpa [checkPiece] using ht)
-    exact lt_of_lt_of_le zero_lt_one (by simpa using hh)
-  have hzero : keyMonomial x (zeroKey n) = 1 := by simp [keyMonomial, zeroKey, monomial]
-  rw [value_group p l x, hg, List.map_cons, List.sum_cons]
-  apply add_pos_of_pos_of_nonneg (by simpa [contribution, hzero] using hpos)
-  apply List.sum_nonneg
-  intro v hv
-  obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hv
-  apply hnn
-  rw [hg]
-  exact List.mem_cons_of_mem _ hz
-
-def threeBounds (j : Fin 7) (i : Fin 3) : ℕ := if j.val = 4+i.val then 2 else 1
-
-theorem three_pos (axes : Fin n ↪ Fin 13) (p : Fin 3 ↪ Fin n)
-    (hp : ∀ i, ContactOrbitData.axis 0 (PrincipalCharts.firstThree i) = axes (p i))
-    (width : ℕ) (l : List (Term n)) (hc : ∀ j, check p width (PrincipalCharts.three j) (threeBounds j) l = true) :
-    SectionFactorBudget.PositiveOnBudget axes l := by
-  intro U x hx hb
-  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
-  apply value_pos p PrincipalCharts.three threeBounds width l hc x hx
-  exact PrincipalCharts.unitary_three (BudgetSymmetry.stabilizerUnitary 0 U) (x ∘ p) (fun j => hx (p j))
-    (SectionEmbedding.restrict_budget U 0 PrincipalCharts.firstThree axes p hp x hx hb)
-
-end OMA.MDO4.PrincipalFiberSigns
-
-namespace OMA.MDO4.PrincipalFiberRows
-
-open PrincipalFiberSigns (check three_pos threeBounds)
-
-open SectionFactorBudget (PositiveOnBudget)
-
-open SixSectionData (axes terms)
-
-open scoped Matrix
-
-private def atEnd : Fin 3 ↪ Fin 6 := ⟨![5,1,2], by decide +kernel⟩
-
-private def leadingThree : Fin 3 ↪ Fin 6 := ⟨Fin.castAdd 3, Fin.castAdd_injective 3 3⟩
-
-set_option maxRecDepth 75000 in
-set_option maxHeartbeats 350000000 in
-private theorem checked0 (c : Fin 7) : check atEnd 24 (PrincipalCharts.three c) (threeBounds c) (terms 0) = true := by
-  fin_cases c <;> decide +kernel
-
-set_option maxRecDepth 75000 in
-set_option maxHeartbeats 350000000 in
-theorem row0_pos : PositiveOnBudget (axes 0) (terms 0) :=
-  three_pos (axes 0) atEnd (by decide +kernel) 24 _ checked0
-
-set_option maxRecDepth 75000 in
-set_option maxHeartbeats 350000000 in
-private theorem checked7 (c : Fin 7) : check leadingThree 24 (PrincipalCharts.three c) (threeBounds c) (terms 7) = true := by
-  fin_cases c <;> decide +kernel
-
-set_option maxRecDepth 75000 in
-set_option maxHeartbeats 350000000 in
-theorem row7_pos : PositiveOnBudget (axes 7) (terms 7) :=
-  three_pos (axes 7) leadingThree (by decide +kernel) 24 _ checked7
-
-end OMA.MDO4.PrincipalFiberRows
-
 namespace OMA.MDO4.SixChamberProjection
 
 open scoped BigOperators
@@ -11455,6 +10469,127 @@ def costDegree : Fin 13 → ℕ := ![1, 1, 2, 1, 2, 4, 4, 4, 1, 2, 2, 2, 2]
 
 end OMA.MDO4.SixPrincipalDFFCapData
 
+namespace OMA.MDO4.ProjectiveSection
+
+open scoped BigOperators
+
+open SectionExpression (Expr)
+
+open SectionPolynomial (Term value)
+
+open FiveChamberCertificate (constant)
+
+open FiveChamberCoordinates (power)
+
+variable {n : ℕ}
+
+structure Chart (n : ℕ) where
+  denominator : Expr n
+  numerator : Fin n → Expr n
+
+def Represents (c : Chart n) (x y : Fin n → ℝ) : Prop :=
+  0 < c.denominator.value y ∧ ∀ i, (c.numerator i).value y = c.denominator.value y * x i
+
+private def productExpr : List (Expr n) → Expr n
+  | [] => constant 1
+  | e :: es => .mul e (productExpr es)
+
+private theorem productExpr_value (es : List (Expr n)) (y : Fin n → ℝ) :
+    (productExpr es).value y = (es.map (fun p => p.value y)).prod := by
+  induction es with
+  | nil => simp [productExpr]
+  | cons e es ih => simp only [productExpr, Expr.value, ih, List.map_cons, List.prod_cons]
+
+private def substituted (c : Chart n) (D : ℕ) (t : Term n) : Expr n :=
+  .mul (constant t.coefficient) (.mul
+    (productExpr (List.ofFn fun i => power (c.numerator i) (t.powers i)))
+    (power c.denominator (D-∑ i, t.powers i)))
+
+private def transformed (c : Chart n) (D : ℕ) : List (Term n) → Expr n
+  | [] => constant 0
+  | t :: l => .add (substituted c D t) (transformed c D l)
+
+private theorem term_identity (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
+    (D : ℕ) (t : Term n) (hd : ∑ i, t.powers i ≤ D) :
+    (substituted c D t).value y =
+      c.denominator.value y ^ D * ((t.coefficient : ℝ)*∏ i, x i ^ t.powers i) := by
+  simp only [substituted, Expr.value, FiveChamberCertificate.constant_value, productExpr_value,
+    List.map_ofFn, FiveChamberCoordinates.power_value, hc.2, mul_pow, Function.comp_def,
+    List.prod_ofFn, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
+  rw [show c.denominator.value y ^ D =
+    c.denominator.value y^(∑ i, t.powers i) * c.denominator.value y^(D-∑ i, t.powers i) from by
+      rw [← pow_add, Nat.add_sub_of_le hd]]
+  ring
+
+private theorem identity (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
+    (D : ℕ) (l : List (Term n)) (hd : ∀ t ∈ l, ∑ i, t.powers i ≤ D) :
+    (transformed c D l).value y = c.denominator.value y ^ D * value x l := by
+  induction l with
+  | nil => simp [transformed, value]
+  | cons t l ih =>
+    simp only [transformed, Expr.value, value, mul_add, term_identity c x y hc D t (hd _ List.mem_cons_self)]
+    exact congrArg (_ + ·) (ih fun u hu => hd _ (List.mem_cons_of_mem _ hu))
+
+def homogeneousNumerator (c : Chart n) (D : ℕ) (l : List (Term n)) : Expr n := transformed c D l
+
+theorem homogeneousNumerator_value (c : Chart n) (x y : Fin n → ℝ) (hc : Represents c x y)
+    (D : ℕ) (l : List (Term n)) (hd : ∀ t ∈ l, ∑ i, t.powers i ≤ D) :
+    (homogeneousNumerator c D l).value y = c.denominator.value y ^ D * value x l :=
+  identity c x y hc D l hd
+
+def natTable (radix : ℕ) (codes : List ℕ) : List (Term n) :=
+  codes.map fun z => ⟨((z/radix^n : ℕ) : ℤ),fun i => z/radix^i.val%radix⟩
+
+theorem natTable_nonneg (radix : ℕ) (codes : List ℕ) : ∀ t ∈ natTable (n := n) radix codes, 0 ≤ t.coefficient := by
+  intro t ht
+  obtain ⟨z,_,rfl⟩ := List.mem_map.mp ht
+  exact Int.natCast_nonneg _
+
+end OMA.MDO4.ProjectiveSection
+
+namespace OMA.MDO4.CompactPrincipalSigns
+
+open ProjectiveSection (Chart Represents homogeneousNumerator homogeneousNumerator_value)
+open SectionPolynomial (Term value)
+open FiveChamberCertificate (constant sub)
+
+variable {n k : ℕ}
+
+abbrev NonnegativeOn (charts : Fin k → Chart n) (p : List (Term n)) : Prop :=
+  ∀ x : Fin n → ℝ, (∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) → 0 ≤ value x p
+
+abbrev PositiveOn (charts : Fin k → Chart n) (p : List (Term n)) : Prop :=
+  ∀ x : Fin n → ℝ, (∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) → 0 < value x p
+
+ 
+def check (D width margin : ℕ) (box : Fin n → ℕ) (c : Chart n) (p : List (Term n)) : Bool :=
+  p.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
+    SectionExpression.checkNonnegativeAt box width (sub (homogeneousNumerator c D p) (constant margin))
+
+theorem bound (D width margin : ℕ) (box : Fin n → ℕ) (c : Chart n) (p : List (Term n))
+    (test : check D width margin box c p = true) (x y : Fin n → ℝ)
+    (hy : ∀ i, 0 ≤ y i) (h : Represents c x y) : (margin : ℝ) ≤ c.denominator.value y ^ D * value x p := by
+  simp only [check, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at test
+  have hh := SectionExpression.nonneg_of_checkNonnegativeAt box width _ test.2 y hy
+  simpa only [FiveChamberCertificate.sub_value, FiveChamberCertificate.constant_value, Int.cast_natCast,
+    homogeneousNumerator_value c x y h D p test.1, sub_nonneg] using hh
+
+theorem nonneg (charts : Fin k → Chart n) (D width : ℕ) (box : Fin n → ℕ) (p : List (Term n))
+    (test : ∀ c, check D width 0 box (charts c) p = true) (x : Fin n → ℝ)
+    (cover : ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) : 0 ≤ value x p := by
+  obtain ⟨c,y,hy,h⟩ := cover
+  exact (mul_nonneg_iff_of_pos_left (pow_pos h.1 D)).mp (by simpa using bound D width 0 box _ p (test c) x y hy h)
+
+theorem pos (charts : Fin k → Chart n) (D width : ℕ) (box : Fin n → ℕ) (p : List (Term n))
+    (test : ∀ c, check D width 1 box (charts c) p = true) (x : Fin n → ℝ)
+    (cover : ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (charts c) x y) : 0 < value x p := by
+  obtain ⟨c,y,hy,h⟩ := cover
+  apply (mul_pos_iff_of_pos_left (pow_pos h.1 D)).mp
+  have hb := bound D width 1 box _ p (test c) x y hy h
+  exact lt_of_lt_of_le (by norm_num) hb
+
+end OMA.MDO4.CompactPrincipalSigns
+
 namespace OMA.MDO4.SixPrincipalDFFCapCosts
 
 open scoped Matrix
@@ -11891,6 +11026,460 @@ theorem evaluate_pos : SectionFactorBudget.PositiveOnBudget (SixSectionData.axes
   · exact SixPrincipalDFFCapLarge.evaluate_pos U x hx hc h
 
 end OMA.MDO4.SixPrincipalDFFCap
+
+namespace OMA.MDO4.CompactFiveBase
+
+open FiveSectionData (axes terms)
+
+open SectionFactorBudget (PositiveOnBudget)
+
+abbrev Sign (j : Fin 73) : Prop := PositiveOnBudget (axes j) (terms j)
+
+def cases : Finset (Fin 73) := FiveSectionPositivity.covered ∪ FiveSectionDeletion.cases ∪
+  FiveFactorBudget.cases ∪ FiveSectionProjection.cases ∪ {3, 18}
+
+set_option maxRecDepth 80000 in
+set_option maxHeartbeats 160000000 in
+private theorem graph_face : Sign 3 :=
+  CompactFiveProjection.positive_face 3 3 (Equiv.refl _) 0
+    (SixSectionData.axes 4) (axes 3) (by decide +kernel)
+    (SixSectionData.terms 4) (terms 3) (by decide +kernel) SixPrincipalDFFCap.evaluate_pos
+
+set_option maxRecDepth 80000 in
+set_option maxHeartbeats 160000000 in
+private theorem bernstein_face : Sign 18 :=
+  CompactFiveProjection.positive_face 3 0 (Equiv.swap 0 1) 5
+    (SixSectionData.axes 4) (axes 18) (by decide +kernel)
+    (SixSectionData.terms 4) (terms 18) (by decide +kernel) SixPrincipalDFFCap.evaluate_pos
+
+theorem evaluate_pos (j : Fin 73) (h : j ∈ cases) : Sign j := by
+  simp only [cases, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at h
+  rcases h with (((h | h) | h) | h) | (rfl | rfl)
+  · exact fun U => FiveSectionPositivity.evaluate_pos U j h
+  · exact fun U => FiveSectionDeletion.evaluate_pos U j h
+  · exact FiveFactorBudget.evaluate_pos j h
+  · exact fun U => FiveSectionProjection.evaluate_pos U j h
+  · exact graph_face
+  · exact bernstein_face
+
+theorem seed37 : Sign 37 := CompactFiveFractional.evaluate_pos
+
+end OMA.MDO4.CompactFiveBase
+
+namespace OMA.MDO4.PrincipalCharts
+
+open scoped BigOperators
+
+open SectionExpression (Expr)
+
+open FiveChamberCertificate (constant coordinate)
+
+open ProjectiveSection (Chart Represents)
+
+open BlockGapCoordinates (ordinaryCost ordinaryCost_nonneg expectation exceptional)
+
+open CanonicalMatrixBudget (canonicalObstruction unitary_principal_product)
+
+open SpectralOrbit (Unitary4)
+
+variable {n : ℕ}
+
+private def addList : List (Expr n) → Expr n
+  | [] => constant 0
+  | a :: l => .add a (addList l)
+
+private theorem addList_value (l : List (Expr n)) (y : Fin n → ℝ) :
+    (addList l).value y = (l.map fun a => a.value y).sum := by
+  induction l with
+  | nil => simp [addList]
+  | cons a l ih => simp [addList, Expr.value, ih]
+
+private def sumVariables (s : Finset (Fin n)) : Expr n :=
+  addList (List.ofFn fun i : Fin n => if i ∈ s then coordinate i else constant 0)
+
+@[simp] private theorem sumVariables_value (s : Finset (Fin n)) (y : Fin n → ℝ) :
+    (sumVariables s).value y = ∑ i ∈ s, y i := by
+  simp only [sumVariables, addList_value, List.map_ofFn, Function.comp_def, List.sum_ofFn]
+  have h (i : Fin n) : (if i ∈ s then coordinate i else constant 0).value y =
+      (if i ∈ s then y i else 0) := by split <;> simp_all
+  simp only [h, Finset.sum_ite_mem, Finset.univ_inter]
+
+def simplex (v : Fin n → Fin n → Bool) : Chart n where
+  denominator := .add (constant 1) (sumVariables Finset.univ)
+  numerator i := sumVariables (Finset.univ.filter fun j => v j i)
+
+def large (s : Fin n) : Chart n :=
+  let a : Expr n := .add (constant 1) (coordinate s)
+  let d : Expr n := .mul a (.add (constant 1) (sumVariables (Finset.univ.erase s)))
+  ⟨d, fun i => if i = s then .mul a d else coordinate i⟩
+
+private theorem simplex_rep (v : Fin n → Fin n → Bool) (x w : Fin n → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i < 1)
+    (hx : ∀ i, x i = ∑ j ∈ Finset.univ.filter (fun j => v j i), w j) :
+    ∃ y, (∀ i, 0 ≤ y i) ∧ Represents (simplex v) x y := by
+  let δ := 1-∑ i, w i
+  have hp : 0 < δ := sub_pos.mpr hs
+  let y := fun i => w i / δ
+  have hd : (simplex v).denominator.value y = 1/δ := by
+    change (constant 1 : Expr n).value y + (sumVariables Finset.univ).value y = _
+    simp only [FiveChamberCertificate.constant_value, Int.cast_one, sumVariables_value, y, ← Finset.sum_div]
+    field_simp [hp.ne']
+    dsimp only [δ]
+    ring
+  refine ⟨y,fun i => div_nonneg (hw i) hp.le,?_,?_⟩
+  · rw [hd]
+    positivity
+  · intro i
+    rw [hd, hx i]
+    change (sumVariables (Finset.univ.filter fun j => v j i)).value y = _
+    rw [sumVariables_value]
+    change (∑ j ∈ Finset.univ.filter (fun j => v j i), w j/δ) = _
+    rw [← Finset.sum_div]
+    ring
+
+private theorem large_rep (s : Fin n) (x : Fin n → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (ha : 1 ≤ x s) (hs : x s * (∑ i ∈ Finset.univ.erase s, x i) < 1) :
+    ∃ y, (∀ i, 0 ≤ y i) ∧ Represents (large s) x y := by
+  let δ := 1-x s*(∑ i ∈ Finset.univ.erase s, x i)
+  have hp : 0 < δ := sub_pos.mpr hs
+  let y := fun i => if i = s then x s-1 else x s*x i/δ
+  have hys : 1+y s = x s := by simp [y]
+  have hsum : (∑ i ∈ Finset.univ.erase s, y i) =
+      x s*(∑ i ∈ Finset.univ.erase s, x i)/δ := by
+    rw [Finset.mul_sum, Finset.sum_div]
+    exact Finset.sum_congr rfl (fun i hi => if_neg (Finset.mem_erase.mp hi).1)
+  have hsum' : 1+(∑ i ∈ Finset.univ.erase s, y i) = 1/δ := by
+    rw [hsum]
+    field_simp [hp.ne']
+    dsimp only [δ]
+    ring
+  have hd : (large s).denominator.value y = x s/δ := by
+    simp only [large, Expr.value, FiveChamberCertificate.constant_value, Int.cast_one,
+      FiveChamberCertificate.coordinate_value, sumVariables_value, hys, hsum', div_eq_mul_inv, one_mul]
+  refine ⟨y,fun i => ?_,?_,?_⟩
+  · dsimp only [y]
+    split
+    · exact sub_nonneg.mpr ha
+    · exact div_nonneg (mul_nonneg (hx s) (hx i)) hp.le
+  · rw [hd]
+    exact div_pos (zero_lt_one.trans_le ha) hp
+  · intro i
+    by_cases hi : i = s
+    · subst i
+      simp only [large, if_true, Expr.value, FiveChamberCertificate.constant_value,
+        FiveChamberCertificate.coordinate_value, Int.cast_one, hys]
+      ring
+    · rw [hd]
+      change Expr.value (if i = s then _ else coordinate i) y = _
+      rw [if_neg hi, FiveChamberCertificate.coordinate_value]
+      simp [y, hi, div_mul_eq_mul_div]
+
+private abbrev v30 : Fin 3 → Fin 3 → Bool :=
+  ![![true,false,false],![true,false,true],![true,true,false]]
+
+private abbrev v31 : Fin 3 → Fin 3 → Bool :=
+  ![![false,true,false],![false,true,true],![true,true,false]]
+
+private abbrev v32 : Fin 3 → Fin 3 → Bool :=
+  ![![false,false,true],![false,true,true],![true,false,true]]
+
+private abbrev v33 : Fin 3 → Fin 3 → Bool :=
+  ![![false,true,true],![true,false,true],![true,true,false]]
+
+@[local simp] private theorem cons_val_two_in_chart_0 : type_of% @Matrix.cons_val_two := @Matrix.cons_val_two
+@[local simp] private theorem cons_val_one_in_chart_1 : type_of% @Matrix.cons_val_one := @Matrix.cons_val_one
+@[local simp] private theorem cons_val_zero_in_chart_2 : type_of% @Matrix.cons_val_zero := @Matrix.cons_val_zero
+
+def three : Fin 7 → Chart 3 := ![simplex v30,simplex v31,simplex v32,simplex v33,large 0,large 1,large 2]
+
+private theorem small_three (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hs : ∀ i, x i < 1) (hS : ∑ i, x i < 2) :
+    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y := by
+  let a := x 0
+  let b := x 1
+  let c := x 2
+  have ha : 0 ≤ a := hx 0
+  have hb : 0 ≤ b := hx 1
+  have hc : 0 ≤ c := hx 2
+  have h₁ : a < 1 := hs 0
+  have h₂ : b < 1 := hs 1
+  have h₃ : c < 1 := hs 2
+  have ht : a+b+c<2 := by simpa [a,b,c,Fin.sum_univ_three] using hS
+  by_cases hA : b+c ≤ a
+  · refine ⟨0,simplex_rep v30 x ![a-b-c,c,b] ?_ ?_ ?_⟩
+    · intro i; fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_three]; linarith
+    · intro i; fin_cases i <;> norm_num [v30,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
+  by_cases hB : a+c ≤ b
+  · refine ⟨1,simplex_rep v31 x ![b-a-c,c,a] ?_ ?_ ?_⟩
+    · intro i; fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_three]; linarith
+    · intro i; fin_cases i <;> norm_num [v31,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
+  by_cases hC : a+b ≤ c
+  · refine ⟨2,simplex_rep v32 x ![c-a-b,b,a] ?_ ?_ ?_⟩
+    · intro i; fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_three]; linarith
+    · intro i; fin_cases i <;> norm_num [v32,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
+  · refine ⟨3,simplex_rep v33 x ![(b+c-a)/2,(a+c-b)/2,(a+b-c)/2] ?_ ?_ ?_⟩
+    · intro i; fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_three]; linarith
+    · intro i; fin_cases i <;> norm_num [v33,Finset.sum_filter,Fin.sum_univ_three,a,b,c] <;> ring_nf <;> rfl
+
+theorem covers_three (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hs : ∀ s, x s*(∑ i ∈ Finset.univ.erase s, x i) < 1) (hS : (∀ i, x i < 1) → ∑ i, x i < 2) :
+    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y := by
+  by_cases h : ∀ i, x i < 1
+  · exact small_three x hx h (hS h)
+  push Not at h
+  obtain ⟨s,ha⟩ := h
+  have hrep := large_rep s x hx ha (hs s)
+  fin_cases s
+  · exact ⟨4,hrep⟩
+  · exact ⟨5,hrep⟩
+  · exact ⟨6,hrep⟩
+
+def firstThree : Fin 3 ↪ Fin 13 := ⟨![0,1,2], by decide +kernel⟩
+
+private theorem unitary_stars (U : Unitary4) (axes : Fin n ↪ Fin 13)
+    (hp : ∀ i, (axes i).val < 3) (x : Fin n → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i * ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (s : Fin n) : x s*(∑ i ∈ Finset.univ.erase s, x i) < 1 :=
+  sub_pos.mp (PrincipalSectionPositivity.unitary_slack_pos U axes s (Finset.univ.erase s)
+    (hp s) (fun i _ => hp i) (Finset.notMem_erase s _) x hx hc)
+
+theorem unitary_three_sum (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional)
+    (hsmall : ∀ i, x i < 1) : ∑ i, x i < 2 := by
+  let τ := canonicalObstruction (weight U)
+  let m := ordinaryCost (weight U)
+  have hm (i : Fin 13) : 0 ≤ m i := ordinaryCost_nonneg U i
+  have hcost : x 0*m 0+x 1*m 1+x 2*m 2 < 2*τ := by
+    have h : x 0*m 0+x 1*m 1+x 2*m 2 < -expectation (weight U) exceptional := by
+      simpa [Fin.sum_univ_three,firstThree,m] using hc
+    dsimp only [τ,canonicalObstruction]
+    linarith
+  have ht : 0 < τ := by
+    linarith only [hcost,mul_nonneg (hx 0) (hm 0),mul_nonneg (hx 1) (hm 1),mul_nonneg (hx 2) (hm 2)]
+  have hab : τ^2 ≤ m 0*m 1 := unitary_principal_product U 1 2 (by decide) (by decide) (by decide) ht.le
+  have hac : τ^2 ≤ m 0*m 2 := unitary_principal_product U 1 3 (by decide) (by decide) (by decide) ht.le
+  have hbc : τ^2 ≤ m 1*m 2 := unitary_principal_product U 2 3 (by decide) (by decide) (by decide) ht.le
+  have pair {A B : ℝ} (hA : 0 ≤ A) (hp : τ^2 ≤ A*B) : 2*τ ≤ A+B := by
+    have hA' : 0 < A := by
+      rcases hA.eq_or_lt with hz | h
+      · rw [← hz,zero_mul] at hp
+        exact False.elim ((not_lt_of_ge hp) (sq_pos_of_pos ht))
+      · exact h
+    simpa using SpectralOrbit.reserve_principal_pair hA' hp 1
+  rw [Fin.sum_univ_three]
+  by_contra! hsum
+  have h₀ : 0 ≤ x 0+x 1-x 2 := by linarith only [hsum,hsmall 2]
+  have h₁ : 0 ≤ x 0+x 2-x 1 := by linarith only [hsum,hsmall 1]
+  have h₂ : 0 ≤ x 1+x 2-x 0 := by linarith only [hsum,hsmall 0]
+  nlinarith only [hcost,mul_le_mul_of_nonneg_right (pair (hm 0) hab) h₀,
+    mul_le_mul_of_nonneg_right (pair (hm 0) hac) h₁,mul_le_mul_of_nonneg_right (pair (hm 1) hbc) h₂,
+    mul_le_mul_of_nonneg_left hsum ht.le]
+
+theorem unitary_three (U : Unitary4) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hc : (∑ i, x i * ordinaryCost (weight U) (firstThree i)) < -expectation (weight U) exceptional) :
+    ∃ c y, (∀ i, 0 ≤ y i) ∧ Represents (three c) x y :=
+  covers_three x hx (unitary_stars U firstThree (by decide +kernel) x hx hc) (unitary_three_sum U x hx hc)
+
+end OMA.MDO4.PrincipalCharts
+
+namespace OMA.MDO4.PrincipalFiberSigns
+
+open scoped BigOperators
+
+open SectionPolynomial (Term value)
+
+open ProjectiveSection (Chart Represents)
+
+variable {m n k : ℕ}
+
+private def tail (p : Fin m ↪ Fin n) (t : Term n) (i : Fin n) : ℕ :=
+  if i ∈ Finset.univ.map p then 0 else t.powers i
+
+private abbrev Piece (m : ℕ) := List ℕ × List (Term m)
+
+private def zeroKey (n : ℕ) : List ℕ := List.replicate n 0
+
+private def insertTerm (e : List ℕ) (t : Term m) : List (Piece m) → List (Piece m)
+  | [] => [(e, [t])]
+  | (f, ts) :: rest =>
+    if e = f then (f, t :: ts) :: rest else (f, ts) :: insertTerm e t rest
+
+private def group (p : Fin m ↪ Fin n) : List (Term n) → List (Piece m)
+  | [] => [(zeroKey n, [])]
+  | t :: l => insertTerm (List.ofFn (tail p t)) ⟨t.coefficient, t.powers ∘ p⟩ (group p l)
+
+private def monomial {R : Type*} [CommRing R] (x : Fin n → R) (e : Fin n → ℕ) : R :=
+  ∏ i, x i ^ e i
+
+private def keyMonomial {R : Type*} [CommRing R] (x : Fin n → R) (e : List ℕ) : R :=
+  monomial x fun i => e[i.val]?.getD 0
+
+private theorem monomial_split {R : Type*} [CommRing R] (p : Fin m ↪ Fin n) (t : Term n) (x : Fin n → R) :
+    monomial x t.powers = monomial x (tail p t) * monomial (x ∘ p) (t.powers ∘ p) := by
+  let S := Finset.univ.map p
+  let f (i : Fin n) := x i ^ (if i ∈ S then t.powers i else 0)
+  have hf : (∏ i ∈ S, f i) = ∏ i, f i :=
+    Finset.prod_subset (Finset.subset_univ _) (fun i _ hi => by simp [f, hi])
+  have hS : (∏ i, f i) = monomial (x ∘ p) (t.powers ∘ p) := by
+    rw [← hf]
+    simp only [S, Finset.prod_map, monomial, Function.comp_apply]
+    exact Finset.prod_congr rfl (fun i _ => by simp [f, S])
+  rw [← hS]
+  simp only [monomial, ← Finset.prod_mul_distrib]
+  exact Finset.prod_congr rfl (fun i _ => by
+    change x i ^ t.powers i = x i ^ (if i ∈ S then 0 else t.powers i) * f i
+    by_cases hi : i ∈ S <;> simp [f, hi])
+
+private def contribution {R : Type*} [CommRing R] (x : Fin n → R) (y : Fin m → R) (z : Piece m) : R :=
+  keyMonomial x z.1 * value y z.2
+
+private theorem insert_value {R : Type*} [CommRing R] (x : Fin n → R) (y : Fin m → R)
+    (e : List ℕ) (t : Term m) (g : List (Piece m)) :
+    ((insertTerm e t g).map (contribution x y)).sum =
+      keyMonomial x e * ((t.coefficient : R) * monomial y t.powers) + (g.map (contribution x y)).sum := by
+  induction g with
+  | nil => simp [insertTerm, contribution, value, monomial]
+  | cons z zs ih =>
+    rcases z with ⟨f, ts⟩
+    by_cases h : e = f
+    · subst f
+      simp [insertTerm, contribution, value, monomial, mul_add, add_assoc]
+    · simp [insertTerm, h, contribution, ih, add_left_comm]
+
+private theorem value_group {R : Type*} [CommRing R] (p : Fin m ↪ Fin n) (l : List (Term n))
+    (x : Fin n → R) : value x l = ((group p l).map (contribution x (x ∘ p))).sum := by
+  induction l with
+  | nil => simp [group, contribution, value]
+  | cons t l ih =>
+    rw [group, insert_value, ← ih, value]
+    have h : keyMonomial x (List.ofFn (tail p t)) = monomial x (tail p t) := by
+      simp [keyMonomial, monomial]
+    rw [h]
+    replace h := monomial_split p t x
+    unfold monomial at *
+    rw [h]
+    ac_rfl
+
+private theorem zero_head (p : Fin m ↪ Fin n) (l : List (Term n)) :
+    ∃ ts rest, group p l = (zeroKey n, ts) :: rest := by
+  induction l with
+  | nil => exact ⟨[], [], rfl⟩
+  | cons t l ih =>
+    obtain ⟨ts, rest, hg⟩ := ih
+    rw [group, hg, insertTerm]
+    split
+    · exact ⟨_, _, rfl⟩
+    · exact ⟨_, _, rfl⟩
+
+private def degree (l : List (Term m)) : ℕ := l.foldl (fun d t => max d (∑ i, t.powers i)) 0
+
+private def box (bounds : Fin m → ℕ) (d : ℕ) (i : Fin m) : ℕ := d * bounds i
+
+private def checkOnChart (width r : ℕ) (c : Chart m) (bounds : Fin m → ℕ) (l : List (Term m)) : Bool :=
+  CompactPrincipalSigns.check (degree l) width r (box bounds (degree l)) c l
+
+private def checkPiece (n width : ℕ) (c : Chart m) (bounds : Fin m → ℕ) (z : Piece m) : Bool :=
+  if z.1 = zeroKey n then checkOnChart width 1 c bounds z.2
+  else z.2.all (fun t => decide (0 ≤ t.coefficient)) ||
+    checkOnChart width 0 c bounds z.2
+
+def check (p : Fin m ↪ Fin n) (width : ℕ) (c : Chart m) (bounds : Fin m → ℕ) (l : List (Term n)) : Bool :=
+  (group p l).all (checkPiece n width c bounds)
+
+theorem value_pos (p : Fin m ↪ Fin n) (charts : Fin k → Chart m) (bounds : Fin k → Fin m → ℕ)
+    (width : ℕ) (l : List (Term n))
+    (hc : ∀ j, check p width (charts j) (bounds j) l = true) (x : Fin n → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (cover : ∃ j y, (∀ i, 0 ≤ y i) ∧ Represents (charts j) (x ∘ p) y) : 0 < value x l := by
+  obtain ⟨j,y,hy,h⟩ := cover
+  have hden (ts : List (Term m)) := pow_pos h.1 (degree ts)
+  have hcert := List.all_eq_true.mp (hc j)
+  have hb (r : ℕ) (ts : List (Term m)) (hh : checkOnChart width r (charts j) (bounds j) ts = true) :=
+    CompactPrincipalSigns.bound (degree ts) width r (box (bounds j) (degree ts)) (charts j) ts hh (x ∘ p) y hy h
+  have hnn (z : Piece m) (hz : z ∈ group p l) : 0 ≤ contribution x (x ∘ p) z := by
+    have hm : 0 ≤ keyMonomial x z.1 := by
+      unfold keyMonomial monomial
+      exact Finset.prod_nonneg (fun i _ => pow_nonneg (hx i) _)
+    unfold contribution
+    apply mul_nonneg hm
+    have ht := hcert z hz
+    by_cases he : z.1 = zeroKey n
+    · have hk := hb 1 z.2 (by simpa only [checkPiece, if_pos he] using ht)
+      exact (mul_nonneg_iff_of_pos_left (hden z.2)).mp (le_trans (by norm_num) hk)
+    · simp only [checkPiece, if_neg he, Bool.or_eq_true] at ht
+      rcases ht with hterm | hchart
+      · exact SectionPolynomial.value_nonneg (x ∘ p) (fun i => hx (p i)) _ (by
+          simpa only [List.all_eq_true, decide_eq_true_eq] using hterm)
+      · apply (mul_nonneg_iff_of_pos_left (hden z.2)).mp
+        simpa using hb 0 z.2 hchart
+  obtain ⟨ts, rest, hg⟩ := zero_head p l
+  have ht := hcert (zeroKey n, ts) (by rw [hg]; exact List.mem_cons_self)
+  have hpos : 0 < value (x ∘ p) ts := by
+    apply (mul_pos_iff_of_pos_left (hden ts)).mp
+    have hh := hb 1 ts (by simpa [checkPiece] using ht)
+    exact lt_of_lt_of_le zero_lt_one (by simpa using hh)
+  have hzero : keyMonomial x (zeroKey n) = 1 := by simp [keyMonomial, zeroKey, monomial]
+  rw [value_group p l x, hg, List.map_cons, List.sum_cons]
+  apply add_pos_of_pos_of_nonneg (by simpa [contribution, hzero] using hpos)
+  apply List.sum_nonneg
+  intro v hv
+  obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hv
+  apply hnn
+  rw [hg]
+  exact List.mem_cons_of_mem _ hz
+
+def threeBounds (j : Fin 7) (i : Fin 3) : ℕ := if j.val = 4+i.val then 2 else 1
+
+theorem three_pos (axes : Fin n ↪ Fin 13) (p : Fin 3 ↪ Fin n)
+    (hp : ∀ i, ContactOrbitData.axis 0 (PrincipalCharts.firstThree i) = axes (p i))
+    (width : ℕ) (l : List (Term n)) (hc : ∀ j, check p width (PrincipalCharts.three j) (threeBounds j) l = true) :
+    SectionFactorBudget.PositiveOnBudget axes l := by
+  intro U x hx hb
+  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial]
+  apply value_pos p PrincipalCharts.three threeBounds width l hc x hx
+  exact PrincipalCharts.unitary_three (BudgetSymmetry.stabilizerUnitary 0 U) (x ∘ p) (fun j => hx (p j))
+    (SectionEmbedding.restrict_budget U 0 PrincipalCharts.firstThree axes p hp x hx hb)
+
+end OMA.MDO4.PrincipalFiberSigns
+
+namespace OMA.MDO4.PrincipalFiberRows
+
+open PrincipalFiberSigns (check three_pos threeBounds)
+
+open SectionFactorBudget (PositiveOnBudget)
+
+open SixSectionData (axes terms)
+
+open scoped Matrix
+
+private def atEnd : Fin 3 ↪ Fin 6 := ⟨![5,1,2], by decide +kernel⟩
+
+private def leadingThree : Fin 3 ↪ Fin 6 := ⟨Fin.castAdd 3, Fin.castAdd_injective 3 3⟩
+
+set_option maxRecDepth 75000 in
+set_option maxHeartbeats 350000000 in
+private theorem checked0 (c : Fin 7) : check atEnd 24 (PrincipalCharts.three c) (threeBounds c) (terms 0) = true := by
+  fin_cases c <;> decide +kernel
+
+set_option maxRecDepth 75000 in
+set_option maxHeartbeats 350000000 in
+theorem row0_pos : PositiveOnBudget (axes 0) (terms 0) :=
+  three_pos (axes 0) atEnd (by decide +kernel) 24 _ checked0
+
+set_option maxRecDepth 75000 in
+set_option maxHeartbeats 350000000 in
+private theorem checked7 (c : Fin 7) : check leadingThree 24 (PrincipalCharts.three c) (threeBounds c) (terms 7) = true := by
+  fin_cases c <;> decide +kernel
+
+set_option maxRecDepth 75000 in
+set_option maxHeartbeats 350000000 in
+theorem row7_pos : PositiveOnBudget (axes 7) (terms 7) :=
+  three_pos (axes 7) leadingThree (by decide +kernel) 24 _ checked7
+
+end OMA.MDO4.PrincipalFiberRows
 
 namespace OMA.MDO4.SixHarmonicPairScalar
 
@@ -17826,50 +17415,15 @@ private theorem closed_variety (Q : Ideal (Poly (n := n))) : IsClosed (zeroLocus
   rw [he]
   exact isClosed_iInter fun f => isClosed_eq (continuous_evaluation _) continuous_const
 
-private theorem exists_noether_parameter (Q : Ideal (Poly (n := n))) [Q.IsPrime]
-    (hQ : ringKrullDim (Poly ⧸ Q) = 1) :
-    ∃ g : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q), Function.Injective g ∧ g.Finite := by
-  let A := Poly ⧸ Q
-  obtain ⟨d,g,hginj,hgfin⟩ := exists_finite_inj_algHom_of_fg ℂ A
-  let R := MvPolynomial (Fin d) ℂ
-  letI aRA : Algebra R A := g.toRingHom.toAlgebra
-  letI : Module R A := @Algebra.toModule R A _ _ aRA
-  letI : Module.Finite R A := RingHom.finite_algebraMap.mpr hgfin
-  letI : FaithfulSMul R A := (faithfulSMul_iff_algebraMap_injective R A).mpr hginj
-  obtain ⟨M,hM⟩ := Ideal.exists_maximal A
-  let J := M.comap (algebraMap R A)
-  have hJ : J.IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
-  have : M.LiesOver J := ⟨rfl⟩
-  obtain ⟨y,hy⟩ := eq_vanishingIdeal_singleton_of_isMaximal ℂ hJ
-  have hdM : (d : ℕ∞) ≤ M.height := by
-    have hh : (d : ℕ∞) ≤ J.height := hy ▸ ContactContinuation.point_height_ge y
-    exact hh.trans (by rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown J M]; exact le_self_add)
-  have hu : ((d : ℕ∞) : WithBot ℕ∞) ≤ 1 :=
-    (WithBot.coe_le_coe.mpr hdM).trans ((Ideal.height_le_ringKrullDim_of_isPrime (I := M)).trans hQ.le)
-  have hd : d ≤ 1 := by exact_mod_cast hu
-  have hdim : ringKrullDim A ≤ ringKrullDim R := by
-    apply Order.krullDim_le_of_strictMono (PrimeSpectrum.comap (algebraMap R A))
-    intro I J h
-    exact Ideal.IsIntegral.comap_lt_comap (R := R) (show I.asIdeal < J.asIdeal from h)
-  have hpos : d ≠ 0 := by
-    intro hz
-    have hb := hQ.ge.trans hdim
-    exact (not_le_of_gt (zero_lt_one : (0 : WithBot ℕ∞) < 1))
-      (by simpa [R,hz] using hb)
-  have heq : d = 1 := by omega
-  subst d
-  let e := (MvPolynomial.uniqueAlgEquiv ℂ (Fin 1)).symm
-  exact ⟨g.comp e.toAlgHom,hginj.comp e.injective,
-    hgfin.comp (RingHom.Finite.of_surjective e.toRingHom e.surjective)⟩
-
-theorem good_points_dense_curve (Q : Ideal (Poly (n := n))) [Q.IsPrime]
-    (hQ : ringKrullDim (Poly ⧸ Q) = 1) (f : Poly) (hf : f ∉ Q)
+theorem good_points_dense_curve_of_parameter (Q : Ideal (Poly (n := n))) [Q.IsPrime]
+    (hQ : ringKrullDim (Poly ⧸ Q) = 1)
+    (g : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q)) (hginj : Function.Injective g) (hgfin : g.Finite)
+    (f : Poly) (hf : f ∉ Q)
     (p : Fin n → ℂ) (hp : p ∈ zeroLocus ℂ Q) :
     p ∈ closure {x ∈ zeroLocus ℂ Q | aeval x f ≠ 0} := by
   classical
   let A := Poly ⧸ Q
   let π := Ideal.Quotient.mk Q
-  obtain ⟨g,hginj,hgfin⟩ := exists_noether_parameter Q hQ
   obtain ⟨T,hT⟩ := (Ideal.Quotient.mk_surjective (I := Q)) (g Polynomial.X)
   let V := zeroLocus ℂ Q
   let t (x : Fin n → ℂ) := aeval x T
@@ -18831,6 +18385,8 @@ private theorem nonconstant_pullback {Q : Ideal Poly} [Q.IsPrime] (f : Poly)
   exact hd ((injective_iff_map_eq_zero _).mp (injective_parameter_of_nonconstant Q f hf) _ hmk)
 
 private theorem nearby_good_point {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDim (Poly ⧸ Q) = 1)
+    (parameter : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q))
+    (param_inj : Function.Injective parameter) (param_fin : parameter.Finite)
     {U : unitary Mat} {p : Perm} {x : Params} (hx : x ∈ zeroLocus ℂ Q)
     (hmax : ∀ s, height p s x ≤ 0) (hpos : 0 < (aeval x (excess U p)).re)
     (g : Poly) (hg : g ∉ Q) :
@@ -18846,10 +18402,13 @@ private theorem nearby_good_point {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDi
   have hxW : x ∈ W := ⟨hpos, mem_iInter.mpr fun s =>
     lt_of_le_of_ne (hmax s.val) (fun h => s.property ((mem_contacts _ _ _).mpr h))⟩
   obtain ⟨y, ⟨hyW, hyQ, hyg⟩⟩ :=
-    mem_closure_iff.mp (AffineCurveDensity.good_points_dense_curve Q hQ g hg x hx) W hW hxW
+    mem_closure_iff.mp (AffineCurveDensity.good_points_dense_curve_of_parameter Q hQ
+      parameter param_inj param_fin g hg x hx) W hW hxW
   exact ⟨y, hyQ, hyg, hyW.1, fun s hs => mem_iInter.mp hyW.2 ⟨s, hs⟩⟩
 
 private theorem gain_on_curve {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDim (Poly ⧸ Q) = 1)
+    (parameter : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q))
+    (param_inj : Function.Injective parameter) (param_fin : parameter.Finite)
     (U : unitary Mat) (p : Perm) (x : Params) (hx : x ∈ zeroLocus ℂ Q)
     (hmax : ∀ s, height p s x ≤ 0) (hpos : 0 < (aeval x (excess U p)).re)
     (hfixed : ∀ y ∈ zeroLocus ℂ Q, ∀ s ∈ contacts p x, height p s y = 0)
@@ -18896,7 +18455,7 @@ private theorem gain_on_curve {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDim (P
       ((d.continuous.comp (continuous_fst.comp continuous_subtype_val)).continuousOn)
       (fun e he => (hgood he).1)
   have hDbad : Polynomial.aeval f D ∉ Q := nonconstant_pullback f hf D hD
-  obtain ⟨y, hy, hyD, hypos, hyneg⟩ := nearby_good_point hQ hx hmax hpos _ hDbad
+  obtain ⟨y, hy, hyD, hypos, hyneg⟩ := nearby_good_point hQ parameter param_inj param_fin hx hmax hpos _ hDbad
   have hyt : aeval y f ∈ V := by
     constructor
     · by_cases h : f = excess U p
@@ -19038,7 +18597,7 @@ theorem grow_below_seven (U : unitary Mat) (p : Perm) (x : Params)
     omega
   obtain ⟨P, hP, hPx⟩ := exists_minimal_prime_lt_point F x hsize
   have : P.IsPrime := hP.isPrime
-  obtain ⟨Q, hQprime, hPQ, hQx, hQ, _⟩ := exists_curve_prime_lt_point P x hPx
+  obtain ⟨Q, hQprime, hPQ, hQx, hQ, parameter, param_inj, param_fin⟩ := exists_curve_prime_lt_point P x hPx
   have hx : x ∈ zeroLocus ℂ Q := fun g hg => (mem_vanishingIdeal_singleton_iff x g).mp (hQx.le hg)
   have hfix (y : Params) (hy : y ∈ zeroLocus ℂ Q) (s : Perm) (hs : s ∈ contacts p x) :
       height p s y = 0 := by
@@ -19064,9 +18623,9 @@ theorem grow_below_seven (U : unitary Mat) (p : Perm) (x : Params)
       have hv (y : Params) (hy : y ∈ zeroLocus ℂ Q) : aeval y (centered p s) = t :=
         sub_eq_zero.mp (by simpa only [map_sub, aeval_C, Algebra.algebraMap_self_apply] using hy _ ht)
       exact hs ((hv x hx).trans (hv yc hyc).symm)
-    exact gain_on_curve hQ U p x hx hmax hpos hfix (centered p s) hf
+    exact gain_on_curve hQ parameter param_inj param_fin U p x hx hmax hpos hfix (centered p s) hf
       (.inr ⟨s, rfl, fun y hy => (hval y hy).trans (hval x hx).symm⟩)
-  · exact gain_on_curve hQ U p x hx hmax hpos hfix (excess U p)
+  · exact gain_on_curve hQ parameter param_inj param_fin U p x hx hmax hpos hfix (excess U p)
       (fun t ht => hL ⟨t, ht⟩) (.inl rfl)
 
 end OMA.MDO4.CurveContactGrowth
@@ -21607,183 +21166,6 @@ theorem section_pos (axes : Fin s ↪ Fin 13) (g : Fin k → Guard lib s)
 
 end OMA.MDO4.RecursiveCatalogOrdered
 
-namespace OMA.MDO4.FivePrincipalBernstein
-
-open scoped BigOperators Matrix
-
-open SpectralOrbit (Unitary4)
-
-open BlockGapCoordinates (ordinaryCost ordinaryCost_nonneg expectation exceptional)
-
-open SectionPolynomial (Term value value_nonneg polynomial)
-
-open FiveSectionData (axes terms)
-
-variable {R : Type*} [CommRing R]
-
-def bernsteinDonor (j : Fin 3) : SectionExpression.Expr 4 :=
-  open FiveChamberCertificate FiveChamberCoordinates in
-  let a : SectionExpression.Expr 4 := coordinate 0
-  let c : SectionExpression.Expr 4 := coordinate 1
-  let d : SectionExpression.Expr 4 := coordinate 2
-  let f : SectionExpression.Expr 4 := coordinate 3
-  let one := constant 1
-  let df := SectionExpression.Expr.mul d f
-  let Δ := SectionExpression.Expr.add (.mul (.add one d) (.add one f)) (.mul a (sub one df))
-  let J := sub (.add c d) (.mul (.mul a c) d)
-  let a2 := power a 2
-  let c2 := power c 2
-  let Ψ := SectionExpression.Expr.add (.add (.mul (.add (.add a2 a) one) (.add d f)) (.add one a))
-    (.mul (sub (.add one a) (scale 2 a2)) df)
-  match j.val with
-  | 0 => .add (.add (.table (remainderTerms 2)) (scale 12 (.mul (.mul a d) Δ)))
-      (.mul (scale 12 (.mul a (.add (constant 2) (.add d c)))) Ψ)
-  | 1 =>
-    let aJ := SectionExpression.Expr.add (.add (scale 3 (.mul (.add one a) d))
-      (scale 12 (.mul (.mul a c) (.add d c)))) (scale 4 (.mul (.mul a2 c) f))
-    let aΨ : SectionExpression.Expr 4 :=
-      .table [⟨8, ![0,0,1,0]⟩, ⟨9, ![0,1,1,0]⟩, ⟨8, ![0,2,0,0]⟩,
-                ⟨30, ![1,0,0,0]⟩, ⟨24, ![1,0,1,0]⟩, ⟨27, ![1,1,0,0]⟩,
-                ⟨6, ![1,1,1,0]⟩, ⟨4, ![1,2,0,0]⟩]
-    .add (.add (.add (.add (.table (remainderTerms 3)) (scale 3 (.mul (.mul c d) Δ)))
-      (.mul aJ J)) (.mul aΨ Ψ)) (scale 4 (.mul (.mul (power d 2) f) (power (sub one a) 2)))
-  | _ =>
-    let W := SectionExpression.Expr.add (.add one c) d
-    let L₀ := SectionExpression.Expr.add (.mul (.add c2 (.mul c d)) (.add one f))
-      (.table [⟨2, ![0,1,0,1]⟩, ⟨2, ![0,1,0,0]⟩, ⟨1, ![0,0,1,1]⟩,
-                ⟨1, ![0,0,1,0]⟩, ⟨1, ![0,0,0,1]⟩, ⟨1, ![0,0,0,0]⟩])
-    let L₁ := SectionExpression.Expr.add (.mul (.mul c (.add one f)) (sub one d))
-      (.mul (.add one d) (.add one f))
-    let L₂ := SectionExpression.Expr.add (.mul c (.add (sub (.mul d df) df) (.add d f)))
-      (.mul (.add one d) (sub (.add d f) (scale 2 df)))
-    scale 12 (.mul a (.add (.add (.mul W L₀) (.mul (.mul (.mul a (.add one c)) W) L₁))
-      (.mul (.mul a2 (.add one c)) L₂)))
-
-set_option maxRecDepth 10000 in
-theorem bernsteinDonor_value (j : Fin 3) (a c d f : ℝ) :
-    (bernsteinDonor j).value ![a,c,d,f] = bernsteinRow ⟨j.val+2, by omega⟩ a c d f := by
-  fin_cases j <;>
-    simp only [bernsteinDonor, bernsteinRow, SectionExpression.Expr.value,
-      FiveChamberCertificate.constant_value, FiveChamberCertificate.coordinate_value,
-      FiveChamberCertificate.sub_value, FiveChamberCertificate.scale_value,
-      FiveChamberCoordinates.power_value, Nat.reduceAdd, delta, joint, psi, base] <;>
-    norm_num [Int.toNat, Nat.shiftRight_eq_div_pow, value, Fin.prod_univ_four, vector_four, powers_four, delta, joint, psi, base] <;> ring
-
-theorem bernsteinRow_nonneg (U : Unitary4) (j : Fin 5) {a c d f : ℝ}
-    (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d) (hf : 0 ≤ f)
-    (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
-      d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
-        -expectation (weight U) exceptional) : 0 ≤ bernsteinRow j a c d f := by
-  have hDCF : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
-      d*ordinaryCost (weight U) 9 < -expectation (weight U) exceptional := by
-    linarith only [h, mul_nonneg hf (ordinaryCost_nonneg U 10)]
-  have hDFF : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+
-      f*ordinaryCost (weight U) 10 < -expectation (weight U) exceptional := by
-    linarith only [h, mul_nonneg hc (ordinaryCost_nonneg U 3)]
-  have hΔ := (delta_pos U ha hd hf hDFF).le
-  have hJ := joint_nonneg U ha hc hd hDCF
-  have hΨ := (psi_pos U ha hd hf hDFF).le
-  have hbase := (base_pos U ha hc hd hf h).le
-  have hR₀ := remainder_nonneg 0 a c d f ha hc hd hf
-  have hR₁ := remainder_nonneg 1 a c d f ha hc hd hf
-  have hR₂ := remainder_nonneg 2 a c d f ha hc hd hf
-  have hR₃ := remainder_nonneg 3 a c d f ha hc hd hf
-  fin_cases j <;> simp only [bernsteinRow]
-  · exact hR₀
-  · exact add_nonneg hR₁ (mul_nonneg (by positivity) hΨ)
-  · exact add_nonneg (add_nonneg hR₂ (mul_nonneg (by positivity) hΔ)) (mul_nonneg (by positivity) hΨ)
-  · exact add_nonneg (add_nonneg (add_nonneg (add_nonneg hR₃ (mul_nonneg (by positivity) hΔ))
-      (mul_nonneg (by positivity) hJ)) (mul_nonneg (by positivity) hΨ)) (by positivity)
-  · exact mul_nonneg (by positivity) hbase
-
-end OMA.MDO4.FivePrincipalBernstein
-
-namespace OMA.MDO4.ProjectiveSection
-
-open scoped BigOperators
-
-open SectionExpression (Expr)
-
-open SectionPolynomial (Term value)
-
-open FiveChamberCertificate (constant)
-
-open FiveChamberCoordinates (power)
-
-variable {n : ℕ}
-
-def check (d D : ℕ) (c : Chart n) (l r : List (Term n)) : Bool :=
-  l.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
-    SectionExpression.check d (transformed c D l) (.table r)
-
-theorem value_identity (d D : ℕ) (c : Chart n) (l r : List (Term n))
-    (h : check d D c l r = true) (x y : Fin n → ℝ) (hc : Represents c x y) :
-    c.denominator.value y ^ D * value x l = value y r := by
-  simp only [check, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
-  rw [← identity c x y hc D l h.1]
-  exact SectionExpression.value_eq_of_check d _ _ h.2 y
-
-def checkExpression (d D : ℕ) (c : Chart (n+1)) (q : ℕ) (l : List (Term (n+1))) (e : Expr (n+1)) : Bool :=
-  l.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
-    SectionExpression.checkSlices d (.mul (constant (q : ℤ)) (transformed c D l)) e
-
-theorem expression_identity (d D : ℕ) (c : Chart (n+1)) (q : ℕ) (l : List (Term (n+1))) (e : Expr (n+1))
-    (h : checkExpression d D c q l e = true) (x y : Fin (n+1) → ℝ) (hc : Represents c x y) :
-    (q : ℝ)*(c.denominator.value y^D*value x l) = e.value y := by
-  simp only [checkExpression,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at h
-  have he := SectionExpression.value_eq_of_checkSlices d _ _ h.2 y
-  simpa only [Expr.value,FiveChamberCertificate.constant_value,Int.cast_natCast,identity c x y hc D l h.1] using he
-
-theorem nonneg (d D : ℕ) (c : Chart n) (l r : List (Term n)) (h : check d D c l r = true)
-    (hr : ∀ t ∈ r, 0 ≤ t.coefficient) (x y : Fin n → ℝ) (hy : ∀ i, 0 ≤ y i) (hc : Represents c x y) :
-    0 ≤ value x l :=
-  (mul_nonneg_iff_of_pos_left (pow_pos hc.1 D)).mp
-    ((value_identity d D c l r h x y hc).symm ▸ SectionPolynomial.value_nonneg y hy r hr)
-
-theorem pos (d D : ℕ) (c : Chart n) (l r : List (Term n)) (h : check d D c l r = true)
-    (hr : SectionSupportTable.positiveCoefficients r = true) (x y : Fin n → ℝ)
-    (hy : ∀ i, 0 ≤ y i) (hc : Represents c x y) : 0 < value x l := by
-  have hp := SectionSupportTable.positive_of_coefficients r hr y hy
-  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial, ← value_identity d D c l r h x y hc] at hp
-  exact (mul_pos_iff_of_pos_left (pow_pos hc.1 D)).mp hp
-
-theorem chart_nonneg {k : ℕ} (charts : Fin k → Chart n) (d D radix : ℕ) (p : List (Term n))
-    (codes : Fin k → List ℕ) (h : ∀ j, check d D (charts j) p (natTable radix (codes j)) = true)
-    (x : Fin n → ℝ) (cover : ∃ j y, (∀ i, 0 ≤ y i) ∧ Represents (charts j) x y) : 0 ≤ value x p := by
-  obtain ⟨j,y,hy,hrep⟩ := cover
-  exact nonneg d D _ p _ (h j) (natTable_nonneg _ _) x y hy hrep
-
-theorem chart_pos {k : ℕ} (charts : Fin k → Chart n) (d D radix : ℕ) (p : List (Term n))
-    (codes : Fin k → List ℕ) (h : ∀ j, check d D (charts j) p (natTable radix (codes j)) = true)
-    (hz : ∀ j, SectionSupportTable.positiveCoefficients (natTable (n := n) radix (codes j)) = true)
-    (x : Fin n → ℝ) (cover : ∃ j y, (∀ i, 0 ≤ y i) ∧ Represents (charts j) x y) : 0 < value x p := by
-  obtain ⟨j,y,hy,hrep⟩ := cover
-  exact pos d D _ p _ (h j) (hz j) x y hy hrep
-
-end OMA.MDO4.ProjectiveSection
-
-namespace OMA.MDO4.PrincipalFiberRows
-
-open PrincipalFiberSigns (check three_pos threeBounds)
-
-open SectionFactorBudget (PositiveOnBudget)
-
-open SixSectionData (axes terms)
-
-open scoped Matrix
-
-set_option maxRecDepth 75000 in
-set_option maxHeartbeats 350000000 in
-private theorem checked9 (c : Fin 7) : check leadingThree 24 (PrincipalCharts.three c) (threeBounds c) (terms 9) = true := by
-  fin_cases c <;> decide +kernel
-
-set_option maxRecDepth 75000 in
-set_option maxHeartbeats 350000000 in
-theorem row9_pos : PositiveOnBudget (axes 9) (terms 9) :=
-  three_pos (axes 9) leadingThree (by decide +kernel) 24 _ checked9
-
-end OMA.MDO4.PrincipalFiberRows
-
 namespace OMA.MDO4.PrincipalNumerator
 
 open scoped BigOperators Matrix
@@ -21905,6 +21287,296 @@ theorem scaled_value_eq_of_check (d : ℕ) (k : ℤ) (c : Chart s (n+1) m) (D : 
   simpa only [Expr.value,constant_value,cleared_value c D p x z h hc.1] using he
 
 end OMA.MDO4.LaurentSection
+
+namespace OMA.MDO4.ProjectiveSection
+
+open scoped BigOperators
+
+open SectionExpression (Expr)
+
+open SectionPolynomial (Term value)
+
+open FiveChamberCertificate (constant)
+
+open FiveChamberCoordinates (power)
+
+variable {n : ℕ}
+
+def check (d D : ℕ) (c : Chart n) (l r : List (Term n)) : Bool :=
+  l.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
+    SectionExpression.check d (transformed c D l) (.table r)
+
+theorem value_identity (d D : ℕ) (c : Chart n) (l r : List (Term n))
+    (h : check d D c l r = true) (x y : Fin n → ℝ) (hc : Represents c x y) :
+    c.denominator.value y ^ D * value x l = value y r := by
+  simp only [check, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
+  rw [← identity c x y hc D l h.1]
+  exact SectionExpression.value_eq_of_check d _ _ h.2 y
+
+def checkExpression (d D : ℕ) (c : Chart (n+1)) (q : ℕ) (l : List (Term (n+1))) (e : Expr (n+1)) : Bool :=
+  l.all (fun t => decide (∑ i, t.powers i ≤ D)) &&
+    SectionExpression.checkSlices d (.mul (constant (q : ℤ)) (transformed c D l)) e
+
+theorem expression_identity (d D : ℕ) (c : Chart (n+1)) (q : ℕ) (l : List (Term (n+1))) (e : Expr (n+1))
+    (h : checkExpression d D c q l e = true) (x y : Fin (n+1) → ℝ) (hc : Represents c x y) :
+    (q : ℝ)*(c.denominator.value y^D*value x l) = e.value y := by
+  simp only [checkExpression,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at h
+  have he := SectionExpression.value_eq_of_checkSlices d _ _ h.2 y
+  simpa only [Expr.value,FiveChamberCertificate.constant_value,Int.cast_natCast,identity c x y hc D l h.1] using he
+
+theorem nonneg (d D : ℕ) (c : Chart n) (l r : List (Term n)) (h : check d D c l r = true)
+    (hr : ∀ t ∈ r, 0 ≤ t.coefficient) (x y : Fin n → ℝ) (hy : ∀ i, 0 ≤ y i) (hc : Represents c x y) :
+    0 ≤ value x l :=
+  (mul_nonneg_iff_of_pos_left (pow_pos hc.1 D)).mp
+    ((value_identity d D c l r h x y hc).symm ▸ SectionPolynomial.value_nonneg y hy r hr)
+
+theorem pos (d D : ℕ) (c : Chart n) (l r : List (Term n)) (h : check d D c l r = true)
+    (hr : SectionSupportTable.positiveCoefficients r = true) (x y : Fin n → ℝ)
+    (hy : ∀ i, 0 ≤ y i) (hc : Represents c x y) : 0 < value x l := by
+  have hp := SectionSupportTable.positive_of_coefficients r hr y hy
+  rw [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial, ← value_identity d D c l r h x y hc] at hp
+  exact (mul_pos_iff_of_pos_left (pow_pos hc.1 D)).mp hp
+
+theorem chart_nonneg {k : ℕ} (charts : Fin k → Chart n) (d D radix : ℕ) (p : List (Term n))
+    (codes : Fin k → List ℕ) (h : ∀ j, check d D (charts j) p (natTable radix (codes j)) = true)
+    (x : Fin n → ℝ) (cover : ∃ j y, (∀ i, 0 ≤ y i) ∧ Represents (charts j) x y) : 0 ≤ value x p := by
+  obtain ⟨j,y,hy,hrep⟩ := cover
+  exact nonneg d D _ p _ (h j) (natTable_nonneg _ _) x y hy hrep
+
+theorem chart_pos {k : ℕ} (charts : Fin k → Chart n) (d D radix : ℕ) (p : List (Term n))
+    (codes : Fin k → List ℕ) (h : ∀ j, check d D (charts j) p (natTable radix (codes j)) = true)
+    (hz : ∀ j, SectionSupportTable.positiveCoefficients (natTable (n := n) radix (codes j)) = true)
+    (x : Fin n → ℝ) (cover : ∃ j y, (∀ i, 0 ≤ y i) ∧ Represents (charts j) x y) : 0 < value x p := by
+  obtain ⟨j,y,hy,hrep⟩ := cover
+  exact pos d D _ p _ (h j) (hz j) x y hy hrep
+
+end OMA.MDO4.ProjectiveSection
+
+namespace OMA.MDO4.PrincipalFiberRows
+
+open PrincipalFiberSigns (check three_pos threeBounds)
+
+open SectionFactorBudget (PositiveOnBudget)
+
+open SixSectionData (axes terms)
+
+open scoped Matrix
+
+set_option maxRecDepth 75000 in
+set_option maxHeartbeats 350000000 in
+private theorem checked9 (c : Fin 7) : check leadingThree 24 (PrincipalCharts.three c) (threeBounds c) (terms 9) = true := by
+  fin_cases c <;> decide +kernel
+
+set_option maxRecDepth 75000 in
+set_option maxHeartbeats 350000000 in
+theorem row9_pos : PositiveOnBudget (axes 9) (terms 9) :=
+  three_pos (axes 9) leadingThree (by decide +kernel) 24 _ checked9
+
+end OMA.MDO4.PrincipalFiberRows
+
+namespace OMA.MDO4.FivePrincipalBernstein
+
+open scoped BigOperators Matrix
+
+open SpectralOrbit (Unitary4)
+
+open BlockGapCoordinates (ordinaryCost ordinaryCost_nonneg expectation exceptional)
+
+open SectionPolynomial (Term value value_nonneg polynomial)
+
+open FiveSectionData (axes terms)
+
+variable {R : Type*} [CommRing R]
+
+private def delta (a d f : R) : R := (1+d)*(1+f)+a*(1-d*f)
+
+private def joint (a c d : R) : R := c+d-a*c*d
+
+private def psi (a d f : R) : R :=
+  (a^2+a+1)*(d+f)+1+a+(1+a-2*a^2)*d*f
+
+private def base (a c d f u : R) : R :=
+  let W := 1+c+d
+  let L₀ := (2-u)*c^2*(1+f)+c*d*(1+f)+(3-u)*c*f+(2+u-u^2)*c+
+    (u^2-2*u+2)*d*f+d+f+2*u-u^2
+  let L₁ := c*(1+f)*(1-d)+u*d*f+(2-u)*(d+f)+u
+  let L₂ := c*(d^2*f-d*f+d+f)+(1+d)*(d+f-2*d*f)
+  W*L₀+a*(1+c)*W*L₁+a^2*(1+c)*L₂
+
+private def remainderTerms : Fin 4 → List (Term 4) := ![
+  OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xe180a7f27181838580e0e6d3818007f,
+  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x187d2750540e7f6d2b600190047f182501b4027f019c027f540c7f60087f2b2b0288047f0e2a6150019c0c7f6d180e78087f180e48007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xe49276078067f582b600e7f380e21800e01f0027f02a0027f0288047f2b2101c0027f01a8027f600c7f6d216002a0047f0e6002a0027f01f0027f03b0047f0e2101a8027f2b01a80c7f38181878047f0e180190027f2b01a8047f0e182b1848007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2628067f795a027f5a067f2725240c7f0e300a7f0188027f01b8067f2401ae027f01d2027f01ba047f1f11502a240a7f187d181801a8027f01f0067f6101d8027f01ba027f0282047f00113e253c0a7f0e491f1f4238067f215d2148047f001f1f0e18007f
+]
+
+def bernsteinRow (j : Fin 5) (a c d f : R) : R :=
+  let r (j : Fin 4) := value (![a,c,d,f] : Fin 4 → R) (remainderTerms j)
+  let Δ := delta a d f
+  let J := joint a c d
+  let Ψ := psi a d f
+  match j.val with
+  | 0 => r 0
+  | 1 => r 1+6*a*Ψ
+  | 2 => r 2+12*a*d*Δ+(24*a+12*a*d+12*a*c)*Ψ
+  | 3 => r 3+3*c*d*Δ+(3*d+3*a*d+12*a*c*d+12*a*c^2+4*a^2*c*f)*J+
+      (8*d+9*c*d+8*c^2+30*a+24*a*d+27*a*c+6*a*c*d+4*a*c^2)*Ψ+
+      4*d^2*f*(1-a)^2
+  | _ => 12*a*base a c d f 1
+
+private theorem vector_four {T : Type*} (a c d f : T) :
+    let x : Fin 4 → T := ![a,c,d,f]
+    x 0 = a ∧ x 1 = c ∧ x 2 = d ∧ x 3 = f := ⟨rfl, rfl, rfl, rfl⟩
+
+def bernsteinDonor (j : Fin 3) : SectionExpression.Expr 4 :=
+  open FiveChamberCertificate FiveChamberCoordinates in
+  let a : SectionExpression.Expr 4 := coordinate 0
+  let c : SectionExpression.Expr 4 := coordinate 1
+  let d : SectionExpression.Expr 4 := coordinate 2
+  let f : SectionExpression.Expr 4 := coordinate 3
+  let one := constant 1
+  let df := SectionExpression.Expr.mul d f
+  let Δ := SectionExpression.Expr.add (.mul (.add one d) (.add one f)) (.mul a (sub one df))
+  let J := sub (.add c d) (.mul (.mul a c) d)
+  let a2 := power a 2
+  let c2 := power c 2
+  let Ψ := SectionExpression.Expr.add (.add (.mul (.add (.add a2 a) one) (.add d f)) (.add one a))
+    (.mul (sub (.add one a) (scale 2 a2)) df)
+  match j.val with
+  | 0 => .add (.add (.table (remainderTerms 2)) (scale 12 (.mul (.mul a d) Δ)))
+      (.mul (scale 12 (.mul a (.add (constant 2) (.add d c)))) Ψ)
+  | 1 =>
+    let aJ := SectionExpression.Expr.add (.add (scale 3 (.mul (.add one a) d))
+      (scale 12 (.mul (.mul a c) (.add d c)))) (scale 4 (.mul (.mul a2 c) f))
+    let aΨ : SectionExpression.Expr 4 :=
+      .table [⟨8, ![0,0,1,0]⟩, ⟨9, ![0,1,1,0]⟩, ⟨8, ![0,2,0,0]⟩,
+                ⟨30, ![1,0,0,0]⟩, ⟨24, ![1,0,1,0]⟩, ⟨27, ![1,1,0,0]⟩,
+                ⟨6, ![1,1,1,0]⟩, ⟨4, ![1,2,0,0]⟩]
+    .add (.add (.add (.add (.table (remainderTerms 3)) (scale 3 (.mul (.mul c d) Δ)))
+      (.mul aJ J)) (.mul aΨ Ψ)) (scale 4 (.mul (.mul (power d 2) f) (power (sub one a) 2)))
+  | _ =>
+    let W := SectionExpression.Expr.add (.add one c) d
+    let L₀ := SectionExpression.Expr.add (.mul (.add c2 (.mul c d)) (.add one f))
+      (.table [⟨2, ![0,1,0,1]⟩, ⟨2, ![0,1,0,0]⟩, ⟨1, ![0,0,1,1]⟩,
+                ⟨1, ![0,0,1,0]⟩, ⟨1, ![0,0,0,1]⟩, ⟨1, ![0,0,0,0]⟩])
+    let L₁ := SectionExpression.Expr.add (.mul (.mul c (.add one f)) (sub one d))
+      (.mul (.add one d) (.add one f))
+    let L₂ := SectionExpression.Expr.add (.mul c (.add (sub (.mul d df) df) (.add d f)))
+      (.mul (.add one d) (sub (.add d f) (scale 2 df)))
+    scale 12 (.mul a (.add (.add (.mul W L₀) (.mul (.mul (.mul a (.add one c)) W) L₁))
+      (.mul (.mul a2 (.add one c)) L₂)))
+
+set_option maxRecDepth 10000 in
+theorem bernsteinDonor_value (j : Fin 3) (a c d f : ℝ) :
+    (bernsteinDonor j).value ![a,c,d,f] = bernsteinRow ⟨j.val+2, by omega⟩ a c d f := by
+  fin_cases j <;>
+    simp only [bernsteinDonor, bernsteinRow, SectionExpression.Expr.value,
+      FiveChamberCertificate.constant_value, FiveChamberCertificate.coordinate_value,
+      FiveChamberCertificate.sub_value, FiveChamberCertificate.scale_value,
+      FiveChamberCoordinates.power_value, Nat.reduceAdd, delta, joint, psi, base] <;>
+    norm_num [Int.toNat, Nat.shiftRight_eq_div_pow, value, Fin.prod_univ_four, vector_four, powers_four, delta, joint, psi, base] <;> ring
+
+private theorem remainder_checked : ∀ j : Fin 4,
+    (remainderTerms j).all (fun t => decide (0 ≤ t.coefficient)) = true := by decide +kernel
+
+private theorem remainder_nonneg (j : Fin 4) (a c d f : ℝ)
+    (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d) (hf : 0 ≤ f) :
+    0 ≤ value (![a,c,d,f] : Fin 4 → ℝ) (remainderTerms j) := by
+  have hx (i : Fin 4) : 0 ≤ (![a,c,d,f] : Fin 4 → ℝ) i := by
+    fin_cases i
+    · exact ha
+    · exact hc
+    · exact hd
+    · exact hf
+  exact value_nonneg _ hx _ (by simpa only [List.all_eq_true, decide_eq_true_eq] using remainder_checked j)
+
+private theorem base_face (a c d f : ℝ) :
+    base a c d f 1 = (1+c)*FourAxisFactors.signedFactor 9 a c d f := by
+  simp [OMA.MDO4.FourAxisFactors.factoredPolynomial, OMA.MDO4.FourAxisFactors.positiveFactor, OMA.MDO4.FourAxisFactors.signedFactor, OMA.MDO4.FourAxisFactors.threePrincipalsSingleton, OMA.MDO4.FourAxisFactors.twoPrincipalsTwoPairs, OMA.MDO4.FourAxisFactors.shiftedSingletons, OMA.MDO4.FourAxisFactors.singletonTwoPairs, OMA.MDO4.FourAxisFactors.principalTriple, OMA.MDO4.FourAxisFactors.principalSingletonPair, OMA.MDO4.FourAxisFactors.principalTwoPairs, OMA.MDO4.FourAxisFactors.twoSingletonsPair]
+  simp only [base]
+  ring
+
+private theorem joint_nonneg (U : Unitary4) {a c d : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+d*ordinaryCost (weight U) 9 <
+      -expectation (weight U) exceptional) : 0 ≤ joint a c d := by
+  rcases hc.eq_or_lt with he | hc'
+  · simp [joint, ← he, hd]
+  rcases hd.eq_or_lt with he | hd'
+  · simp [joint, ← he, hc]
+  have h₂ : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+d*ordinaryCost (weight U) 9 <
+      2*CanonicalMatrixBudget.canonicalObstruction (weight U) := by
+    unfold CanonicalMatrixBudget.canonicalObstruction
+    linarith only [h]
+  have hu := CanonicalMatrixBudget.unitary_dcf_reciprocal U a c d ha hc' hd' h₂
+  rw [div_add_div _ _ hc'.ne' hd'.ne', lt_div_iff₀ (mul_pos hc' hd')] at hu
+  unfold joint
+  nlinarith only [hu]
+
+private theorem delta_pos (U : Unitary4) {a d f : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d) (hf : 0 ≤ f)
+    (h : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
+      -expectation (weight U) exceptional) : 0 < delta a d f := by
+  unfold delta
+  apply SpectralOrbit.crossed_pair_cost_pos (A := Real.sqrt (ordinaryCost (weight U) 0))
+    (F := Real.sqrt (ordinaryCost (weight U) 9)) (G := Real.sqrt (ordinaryCost (weight U) 10)) ha hd hf
+  · simpa only [Real.sq_sqrt (ordinaryCost_nonneg U 0)] using CanonicalCrossedBudget.unitary_dff U
+  · simp only [Real.sq_sqrt (ordinaryCost_nonneg U 0), Real.sq_sqrt (ordinaryCost_nonneg U 9),
+      Real.sq_sqrt (ordinaryCost_nonneg U 10)]
+    unfold CanonicalMatrixBudget.canonicalObstruction
+    linarith only [h]
+
+private theorem psi_pos (U : Unitary4) {a d f : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d) (hf : 0 ≤ f)
+    (h : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
+      -expectation (weight U) exceptional) : 0 < psi a d f := by
+  have H := ThreeAxisPositivity.mixedFactor_pos U 6 a d f ha hd hf h
+  change 0 < (a*a+a+1)*(d+f)+a+1-(2*a*a-a-1)*d*f at H
+  unfold psi
+  nlinarith only [H]
+
+private theorem base_pos (U : Unitary4) {a c d f : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (hf : 0 ≤ f) (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
+      d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
+        -expectation (weight U) exceptional) : 0 < base a c d f 1 := by
+  rw [base_face]
+  apply mul_pos (by positivity)
+  let y : Fin 4 → ℝ := ![a,c,d,f]
+  have hy (i : Fin 4) : 0 ≤ y i := by
+    fin_cases i
+    · exact ha
+    · exact hc
+    · exact hd
+    · exact hf
+  apply FourAxisFactors.signedFactor_pos U 9 y hy
+  rw [Fin.sum_univ_four]
+  exact h
+
+theorem bernsteinRow_nonneg (U : Unitary4) (j : Fin 5) {a c d f : ℝ}
+    (ha : 0 ≤ a) (hc : 0 ≤ c) (hd : 0 ≤ d) (hf : 0 ≤ f)
+    (h : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
+      d*ordinaryCost (weight U) 9+f*ordinaryCost (weight U) 10 <
+        -expectation (weight U) exceptional) : 0 ≤ bernsteinRow j a c d f := by
+  have hDCF : a*ordinaryCost (weight U) 0+c*ordinaryCost (weight U) 3+
+      d*ordinaryCost (weight U) 9 < -expectation (weight U) exceptional := by
+    linarith only [h, mul_nonneg hf (ordinaryCost_nonneg U 10)]
+  have hDFF : a*ordinaryCost (weight U) 0+d*ordinaryCost (weight U) 9+
+      f*ordinaryCost (weight U) 10 < -expectation (weight U) exceptional := by
+    linarith only [h, mul_nonneg hc (ordinaryCost_nonneg U 3)]
+  have hΔ := (delta_pos U ha hd hf hDFF).le
+  have hJ := joint_nonneg U ha hc hd hDCF
+  have hΨ := (psi_pos U ha hd hf hDFF).le
+  have hbase := (base_pos U ha hc hd hf h).le
+  have hR₀ := remainder_nonneg 0 a c d f ha hc hd hf
+  have hR₁ := remainder_nonneg 1 a c d f ha hc hd hf
+  have hR₂ := remainder_nonneg 2 a c d f ha hc hd hf
+  have hR₃ := remainder_nonneg 3 a c d f ha hc hd hf
+  fin_cases j <;> simp only [bernsteinRow]
+  · exact hR₀
+  · exact add_nonneg hR₁ (mul_nonneg (by positivity) hΨ)
+  · exact add_nonneg (add_nonneg hR₂ (mul_nonneg (by positivity) hΔ)) (mul_nonneg (by positivity) hΨ)
+  · exact add_nonneg (add_nonneg (add_nonneg (add_nonneg hR₃ (mul_nonneg (by positivity) hΔ))
+      (mul_nonneg (by positivity) hJ)) (mul_nonneg (by positivity) hΨ)) (by positivity)
+  · exact mul_nonneg (by positivity) hbase
+
+end OMA.MDO4.FivePrincipalBernstein
 
 namespace OMA.MDO4.SixChamberFaces
 

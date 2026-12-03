@@ -1,17 +1,17 @@
 {
-  "research_commit": "071433866f831f13ea85f24c2f7b0ad5a86d2100",
-  "publication_source": "9fd57202f3a6e935bc8d39e9696c8de85e843190",
-  "research_tree": "5a9ea7850cc4303189997d4a19163fa755a0f29b",
+  "research_commit": "f1e5703c5ef32c1ed2da5d65330efb028e3ca49d",
+  "publication_source": "4062137353900342ad1338fd072549848922954c",
+  "research_tree": "e4135e7a4afe61c529e42c1de93fe788afed9175",
   "checker_commit": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean": "4.33.1",
   "candidates": {
     "remaining": {
       "filename": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean",
-      "bytes": 2104294,
-      "sha256": "30a044246e02b076d1e0906d1e593d90719ee09f133743ddde9d03561acf2214",
-      "constants": 10337,
-      "modules": 411,
+      "bytes": 2089367,
+      "sha256": "c521213abd68b5b603924474ad8312d392b8e92cde21e65bd45b2462c18696b2",
+      "constants": 10309,
+      "modules": 410,
       "modular_axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "registry": {
         "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.lean",
@@ -33,16 +33,16 @@
         "log": ""
       },
       "factored_four": {
-        "bytes": 2104508,
-        "sha256": "d1463888efaee53bf818da5ab29b1d1a4e7694d223f0abba094917e620f33eb4"
+        "bytes": 2089581,
+        "sha256": "5024d73e1c1fdd8db0a71540e33c08f9f2fdf0d56ef31508056364da3eff0764"
       }
     },
     "parent": {
       "filename": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean",
-      "bytes": 2147769,
-      "sha256": "49c41c5ef2b55dbb406fc45b326585521807a9f318495378481b0ec9d0dd034c",
-      "constants": 10388,
-      "modules": 414,
+      "bytes": 2132842,
+      "sha256": "256988a54aff63322bd7b474c4497741b9c629bccda02d639df323d52f9c15fa",
+      "constants": 10360,
+      "modules": 413,
       "modular_axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "registry": {
         "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.lean",
@@ -64,8 +64,8 @@
         "log": ""
       },
       "factored_four": {
-        "bytes": 2147983,
-        "sha256": "217291bca102bd367811c99fb6ad038e8ba2d7f3091c1c04c71cc930adea8db9"
+        "bytes": 2133056,
+        "sha256": "91c9158ab5c6f22cb5ad438f0f80ee9b40f609ef35cc6a93b63e8890ef1a4dce"
       }
     }
   }
