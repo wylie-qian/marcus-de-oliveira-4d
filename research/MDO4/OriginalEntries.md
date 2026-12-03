@@ -210,3 +210,14 @@ Five-axis rows 3 and 18 use restrictions of six-axis row 4. Contact growth uses 
 | Four-dimensional parent | 2,132,842 | `256988a54aff63322bd7b474c4497741b9c629bccda02d639df323d52f9c15fa` |
 
 The unmodified registry checker and submission client at `5e4a62190f81` stopped both of these files at the 512 KiB size check. A separate single-file diagnostic based on the preceding 2,104,294-byte H2 exposed failing proofs at the seven charts for principal-fiber row 0 under a local memory limit of 6,500 MB. Each recovered chart in that run had `sorryAx` in its axiom report. The independent certificate for the same row passed on its own. The complete standalone run in the site's time limit remains open. [Registry checks](../../tools/check.sh) · [Original H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2)
+
+## Compact certificates for sections 2 and 22
+
+Section 22 uses the row-7 two-principal bound on its zero-coordinate face and four exact residual signs below the cap. Above the cap the positive combination has common denominator 16. This saves 26,573 source bytes per original entry. On section 2 the factor is quadratic in the last coordinate. The endpoint and vertex checks replace the small-principal branch and save a further 48,609 bytes per entry. Both savings were measured by assembling the same two original statements after each replacement. [Section 22](CompactMixedCap.md) · [Section 2](Row2Quadratic.md)
+
+| Original source | UTF-8 bytes | Bytes above 512 KiB | SHA-256 |
+| --- | ---: | ---: | --- |
+| Remaining H2 | 2,014,185 | 1,489,897 | `f08eb69dd6445a9e5fb239a076a7c31e4b70649d564422a788889079b16c0ed8` |
+| Four-dimensional parent | 2,057,660 | 1,533,372 | `1ac9fb216bb1ac7d0849e2300be65461d1364a4eb80fdee0b0677322e347a000` |
+
+The build matched 522 local source modules. The original H2 and parent proof terms reached 9,980 and 10,031 declarations in 399 and 402 modules. Their type guards and three-axiom audits passed. The reference checker and `tools/oma.sh submit` stopped both files at the size check. The `tools` and `data` Git trees on upstream `main` at `d1e75ff7ede3` match those in the checked registry revision `5e4a62190f81`. [Registry revision](https://github.com/lefttosolve2/open-math-agents/tree/d1e75ff7ede375d241fc48a4e52f8e191b619ffb/tools)

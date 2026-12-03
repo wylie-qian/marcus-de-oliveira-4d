@@ -8,7 +8,7 @@ import MDO4.PairedSectionBudget
 import MDO4.PairedSingletonBudget
 import MDO4.Paired96Certified
 import MDO4.Row5Budget
-import MDO4.SixPrincipalSingleton
+import MDO4.Row2Verified
 import MDO4.SixHarmonicRow1
 import MDO4.SixHarmonicRow6
 import MDO4.DisjointConeRow24
@@ -33,7 +33,7 @@ theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (ac
   simp only [interiorRows,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl
   · exact GaleSixBudget.budgetOn_interior 1 SixHarmonicRow1.evaluate_pos
-  · exact GaleSixBudget.budgetOn_interior 2 SixPrincipalSingleton.evaluate_pos
+  · exact GaleSixBudget.budgetOn_interior 2 Row2Verified.evaluate_pos
   · exact GaleSixBudget.budgetOn_interior 5 Row5Budget.evaluate_pos
   · exact GaleSixBudget.budgetOn_interior 6 SixHarmonicRow6.evaluate_pos
   · exact GaleSixBudget.budgetOn_interior 24 DisjointConeRow24.evaluate_pos

@@ -9,6 +9,7 @@ import MDO4.RecursiveCatalogSigns6
 import MDO4.RecursiveCatalogSigns7
 import MDO4.RecursiveCatalogSigns8
 import MDO4.CompactOrdinarySigns
+import MDO4.CompactMixedCap
 import MDO4.PrincipalFiberRows
 
 /-! The ordinary section signs used outside the fifteen sections with a complete matching rectangle. -/
@@ -62,7 +63,7 @@ private theorem group1_pos (j : Fin 103) (hj : j ∈ group1) : PositiveOnBudget 
   simp only [group1,Finset.mem_insert,Finset.mem_singleton] at hj
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberSingleton.evaluate_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.SixMixedCap.evaluate_pos
+  · exact CompactMixedCap.evaluate_pos_of_face FiveSectionProjection.evaluate_pos_two_principals_ccf
   · exact RecursiveCatalogData.signs1 4
   · exact RecursiveCatalogData.signs1 5
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.SixChamberCompression.evaluate_pos
