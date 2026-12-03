@@ -1,5 +1,5 @@
 import MDO4.CompactSectionArithmetic
-import MDO4.CompactSectionDegrees
+import MDO4.CompactSectionSingleton
 import MDO4.SixSectionData
 
 /-! Recover a matching square using only the two evaluations and factor bounds for its row. -/
@@ -37,7 +37,7 @@ theorem square_of_samples (j : Fin 103) (hf : FactorFits j)
     eliminant (sectionGap (axes j)) =
       -(432 : MvPolynomial (Fin 6) ℤ)*(polynomial (terms j))^2 := by
   apply CompactSectionMixedSquare.square_of_two (box j) (axes j) (terms j)
-  · exact CompactSectionDegreeOf.eliminant_degreeOf (axes j)
+  · exact CompactSectionSingleton.eliminant_degreeOf (axes j)
   · exact hf.2
   · exact CompactSectionArithmetic.section_difference_bound (axes j) (polynomial (terms j))
       (PolynomialBounds.mono (majorized_polynomial _) hf.1)

@@ -1,7 +1,8 @@
-import MDO4.SharpSectionBound
-import MDO4.PackedSignCertificate
+import MDO4.CompactSectionPolarMass
 import MDO4.KroneckerBases
-import MDO4.SectionSquareCertificate
+import MDO4.ReducedHeightValue
+import MDO4.SectionPolynomial
+import MDO4.SpectralCoefficientBound
 
 /-! Exact degree-box recovery and a verified coefficient bound for compact section checks. -/
 
@@ -34,6 +35,23 @@ private theorem sum_embedding {α β : Type*} [Fintype α] [Fintype β] (e : α 
   rw [← Finset.sum_map]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by intros; positivity)
 
+private theorem determinant_column_sums {ι α : Type*} [Fintype α] [DecidableEq α]
+    (A : Matrix α α (MvPolynomial ι ℤ)) (b : α → α → ℕ) (hb : ∀ i j, Majorized (A i j) (b i j)) :
+    Majorized A.det (∏ j, ∑ i, b i j) := by
+  classical
+  rw [Matrix.det_apply]
+  have h (σ : Equiv.Perm α) : Majorized (∏ i, A (σ i) i) (∏ i, b (σ i) i) :=
+    PolynomialBounds.prod Finset.univ _ _ (fun i _ => hb _ _)
+  have hs (σ : Equiv.Perm α) :
+      Majorized (Equiv.Perm.sign σ • ∏ i, A (σ i) i) (∏ i, b (σ i) i) := by
+    rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with he | he
+    · simpa [he] using h σ
+    · simpa [he] using PolynomialBounds.neg (h σ)
+  apply mono (PolynomialBounds.sum Finset.univ _ _ (fun σ _ => hs σ))
+  rw [Fintype.prod_sum (fun j i => b i j)]
+  let emb : Equiv.Perm α ↪ (α → α) := ⟨fun σ => σ, Equiv.coe_fn_injective⟩
+  exact sum_embedding emb (fun u => ∏ j, b (u j) j)
+
 private theorem entry_majorized {n s : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (B : Fin 13 → Matrix (Fin n) (Fin n) ℤ) (axes : Fin s ↪ Fin 13) (i j : Fin n) :
     Majorized (affine A B axes i j) ((A i j).natAbs + ∑ a : Fin 13, (B a i j).natAbs) := by
@@ -65,7 +83,7 @@ theorem determinant_bound {n s : ℕ} (L R A : Matrix (Fin n) (Fin n) ℤ)
   change ((L.map f)*affine A B axes*(R.map f)).det = _ at hd
   rw [Matrix.det_mul,Matrix.det_mul,hleft,hright,one_mul,mul_one] at hd
   rw [hd]
-  exact SharpSectionBound.determinant_column_sums _ _
+  exact determinant_column_sums _ _
     (entry_majorized (L*A*R) (fun a => L*B a*R) axes)
 
 end OMA.MDO4.CompactSectionNorm
@@ -74,7 +92,7 @@ end OMA.MDO4.CompactSectionNorm
 
 namespace OMA.MDO4.CompactSectionNormSharedData
 
-open Matrix MvPolynomial SharpSectionBoundData
+open Matrix MvPolynomial CompactSectionPolarMass
 open SpectralMatching (hessian)
 open SpectralCubic (ones)
 open scoped BigOperators Matrix
@@ -203,7 +221,7 @@ namespace OMA.MDO4.CompactSectionNormShared
 
 open Matrix MvPolynomial PolynomialBounds SpectralMatching SpectralCubic SpectralHeight SpectralEliminant
 open scoped BigOperators Matrix
-open SharpSectionBoundData (e ordinary heights)
+open CompactSectionPolarMass (e ordinary heights)
 open SpectralCoefficientBound (sectionGap)
 open CompactSectionNormSharedData (heightProducts compressionProduct heightBase heightAxis compressionBase compressionAxis)
 
@@ -376,7 +394,7 @@ namespace OMA.MDO4.CompactSectionInvariantMass
 
 open scoped BigOperators Matrix
 open Matrix MvPolynomial SpectralMatching SpectralCubic SpectralEliminant
-open PolynomialBounds SharpSectionBoundData
+open PolynomialBounds CompactSectionPolarMass
 open SpectralCoefficientBound (sectionGap)
 
 private abbrev P (s : ℕ) := MvPolynomial (Fin s) ℤ
@@ -487,7 +505,7 @@ private theorem polar_weighted_three {R α : Type*} [CommRing R] [Fintype α]
   intro c _
   rw [polar_smul_left, polar_smul_middle, polar_smul_right]
 
-private theorem quadratic_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) :
+theorem quadratic_bound {s : ℕ} (axes : Fin s ↪ Fin 13) :
     Majorized (quadratic (sectionGap axes)) 56 := by
   let v (a : Fin (s+1)) := direction (label axes a)
   have hon : (C : ℤ →+* P s) ∘ ones = ones := by funext j; simp [ones]
@@ -511,9 +529,9 @@ private theorem quadratic_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fi
     _ ≤ ∑ a : Fin (s+1), quadraticMass (label axes a) :=
       Finset.sum_le_sum fun a _ => sum_embedding (label axes)
         (fun b => (polar (v a) ones (direction b)).natAbs)
-    _ ≤ _ := (sum_embedding (label axes) quadraticMass).trans_eq data.quadratic
+    _ ≤ _ := (sum_embedding (label axes) quadraticMass).trans_eq quadratic_eq
 
-private theorem cubic_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13) :
+theorem cubic_bound {s : ℕ} (axes : Fin s ↪ Fin 13) :
     Majorized (cubic (sectionGap axes)) 516 := by
   let v (a : Fin (s+1)) := direction (label axes a)
   have hexp : cubic (sectionGap axes) =
@@ -546,15 +564,7 @@ private theorem cubic_section {s : ℕ} (data : Bounds) (axes : Fin s ↪ Fin 13
             (fun c => (polar (v a) (v b) (direction c)).natAbs)
         _ ≤ _ := sum_embedding (label axes)
           (fun b => ∑ c : Fin 14, (polar (v a) (direction b) (direction c)).natAbs)
-    _ ≤ _ := (sum_embedding (label axes) cubicMass).trans_eq data.cubic
-
-theorem quadratic_bound {s : ℕ} (axes : Fin s ↪ Fin 13) :
-    Majorized (quadratic (sectionGap axes)) 56 :=
-  quadratic_section SharpSectionBoundData.checked axes
-
-theorem cubic_bound {s : ℕ} (axes : Fin s ↪ Fin 13) :
-    Majorized (cubic (sectionGap axes)) 516 :=
-  cubic_section SharpSectionBoundData.checked axes
+    _ ≤ _ := (sum_embedding (label axes) cubicMass).trans_eq cubic_eq
 
 end OMA.MDO4.CompactSectionInvariantMass
 

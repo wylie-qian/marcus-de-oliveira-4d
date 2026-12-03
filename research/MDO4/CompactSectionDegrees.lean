@@ -1,6 +1,6 @@
 import MDO4.EliminantAxisDegree
 import MDO4.SpectralTangent
-import MDO4.SectionAxisDegrees
+import MDO4.SpectralCoefficientBound
 
 /-! Degree four in principal and crossed matching directions. -/
 
@@ -131,6 +131,24 @@ private theorem polynomial_eq (g : Vec R[X]) :
     ClearedIdentity (quadratic g) (cleared g).det (eliminant g) :=
   wrapped_eq g
 
+private theorem degree_le_of_cleared (K p q : R[X]) (d : ℕ) (hK : K ≠ 0)
+    (hd : p.natDegree ≤ d) (identity : ClearedIdentity K p q) : q.natDegree ≤ d := by
+  unfold ClearedIdentity at identity
+  have heq := (lead_eq p).symm.trans (identity.trans (tail_eq K q))
+  by_cases hq : q = 0
+  · simp [hq]
+  have h3 : (3 : R[X]) ≠ 0 := by norm_num
+  have hn : (3 : R[X])^14*K^12 ≠ 0 :=
+    mul_ne_zero (pow_ne_zero 14 h3) (pow_ne_zero 12 hK)
+  have hb := Polynomial.natDegree_mul_le_of_le (by norm_num : (27 : R[X]).natDegree ≤ 0) hd
+  rw [heq, Polynomial.natDegree_mul hn hq] at hb
+  omega
+
+/-- A bounded cleared determinant bounds the eliminant when the height quadratic is nonzero. -/
+theorem degree_le_cleared (g : Vec R[X]) (d : ℕ) (hK : quadratic g ≠ 0)
+    (hd : (cleared g).det.natDegree ≤ d) : (eliminant g).natDegree ≤ d :=
+  degree_le_of_cleared _ _ _ d hK hd (polynomial_eq g)
+
 private theorem quartic_of_cleared (K p q : R[X]) (hK : K.natDegree = 1)
     (hbound : ((X : R[X])*((3 : R[X])*K)*p).natDegree ≤ 18)
     (identity : ClearedIdentity K p q) : q.natDegree ≤ 4 := by
@@ -198,7 +216,7 @@ private theorem C_direction {R : Type*} [CommRing R] (a : Fin 13) :
   funext j
   simp [direction]
 
-private theorem height_coefficients {R : Type*} [CommRing R] (g : Vec R) (a : Fin 13) :
+theorem height_coefficients {R : Type*} [CommRing R] (g : Vec R) (a : Fin 13) :
     let u : Vec R := direction a
     quadratic (alongAxis g a) = C (quadratic g) + X * C (2*polar g ones u) ∧
       cubic (alongAxis g a) = C (cubic g) + 3 * X * C (polar g u g) := by
@@ -409,7 +427,7 @@ private theorem center_expand {R : Type*} [CommRing R] (a b x v u : R) :
     a-b*(v+x*u) = (a-b*v)-(x*b)*u := by
   ring
 
-private theorem det_conjugation {R : Type*} [CommRing R] (A V B : Mat R)
+theorem det_conjugation {R : Type*} [CommRing R] (A V B : Mat R)
     (hA : A = Vᵀ*B*V) (hV : V.det^2 = 1) : A.det = B.det := by
   rw [hA,Matrix.det_mul,Matrix.det_mul,Matrix.det_transpose]
   calc
@@ -846,13 +864,37 @@ private theorem isolate_other {s : ℕ} (a b : Fin s) (h : b ≠ a) :
 
 private theorem sectionGap_alongAxis {s : ℕ} (axes : Fin s → Fin 13) (a : Fin s) :
     ∃ g : Fin 14 → Coefficients a,
-      (isolate a) ∘ SpectralCoefficientBound.sectionGap axes = alongAxis g (axes a) := by
+      (isolate a) ∘ SpectralCoefficientBound.sectionGap axes = alongAxis g (axes a) ∧
+        SpectralCubic.quadratic g ≠ 0 := by
   let e (j : Fin 14) := BlockGapCoordinates.exceptionalInt (SpectralMatching.basisIndex j)
   let w (b : Fin s) (j : Fin 14) := BlockGapCoordinates.ordinaryInt (axes b) (SpectralMatching.basisIndex j)
   let term (b : Fin s) (j : Fin 14) : Coefficients a :=
     if h : b = a then 0 else X (⟨b, h⟩ : Remaining a) * C (w b j)
   let g (j : Fin 14) : Coefficients a := C (e j) + ∑ b : Fin s, term b j
-  refine ⟨g, ?_⟩
+  have hn : SpectralCubic.quadratic g ≠ 0 := by
+    let f : Coefficients a →+* ℤ := MvPolynomial.eval (fun _ => 0)
+    have he : f ∘ g = e := by
+      funext i
+      have hterm (b : Fin s) : f (term b i) = 0 := by
+        by_cases hb : b = a <;> simp [term, hb, f]
+      change f (C (e i) + ∑ b : Fin s, term b i) = e i
+      rw [map_add, map_sum]
+      simp only [hterm, Finset.sum_const_zero, add_zero, f, eval_C]
+    have hon : f ∘ SpectralCubic.ones = SpectralCubic.ones := by
+      funext i
+      simp [SpectralCubic.ones]
+    have hq : SpectralCubic.quadratic e = (2 : ℤ) := by
+      change SpectralCubic.quadratic (fun j =>
+        BlockGapCoordinates.exceptionalInt (SpectralMatching.basisIndex j)) = _
+      decide +kernel
+    intro hz
+    have hh := SpectralEliminant.map_polar f g SpectralCubic.ones g
+    change f (SpectralCubic.quadratic g) = _ at hh
+    rw [hz, map_zero, he, hon] at hh
+    change 0 = SpectralCubic.quadratic e at hh
+    rw [hq] at hh
+    exact (by decide : (0 : ℤ) ≠ 2) hh
+  refine ⟨g, ?_, hn⟩
   funext j
   have hterm (b : Fin s) : isolate a (X b * C (w b j)) = Polynomial.C (term b j) +
       (if b = a then Polynomial.X * Polynomial.C (C (w a j)) else 0) := by
@@ -871,11 +913,23 @@ private theorem sectionGap_alongAxis {s : ℕ} (axes : Fin s → Fin 13) (a : Fi
 /-- Matching degree four on principal and crossed coordinates and degree six on singletons. -/
 def degree (a : Fin 13) : ℕ := if a.val < 3 ∨ 7 ≤ a.val then 4 else 6
 
+/-- On actual ordinary sections the isolated height quadratic has nonzero constant term. -/
+theorem eliminant_degreeOf_of_line_bound {s : ℕ} (axes : Fin s → Fin 13) (a : Fin s)
+    (h : ∀ (g : Fin 14 → MvPolynomial {b : Fin s // b ≠ a} ℤ),
+      SpectralCubic.quadratic g ≠ 0 →
+        (SpectralEliminant.eliminant (alongAxis g (axes a))).natDegree ≤ degree (axes a)) :
+    degreeOf a (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes)) ≤ degree (axes a) := by
+  rw [degreeOf_eq_natDegree]
+  change ((isolate a) (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes))).natDegree ≤ _
+  obtain ⟨g, hg, hK⟩ := sectionGap_alongAxis axes a
+  rw [SpectralEliminant.map_eliminant, hg]
+  exact h g hK
+
 theorem eliminant_degreeOf {s : ℕ} (axes : Fin s → Fin 13) (a : Fin s) :
     degreeOf a (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes)) ≤ degree (axes a) := by
   rw [degreeOf_eq_natDegree]
   change ((isolate a) (SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes))).natDegree ≤ _
-  obtain ⟨g, hg⟩ := sectionGap_alongAxis axes a
+  obtain ⟨g, hg, _⟩ := sectionGap_alongAxis axes a
   rw [SpectralEliminant.map_eliminant, hg]
   by_cases h : (axes a).val < 3 ∨ 7 ≤ (axes a).val
   · rw [degree,if_pos h]

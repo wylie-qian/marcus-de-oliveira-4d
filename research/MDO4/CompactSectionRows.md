@@ -19,13 +19,13 @@ python -E -s -B -OO research/MDO4/CompactSectionRows.py research
 ```
 
 The three generated files use 79,917 UTF-8 bytes with LF line endings.
-With the handwritten recovery module the total is 81,899 bytes. The
+With the handwritten recovery module the total is 81,902 bytes. The
 previous six-axis entry, kernel, square, and directly imported batches
 use 73,072 bytes under the same convention. These figures cover the
 named modules and exclude their common prerequisites and any pruning
 by standalone assembly.
 
-The four published modules built from source with precompiled
+The initial four published modules built from source with precompiled
 prerequisites in the fixed Lean 4.33.1 environment.
 
 | Module | Wall time | Peak working set |
@@ -51,3 +51,33 @@ two-base checks. Both public square theorems use only `propext`,
 reported declaration ranges occupies 2,155,697 raw UTF-8 bytes,
 compared with 2,062,784 for the earlier full-row square. Those counts
 include the original shared factor tables before standalone packing.
+
+## Direct coefficient and degree bounds
+
+The transformed coefficient bound uses independent checks for the
+quadratic and cubic coefficient masses. It reuses the same two bases.
+[Scalar checks](CompactSectionPolarMass.lean)
+
+For a singleton direction \(u\), the two Hessians \(H(\mathbf1)\)
+and \(H(u)\) share six checked kernel columns in an integral basis.
+The first two are \(u\) and \(\mathbf1\). The height quadratic is
+constant in this direction. Set \(D=3K(g)\), \(m=C(g)\), and
+\(q=T(g,u,g)\). The cleared Hessian is
+\[
+H(m\mathbf1-Dg)+t\,H(3q\mathbf1-Du).
+\]
+After conjugation, its linear part is supported in the last eight rows
+and columns. The constant part sends the first two columns to
+\(-D H(u)g\) and \(-D H(\mathbf1)g\), both supported in the same
+last eight rows after the transpose basis change. Every nonzero
+determinant term uses two of those rows in constant columns, so
+at most six rows contribute a factor of \(t\). The specialization
+at the other coordinates equal to zero gives the exceptional
+quadratic \(K(e)=2\). [Singleton degree proof](CompactSectionSingleton.lean)
+
+The numerical modules are identical across the two builds. The
+selection with the direct bounds compiled in 107.03 seconds using
+the same 176 checked values. The dependency audit found 1,856 local
+declarations and excluded the older six-axis numerical, coefficient
+bound, and general degree proofs from that closure. The raw source
+range count is 2,148,699 bytes before packing the factor tables.
