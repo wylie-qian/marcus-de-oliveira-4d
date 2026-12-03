@@ -17,6 +17,21 @@ COMMAND = re.compile(r"^(?:@\[|" + DECLARATIONS + r"|(?:(?:private|protected|pub
                      r"(?:namespace|section|end|variable|universe|open|set_option|include|omit|import|export|attribute)\b)")
 LIMIT = re.compile(r"set_option (maxRecDepth|maxHeartbeats|synthInstance\.maxHeartbeats|synthInstance\.maxSize) (\d+)")
 
+# These private aliases live in a shared namespace. The original module
+# names distinguish them until the declarations are emitted into one file.
+PRIVATE_ALIASES = {
+    "SpectralEliminantContinuity": {"Vec": "ContinuityVec", "Mat": "ContinuityMat"},
+    "SixRow96Tail": {"Vec": "TailVec"},
+}
+SOURCE_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|«[^»]*»|[\w\'!?]+(?:\.[\w\'!?]+)*')
+
+
+def restore_private_aliases(module, source):
+    renames = PRIVATE_ALIASES.get(module)
+    if renames:
+        return SOURCE_TOKEN.sub(lambda token: renames.get(token[0], token[0]), source)
+    return source
+
 
 def strip_comments(source):
     out = []
@@ -132,7 +147,8 @@ def selected_modules(build, inventory, ordinary, parent):
     if any(line.split("\t")[1] in {"OMA.MDO4.CompactOrdinarySigns.cases", "OMA.MDO4.CompactOrdinarySigns.evaluate_pos"}
            for line in source_rows):
         selected.add("CompactOrdinarySigns")
-    sources = {p.stem: strip_comments(p.read_text(encoding="utf8")) for p in src.glob("*.lean")}
+    sources = {p.stem: restore_private_aliases(p.stem, strip_comments(p.read_text(encoding="utf8")))
+               for p in src.glob("*.lean")}
     reduction = HERE.parents[1]/"reductions"/(PARENT+".R1.lean")
     sources["ChildReduction"] = strip_comments(reduction.read_text(encoding="utf8"))
     early_names = {row.split("\t")[1] for row in early_rows}
