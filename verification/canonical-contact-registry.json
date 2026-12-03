@@ -1,0 +1,69 @@
+{
+  "research_commit": "df2160b3fb402487b845b423cc5e2ee20e8ccbcc",
+  "publication_source": "bcc0ef811a673e7392dda51badc81f17f1b1f5ad",
+  "source_commits_mirrored": 490,
+  "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "files": {
+    "canonical_reduction": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "archived": "research/MDO4/registry/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+      "bytes": 4284,
+      "sha256": "5a442151766255b4b0c03088ae551ef5c223bb7100cb22d54fcfb54144810d19",
+      "git_blob": "2dc05b346f82d0f036195a83ee8c523d009b5ef7",
+      "seconds": 76.66,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.H2",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1.main"
+    },
+    "canonical_normalization": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+      "bytes": 77207,
+      "sha256": "8c83815d816f745fef6977df6f46e82f7d2367fd33038b86ae4d78b54a37b5ab",
+      "git_blob": "d978363f0b5cb9eb71062f31122df8d05d131400",
+      "seconds": 144.52,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1.H1",
+      "theorem": "OMA.solution"
+    },
+    "canonical_budget": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+      "bytes": 1828433,
+      "sha256": "38d02e87dd22c8bebff9c97361c0e3405214c042a530e0d2ef7d00e5d32c0e77",
+      "git_blob": "1618d428672761e09e84f7a6d78bcb2e1b28bf10",
+      "seconds": 2.19,
+      "verdict": "rejected",
+      "reason": "lint: file larger than 512 KiB",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1.H2",
+      "theorem": "OMA.solution"
+    },
+    "principal_reduction": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+      "archived": "research/MDO4/registry/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+      "bytes": 7383,
+      "sha256": "328b52ce334eaa1a57ee160d08b0af55c5fc4b2b64acb55dc918bfd57e732b6b",
+      "git_blob": "3ab67bd65cfb583932b409dbce18a92618c1502c",
+      "seconds": 58.94,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1.H2",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1.main"
+    },
+    "singleton_reduction": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+      "archived": "research/MDO4/registry/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+      "bytes": 5854,
+      "sha256": "b92999bc111d2057d80249b99da2ac059f79b4d37fd0852829eee944c52a16b5",
+      "git_blob": "b4385d4c468a003ba2a3890407356aaac5df7ea2",
+      "seconds": 87.44,
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1.H1",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1.main"
+    }
+  }
+}
