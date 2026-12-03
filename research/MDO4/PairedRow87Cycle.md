@@ -10,4 +10,8 @@ If $a>1$ and $q(a)=0$, then $q_2<0$ by monotonicity when $q_2\geq0$. Concavity o
 
 For either nonzero height invariant, the paired discriminants are computed from the real matching scores at their forced height. The Plücker sign is nonnegative for a rank-two matrix. The case $a=1$ has $q(a)>0$. Thus every signed-factor zero in the strictly positive section is excluded.
 
-`python -B PairedRow87Cycle.py` reproduces the coefficient tests with the Python standard library. It rebuilds the quadratic and cubic height polynomials, applies the 105-coordinate matching table, and divides the cleared rectangle products by $K^2$ exactly before forming the discriminants. The existing Lean budget for row 87 uses the Hessian approach.
+`python -B PairedRow87Cycle.py` reproduces the coefficient tests with the Python standard library. It rebuilds the quadratic and cubic height polynomials, applies the 105-coordinate matching table, and divides the cleared rectangle products by $K^2$ exactly before forming the discriminants.
+
+`PairedPrincipalCycle.no_matching_of_zero` takes the normalized 24 scores and their signed root equation. `PairedPrincipalCycle.budgetOn` also provides the direct connection through the existing section square. The Lean coefficient checker evaluates a word at its packed point by shifting its coefficient once. The four checks passed together in 32.16 seconds with an 8,500 MB Lean limit. The real sign module took 145.22 seconds and the budget module 40.80 seconds.
+
+The two public declarations and both reconstructed original entry types passed the axiom audit with `propext`, `Classical.choice`, and `Quot.sound`. In an isolated assembly comparison, replacing row 87 saved 32,559 bytes on each compact candidate. The H2 and parent candidates measured 2,447,760 and 2,491,235 bytes. The pinned static lint reported the 512 KiB limit for both files.
