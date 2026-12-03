@@ -35,10 +35,10 @@ private theorem group0_pos (j : Fin 103) (hj : j ∈ group0) : PositiveOnBudget 
   · exact from_principal 11 1 5 (by decide +kernel) (by decide +kernel)
   · exact from_principal 12 0 1 (by decide +kernel) (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace2.Row13.row13_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected0.row14_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected0.row14_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace0.Row15.row15_pos
   · exact from_principal 16 0 1 (by decide +kernel) (by decide +kernel)
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected0.row17_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected0.row17_pos
   · exact from_principal 18 0 1 (by decide +kernel) (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row19_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace2.Row20.row20_pos
@@ -56,12 +56,12 @@ private theorem group1_pos (j : Fin 103) (hj : j ∈ group1) : PositiveOnBudget 
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace2.Row25.row25_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.SixChamberCompression.evaluate_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace0.Row27.row27_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected0.row29_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected1.row30_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected0.row29_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected1.row30_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row31_pos
   · exact from_principal 32 0 1 (by decide +kernel) (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberDFF33.evaluate_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected1.row34_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected1.row34_pos
   · exact SixHarmonicPair.evaluate_pos
   · exact from_principal 36 0 1 (by decide +kernel) (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberDFF37.evaluate_pos
@@ -79,17 +79,17 @@ private theorem group2_pos (j : Fin 103) (hj : j ∈ group2) : PositiveOnBudget 
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberDFF42.evaluate_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight1.row43_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row44_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected1.row45_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected1.row45_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace0.Row48.row48_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected2.row50_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected2.row50_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace3.Row51.row51_pos
   · exact CompactProductCrossed54.row54_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row55_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactProductDisjoint57.row57_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected2.row58_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected2.row58_pos
   · exact from_coefficients 59 (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberExtra61.row61_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected2.row62_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedProjected2.row62_pos
 
 private def group3 : Finset (Fin 103) := {64,65,66,69,70,71,72,73,75,76,77,78,79,80,81,82}
 

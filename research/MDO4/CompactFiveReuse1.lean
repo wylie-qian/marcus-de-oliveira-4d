@@ -1,7 +1,7 @@
 import MDO4.CompactFiveProjection
 import MDO4.CompactFiveBase
 import MDO4.CompactFiveReuse0
-import MDO4.CompactChamberProjected0
+import MDO4.CompactCheckedProjected0
 import MDO4.CompactChamberDFF37
 import MDO4.CompactChamberDFF41
 import MDO4.CompactProductDisjoint57
@@ -20,7 +20,7 @@ set_option maxHeartbeats 160000000
 
 private theorem high14 : PositiveOnBudget (SixSectionData.axes 14)
     (SixSectionData.terms 14) :=
-  CompactChamberProjected0.row14_pos_of_lower (CompactFiveBase.evaluate_pos 7 (by decide +kernel))
+  CompactCheckedProjected0.row14_pos_of_lower (CompactFiveBase.evaluate_pos 7 (by decide +kernel))
 
 private theorem high37 : PositiveOnBudget (SixSectionData.axes 37)
     (SixSectionData.terms 37) :=

@@ -88,7 +88,8 @@ def render_batch(name, rows, inputs, faces, face_module):
 
 def render_cover():
     name = "CompactChamberProjected"
-    lines = header(name, [f"{name}{k}" for k in range(len(BATCHES))],
+    provider = "CompactCheckedProjected"
+    lines = header(name, [f"{provider}{k}" for k in range(len(BATCHES))],
                    "Nine genuine budget signs from projected costs.", source=GENERATOR)
     lines.extend([
         "open SectionFactorBudget (PositiveOnBudget)", "open SixSectionData (axes terms)", "",
@@ -99,7 +100,7 @@ def render_cover():
         "  rcases hj with " + " | ".join("rfl" for _ in PROJECTED),
     ])
     location = {j: k for k, rows in enumerate(BATCHES) for j in rows}
-    lines.extend(f"  · exact {name}{location[j]}.row{j}_pos" for j in PROJECTED)
+    lines.extend(f"  · exact {provider}{location[j]}.row{j}_pos" for j in PROJECTED)
     return "\n".join([*lines, "", f"end OMA.MDO4.{name}", ""])
 
 

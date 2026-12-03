@@ -3,7 +3,7 @@ import MDO4.CompactFiveBase
 import MDO4.CompactFiveReuse0
 import MDO4.CompactFiveReuse1
 import MDO4.CompactCheckedStraight1
-import MDO4.CompactChamberProjected2
+import MDO4.CompactCheckedProjected2
 import MDO4.CompactCheckedStraight2
 import MDO4.CompactCheckedStraight3
 
@@ -25,7 +25,7 @@ private theorem high43 : PositiveOnBudget (SixSectionData.axes 43)
 
 private theorem high62 : PositiveOnBudget (SixSectionData.axes 62)
     (SixSectionData.terms 62) :=
-  CompactChamberProjected2.row62_pos_of_lower CompactFiveReuse0.row33_pos
+  CompactCheckedProjected2.row62_pos_of_lower CompactFiveReuse0.row33_pos
 
 private theorem high84 : PositiveOnBudget (SixSectionData.axes 84)
     (SixSectionData.terms 84) :=
