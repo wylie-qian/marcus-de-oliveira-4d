@@ -104,7 +104,7 @@ def dependency_order(roots):
     return tuple(ordered)
 
 
-MODULES = dependency_order((*MODULES, 'SixVerifiedBudgets', 'FourDimensional', 'PrincipalCharts', 'HessianMatchingFamily'))
+MODULES = dependency_order((*MODULES, 'SixVerifiedBudgets', 'FourDimensional', 'PrincipalCharts', 'HessianMatchingFamily', 'KernelPencilSign'))
 
 
 def verify_lean(build):
@@ -143,7 +143,8 @@ if __name__ == "__main__":
     for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
                    "Neighborhood.py", "RealSigns.py", "BlockCone.py", "CayleyGap.py",
                    "SevenFacet.py", "RelaxedWitness.py", "AssignmentVarianceWitness.py", "WeightedRowWitness.py",
-                   "JointConditionalWitness.py", "WitnessNeighborhood.py",
+                   "JointConditionalWitness.py", "PairedProjectionObstructions.py", "PairedImaginaryWitnesses.py",
+                   "PrincipalDFFImaginaryCurve.py", "WitnessNeighborhood.py",
                    "ParametricGram.py", "IsoclinicGlobalFamily.py", "SpectralOrbitTen.py",
                    "SpectralOrbitLimit.py", "SevenContacts.py", "HoldenAxes.py",
                    "HoldenTriples.py", "HoldenFourAxes.py", "HoldenFourCycleLine.py",
