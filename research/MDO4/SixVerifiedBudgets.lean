@@ -1,11 +1,10 @@
+import MDO4.PairedTwoPrincipalSquare
 import MDO4.EightMaximizers
 import MDO4.RectangleBudgetCover
 import MDO4.PairedMixedSingleton
 import MDO4.PairedPrincipalCycle
 import MDO4.PairedPureCycles
-import MDO4.TwoPrincipalCycles
 import MDO4.PairedSectionBudget
-import MDO4.TwoPrincipalTriangle
 import MDO4.PairedSingletonBudget
 import MDO4.CompactTail96
 import MDO4.CompactSharedSection
@@ -51,9 +50,9 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
   rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact PairedSectionBudget.principal (Finset.Subset.refl _)
   · have he : activeSet (axes 38) = ({0,1,3,8,9,11} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ TwoPrincipalTriangle.budgetOn
+    exact he ▸ PairedTwoPrincipalSquare.triangle
   · have he : activeSet (axes 46) = ({0,1,9,10,11,12} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ TwoPrincipalCycles.budgetOn
+    exact he ▸ PairedTwoPrincipalSquare.cycles
   · exact PairedSectionBudget.singleton
   · exact PairedSectionBudget.cycle
   · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel

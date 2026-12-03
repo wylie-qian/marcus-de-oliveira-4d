@@ -22,6 +22,15 @@ Both original entries passed the type and three-axiom audit. Their proof terms r
 11,960 and 12,011 local constants. The same registry checker again stopped at its
 512 KiB limit. [Shared root equation](SectionBudget.lean) · [Three applications](PairedSectionBudget.lean) · [Signed-numerator comparison](GaleSixBudget.md)
 
+Replacing the height and radial arguments on sections 38 and 46 with their paired
+inequalities saves another 74,336 bytes per original file. H2 occupies 2,337,997
+bytes and the four-dimensional parent occupies 2,381,472 bytes. Their SHA-256
+digests are `1ed41d564507ccd93398378690c114ed41acb5a9f40b6b1bf01780bd0529849f` and
+`383866eea9cebbb2ee8486a8e374a4579bd83ffc30ae296feb8ab441e179bd11`.
+Their modular proof inventories contain 11,776 and 11,827 local constants, and
+each original declaration passes the three-axiom audit. The registry size check
+rejects both. [Paired inequalities and their true unitary domains](GaleTwoPrincipalBudget.md) · [Original-entry dispatch](PairedTwoPrincipalSquare.lean)
+
 | Check | H2 | Four-dimensional parent |
 | --- | --- | --- |
 | `lake env lean` with the local proof modules | exit 0 | exit 0 |
