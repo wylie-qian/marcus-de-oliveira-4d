@@ -22,5 +22,20 @@
     "diagnosis": "Lean interpreter memory limit",
     "source_location": null,
     "stopped_after_diagnostic": false
+  },
+  "factored_at_10000_mb": {
+    "sha256": "d7e8ac41bd894c0088d252624480e8da3c0e4ecb557c40d0cac8b3affaa8de71",
+    "candidate_bytes": 2338211,
+    "exit": 4294967295,
+    "seconds": 724.06,
+    "threads": 1,
+    "memory_mb": 10000,
+    "timeout_seconds": 1800,
+    "diagnosis": "Kernel decisions failed to reduce",
+    "source_locations": [
+      "NineMaximizers.cases_cover",
+      "FiveSectionPositivity.mem_coefficientCases_iff"
+    ],
+    "stopped_after_diagnostic": true
   }
 }

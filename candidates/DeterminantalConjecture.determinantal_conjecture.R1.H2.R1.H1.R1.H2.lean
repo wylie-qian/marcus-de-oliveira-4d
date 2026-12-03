@@ -3372,106 +3372,96 @@ end OMA.MDO4.SparseTermEncoding
 
 namespace OMA.MDO4.PackedProofTables
 
-private def dictionary : Array (ℤ × ℤ) := #[(1,1), (1,2), (1,-1), (1,4), (1,-2), (2,1), (1,3), (1,6), (2,2), (2,-1), (3,1), (1,-4), (1,8), (0,1), (1,9), (1,12), (2,4), (1,5), (2,-2), (4,1), (1,10), (6,1), (3,2), (3,-1), (2,3), (1,7), (4,2), (1,24), (2,6), (1,-3), (5,1), (3,3), (1,11), (1,16), (6,-1), (3,4), (1,36), (6,2), (1,13), (1,14), (1,18), (4,-1), (9,1), (1,20), (2,12), (1,-6), (8,1), (4,4), (3,-2), (5,2), (2,-4), (2,5), (18,1), (2,8), (18,-1), (1,30), (1,48), (1,15), (1,32), (4,-2), (1,27), (3,6), (1,40), (3,8), (4,12), (5,3), (9,-1), (12,2), (6,-2), (7,1), (8,-1), (1,19), (1,26), (1,34), (3,9), (4,3), (1,21), (5,-1), (1,28), (2,16), (8,2), (12,-2), (14,1), (1,-8), (1,17), (2,7), (3,12), (6,3), (15,1), (1,22), (3,5), (5,4), (6,4), (18,2), (27,1), (0,2), (1,23), (1,42), (2,9), (7,-1), (1,-27), (1,128504894646), (2,10), (2,11), (2,24), (3,-4), (5,-2), (16,1), (17,-1), (-2,1), (-1,1), (1,-12), (1,33), (1,35), (1,41), (1,60), (1,66), (3,16), (3,27), (4,5), (4,6), (6,5), (6,6), (12,1), (1,-36), (1,25), (1,80)]
+private def dictionary : Array (ℤ × ℤ) := #[(1,1), (1,2), (1,-1), (1,4), (1,-2), (1,3), (2,1), (1,6), (2,2), (2,-1), (1,-4), (3,1), (1,8), (0,1), (1,9), (1,12), (2,4), (1,5), (2,-2), (1,10), (4,1), (3,2), (6,1), (3,-1), (1,7), (2,3), (4,2), (1,24), (2,6), (1,-3), (5,1), (1,11), (3,3), (1,16), (6,-1), (3,4), (1,36), (6,2), (1,13), (1,14), (1,18), (4,-1), (9,1), (1,20), (2,12), (1,-6), (8,1), (4,4), (3,-2), (5,2), (2,-4), (18,1), (18,-1), (1,30), (1,48), (1,15), (2,8), (1,32), (2,5), (4,-2), (1,27), (3,6), (1,40), (3,8), (4,12), (5,3), (9,-1), (12,2), (6,-2), (7,1), (8,-1), (1,19), (1,26), (1,34), (3,9), (4,3), (1,21), (5,-1), (1,28), (2,16), (8,2), (12,-2), (14,1), (1,-8), (1,17), (2,7), (3,12), (6,3), (15,1), (1,22), (3,5), (5,4), (6,4), (18,2), (27,1), (0,2), (1,23), (1,42), (2,9), (7,-1), (1,-27), (1,128504894646), (2,10), (2,11), (2,24), (3,-4), (5,-2), (16,1), (17,-1), (-2,1), (-1,1), (1,-12), (1,33), (1,35), (1,41), (1,60), (1,66), (3,16), (3,27), (4,5), (4,6), (6,5), (6,6), (12,1), (1,-36), (1,25), (1,80)]
 
 def read {s : ℕ} (bases : Fin s → ℕ) (length packed : ℕ) : List (SectionPolynomial.Term s) :=
   SparseTermEncoding.decode dictionary bases length packed
 
-def t0 : List (SectionPolynomial.Term 3) := read ![3,2,2] 11 0x400050183000d
+def t0 : List (SectionPolynomial.Term 3) := read ![3,2,2] 11 0x400060183000d
 
-def t2 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x50200000500000d
+def t2 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x60200000600000d
 
-def t3 : List (SectionPolynomial.Term 3) := read ![2,2,2] 6 0x2050500000d
+def t3 : List (SectionPolynomial.Term 3) := read ![2,2,2] 6 0x2060600000d
 
 def t4 : List (SectionPolynomial.Term 3) := read ![1,3,2] 5 0x1000d
 
-def t5 : List (SectionPolynomial.Term 3) := read ![3,3,2] 13 0x508050100030008000001000d
+def t5 : List (SectionPolynomial.Term 3) := read ![3,3,2] 13 0x608060100030008000001000d
 
-def t6 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x2050202000a000d
+def t6 : List (SectionPolynomial.Term 3) := read ![3,2,2] 8 0x2060202000b000d
 
 def t9 : List (SectionPolynomial.Term 3) := read ![2,3,3] 18 0x9830380000480030100010d
 
-def t25 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 14 0xa0002068105050180000d
+def t25 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 14 0xb0002068106060180000d
 
-def t26 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 18 0x2000a0002000201058008050180000d
+def t26 : List (SectionPolynomial.Term 4) := read ![3,2,2,2] 18 0x2000b0002000201058008060180000d
 
-def t28 : List (SectionPolynomial.Term 4) := read ![2,3,2,2] 13 0x131a0505000280010000000d
+def t28 : List (SectionPolynomial.Term 4) := read ![2,3,2,2] 13 0x141a0606000280010000000d
 
-def t31 : List (SectionPolynomial.Term 4) := read ![2,2,2,2] 11 0x6810002050500000d
+def t31 : List (SectionPolynomial.Term 4) := read ![2,2,2,2] 11 0x6810002060600000d
 
-def t32 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 28 0x91700020017051e020209050a020501002e058105000001000d
+def t32 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 28 0x91700020017061e020209060b020601002e058106000001000d
 
-def t34 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 39 0x1a890508100803010c011001010301080508050100030008000001000d
+def t34 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 39 0x1a890608100803010c011001010301080608060100030008000001000d
 
-def t35 : List (SectionPolynomial.Term 4) := read ![1,3,3,2] 15 0x508078103000100000101000d
+def t35 : List (SectionPolynomial.Term 4) := read ![1,3,3,2] 15 0x608078103000100000101000d
 
-def t36 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 37 0x502000504000200130481020200000c841e000a01010480000101000d
+def t36 : List (SectionPolynomial.Term 4) := read ![3,3,3,2] 37 0x602000604000200140481020200000c841e000b01010480000101000d
 
 def t38 : List (SectionPolynomial.Term 4) := read ![1,2,1,2] 4 0xd
 
-def t39 : List (SectionPolynomial.Term 4) := read ![3,3,3,3] 43 0x20a150500150211810005060200080200020012800502050216050201020010011605010100010d
+def t39 : List (SectionPolynomial.Term 4) := read ![3,3,3,3] 43 0x20b160600160211810006050200080200020012800602060215060201020010011506010100010d
 
 def t41 : List (SectionPolynomial.Term 4) := read ![1,2,2,1] 4 0xd
 
-def t55 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 13 0x1313050513130a0181000d
+def t55 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 13 0x1414060614140b0181000d
 
-def t58 : List (SectionPolynomial.Term 5) := read ![1,2,2,2,2] 8 0x1305050180000d
+def t58 : List (SectionPolynomial.Term 5) := read ![1,2,2,2,2] 8 0x1406060180000d
 
-def t62 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 56 0x132e0a00150509080905050102000003091b880a02000502010a000200020808030a800805000280010000000d
+def t62 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 56 0x142e0b00160609080906060102000003091b880b02000602010b000200020808030a800806000280010000000d
 
-def t63 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 72 0xa02160213080002030200021a050508050509011f80030502080200100000350823068001118001000809000009010a0002020016010304801600058001010000000d
+def t63 : List (SectionPolynomial.Term 5) := read ![3,3,3,2,2] 72 0xb02150214080002030200021a060608060609011f80030602080200100000380823068001118001000809000009010b0002020015010304801500058001010000000d
 
-def t66 : List (SectionPolynomial.Term 5) := read ![3,1,1,2,2] 11 0x400050183000d
+def t66 : List (SectionPolynomial.Term 5) := read ![3,1,1,2,2] 11 0x400060183000d
 
 def t67 : List (SectionPolynomial.Term 5) := read ![2,1,1,2,2] 6 0x170180000d
 
-def t68 : List (SectionPolynomial.Term 5) := read ![3,2,2,2,2] 23 0x450782000203880500000d
+def t68 : List (SectionPolynomial.Term 5) := read ![3,2,2,2,2] 23 0x450782000203880600000d
 
-def t69 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 20 0x5050480020503860500000d
+def t69 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,2] 20 0x6060480020603860600000d
 
-def t76 : List (SectionPolynomial.Term 5) := read ![1,3,3,3,2] 45 0xa82148c03030c03100a86050101030108000001000d
+def t76 : List (SectionPolynomial.Term 5) := read ![1,3,3,3,2] 45 0xa82148c03030c03100a86060101030108000001000d
 
-def t78 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,2] 91 0x2088004802e050200050400020002147f020222830881000a06060a821604811a81248304810681108102020101020200000323068031000a01010480000101000d
+def t78 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,2] 91 0x2088004802e060200060400020002147f020222830881000b05050a821504811a81248304810681108102020101020200000323068031000b01010480000101000d
 
-def t79 : List (SectionPolynomial.Term 5) := read ![3,1,3,3,2] 37 0x502000504000200130481020200000c841e000a01010480000101000d
+def t79 : List (SectionPolynomial.Term 5) := read ![3,1,3,3,2] 37 0x602000604000200140481020200000c841e000b01010480000101000d
 
-def t82 : List (SectionPolynomial.Term 5) := read ![3,3,1,3,2] 37 0x502000504000200130481020200000c841e000a01010480000101000d
+def t82 : List (SectionPolynomial.Term 5) := read ![3,3,1,3,2] 37 0x602000604000200140481020200000c841e000b01010480000101000d
 
 def t85 : List (SectionPolynomial.Term 5) := read ![1,2,2,1,2] 8 0x183000d
 
-def t91 : List (SectionPolynomial.Term 5) := read ![3,4,3,3,3] 145 0x22a5202080231000800437480007280003402802e021300020100022f0202010941318001050000001c0011090002061006308108020030810103020042862e021e0a0231131e040804180502000309070005000608011802050410020602000104030c0206071281070300031f0a1605010803100101000480030100010d
+def t91 : List (SectionPolynomial.Term 5) := read ![3,4,3,3,3] 145 0x22a5202080231000800437480007280003302802e021400020100022f0202010941318001060000001c0011090002051005308108020030810103020042862e021e0b0231141e040804190602000309070006000508011902060410020502000104030c020507128107030003200b1506010803100101000480030100010d
 
-def t100 : List (SectionPolynomial.Term 5) := read ![3,3,3,4,3] 137 0x6020050000049800d8246188a368701287f508027804229822202053605010100012e209115090212022209040402046c000200000405170e811517851e050008000a020009180609800a05010600030600010d
+def t100 : List (SectionPolynomial.Term 5) := read ![3,3,3,4,3] 137 0x5020050000049800d8246188a368701287f508027804229822202063406010100012e209116090212022209040402046c000200000406170e811617851e060008000b020009190509800b06010500030500010d
 
-def t106 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2050002050500000d
+def t106 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2060002060600000d
 
-def t107 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2130002050500000d
+def t107 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 9 0x2140002060600000d
 
-def t109 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,1] 43 0x20a150500150211810005060200080200020012800502050216050201020010011605010100010d
+def t109 : List (SectionPolynomial.Term 5) := read ![3,3,3,3,1] 43 0x20b160600160211810006050200080200020012800602060215060201020010011506010100010d
 
-def t164 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,3] 137 0x602005009811381464080150205460c831f8012024d0002000004054d1682000025810242228402360b812a20840008001e020009180606188006822206823609040402041705010100011509855809850a05010600030600010d
+def t164 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,3] 137 0x502005009811381464080160206460c831f8012024d0002000004064d1682000025810242228402340b812a20840008001e020009190505188006822206823409040402041706010100011609855809850b06010500030500010d
 
-def t180 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,1] 66 0x616002680170d841c82630005021712812200010a10860502040902042202040200010504801e0480000006060d
+def t180 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,1] 66 0x515002680170d841c82630006021712812200010b10860602040902042202040200010604801e0480000005050d
 
-def t187 : List (SectionPolynomial.Term 6) := read ![2,1,2,1,1,1] 4 0xd
+def t190 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,2] 112 0x7005b08800f816a02081a126a0a8119800a023000040032300608160001218002441e8302510a81251b83000300150208070507011a05813b05815104040a0412010103011a078304147f0783080101070307015f
 
-def t188 : List (SectionPolynomial.Term 6) := read ![2,2,1,1,1,1] 4 0xd
+def t223 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,2,1] 46 0x16062512440880441180031c7f46461203287f08250b8325092212510616061608101a06080629191a081001
 
-def t189 : List (SectionPolynomial.Term 6) := read ![3,2,1,1,1,1] 4 0x508000d
+def t248 : List (SectionPolynomial.Term 6) := read ![3,3,3,3,3,1] 25 0x422a4201803422332a058033011e7f0b580b160b0b22160b06
 
-def t197 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,1,2] 112 0x7005b08800f816a02081a126a0a8119800b023000040032300508150001218002441e8302510a81251b83000300160208070607011a05813b05815104040b0412010103011a078304147f0783080101070307015f
+def t257 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 5 0x963060000
 
-def t232 : List (SectionPolynomial.Term 6) := read ![3,3,3,4,2,1] 46 0x15052512440880441180031c7f46461203287f08250b8325092212510515051508101a05080529181a081001
-
-def t233 : List (SectionPolynomial.Term 6) := read ![3,2,1,1,2,1] 5 0x1318050801
-
-def t259 : List (SectionPolynomial.Term 6) := read ![3,3,3,3,3,1] 25 0x422a4201803622342a058034011e7f0a580a150a0a22150a05
-
-def t268 : List (SectionPolynomial.Term 5) := read ![2,2,2,2,1] 5 0x963050000
-
-def t405 : List (SectionPolynomial.Term 5) := read ![5,2,2,2,2] 15 0x2a130501012e1a0800005013136b
-
-def t431 : List (SectionPolynomial.Term 6) := read ![3,2,1,1,2,1] 4 0xa0015
+def t390 : List (SectionPolynomial.Term 5) := read ![5,2,2,2,2] 15 0x2a140601012e1a0800005014146b
 
 end OMA.MDO4.PackedProofTables
 
@@ -7494,22 +7484,22 @@ private theorem axisOrder_injective : ∀ j, Function.Injective (axisOrder j) :=
 def axes (j : Fin 16) : Fin 3 ↪ Fin 13 := ⟨axisOrder j, axisOrder_injective j⟩
 
 def terms : Fin 16 → List (SectionPolynomial.Term 3) := ![
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 17 0x10002050202090529090002090905000d,
-  OMA.MDO4.PackedProofTables.read ![3,3,4] 24 0x2040902042202040200010504801e0480000006060d,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x20402038002042900011300010000010d,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x2020502000502042900011300010000010d,
-  OMA.MDO4.PackedProofTables.read ![2,4,4] 31 0x1000011190601190c0604810c80000481060e0e060006060d,
-  OMA.MDO4.PackedProofTables.read ![2,4,4] 32 0x108904810c80000481060e0e060006060d,
-  OMA.MDO4.PackedProofTables.read ![2,4,3] 18 0x9850a05010600030600010d,
-  OMA.MDO4.PackedProofTables.read ![2,4,3] 24 0xc860380000100038006070600010d,
-  OMA.MDO4.PackedProofTables.read ![3,4,3] 23 0x50008000a020009180609800a05010600030600010d,
-  OMA.MDO4.PackedProofTables.read ![3,4,3] 30 0x5010800050c860380000100038006070600010d,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 17 0x10002060202090629090002090906000d,
+  OMA.MDO4.PackedProofTables.read ![3,3,4] 24 0x2040902042202040200010604801e0480000005050d,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x20402038002042900011400010000010d,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 18 0x2020602000602042900011400010000010d,
+  OMA.MDO4.PackedProofTables.read ![2,4,4] 31 0x1000011180501180c0504810c80000481050e0e050005050d,
+  OMA.MDO4.PackedProofTables.read ![2,4,4] 32 0x108904810c80000481050e0e050005050d,
+  OMA.MDO4.PackedProofTables.read ![2,4,3] 18 0x9850b06010500030500010d,
+  OMA.MDO4.PackedProofTables.read ![2,4,3] 24 0xc860380000100038005070500010d,
+  OMA.MDO4.PackedProofTables.read ![3,4,3] 23 0x60008000b020009190509800b06010500030500010d,
+  OMA.MDO4.PackedProofTables.read ![3,4,3] 30 0x6010800060c860380000100038005070500010d,
   OMA.MDO4.PackedProofTables.t9,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 24 0x50108000509830380000480030100010d,
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 24 0x60108000609830380000480030100010d,
   OMA.MDO4.PackedProofTables.t9,
-  OMA.MDO4.PackedProofTables.read ![3,3,3] 25 0x402000900000509830380000480030100010d,
-  OMA.MDO4.PackedProofTables.read ![4,4,4] 64 0xc8524851089188504810e3c3c0e0c84000481060e0e060006060d,
-  OMA.MDO4.PackedProofTables.read ![4,4,3] 36 0x2050418021f05040602040e078001180206020162190e00031f05010600030600010d
+  OMA.MDO4.PackedProofTables.read ![3,3,3] 25 0x402000900000609830380000480030100010d,
+  OMA.MDO4.PackedProofTables.read ![4,4,4] 64 0xc8524851089188504810e3c3c0e0c84000481050e0e050005050d,
+  OMA.MDO4.PackedProofTables.read ![4,4,3] 36 0x2060419022006040502040e078001190205020162180e00032006010500030500010d
   ]
 
 end OMA.MDO4.TripleSectionData
@@ -8635,7 +8625,7 @@ private theorem scalar_budget (U : Unitary4) (x : Fin 5 → ℝ)
   simp only [Fin.sum_univ_five, axes_row] at h
   exact h
 
-private def table2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 6 0x2050500000d
+private def table2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 6 0x2060600000d
 
 private def costMap37_2 : Fin 3 ↪ Fin 5 := ⟨![3, 1, 2], by decide +kernel⟩
 
@@ -8729,7 +8719,7 @@ private theorem generator82_value (x : Fin 5 → ℝ) :
     value x table82 = generator82.value x :=
   SectionExpression.value_eq_of_check 2 (.table table82) generator82 (by decide +kernel) x
 
-private def table83 : List (Term 5) := OMA.MDO4.PackedProofTables.t268
+private def table83 : List (Term 5) := OMA.MDO4.PackedProofTables.t257
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8815,7 +8805,7 @@ private theorem generator89_value (x : Fin 5 → ℝ) :
     value x table89 = generator89.value x :=
   SectionExpression.value_eq_of_check 2 (.table table89) generator89 (by decide +kernel) x
 
-private def table90 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 26 0x6307f18230c7f0b207f2d6423047f36047f041d027f0b047f24067f3006127f28283c760f0f2824067f0101064b
+private def table90 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 26 0x6307f19230c7f0b207f2d6423047f36047f041d027f0b047f24067f3006127f28283c760f0f2824067f0101054b
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8830,7 +8820,7 @@ private theorem scalar90_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table91 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 40 0x7230a7f0b17227f077c64760b7c6f48087f530318127f2d11027f643c36047f326f0c8218127f0e0e3c760f0f2448067f03030f40
+private def table91 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,1,4,2] 40 0x7230a7f0a17227f077c64760a7c6f48087f530318127f2d11027f643c36047f326f0c8218127f0e0e3c760f0f2448067f03030f40
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8845,7 +8835,7 @@ private theorem scalar91_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table92 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 26 0x6307f18230c7f0b207f2d6423047f36047f041d027f0b047f24067f3006127f28283c760f0f2824067f0101064b
+private def table92 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 26 0x6307f19230c7f0b207f2d6423047f36047f041d027f0b047f24067f3006127f28283c760f0f2824067f0101054b
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8860,7 +8850,7 @@ private theorem scalar92_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table93 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 40 0x7230a7f0b17227f077c64760b7c6f48087f530318127f2d11027f643c36047f326f0c8218127f0e0e3c760f0f2448067f03030f40
+private def table93 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,3,4,2] 40 0x7230a7f0a17227f077c64760a7c6f48087f530318127f2d11027f643c36047f326f0c8218127f0e0e3c760f0f2448067f03030f40
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8875,7 +8865,7 @@ private theorem scalar93_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table94 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 57 0x4207f08207f04507f080f1c7f101f0c7f07107f080f0c7f07407f0c8010187f0b1f027f1f047f4f0880100c7f04530f047f35022d323f1704327f0880101a7f0c0c21750480100e7f048103030c3f0000011a
+private def table94 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 57 0x4207f08207f04507f080f1c7f101f0c7f07107f080f0c7f07407f0c8010187f0a1f027f1f047f4f0880100c7f04530f047f38022d323f1704327f0880101a7f0c0c21750480100e7f048103030c3f0000011a
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8890,7 +8880,7 @@ private theorem scalar94_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table95 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 84 0x7231e7f0f470a7f0b17127f07230a7f0b17427f0c80361a7f0f018f027f6b027f6c067f0880480e7f077c64760b7c6f48087f530318327f0e8136187f6f23027f6b027f6c027f6c047f0980480c7f2d11027f643c36047f326f188218327f0c80361a7f28286c027f6c067f0880480e7f0e0e3c760f0f2448067f03030f40
+private def table95 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,4,2] 84 0x7231e7f0f470a7f0a17127f07230a7f0a17427f0c80361a7f0f018f027f6b027f6c067f0880480e7f077c64760a7c6f48087f530318327f0e8136187f6f23027f6b027f6c027f6c047f0980480c7f2d11027f643c36047f326f188218327f0c80361a7f28286c027f6c067f0880480e7f0e0e3c760f0f2448067f03030f40
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 8000000 in
@@ -8905,7 +8895,7 @@ private theorem scalar95_value (x : Fin 5 → ℝ) :
     FiveFractionalBudget.cleared, Matrix.cons_val_zero', Matrix.cons_val_succ']
   ring
 
-private def table96 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,3,3,3,1] 22 0x205041802080406020119020310020102030306115f
+private def table96 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,3,3,3,1] 22 0x206041902080405020118020310020102030305115f
 
 private def generator96 : Expr 5 := replace 0 (constant 1) generator6
 
@@ -8921,7 +8911,7 @@ private theorem generator97_value (x : Fin 5 → ℝ) :
     value x table97 = generator97.value x :=
   SectionExpression.value_eq_of_check 2 (.table table97) generator97 (by decide +kernel) x
 
-private def table98 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x205000201005f
+private def table98 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,1] 7 0x206000201005f
 
 private def generator98 : Expr 5 := replace 0 (constant 1) generator85
 
@@ -9265,11 +9255,11 @@ open SectionPolynomial (Term)
 
 def rowIndex : Fin 4 → Fin 73 := ![10, 40, 63, 64]
 
-private def termList0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x50500000d
+private def termList0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x60600000d
 
 private def termList1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 5 0x420000000d
 
-private def termList2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 20 0x5850506810002050500000d
+private def termList2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 20 0x5850606810002060600000d
 
 private def termList3 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 1, 0, 0]⟩]
 
@@ -9279,11 +9269,11 @@ private def termList5 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 
 
 private def termList6 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 0, 1, 0]⟩, ⟨1, ![0, 1, 0, 0, 0]⟩]
 
-private def termList7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,1,2] 14 0xa0000000203820500000d
+private def termList7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,1,2] 14 0xb0000000203820600000d
 
 private def termList8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,1] 15 0x18a000d
 
-private def termList9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 19 0x18303860500000d
+private def termList9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 19 0x18303860600000d
 
 private def termList10 : List (Term 5) := OMA.MDO4.PackedProofTables.t69
 
@@ -9295,9 +9285,9 @@ private def termList13 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0,
 
 private def termList14 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩, ⟨1, ![0, 0, 0, 1, 0]⟩, ⟨1, ![1, 0, 0, 0, 0]⟩]
 
-private def termList15 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,1,2] 5 0x50500000d
+private def termList15 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,2,2,1,2] 5 0x60600000d
 
-private def termList16 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2] 11 0x6810002050500000d
+private def termList16 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,2] 11 0x6810002060600000d
 
 def factor : Fin 17 → List (Term 5) := ![termList0, termList1, termList2, termList3, termList4, termList5, termList6, termList7, termList8, termList9, termList10, termList11, termList12, termList13, termList14, termList15, termList16]
 
@@ -9819,9 +9809,9 @@ private def factor (a b c d f : R) : R :=
 
 private def remainderTerms : Fin 4 → List (Term 4) := ![
   OMA.MDO4.PackedProofTables.read ![4,2,2,2] 12 0xf180a7f2c1b1b40680f0f30087f4018007f,
-  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x1b30067f2c61540e7f30087f38730190047f1b2801b4027f019c027f540c7f60087f38380288047f0f377461019c0c7f30087f1b0f78087f1b0f48007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xf562c7378067f6838600e7f400f21800f01f0027f02a0027f0288047f382401c0027f01a8027f600c7f30087f247302a0047f0f7302a0027f01f0027f03b0047f0f2401a8027f3801a80c7f401b1b78047f0f1b0190027f3801a8047f0f1b381b48007f,
-  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2b28067f24047f5a027f5a067f2c28240c7f0f300a7f0188027f01b8067f2701ae027f01d2027f01ba047f21146137240a7f1b30067f1b1b01a8027f01f0067f7401d8027f01ba027f0282047f001449283c0a7f0f5621214e38067f24702448047f0021210f18007f
+  OMA.MDO4.PackedProofTables.read ![4,3,3,2] 30 0x1b30067f2c61540e7f30087f36730190047f1b2801b4027f019c027f540c7f60087f36360288047f0f357461019c0c7f30087f1b0f78087f1b0f48007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0xf562c7378067f6836600e7f400f21800f01f0027f02a0027f0288047f362401c0027f01a8027f600c7f30087f247302a0047f0f7302a0027f01f0027f03b0047f0f2401a8027f3601a80c7f401b1b78047f0f1b0190027f3601a8047f0f1b361b48007f,
+  OMA.MDO4.PackedProofTables.read ![4,4,3,2] 51 0x2b28067f24047f5a027f5a067f2c28240c7f0f300a7f0188027f01b8067f2701ae027f01d2027f01ba047f21136135240a7f1b30067f1b1b01a8027f01f0067f7401d8027f01ba027f0282047f001349283c0a7f0f5621214e38067f24702448047f0021210f18007f
 ]
 
 def bernsteinRow (j : Fin 5) (a c d f : R) : R :=
@@ -11435,11 +11425,11 @@ namespace OMA.MDO4.SixPrincipalDFFCapData
 
 open SectionPolynomial (Term)
 
-def quotient : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 273 0x2182681041e7f10847b2484011e7f00018181170202167f00020e80011e7f168a01187f17000904050009425f810213800104020a00630380050200040108040002006b01814a8312826c448b02020201467f168602227f408b1480160000002a020200000217061f01800630830c8801167f0c8801467f021704040480020404024d000a018001128202167f128e023a7f128e1e000a010106810303060600000101000d
+def quotient : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 273 0x2192681041e7f10847b2484011e7f00018181170202167f00020e80011e7f168a01187f17000904060009425f810213800104020b00630380060200040108040002006b01814a8312826c448b02020201467f168602227f408b1480150000002a020200000217052001800530830c8801167f0c8801467f021704040480020404024d000b018001128202167f128e023a7f128e1e000b010106810303050500000101000d
 
-def boundaryFour : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,4,3,2] 50 0x3800502000401080400020013020200000217061f060612841e000a010106810303060600000101000d
+def boundaryFour : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,4,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b010106810303050500000101000d
 
-def boundaryThree : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 17 0x10002050202090529090002090905000d
+def boundaryThree : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 17 0x10002060202090629090002090906000d
 
 private def cost0 : List (Term 6) := [⟨1, ![0, 0, 0, 0, 1, 0]⟩,
     ⟨1, ![0, 0, 0, 1, 0, 0]⟩,
@@ -11447,27 +11437,27 @@ private def cost0 : List (Term 6) := [⟨1, ![0, 0, 0, 0, 1, 0]⟩,
 
 private def cost1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,1,2,2] 6 0x170180000d
 
-private def cost2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,2,2] 11 0x400050183000d
+private def cost2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,2,2] 11 0x400060183000d
 
-private def cost3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,2] 9 0x171705050180000d
+private def cost3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,2] 9 0x171706060180000d
 
-private def cost4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,2] 17 0x120004000a068205050180000d
+private def cost4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,2] 17 0x120004000b068206060180000d
 
-private def cost5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 16 0x132f782f522f404008247f78400c2c7f2f081c7f01187f0d
+private def cost5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 16 0x142f782f522f404008247f78400c2c7f2f081c7f01187f0d
 
-private def cost6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 35 0x132f782f2a1303230756035600081a7f4b0e3d0e56060c167f29121809072306081c7f02290913000d
+private def cost6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,1,1] 35 0x142f782f2a1403230756035600081a7f4b0e3d0e56050c167f29121909072305081c7f02290914000d
 
 private def cost7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,5,5,1,3,2] 96 0x188202267f0c832a830c83428202019e7f2a830683128318820801ce7f0c820c267f0f0f1b1b0f18267f07070f0f070c01fe7f068208267f03030c0c0308019e7f02020404020101867f00000101000d
 
-private def cost8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,1] 5 0x10005170d
+private def cost8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,2,1,1,1] 5 0x10006170d
 
-private def cost9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,3,2] 17 0x40002000506810180000101000d
+private def cost9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,1,3,2] 17 0x40002000606810180000101000d
 
-private def cost10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 7 0x5082e0825290d
+private def cost10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,1,1] 7 0x6082e0825290d
 
-private def cost11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,2,3,1,1,1] 6 0x51e0516290d
+private def cost11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,2,3,1,1,1] 6 0x61e0615290d
 
-private def cost12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,2,1,1,1] 6 0x450113170d
+private def cost12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,2,1,1,1] 6 0x450114170d
 
 def costs : Fin 13 → List (Term 6) := ![cost0, cost1, cost2, cost3, cost4, cost5, cost6, cost7, cost8, cost9, cost10, cost11, cost12]
 
@@ -11950,9 +11940,9 @@ open SixSectionData (axes terms)
 
 open SixChamberProjection (projected projected_budget)
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 9 0x50182000d
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 9 0x60182000d
 
-private def quotientTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2,2] 93 0x2929011c7f0382090002011a7f02800a0002227f038109020063000509800900003b46020200000402000a1685580180052e0680128610831e0005078201080182000d
+private def quotientTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2,2] 93 0x2929011c7f0382090002011a7f02800b0002227f038109020063000609800900003b46020200000402000b1685580180062e0680128610831e0006078201080182000d
 
 private def dcfMap : Fin 3 ↪ Fin 6 := ⟨![0,2,4], by decide +kernel⟩
 
@@ -12235,7 +12225,7 @@ theorem divisor42_pos : PositiveOnBudget (FourSectionData.axes 17) divisor42 :=
 
 def divisor44 : List (Term 4) := OMA.MDO4.PackedProofTables.t31
 
-private def quotient44 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,3,3,2] 13 0x508050100030008000001000d
+private def quotient44 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,3,3,2] 13 0x608060100030008000001000d
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -12243,7 +12233,7 @@ theorem divisor44_pos : PositiveOnBudget (FourSectionData.axes 18) divisor44 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 18) _ quotient44
     (fun U => NineMaximizers.evaluate_pos_table U 18) (by decide +kernel) (by decide +kernel)
 
-def divisor46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 22 0x50513020002050105810a000480010000000d
+def divisor46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 22 0x60614020002060105810b000480010000000d
 
 private def quotient46 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 5 0x180000d
 
@@ -12816,7 +12806,7 @@ theorem divisor159_pos : PositiveOnBudget (TripleSectionData.axes 3) divisor159 
   SectionFactorBudget.positive_factor _ (TripleSectionData.terms 3) _ quotient159
     (fun U => ThreeAxisBudget.evaluate_pos U 3) (by decide +kernel) (by decide +kernel)
 
-def divisor160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 17 0xa0204000501800204801e0000000d
+def divisor160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,2,2,2] 17 0xb0204000601800204801e0000000d
 
 private def quotient160 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,2,2,2] 8 0x183000d
 
@@ -12826,7 +12816,7 @@ theorem divisor160_pos : PositiveOnBudget (FourSectionData.axes 10) divisor160 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 10) _ quotient160
     (fun U => NineMaximizers.evaluate_pos_table U 10) (by decide +kernel) (by decide +kernel)
 
-def divisor161 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,3,3,3] 118 0x20902020005000212040400050509021705000f801d020102000101080402000900000506800c840480530b068104800b04020402060306800c8103070107141b8902387f06800c8404800c0306810480030100010d
+def divisor161 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,3,3,3] 118 0x20902020006000212040400060609021706000f801d020102000101080402000900000606800c840480530a068104800a04020402050306800c8103070107131b8902387f06800c8404800c0306810480030100010d
 
 def divisor168 : List (Term 5) := OMA.MDO4.PackedProofTables.t91
 
@@ -13062,7 +13052,7 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 20 :=
   ⟨slope1, constTable 12,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 14 0x1f0067f302c7f305c7f3801c0047f38602c7f305a7f1b381b1b3830127f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 14 0x1f0067f302c7f305c7f3601c0047f36602c7f305a7f1b361b1b3630127f,
    [⟨8, ![1, 0, 0, 1, 0]⟩,
     ⟨48, ![2, 1, 0, 0, 1]⟩],
    OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 11 0xc707f2c28366a7f78682448727f2c2b2c,
@@ -13272,7 +13262,7 @@ private def certificate1 : Certificate 5 21 :=
    [],
    [⟨8, ![2, 0, 0, 0, 2]⟩],
    [],
-   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 7 0x30727f24647f386001d47f383830247f],
+   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 7 0x30727f24647f366001d47f363630247f],
    List.replicate 1 denominatorTable, 1, ![8, 7, 3, 2, 2], 18⟩
 
 set_option maxRecDepth 180000 in
@@ -13308,7 +13298,7 @@ private def certificate2 : Certificate 5 21 :=
    [],
    [],
    [],
-   OMA.MDO4.PackedProofTables.read ![4,4,1,3,3] 14 0x4587f030c527f0300010c0c507f010600010316,
+   OMA.MDO4.PackedProofTables.read ![4,4,1,3,3] 14 0x4587f030c527f0300010c0c507f010500010315,
    [⟨2, ![0, 0, 1, 0, 2]⟩,
     ⟨2, ![1, 1, 1, 0, 2]⟩],
    [],
@@ -13694,15 +13684,15 @@ private def p1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,1,2,2,1]
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,1] 11 0x400050183000d
+private def p2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,1,2,2,1] 11 0x400060183000d
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x171705050180000d
+private def p3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x171706060180000d
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2,1] 17 0x120004000a068205050180000d
+private def p4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2,1] 17 0x120004000b068206060180000d
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
@@ -13710,15 +13700,15 @@ private def p5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,1,2]
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,2,1,2] 11 0x400050183000d
+private def p6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,2,1,2] 11 0x400060183000d
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,1,2] 9 0x290500170180000d
+private def p7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,1,2] 9 0x290600170180000d
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
-private def p8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,2,1,2] 17 0x12018005000400050183000d
+private def p8 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,2,1,2] 17 0x12018006000400060183000d
 
 set_option maxRecDepth 52000 in
 set_option maxHeartbeats 0 in
@@ -14630,10 +14620,10 @@ set_option maxHeartbeats 160000000 in
 private def certificate43 : Certificate 6 5 :=
   ⟨terms 43,
    constTable 48,
-   ![OMA.MDO4.PackedProofTables.read ![2,1,3,3,3,3] 22 0x600c7f40047f40207f40047f400c7f01c0027f0180047f01801e7f1e067f300c7f374f40267f60387f21200a7f40067f401a7f060e7f180c0e7f0c147f,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,3] 17 0x600a7f0180027f0180047f2120107f0180027f0180047f757e60147f077030067f184828067f7a,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,2] 16 0x60087f0180047f0180147f0180047f38757e3a7e400e7f685a047f24047f2c44047f200e7f,
-   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,2] 19 0x60047f3a3a01a00c7f3a3a7e01c0027f01e0027f01e0027f02c00a7f391b375a027f019c027f0198027f7e01b4087f,
+   ![OMA.MDO4.PackedProofTables.read ![2,1,3,3,3,3] 22 0x600c7f40047f40207f40047f400c7f01c0027f0180047f01801e7f1e067f300c7f354f40267f60387f21200a7f40067f401a7f060e7f190c0e7f0c147f,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,3] 17 0x600a7f0180027f0180047f2120107f0180027f0180047f757e60147f077030067f194828067f7a,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,3,2] 16 0x60087f0180047f0180147f0180047f36757e397e400e7f685a047f24047f2c44047f200e7f,
+   OMA.MDO4.PackedProofTables.read ![1,1,3,3,2,2] 19 0x60047f393901a00c7f39397e01c0027f01e0027f01e0027f02c00a7f371b355a027f019c027f0198027f7e01b4087f,
    [⟨48, ![0, 0, 0, 0, 0, 0]⟩]],
    [[⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 0, 0, 0, 0]⟩]],
@@ -14721,7 +14711,7 @@ private def certificate62 : Certificate 6 11 :=
     ⟨1, ![0, 1, 0, 1, 1, 0]⟩],
    [⟨1, ![0, 1, 0, 0, 1, 1]⟩,
     ⟨1, ![0, 1, 0, 1, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 14 0x1e2e068216030c1a0c100a7f31,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,3,2,3] 14 0x1e2e068215030c1a0c100a7f31,
    [⟨2, ![1, 0, 0, 2, 2, 0]⟩],
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩],
    [⟨2, ![1, 0, 0, 0, 2, 2]⟩],
@@ -14887,7 +14877,7 @@ private def certificate91 : Certificate 6 2 :=
    [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 0, 0, 1, 0, 0]⟩,
     ⟨1, ![1, 0, 0, 0, 0, 0]⟩]],
-   [OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,2] 21 0x2e2e15050180130a000a0185000d],
+   [OMA.MDO4.PackedProofTables.read ![2,2,2,2,2,2] 21 0x2e2e16060180140b000b0185000d],
    0, ![4, 3, 3, 2, 2, 2], 14⟩
 
 set_option maxRecDepth 140000 in
@@ -15292,58 +15282,6 @@ theorem real_constraints_of_rank_le_two (A : Matrix (Fin 4) (Fin 4) ℂ) (hr : A
     have hy : y = 0 := Matrix.eq_zero_of_mulVec_eq_zero hdet hk
     have hx : x = 0 := Matrix.eq_zero_of_mulVec_eq_zero hdet (by simpa [hy] using hq)
     simp [hx, hessian_zero] at hdet
-
-set_option maxRecDepth 8000 in
-theorem no_matching_lift_of_definite_tangent (x d : Fin 14 → ℝ)
-    (hk : quadratic x ≠ 0) (ht : polar x d x = 0)
-    (hdef : ∀ y : Fin 14 → ℝ, hessian x *ᵥ y = 0 → polar y d y = 0 → y = 0) :
-    ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = x ∧ hessian z *ᵥ z = 0 := by
-  rintro ⟨z, hreal, hz⟩
-  let y := fun i => (z i).im
-  have he := real_imag_quadrics z hz
-  change (hessian (fun i => (z i).re) *ᵥ y = 0) ∧
-    hessian (fun i => (z i).re) *ᵥ (fun i => (z i).re) = hessian y *ᵥ y at he
-  rw [hreal] at he
-  have hval := polar_eq_of_quadrics x y he.2
-  have hy := hdef y he.1 ((hval d).symm.trans ht)
-  apply hk
-  change polar x ones x = 0
-  rw [hval ones, hy]
-  simp [polar]
-
-set_option maxRecDepth 8000 in
-theorem hasDerivAt_cubic {x : ℝ → Fin 14 → ℝ} {d : Fin 14 → ℝ} {t : ℝ}
-    (hx : HasDerivAt x d t) :
-    HasDerivAt (fun s => cubic (x s)) (3 * polar (x t) d (x t)) t := by
-  have hc i := hasDerivAt_pi.mp hx i
-  have hh (i j : Fin 14) : HasDerivAt (fun s => hessian (x s) i j) (hessian d i j) t := by
-    let L : (Fin 14 → ℝ) →ₗ[ℝ] ℝ := {
-      toFun := fun v => hessian v i j
-      map_add' := by intro v w; simp [hessian_add]
-      map_smul' := by intro a v; simp [hessian_smul] }
-    change HasDerivAt (fun s => L (x s)) (L d) t
-    exact L.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hx
-  have hm (i : Fin 14) : HasDerivAt (fun s => (hessian (x s) *ᵥ x s) i)
-      ((hessian d *ᵥ x t) i + (hessian (x t) *ᵥ d) i) t := by
-    simpa only [Matrix.mulVec, dotProduct, Pi.mul_apply, Finset.sum_add_distrib] using
-      HasDerivAt.fun_sum (fun j (_ : j ∈ Finset.univ) => (hh i j).mul (hc j))
-  have ht : HasDerivAt (fun s => cubic (x s))
-      (polar d (x t) (x t) + polar (x t) d (x t) + polar (x t) (x t) d) t := by
-    simpa only [cubic, polar, dotProduct, Pi.mul_apply, mul_add, Finset.sum_add_distrib, add_assoc] using
-      HasDerivAt.fun_sum (fun i (_ : i ∈ Finset.univ) => (hc i).mul (hm i))
-  have e := polar_exchange_last (x t) (x t) d
-  rw [(polar_exchange_outer d (x t) (x t)).trans e, e] at ht
-  exact ht.congr_deriv (by ring)
-
-set_option maxRecDepth 8000 in
-theorem no_matching_lift_of_cubic_curve {x : ℝ → Fin 14 → ℝ} {d : Fin 14 → ℝ} {t : ℝ}
-    (hx : HasDerivAt x d t) (hc : (fun s => cubic (x s)) =ᶠ[𝓝 t] fun _ => 0)
-    (hk : quadratic (x t) ≠ 0)
-    (hdef : ∀ y : Fin 14 → ℝ, hessian (x t) *ᵥ y = 0 → polar y d y = 0 → y = 0) :
-    ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = x t ∧ hessian z *ᵥ z = 0 := by
-  have h := ((hasDerivAt_cubic hx).congr_of_eventuallyEq hc.symm).unique
-    (hasDerivAt_const t (0 : ℝ))
-  exact no_matching_lift_of_definite_tangent _ _ hk (by linarith only [h]) hdef
 
 set_option maxRecDepth 8000 in
 def interpolate {K : Type*} [CommRing K] (x : Fin 14 → K) : Fin 24 → K :=
@@ -21324,6 +21262,23 @@ theorem budgetOn_of_interior_square {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvP
   budgetOn_of_square_with_support axes (Finset.Subset.refl _) q hsquare (fun U y _ hp =>
     hpositive U y (fun a => hp a (Finset.mem_map.mpr ⟨a,Finset.mem_univ _,rfl⟩)))
 
+theorem evaluate_zero_of_matching {s : ℕ} (axes : Fin s → Fin 13) (q : MvPolynomial (Fin s) ℤ)
+    (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ)*q^2)
+    (B : Mat) (hB : B.rank ≤ 2) (m : ℝ) (y : Fin s → ℝ)
+    (hm : ∀ p, (products B p).re = m-(exceptional p+∑ a, y a*ordinary (axes a) p)) :
+    evaluate y q = 0 := by
+  let g := evaluate y ∘ sectionGap axes
+  have hz : eliminant g = 0 := by
+    apply SpectralEliminant.eliminant_zero_of_every_rank_two m B hB
+    funext i
+    simpa only [coordinates,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,ones,mul_one,g,
+      Function.comp_apply,evaluate_sectionGap] using hm (basisIndex i)
+  have he := SpectralEliminant.map_eliminant (evaluate y) (sectionGap axes)
+  change evaluate y (eliminant (sectionGap axes)) = eliminant g at he
+  rw [hsquare,hz,map_mul,map_neg,map_ofNat,map_pow] at he
+  by_contra h
+  exact (mul_ne_zero (by norm_num : -(432 : ℝ) ≠ 0) (pow_ne_zero 2 h)) he
+
 theorem budgetOn_of_square_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Finset (Fin 13)}
     (hS : S ⊆ Finset.univ.map axes) (q : MvPolynomial (Fin s) ℤ)
     (hsquare : eliminant (sectionGap axes) = -(432 : MvPolynomial (Fin s) ℤ)*q^2)
@@ -21351,17 +21306,7 @@ theorem budgetOn_of_square_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) {S : Fi
     linarith only [hp]
   apply hn U B (M/μ) y hB (fun a => hx _) (fun a ha =>
     (Finset.mem_filter.mp (hs.symm ▸ ha : axes a ∈ positiveSupport x)).2) hc hm
-  let g := evaluate y ∘ sectionGap axes
-  have hz : eliminant g = 0 := by
-    apply SpectralEliminant.eliminant_zero_of_every_rank_two (M/μ) B hB
-    funext i
-    simpa only [coordinates,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,ones,mul_one,g,
-      Function.comp_apply,evaluate_sectionGap] using hm (basisIndex i)
-  have he := SpectralEliminant.map_eliminant (evaluate y) (sectionGap axes)
-  change evaluate y (eliminant (sectionGap axes)) = eliminant g at he
-  rw [hsquare,hz,map_mul,map_neg,map_ofNat,map_pow] at he
-  by_contra h
-  exact (mul_ne_zero (by norm_num : -(432 : ℝ) ≠ 0) (pow_ne_zero 2 h)) he
+  exact evaluate_zero_of_matching axes q hsquare B hB (M/μ) y hm
 
 end
 
@@ -22187,6 +22132,17 @@ private theorem monotone_of_nonneg_coeff (e : Expr s) (h : ∀ m, 0 ≤ e.poly.c
 theorem monotone_of_checkNonnegative (w : ℕ) (e : Expr s) (h : checkNonnegative w e = true)
     (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y :=
   monotone_of_nonneg_coeff e (coeff_nonneg_of_check w e h) x y hx hxy
+
+theorem monotone_of_checkNonnegativeAt (d : Fin s → ℕ) (w : ℕ) (e : Expr s)
+    (h : checkNonnegativeAt d w e = true) (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y :=
+  monotone_of_nonneg_coeff e (coeff_nonneg_of_checkAt d w e h) x y hx hxy
+
+theorem monotone_of_checkNonnegativeAtWith (d : Fin s → ℕ) (w : ℕ) (e : Expr s) (f : (Fin s → ℤ) → ℤ)
+    (hf : ∀ x, f x = e.value x) (h : checkNonnegativeAtWith d w e f = true)
+    (x y : Fin s → ℝ) (hx : ∀ i, 0 ≤ x i) (hxy : ∀ i, x i ≤ y i) : e.value x ≤ e.value y := by
+  rw [funext hf] at h
+  exact monotone_of_checkNonnegativeAt d w e h x y hx hxy
 
 abbrev Expr.coefficientBound (e : Expr s) : ℕ := e.bound
 
@@ -23127,650 +23083,17 @@ theorem evaluateFast_eq_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) : evaluat
 
 end OMA.MDO4.ExactDeterminant
 
-namespace OMA.MDO4.SpectralInertia
-
-open Filter Set QuadraticForm Matrix
-
-open scoped Topology Matrix
-
-variable {X M : Type*} [TopologicalSpace X] [NormedAddCommGroup M] [NormedSpace ℝ M]
-  [FiniteDimensional ℝ M]
-
-theorem sigPos_eventually_ge (Q : X → QuadraticForm ℝ M)
-    (hQ : Continuous (fun z : X × M => Q z.1 z.2)) (p : X) :
-    ∀ᶠ x in 𝓝 p, sigPos (Q p) ≤ sigPos (Q x) := by
-  obtain ⟨V, hdim, hpos⟩ := exists_finrank_eq_sigPos_and_posDef (Q p)
-  let evaluation (z : X × V) : ℝ := Q z.1 (z.2 : M)
-  have hcont : Continuous evaluation :=
-    hQ.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
-  have h_open : IsOpen (evaluation ⁻¹' Ioi 0) := isOpen_Ioi.preimage hcont
-  have h_subset : {p} ×ˢ Metric.sphere (0 : V) 1 ⊆ evaluation ⁻¹' Ioi 0 := by
-    rintro ⟨x, v⟩ ⟨hx, hv⟩
-    have hx' : x = p := mem_singleton_iff.mp hx
-    have hv_ne : v ≠ 0 := by
-      rintro rfl
-      simp at hv
-    subst x
-    exact hpos v hv_ne
-  obtain ⟨U, W, hU, _, hpU, h_sphere, h_tube⟩ :=
-    generalized_tube_lemma isCompact_singleton (isCompact_sphere (0 : V) 1) h_open h_subset
-  filter_upwards [hU.mem_nhds (hpU (mem_singleton p))] with x hx
-  rw [← hdim]
-  apply le_sigPos_of_posDef (Q x)
-  intro v hv
-  let u := NormedSpace.normalize v
-  have hu : u ∈ Metric.sphere (0 : V) 1 := by
-    simpa [u, Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize hv
-  have hpositive : 0 < (Q x).restrict V u :=
-    h_tube (show (x, u) ∈ U ×ˢ W from ⟨hx, h_sphere hu⟩)
-  rw [← NormedSpace.norm_smul_normalize v, QuadraticMap.map_smul, smul_eq_mul]
-  have hz := norm_pos_iff.mpr hv
-  exact mul_pos (mul_pos hz hz) hpositive
-
-theorem sigNeg_eventually_bounds (Q : X → QuadraticForm ℝ M)
-    (hQ : Continuous (fun z : X × M => Q z.1 z.2)) (p : X) :
-    ∀ᶠ x in 𝓝 p, sigNeg (Q p) ≤ sigNeg (Q x) ∧
-      sigNeg (Q x) ≤ sigNeg (Q p) + Module.finrank ℝ (Q p).radical := by
-  have hcont : Continuous (fun z : X × M => (-Q z.1) z.2) := hQ.neg
-  have hneg := sigPos_eventually_ge (fun x => -Q x) hcont p
-  simp only [sigPos_neg] at hneg
-  filter_upwards [sigPos_eventually_ge Q hQ p, hneg] with x hpos hneg
-  refine ⟨hneg, ?_⟩
-  have hx := QuadraticForm.sigPos_add_sigNeg_add_radical (Q := Q x)
-  have hp := QuadraticForm.sigPos_add_sigNeg_add_radical (Q := Q p)
-  omega
-
-theorem index_jump_le_radical (Q : X → QuadraticForm ℝ M)
-    (hQ : Continuous (fun z : X × M => Q z.1 z.2)) (p : X) (m n : ℕ)
-    (hm : ∃ᶠ x in 𝓝 p, sigNeg (Q x) = m) (hn : ∃ᶠ x in 𝓝 p, sigNeg (Q x) = n) :
-    m ≤ n + Module.finrank ℝ (Q p).radical ∧ n ≤ m + Module.finrank ℝ (Q p).radical := by
-  have h := sigNeg_eventually_bounds Q hQ p
-  obtain ⟨x, hx, hxL, hxU⟩ := (hm.and_eventually h).exists
-  obtain ⟨y, hy, hyL, hyU⟩ := (hn.and_eventually h).exists
-  omega
-
-private theorem matrixForm_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ) (v : ι → ℝ) : A.toQuadraticForm' v = v ⬝ᵥ (A *ᵥ v) := by
-  simp [Matrix.toQuadraticForm', Matrix.toLinearMap₂'_apply']
-
-private theorem continuous_matrixForm {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : X → Matrix ι ι ℝ) (hA : Continuous A) :
-    Continuous (fun z : X × (ι → ℝ) => (A z.1).toQuadraticForm' z.2) := by
-  simp only [matrixForm_apply, dotProduct, Matrix.mulVec]
-  fun_prop
-
-theorem radical_eq_ker {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ) (hA : A.IsSymm) : A.toQuadraticForm'.radical = LinearMap.ker A.mulVecLin := by
-  ext v
-  rw [QuadraticMap.mem_radical_iff', LinearMap.mem_ker]
-  simp only [matrixForm_apply, Matrix.mulVecLin_apply]
-  have hsym (n : ι → ℝ) : v ⬝ᵥ (A *ᵥ n) = n ⬝ᵥ (A *ᵥ v) := by
-    have htranspose : Aᵀ = A := hA
-    simpa only [htranspose] using Matrix.dotProduct_transpose_mulVec A v n
-  constructor
-  · rintro ⟨hz, hadd⟩
-    funext i
-    have h := hadd (Pi.single i 1)
-    rw [Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add, hz, hsym,
-      single_one_dotProduct] at h
-    simpa only [Pi.zero_apply] using (show (A *ᵥ v) i = 0 by linarith)
-  · intro hz
-    refine ⟨by rw [hz, dotProduct_zero], fun n => ?_⟩
-    rw [Matrix.mulVec_add, hz, zero_add, add_dotProduct, hsym, hz, dotProduct_zero, zero_add]
-
-theorem rank_add_index_jump_le_card {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : X → Matrix ι ι ℝ) (hA : Continuous A) (p : X) (hs : (A p).IsSymm) (m n : ℕ)
-    (hm : ∃ᶠ x in 𝓝 p, sigNeg (A x).toQuadraticForm' = m)
-    (hn : ∃ᶠ x in 𝓝 p, sigNeg (A x).toQuadraticForm' = n) :
-    (A p).rank + (n - m) ≤ Fintype.card ι := by
-  obtain ⟨_, hd⟩ := index_jump_le_radical (fun x => (A x).toQuadraticForm')
-    (continuous_matrixForm A hA) p m n hm hn
-  rw [radical_eq_ker _ hs] at hd
-  have hr := LinearMap.finrank_range_add_finrank_ker (A p).mulVecLin
-  change (A p).rank + _ = _ at hr
-  rw [Module.finrank_fintype_fun_eq_card] at hr
-  omega
-
-theorem sigNeg_locallyConstant {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : X → Matrix ι ι ℝ) (hA : Continuous A) (hs : ∀ x, (A x).IsSymm)
-    (hd : ∀ x, (A x).det ≠ 0) : IsLocallyConstant (fun x => sigNeg (A x).toQuadraticForm') := by
-  apply (IsLocallyConstant.iff_eventually_eq _).mpr
-  intro p
-  have hker : LinearMap.ker (A p).mulVecLin = ⊥ := by
-    rw [Matrix.ker_mulVecLin_eq_bot_iff]
-    intro v hv
-    exact Matrix.mulVec_injective_of_det_ne_zero (hd p) (by simpa using hv)
-  have h := sigNeg_eventually_bounds (fun x => (A x).toQuadraticForm')
-    (continuous_matrixForm A hA) p
-  filter_upwards [h] with x hx
-  rw [radical_eq_ker _ (hs p), hker, finrank_bot, add_zero] at hx
-  exact le_antisymm hx.2 hx.1
-
-theorem sigNeg_eq_on_preconnected {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : X → Matrix ι ι ℝ) (hA : Continuous A) {s : Set X} (hs : IsPreconnected s)
-    (hsym : ∀ x ∈ s, (A x).IsSymm) (hd : ∀ x ∈ s, (A x).det ≠ 0)
-    {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
-    sigNeg (A x).toQuadraticForm' = sigNeg (A y).toQuadraticForm' := by
-  let _ : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hs
-  have h := sigNeg_locallyConstant (fun x : s => A x) (hA.comp continuous_subtype_val)
-    (fun x => hsym x x.property) (fun x => hd x x.property)
-  exact h.apply_eq_of_preconnectedSpace (⟨x, hx⟩ : s) ⟨y, hy⟩
-
-end OMA.MDO4.SpectralInertia
-
-namespace OMA.MDO4.SpectralRootOrder
-
-open Matrix Polynomial Filter SpectralMatching SpectralCubic
-
-open scoped BigOperators Matrix Polynomial Topology
-
-private theorem det_dvd_of_right_columns {K ι κ : Type*} [CommRing K]
-    [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-    (A : Matrix (ι ⊕ κ) (ι ⊕ κ) K[X])
-    (h : ∀ i j, (X : K[X]) ∣ A i (Sum.inr j)) : (X : K[X]) ^ Fintype.card κ ∣ A.det := by
-  rw [Matrix.det_apply']
-  apply Finset.dvd_sum
-  intro σ _
-  apply dvd_mul_of_dvd_right
-  rw [Fintype.prod_sum_type]
-  apply dvd_mul_of_dvd_right
-  rw [← Finset.card_univ, ← Finset.prod_const]
-  exact Finset.prod_dvd_prod_of_dvd _ _ (fun j _ => h (σ (Sum.inr j)) j)
-
-theorem nullity_pow_dvd_det {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι K[X]) :
-    (X : K[X]) ^ (Fintype.card ι - (A.map (evalRingHom 0)).rank) ∣ A.det := by
-  let A₀ := A.map (evalRingHom 0)
-  obtain ⟨V, U, e, hV, hU, hVU⟩ := Matrix.exists_rank_normal_form A₀
-  let B := ((V.map C) * A * (U.map C)).submatrix e.symm e.symm
-  have hconst (T : Matrix ι ι K) : (T.map C).map (evalRingHom 0) = T := by
-    ext i j
-    simp
-  have hB : B.map (evalRingHom 0) = Matrix.fromBlocks 1 0 0 0 := by
-    dsimp only [B]
-    rw [← Matrix.submatrix_map, Matrix.map_mul, Matrix.map_mul, hconst, hconst]
-    change (V * A₀ * U).submatrix e.symm e.symm = _
-    rw [hVU, Matrix.submatrix_submatrix]
-    simp
-  have hcols : ∀ (i : Fin A₀.rank ⊕ Fin (Fintype.card ι - A₀.rank))
-      (j : Fin (Fintype.card ι - A₀.rank)), (X : K[X]) ∣ B i (Sum.inr j) := by
-    intro i j
-    have he := congrArg (fun M => M i (Sum.inr j)) hB
-    rw [Matrix.map_apply] at he
-    apply Polynomial.X_dvd_iff.mpr
-    rw [Polynomial.coeff_zero_eq_eval_zero]
-    cases i <;> simpa [Matrix.fromBlocks] using he
-  have hD : (X : K[X]) ^ (Fintype.card ι - A₀.rank) ∣ B.det := by
-    simpa only [Fintype.card_fin] using det_dvd_of_right_columns B hcols
-  have hunit (M : Matrix ι ι K) (hM : IsUnit M) : IsUnit (M.map C).det := by
-    change IsUnit (C.mapMatrix M).det
-    rw [← RingHom.map_det]
-    exact (Polynomial.isUnit_C).mpr ((Matrix.isUnit_iff_isUnit_det M).mp hM)
-  dsimp only [B] at hD
-  rw [Matrix.det_submatrix_equiv_self, Matrix.det_mul, Matrix.det_mul,
-    (hunit U hU).dvd_mul_right, (hunit V hV).dvd_mul_left] at hD
-  exact hD
-
-theorem card_le_rank_add_of_det_coeff_ne_zero {K ι : Type*} [Field K]
-    [Fintype ι] [DecidableEq ι] (A : Matrix ι ι K[X]) (d : ℕ) (h : A.det.coeff d ≠ 0) :
-    Fintype.card ι ≤ (A.map (evalRingHom 0)).rank + d := by
-  have hd := nullity_pow_dvd_det A
-  by_contra! hr
-  obtain ⟨q, hq⟩ := (pow_dvd_pow (X : K[X]) (show d + 1 ≤ Fintype.card ι -
-    (A.map (evalRingHom 0)).rank by omega)).trans hd
-  apply h
-  rw [hq, Polynomial.coeff_X_pow_mul']
-  simp
-
-theorem rank_eq_card_sub_two {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ[X]) (h : A.det.coeff 2 ≠ 0) (m : ℕ)
-    (hs : (A.map (evalRingHom 0)).IsSymm)
-    (hm : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A.map (evalRingHom t)).toQuadraticForm' = m)
-    (hn : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A.map (evalRingHom t)).toQuadraticForm' = m + 2) :
-    (A.map (evalRingHom 0)).rank + 2 = Fintype.card ι := by
-  have hcontinuous : Continuous (fun t : ℝ => A.map (evalRingHom t)) := by
-    apply continuous_pi
-    intro i
-    apply continuous_pi
-    intro j
-    exact Polynomial.continuous _
-  have hu := SpectralInertia.rank_add_index_jump_le_card (fun t => A.map (evalRingHom t))
-    hcontinuous 0 hs m (m + 2) hm hn
-  have hl := card_le_rank_add_of_det_coeff_ne_zero A 2 h
-  omega
-
-theorem quadratic_coefficient_of_simple_square {K : Type*} [Field K] (q r : K[X])
-    (hq : q.coeff 0 = 0) (h'q : q.coeff 1 ≠ 0) (hr : r.coeff 0 ≠ 0) :
-    (q ^ 2 * r).coeff 2 ≠ 0 := by
-  obtain ⟨p, hp⟩ := Polynomial.X_dvd_iff.mpr hq
-  have hp0 : p.coeff 0 ≠ 0 := by
-    rw [hp, Polynomial.coeff_X_mul] at h'q
-    exact h'q
-  rw [hp, mul_pow, mul_assoc, Polynomial.coeff_X_pow_mul', if_pos (by decide : 2 ≤ 2)]
-  simpa only [Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_mul,
-    Polynomial.eval_pow] using mul_ne_zero (pow_ne_zero 2 hp0) hr
-
-theorem rank_eq_card_sub_two_of_det_square {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ[X]) (q r : ℝ[X]) (hdet : A.det = q ^ 2 * r)
-    (hq : q.coeff 0 = 0) (h'q : q.coeff 1 ≠ 0) (hr : r.coeff 0 ≠ 0) (m : ℕ)
-    (hs : (A.map (evalRingHom 0)).IsSymm)
-    (hm : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A.map (evalRingHom t)).toQuadraticForm' = m)
-    (hn : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A.map (evalRingHom t)).toQuadraticForm' = m + 2) :
-    (A.map (evalRingHom 0)).rank + 2 = Fintype.card ι := by
-  apply rank_eq_card_sub_two A _ m hs hm hn
-  rw [hdet]
-  exact quadratic_coefficient_of_simple_square q r hq h'q hr
-
-set_option maxHeartbeats 4000000 in
-private theorem map_hessian {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Fin 14 → R) : (hessian g).map f = hessian (f ∘ g) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [hessian, map_ofNat]
-
-private theorem map_polar {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (a b c : Fin 14 → R) :
-    f (polar a b c) = polar (f ∘ a) (f ∘ b) (f ∘ c) := by
-  rw [polar, RingHom.map_dotProduct]
-  have he : f ∘ (hessian b *ᵥ c) = hessian (f ∘ b) *ᵥ (f ∘ c) := by
-    funext i
-    rw [Function.comp_apply, f.map_mulVec, map_hessian]
-  rw [he]
-  rfl
-
-private theorem map_quadratic {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (g : Fin 14 → R) : f (quadratic g) = quadratic (f ∘ g) := by
-  rw [quadratic, map_polar]
-  have he : f ∘ (ones : Fin 14 → R) = ones := by funext i; simp [ones]
-  rw [he]
-  rfl
-
-noncomputable def clearedHessian (g : Fin 14 → ℝ[X]) : Matrix (Fin 14) (Fin 14) ℝ[X] :=
-  hessian (cubic g • ones - (3 * quadratic g) • g)
-
-theorem eval_clearedHessian (g : Fin 14 → ℝ[X]) (t : ℝ)
-    (h : quadratic (evalRingHom t ∘ g) ≠ 0) :
-    let gₜ := evalRingHom t ∘ g
-    (clearedHessian g).map (evalRingHom t) = (3 * quadratic gₜ) •
-      hessian ((cubic gₜ / (3 * quadratic gₜ)) • ones - gₜ) := by
-  dsimp only
-  rw [clearedHessian, map_hessian, ← hessian_smul]
-  congr 1
-  funext i
-  simp only [Function.comp_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-    map_sub, map_mul, map_ofNat, map_one, ones]
-  rw [map_quadratic]
-  have hc : evalRingHom t (cubic g) = cubic (evalRingHom t ∘ g) := map_polar _ _ _ _
-  rw [hc]
-  field_simp
-
-theorem rank_hessian_at_simple_matching_root (g : Fin 14 → ℝ[X]) (q : ℝ[X])
-    (hdet : (clearedHessian g).det = q^2 * (-(3 : ℝ[X])^14 * (quadratic g)^12))
-    (hq : q.coeff 0 = 0) (h'q : q.coeff 1 ≠ 0) (hK : quadratic (evalRingHom 0 ∘ g) ≠ 0) (m : ℕ)
-    (hm : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg ((clearedHessian g).map (evalRingHom t)).toQuadraticForm' = m)
-    (hn : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg ((clearedHessian g).map (evalRingHom t)).toQuadraticForm' = m + 2) :
-    let g₀ := evalRingHom 0 ∘ g
-    (hessian ((cubic g₀ / (3 * quadratic g₀)) • ones - g₀)).rank = 12 := by
-  let r := -(3 : ℝ[X])^14 * (quadratic g)^12
-  have hr : r.coeff 0 ≠ 0 := by
-    rw [Polynomial.coeff_zero_eq_eval_zero]
-    change evalRingHom (0 : ℝ) r ≠ 0
-    dsimp only [r]
-    rw [map_mul, map_neg, map_pow, map_ofNat, map_pow, map_quadratic]
-    exact mul_ne_zero (neg_ne_zero.mpr (pow_ne_zero _ (by norm_num))) (pow_ne_zero _ hK)
-  have hs : ((clearedHessian g).map (evalRingHom 0)).IsSymm := by
-    rw [eval_clearedHessian g 0 hK]
-    rw [← hessian_smul]
-    exact hessian_transpose _
-  have hRank := rank_eq_card_sub_two_of_det_square (clearedHessian g) q r hdet hq h'q hr m hs hm hn
-  have hc : (3 * quadratic (evalRingHom 0 ∘ g)) ∈ nonZeroDivisors ℝ :=
-    mem_nonZeroDivisors_iff_ne_zero.mpr (mul_ne_zero (by norm_num) hK)
-  rw [eval_clearedHessian g 0 hK, Matrix.rank_smul_of_mem_nonZeroDivisors _ hc,
-    Fintype.card_fin] at hRank
-  dsimp only
-  omega
-
-end OMA.MDO4.SpectralRootOrder
-
 namespace OMA.MDO4.SpectralTangent
 
 open Matrix Polynomial SpectralMatching SpectralCubic
 
 open scoped BigOperators Matrix Polynomial Topology
 
-private abbrev Vec := Fin 14 → ℝ
-
-private abbrev Match := Matrix (Fin 4) (Fin 4) ℂ
-
-theorem eq_zero_of_det_pos_two {A : Matrix (Fin 2) (Fin 2) ℝ} (hs : A.IsSymm)
-    (hd : 0 < A.det) {u : Fin 2 → ℝ} (hu : u ⬝ᵥ (A *ᵥ u) = 0) : u = 0 := by
-  have hsym : A 1 0 = A 0 1 := congrFun (congrFun hs 0) 1
-  have hdet : A.det = A 0 0 * A 1 1 - (A 0 1)^2 := by
-    rw [Matrix.det_fin_two, hsym]
-    ring
-  have hq : A 0 0 * (u ⬝ᵥ (A *ᵥ u)) =
-      (A 0 0 * u 0 + A 0 1 * u 1)^2 + A.det * (u 1)^2 := by
-    rw [hdet]
-    simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_two, hsym]
-    ring
-  rw [hu, mul_zero] at hq
-  have h1 : u 1 = 0 := by
-    by_contra hn
-    have hp := mul_pos hd (sq_pos_of_ne_zero hn)
-    exact (ne_of_gt (add_pos_of_nonneg_of_pos (sq_nonneg _) hp)) hq.symm
-  have ha : A 0 0 ≠ 0 := by
-    intro he
-    rw [hdet, he, zero_mul, zero_sub] at hd
-    linarith [sq_nonneg (A 0 1)]
-  have h0 : u 0 = 0 := by
-    have he : (A 0 0 * u 0)^2 = 0 := by simpa [h1] using hq.symm
-    rw [pow_two, mul_eq_zero, or_self] at he
-    exact (mul_eq_zero.mp he).resolve_left ha
-  funext i
-  fin_cases i <;> assumption
-
 section PolynomialMatrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-private abbrev Block := Matrix (ι ⊕ Fin 2) (ι ⊕ Fin 2)
-
-def coefficient {m n : Type*} (A : Matrix m n ℝ[X]) (k : ℕ) : Matrix m n ℝ :=
-  A.map (fun p => p.coeff k)
-
-private theorem determinant_coefficient_of_split_zero (A : Block (ι := ι) ℝ[X])
-    (B : Matrix ι ι ℝ) (hA : A.map (evalRingHom 0) = fromBlocks B 0 0 0) :
-    A.det.coeff 2 = B.det * (coefficient A 1).toBlocks₂₂.det := by
-  let D : ι ⊕ Fin 2 → ℝ[X] := Sum.elim (fun _ => 1) (fun _ => X)
-  let V : Block (ι := ι) ℝ[X] := Matrix.of (fun i j => match j with
-    | .inl _ => A i j
-    | .inr _ => (A i j).divX)
-  have hv : A = V * diagonal D := by
-    apply Matrix.ext
-    intro i j
-    rw [Matrix.mul_diagonal]
-    cases j with
-    | inl j => simp [V, D]
-    | inr j =>
-      have hz := congrArg (fun M : Block (ι := ι) ℝ => M i (Sum.inr j)) hA
-      have he : (A i (Sum.inr j)).coeff 0 = 0 := by
-        rw [Polynomial.coeff_zero_eq_eval_zero]
-        cases i <;> simpa using hz
-      change A i (Sum.inr j) = (A i (Sum.inr j)).divX * X
-      simpa [he] using (Polynomial.divX_mul_X_add (A i (Sum.inr j))).symm
-  have hd : (diagonal D).det = (X : ℝ[X])^2 := by
-    rw [Matrix.det_diagonal, Fintype.prod_sum_type]
-    simp [D]
-  have hz : V.map (evalRingHom 0) =
-      fromBlocks B (coefficient A 1).toBlocks₁₂ 0 (coefficient A 1).toBlocks₂₂ := by
-    apply Matrix.ext
-    intro i j
-    cases j with
-    | inl j =>
-      have hj := congrArg (fun M : Block (ι := ι) ℝ => M i (Sum.inl j)) hA
-      cases i <;> simpa [V] using hj
-    | inr j =>
-      cases i <;>
-        simp [V, coefficient, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂,
-          ← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_divX]
-  have hdet : A.det = (X : ℝ[X])^2 * V.det := by
-    conv_lhs => rw [hv, Matrix.det_mul, hd, mul_comm]
-  rw [hdet, Polynomial.coeff_X_pow_mul']
-  simp only [le_refl, if_true, Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero]
-  change evalRingHom 0 V.det = _
-  rw [RingHom.map_det]
-  change (V.map (evalRingHom 0)).det = _
-  rw [hz, Matrix.det_fromBlocks_zero₂₁]
-
-private theorem anisotropic_of_split_zero (A : Block (ι := ι) ℝ[X])
-    (B : Matrix ι ι ℝ) (hA : A.map (evalRingHom 0) = fromBlocks B 0 0 0)
-    (hs : (coefficient A 1).IsSymm) (hB : B.det < 0) (hdet : A.det.coeff 2 < 0)
-    {v : ι ⊕ Fin 2 → ℝ} (hv : A.map (evalRingHom 0) *ᵥ v = 0)
-    (hq : v ⬝ᵥ (coefficient A 1 *ᵥ v) = 0) : v = 0 := by
-  have hpos : 0 < (coefficient A 1).toBlocks₂₂.det := by
-    rw [determinant_coefficient_of_split_zero A B hA] at hdet
-    exact ((mul_neg_iff.mp hdet).resolve_left (fun h => hB.not_gt h.1)).2
-  let vL := v ∘ Sum.inl
-  let vR := v ∘ Sum.inr
-  have hvsplit : Sum.elim vL vR = v := Sum.elim_comp_inl_inr _
-  have hvL : vL = 0 := by
-    apply Matrix.eq_zero_of_mulVec_eq_zero hB.ne
-    rw [hA, ← hvsplit, Matrix.fromBlocks_mulVec] at hv
-    funext i
-    simpa using congrFun hv (Sum.inl i)
-  have hvR : vR = 0 := by
-    apply eq_zero_of_det_pos_two (hs.submatrix Sum.inr) hpos
-    rw [← hvsplit, hvL, ← Matrix.fromBlocks_toBlocks (coefficient A 1), Matrix.fromBlocks_mulVec,
-      sumElim_dotProduct_sumElim] at hq
-    simpa [Matrix.toBlocks₂₂] using hq
-  rw [← hvsplit, hvL, hvR]
-  funext i
-  cases i <;> rfl
-
-private theorem lower_block_eq_zero (B : Matrix ι ι ℝ) (D : Matrix (Fin 2) (Fin 2) ℝ)
-    (hB : B.det ≠ 0) (hr : (fromBlocks B 0 0 D).rank = Fintype.card ι) : D = 0 := by
-  apply Matrix.ext
-  intro i j
-  change D i j = 0
-  by_contra h
-  let select (k : Fin 2) : ι ⊕ Unit → ι ⊕ Fin 2 := Sum.elim Sum.inl (fun _ => Sum.inr k)
-  let M := fromBlocks B 0 0 D
-  have hM : M.submatrix (select i) (select j) =
-      fromBlocks B 0 0 (Matrix.of (fun _ _ : Unit => D i j)) := by
-    apply Matrix.ext
-    intro x y
-    cases x <;> cases y <;> rfl
-  have hdet : (M.submatrix (select i) (select j)).det ≠ 0 := by
-    rw [hM, Matrix.det_fromBlocks_zero₂₁, Matrix.det_unique (Matrix.of (fun _ _ : Unit => D i j))]
-    exact mul_ne_zero hB h
-  have hr' := Matrix.rank_submatrix_le M (select i) (select j)
-  rw [Matrix.rank_of_det_ne_zero hdet, Fintype.card_sum, Fintype.card_unit] at hr'
-  change _ ≤ (fromBlocks B 0 0 D).rank at hr'
-  omega
-
-private theorem constant_congruence (M : Block (ι := ι) ℝ) (hs : M.IsSymm)
-    (hB : M.toBlocks₁₁.det ≠ 0) (hr : M.rank = Fintype.card ι) :
-    ∃ T : Block (ι := ι) ℝ, T.det = 1 ∧ Tᵀ * M * T = fromBlocks M.toBlocks₁₁ 0 0 0 := by
-  let B := M.toBlocks₁₁
-  let L := B⁻¹ * M.toBlocks₁₂
-  let T : Block (ι := ι) ℝ := fromBlocks 1 (-L) 0 1
-  let D := M.toBlocks₂₂ - M.toBlocks₂₁ * L
-  have ht : T.det = 1 := by simp [T]
-  have hb : B * L = M.toBlocks₁₂ := Matrix.mul_nonsing_inv_cancel_left _ _ (isUnit_iff_ne_zero.mpr hB)
-  have hbs : Bᵀ = B := hs.submatrix Sum.inl
-  have hcross : M.toBlocks₁₂ᵀ = M.toBlocks₂₁ := by
-    apply Matrix.ext
-    intro i j
-    exact congrFun₂ hs (Sum.inr i) (Sum.inl j)
-  have hl : Lᵀ * B = M.toBlocks₂₁ := by
-    rw [← hbs, ← Matrix.transpose_mul, hb, hcross]
-  have hMT : M * T = fromBlocks B 0 M.toBlocks₂₁ D := by
-    dsimp only [T]
-    conv_lhs => rw [← Matrix.fromBlocks_toBlocks M, Matrix.fromBlocks_multiply]
-    simp only [B, D, Matrix.mul_one, Matrix.mul_zero, add_zero, Matrix.mul_neg, hb,
-      add_neg_cancel, sub_eq_add_neg, add_comm]
-  have hTMT : Tᵀ * M * T = fromBlocks B 0 0 D := by
-    rw [Matrix.mul_assoc, hMT]
-    dsimp only [T]
-    rw [Matrix.fromBlocks_transpose, Matrix.fromBlocks_multiply]
-    simp only [Matrix.transpose_one, Matrix.transpose_zero, Matrix.transpose_neg, Matrix.one_mul,
-      Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, Matrix.neg_mul, hl, neg_add_cancel]
-  have ht' : Tᵀ.det ≠ 0 := by simp [Matrix.det_transpose, ht]
-  have hr' : (fromBlocks B 0 0 D).rank = Fintype.card ι := by
-    rw [← hTMT, Matrix.rank_mul_eq_left_of_det_ne_zero _ _ (by simp [ht] : T.det ≠ 0),
-      Matrix.rank_mul_eq_right_of_det_ne_zero _ _ ht', hr]
-  have hd := lower_block_eq_zero B D hB hr'
-  exact ⟨T, ht, hTMT.trans (by rw [hd])⟩
-
-omit [DecidableEq ι] in
-private theorem coefficient_const_mul (T : Block (ι := ι) ℝ) (A : Block (ι := ι) ℝ[X]) (k : ℕ) :
-    coefficient ((T.map C) * A) k = T * coefficient A k := by
-  apply Matrix.ext
-  intro i j
-  simp only [coefficient, Matrix.map_apply, Matrix.mul_apply, Polynomial.finsetSum_coeff,
-    Polynomial.coeff_C_mul]
-
-omit [DecidableEq ι] in
-private theorem coefficient_mul_const (A : Block (ι := ι) ℝ[X]) (T : Block (ι := ι) ℝ) (k : ℕ) :
-    coefficient (A * T.map C) k = coefficient A k * T := by
-  apply Matrix.ext
-  intro i j
-  simp only [coefficient, Matrix.map_apply, Matrix.mul_apply, Polynomial.finsetSum_coeff,
-    Polynomial.coeff_mul_C]
-
-theorem anisotropic_of_negative_principal (A : Block (ι := ι) ℝ[X])
-    (h₀ : (A.map (evalRingHom 0)).IsSymm) (h₁ : (coefficient A 1).IsSymm)
-    (hr : (A.map (evalRingHom 0)).rank = Fintype.card ι)
-    (hminor : (A.map (evalRingHom 0)).toBlocks₁₁.det < 0) (hdet : A.det.coeff 2 < 0)
-    {v : ι ⊕ Fin 2 → ℝ} (hv : A.map (evalRingHom 0) *ᵥ v = 0)
-    (hq : v ⬝ᵥ (coefficient A 1 *ᵥ v) = 0) : v = 0 := by
-  let M := A.map (evalRingHom 0)
-  obtain ⟨T, ht, hT⟩ := constant_congruence M h₀ hminor.ne hr
-  let P := (Tᵀ.map C) * A * (T.map C)
-  have hconst (N : Block (ι := ι) ℝ) : (N.map C).map (evalRingHom 0) = N := by
-    apply Matrix.ext
-    intro i j
-    simp
-  have hP0 : P.map (evalRingHom 0) = fromBlocks M.toBlocks₁₁ 0 0 0 := by
-    dsimp only [P]
-    rw [Matrix.map_mul, Matrix.map_mul, hconst, hconst]
-    exact hT
-  have hP1 : coefficient P 1 = Tᵀ * coefficient A 1 * T := by
-    dsimp only [P]
-    rw [coefficient_mul_const, coefficient_const_mul]
-  have hs : (coefficient P 1).IsSymm := by
-    change (coefficient P 1)ᵀ = coefficient P 1
-    rw [hP1, Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, h₁,
-      Matrix.mul_assoc]
-  have hC (N : Block (ι := ι) ℝ) : (N.map C).det = C N.det := (RingHom.map_det C N).symm
-  have hPdet : P.det = A.det := by
-    simp only [P, Matrix.det_mul, hC, Matrix.det_transpose, ht, map_one, one_mul, mul_one]
-  let w := T⁻¹ *ᵥ v
-  have hw : T *ᵥ w = v := by
-    dsimp only [w]
-    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv T (by simp [ht]), Matrix.one_mulVec]
-  have hker : P.map (evalRingHom 0) *ᵥ w = 0 := by
-    rw [hP0, ← hT, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hw]
-    exact congrArg (Tᵀ *ᵥ ·) hv |>.trans (Matrix.mulVec_zero _)
-  have hquad : w ⬝ᵥ (coefficient P 1 *ᵥ w) = 0 := by
-    rw [hP1, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hw,
-      Matrix.dotProduct_transpose_mulVec, hw, dotProduct_comm, hq]
-  have hz := anisotropic_of_split_zero P M.toBlocks₁₁ hP0 hs hminor
-    (by rw [hPdet]; exact hdet) hker hquad
-  rw [hz, Matrix.mulVec_zero] at hw
-  exact hw.symm
-
 end PolynomialMatrix
-
-private theorem polynomial_derivative_at_zero (p : ℝ[X]) :
-    HasDerivAt (fun t => p.eval t) (p.coeff 1) 0 := by
-  simpa only [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_derivative,
-    Nat.cast_zero, zero_add, Nat.cast_one, mul_one] using p.hasDerivAt 0
-
-private theorem scores_derivative_at_zero (g : Fin 14 → ℝ[X]) :
-    HasDerivAt (fun t : ℝ => evalRingHom t ∘ g) (fun i => (g i).coeff 1) 0 := by
-  apply hasDerivAt_pi.mpr
-  exact fun i => polynomial_derivative_at_zero (g i)
-
-private theorem hessian_coefficient_one (g : Fin 14 → ℝ[X]) :
-    coefficient (hessian g) 1 = hessian (fun i => (g i).coeff 1) := by
-  apply Matrix.ext
-  intro i j
-  let L : Vec →ₗ[ℝ] ℝ := {
-    toFun := fun v => hessian v i j
-    map_add' := by intro v w; simp [hessian_add]
-    map_smul' := by intro a v; simp [hessian_smul] }
-  have hd := L.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (scores_derivative_at_zero g)
-  change HasDerivAt (fun t : ℝ => hessian (evalRingHom t ∘ g) i j)
-    (hessian (fun i => (g i).coeff 1) i j) 0 at hd
-  have he : (fun t : ℝ => hessian (evalRingHom t ∘ g) i j) = fun t => (hessian g i j).eval t := by
-    funext t
-    exact (congrFun₂ (SpectralEliminant.map_hessian (evalRingHom t) g) i j).symm
-  rw [he] at hd
-  exact (polynomial_derivative_at_zero (hessian g i j)).unique hd
-
-theorem no_matching_lift_of_polynomial_tangent (g : Fin 14 → ℝ[X])
-    (e : Fin 12 ⊕ Fin 2 ≃ Fin 14) (hc : cubic g = 0)
-    (hr : (hessian (evalRingHom 0 ∘ g)).rank = 12)
-    (hminor : ((hessian (evalRingHom 0 ∘ g)).submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)).det < 0)
-    (hdet : (hessian g).det.coeff 2 < 0) (hk : quadratic (evalRingHom 0 ∘ g) ≠ 0) :
-    ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = evalRingHom 0 ∘ g ∧ hessian z *ᵥ z = 0 := by
-  let x (t : ℝ) := evalRingHom t ∘ g
-  let d := fun i => (g i).coeff 1
-  have hx : HasDerivAt x d 0 := scores_derivative_at_zero g
-  have he : ∀ t, cubic (x t) = 0 := by
-    intro t
-    have hm : evalRingHom t (cubic g) = cubic (x t) := SpectralEliminant.map_polar _ _ _ _
-    rw [hc, map_zero] at hm
-    exact hm.symm
-  apply no_matching_lift_of_cubic_curve hx
-    (Filter.Eventually.of_forall he) hk
-  intro y hy hq
-  let P := (hessian g).submatrix e e
-  have hp₀ : P.map (evalRingHom 0) = (hessian (x 0)).submatrix e e := by
-    dsimp only [P]
-    rw [← Matrix.submatrix_map, SpectralEliminant.map_hessian]
-  have hp₁ : coefficient P 1 = (hessian d).submatrix e e := by
-    change (coefficient (hessian g) 1).submatrix e e = _
-    rw [hessian_coefficient_one]
-  have hp₀s : (P.map (evalRingHom 0)).IsSymm := by
-    rw [hp₀]
-    exact (show (hessian (x 0)).IsSymm from hessian_transpose _).submatrix e
-  have hp₁s : (coefficient P 1).IsSymm := by
-    rw [hp₁]
-    exact (show (hessian d).IsSymm from hessian_transpose _).submatrix e
-  have hpᵣ : (P.map (evalRingHom 0)).rank = Fintype.card (Fin 12) := by
-    rw [hp₀, Matrix.rank_submatrix, Fintype.card_fin]
-    exact hr
-  have hpₘ : (P.map (evalRingHom 0)).toBlocks₁₁.det < 0 := by
-    rw [hp₀]
-    exact hminor
-  have hpdet : P.det.coeff 2 < 0 := by
-    simpa only [P, Matrix.det_submatrix_equiv_self] using hdet
-  have hcomp : (y ∘ e) ∘ e.symm = y := by
-    funext i
-    simp
-  have ht₀ : P.map (evalRingHom 0) *ᵥ (y ∘ e) = 0 := by
-    rw [hp₀, Matrix.submatrix_mulVec_equiv, hcomp, hy]
-    rfl
-  have ht₁ : (y ∘ e) ⬝ᵥ (coefficient P 1 *ᵥ (y ∘ e)) = 0 := by
-    rw [hp₁, Matrix.submatrix_mulVec_equiv, hcomp, comp_equiv_dotProduct_comp_equiv]
-    exact hq
-  have hz := anisotropic_of_negative_principal P hp₀s hp₁s hpᵣ hpₘ hpdet ht₀ ht₁
-  funext i
-  simpa only [Function.comp_apply, Equiv.apply_symm_apply, Pi.zero_apply] using
-    congrFun hz (e.symm i)
-
-theorem quadratic_coefficient_of_negative_square (q r : ℝ[X])
-    (hq : q.coeff 0 = 0) (h'q : q.coeff 1 ≠ 0) (hr : r.coeff 0 < 0) :
-    (q ^ 2 * r).coeff 2 < 0 := by
-  obtain ⟨p, hp⟩ := Polynomial.X_dvd_iff.mpr hq
-  have hp0 : p.coeff 0 ≠ 0 := by
-    rw [hp, Polynomial.coeff_X_mul] at h'q
-    exact h'q
-  rw [hp, mul_pow, mul_assoc, Polynomial.coeff_X_pow_mul', if_pos (by decide : 2 ≤ 2)]
-  simpa only [Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_mul,
-    Polynomial.eval_pow] using mul_neg_of_pos_of_neg (sq_pos_of_ne_zero hp0) hr
-
-private theorem quadratic_scale {R : Type*} [CommRing R] (a : R) (x : Fin 14 → R) :
-    quadratic (a • x) = a^2 * quadratic x := by
-  simp only [quadratic, polar, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
-  ring
-
-private theorem cubic_scale {R : Type*} [CommRing R] (a : R) (x : Fin 14 → R) :
-    cubic (a • x) = a^3 * cubic x := by
-  simp only [cubic, polar, hessian_smul, smul_mulVec, mulVec_smul, smul_dotProduct,
-    dotProduct_smul, smul_eq_mul]
-  ring
-
-private theorem quadratic_shift (m : ℝ) (x : Vec) : quadratic (m • ones - x) = quadratic x := by
-  have hz : ones ⬝ᵥ (hessian ones *ᵥ x) = 0 := by
-    change polar ones ones x = 0
-    rw [polar_exchange_outer]
-    simp [polar, hessian_ones_mulVec_ones]
-  unfold quadratic polar
-  rw [mulVec_sub, mulVec_smul, hessian_ones_mulVec_ones, smul_zero, zero_sub,
-    sub_dotProduct, smul_dotProduct, dotProduct_neg, hz]
-  simp
 
 private theorem map_quadratic {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (g : Fin 14 → R) : f (quadratic g) = quadratic (f ∘ g) := by
@@ -23826,95 +23149,6 @@ theorem cleared_determinant_eq_eliminant {R : Type*} [CommRing R] [IsDomain R] [
     simp only [map_mul, map_pow, map_ofNat, hm, map_quadratic, SpectralEliminant.map_eliminant]
     rw [show f ∘ g = v from rfl, he]
     ring
-
-theorem determinant_of_eliminant_square {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
-    (g : Fin 14 → R) (q : R) (he : SpectralEliminant.eliminant g = -(27 : R) * q^2) :
-    (hessian (cubic g • ones - (3 * quadratic g) • g)).det =
-      q^2 * (-(3 : R)^14 * (quadratic g)^12) := by
-  apply mul_left_cancel₀ (by norm_num : (27 : R) ≠ 0)
-  rw [cleared_determinant_eq_eliminant, he]
-  ring
-
-theorem cleared_det_of_eliminant_square (g : Fin 14 → ℝ[X]) (q : ℝ[X])
-    (he : SpectralEliminant.eliminant g = -(27 : ℝ[X]) * q^2) :
-    (SpectralRootOrder.clearedHessian g).det = q^2 * (-(3 : ℝ[X])^14 * (quadratic g)^12) :=
-  determinant_of_eliminant_square g q he
-
-private theorem real_smul_coordinates (a : ℝ) (z : Fin 14 → ℂ) :
-    (fun i => (((a : ℂ) • z) i).re) = a • (fun i => (z i).re) := by
-  funext i
-  change ((a : ℂ) * z i).re = a * (z i).re
-  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-
-private theorem matching_quadrics_real_smul (a : ℝ) (z : Fin 14 → ℂ) (hz : hessian z *ᵥ z = 0) :
-    hessian ((a : ℂ) • z) *ᵥ ((a : ℂ) • z) = 0 := by
-  simp only [hessian_smul, mulVec_smul, smul_mulVec, hz, smul_zero]
-
-theorem no_matching_lift_of_simple_matching_root (g : Fin 14 → ℝ[X]) (q : ℝ[X])
-    (e : Fin 12 ⊕ Fin 2 ≃ Fin 14)
-    (hdet : (SpectralRootOrder.clearedHessian g).det = q^2 * (-(3 : ℝ[X])^14 * (quadratic g)^12))
-    (hq : q.coeff 0 = 0) (h'q : q.coeff 1 ≠ 0) (hK : quadratic (evalRingHom 0 ∘ g) ≠ 0)
-    (m : ℕ)
-    (hm : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg
-      ((SpectralRootOrder.clearedHessian g).map (evalRingHom t)).toQuadraticForm' = m)
-    (hn : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg
-      ((SpectralRootOrder.clearedHessian g).map (evalRingHom t)).toQuadraticForm' = m + 2)
-    (hminor : ((hessian (heightScore (evalRingHom 0 ∘ g))).submatrix
-      (e ∘ Sum.inl) (e ∘ Sum.inl)).det < 0) :
-    ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = heightScore (evalRingHom 0 ∘ g) ∧
-      hessian z *ᵥ z = 0 := by
-  let s : Fin 14 → ℝ[X] := cubic g • ones - (3 * quadratic g) • g
-  let g₀ := evalRingHom 0 ∘ g
-  let a := 3 * quadratic g₀
-  let x := heightScore g₀
-  have ha : a ≠ 0 := mul_ne_zero (by norm_num) hK
-  have hs : evalRingHom 0 ∘ s = a • x := map_cleared_score (evalRingHom 0) g hK
-  have hc : cubic s = 0 := by
-    dsimp only [s]
-    rw [cubic_negShift, quadratic_scale, cubic_scale]
-    ring
-  have hxᵣ : (hessian x).rank = 12 :=
-    SpectralRootOrder.rank_hessian_at_simple_matching_root g q hdet hq h'q hK m hm hn
-  have hsr : (hessian (evalRingHom 0 ∘ s)).rank = 12 := by
-    rw [hs, hessian_smul, Matrix.rank_smul_of_mem_nonZeroDivisors _
-      (mem_nonZeroDivisors_iff_ne_zero.mpr ha), hxᵣ]
-  have hsm : ((hessian (evalRingHom 0 ∘ s)).submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)).det < 0 := by
-    rw [hs, hessian_smul]
-    change (a • (hessian x).submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)).det < 0
-    rw [Matrix.det_smul, Fintype.card_fin]
-    have ha₁₂ : 0 < a^12 := by
-      change 0 < a^(2*6)
-      rw [pow_mul]
-      exact pow_pos (sq_pos_of_ne_zero ha) _
-    exact mul_neg_of_pos_of_neg ha₁₂ hminor
-  have hsq : quadratic (evalRingHom 0 ∘ s) ≠ 0 := by
-    rw [hs, quadratic_scale, show quadratic x = quadratic g₀ from quadratic_shift _ _]
-    exact mul_ne_zero (pow_ne_zero _ ha) hK
-  have hsd : (hessian s).det.coeff 2 < 0 := by
-    change (SpectralRootOrder.clearedHessian g).det.coeff 2 < 0
-    rw [hdet]
-    apply quadratic_coefficient_of_negative_square q _ hq h'q
-    rw [Polynomial.coeff_zero_eq_eval_zero]
-    change evalRingHom 0 (-(3 : ℝ[X])^14 * (quadratic g)^12) < 0
-    rw [map_mul, map_neg, map_pow, map_ofNat, map_pow, map_quadratic]
-    have hp : 0 < (quadratic g₀)^12 := by
-      change 0 < (quadratic g₀)^(2*6)
-      rw [pow_mul]
-      exact pow_pos (sq_pos_of_ne_zero hK) _
-    exact mul_neg_of_neg_of_pos (neg_lt_zero.mpr (pow_pos (by norm_num) _)) hp
-  have hno := no_matching_lift_of_polynomial_tangent s e hc hsr hsm hsd hsq
-  rintro ⟨z, hzreal, hz⟩
-  refine hno ⟨(a : ℂ) • z, ?_, matching_quadrics_real_smul a z hz⟩
-  rw [real_smul_coordinates, hzreal, hs]
-
-theorem no_scaled_rank_two_of_no_matching_lift (x : Vec)
-    (hx : ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = x ∧ hessian z *ᵥ z = 0)
-    (a : ℝ) (ha : a ≠ 0) (A : Match) (hr : A.rank ≤ 2) :
-    (fun i => (coordinates A i).re) ≠ a • x := by
-  intro he
-  refine hx ⟨((a⁻¹ : ℝ) : ℂ) • coordinates A, ?_,
-    matching_quadrics_real_smul a⁻¹ _ (hessian_coordinates_of_rank_le_two A hr)⟩
-  rw [real_smul_coordinates, he, smul_smul, inv_mul_cancel₀ ha, one_smul]
 
 end OMA.MDO4.SpectralTangent
 
@@ -25006,7 +24240,7 @@ theorem divisor81_pos : PositiveOnBudget (FourSectionData.axes 37) divisor81 :=
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 37) _ quotient81
     (fun U => NineMaximizers.evaluate_pos_table U 37) (by decide +kernel) (by decide +kernel)
 
-def divisor124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 24 0x9000202001302000229068105050183000d
+def divisor124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![3,3,2,2] 24 0x9000202001402000229068106060183000d
 
 private def quotient124 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![1,1,2,2] 4 0xd
 
@@ -25016,7 +24250,7 @@ theorem divisor124_pos : PositiveOnBudget (FourSectionData.axes 11) divisor124 :
   SectionFactorBudget.positive_factor _ (FourSectionData.terms 11) _ quotient124
     (fun U => NineMaximizers.evaluate_pos_table U 11) (by decide +kernel) (by decide +kernel)
 
-def divisor142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2] 49 0x90963001180006305052a018002290580450200020509816b0a8205810a000480010000000d
+def divisor142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,2,2] 49 0x90963001180006306062a018002290580450200020609816b0a8205810b000480010000000d
 
 private def quotient142 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 5 0x180000d
 
@@ -25045,7 +24279,7 @@ theorem divisor161_pos : PositiveOnBudget (FiveSectionData.axes 23) divisor161 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 23) _ quotient161
     (CompactFiveSigns.evaluate_pos 23) (by decide +kernel) (by decide +kernel)
 
-def divisor163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 45 0x29038009000202000a00130200090200023b4d000a8405050a0783050182000d
+def divisor163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 45 0x29038009000202000b00140200090200023b4d000a8406060b0783060182000d
 
 private def quotient163 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 7 0x182000d
 
@@ -25085,9 +24319,9 @@ theorem divisor172_pos : PositiveOnBudget (FiveSectionData.axes 33) divisor172 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 33) _ quotient172
     (CompactFiveSigns.evaluate_pos 33) (by decide +kernel) (by decide +kernel)
 
-def divisor173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 49 0x20a0502000201050a050a02000502010205080803000a83010a000a000484010183000d
+def divisor173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,2,2,2] 49 0x20b0602000201060b060b02000602010206080803000a83010b000b000484010183000d
 
-private def quotient173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 13 0x150513130184000d
+private def quotient173 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 13 0x160614140184000d
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 12000000 in
@@ -25095,7 +24329,7 @@ theorem divisor173_pos : PositiveOnBudget (FiveSectionData.axes 68) divisor173 :
   SectionFactorBudget.positive_factor _ (FiveSectionData.terms 68) _ quotient173
     (CompactFiveSigns.evaluate_pos 68) (by decide +kernel) (by decide +kernel)
 
-def divisor194 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 163 0x128100051382000514801305000000051d02010e80010808800900001e0c804b8015804b801883128006031281040b0403074e810204021883060306800c810307010714368703800001450103040e7f0001130c821a1880030c2f038006830c8404800c0306810480030100010d
+def divisor194 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 163 0x128100061382000614801406000000061d02010e80010808800900001e0c804b8015804b801883128005031281040a0403074e810204021883050306800c810307010713368703800001450103040e7f0001140c821a1880030c2f038006830c8404800c0306810480030100010d
 
 private def quotient194 : List (Term 5) := [⟨1, ![0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 0, 0, 0]⟩]
@@ -25966,7 +25200,7 @@ private theorem verify3_5 : test3 5 := by decide +kernel
 
 set_option maxRecDepth 90000 in
 set_option maxHeartbeats 0 in
-private theorem verify3 (i : Fin 6) : test3 i := by
+private theorem verifySigns3 (i : Fin 6) : test3 i := by
   fin_cases i
   · exact verify3_0
   · exact verify3_1
@@ -25978,7 +25212,7 @@ private theorem verify3 (i : Fin 6) : test3 i := by
 set_option maxRecDepth 90000 in
 set_option maxHeartbeats 0 in
 theorem signs3 (i : Fin 6) : PositiveOnBudget (axes (indices3 i)) (terms (indices3 i)) :=
-  (rules3 i).positive _ _ (verify3 i)
+  (rules3 i).positive _ _ (verifySigns3 i)
 
 end OMA.MDO4.RecursiveCatalogData
 
@@ -26032,7 +25266,7 @@ private theorem verify4_4 : test4 4 := by decide +kernel
 
 set_option maxRecDepth 90000 in
 set_option maxHeartbeats 0 in
-private theorem verify4 (i : Fin 5) : test4 i := by
+private theorem verifySigns4 (i : Fin 5) : test4 i := by
   fin_cases i
   · exact verify4_0
   · exact verify4_1
@@ -26043,7 +25277,7 @@ private theorem verify4 (i : Fin 5) : test4 i := by
 set_option maxRecDepth 90000 in
 set_option maxHeartbeats 0 in
 theorem signs4 (i : Fin 5) : PositiveOnBudget (axes (indices4 i)) (terms (indices4 i)) :=
-  (rules4 i).positive _ _ (verify4 i)
+  (rules4 i).positive _ _ (verifySigns4 i)
 
 end OMA.MDO4.RecursiveCatalogData
 
@@ -26102,7 +25336,7 @@ private theorem verify5_5 : test5 5 := by decide +kernel
 
 set_option maxRecDepth 90000 in
 set_option maxHeartbeats 0 in
-private theorem verify5 (i : Fin 6) : test5 i := by
+private theorem verifySigns5 (i : Fin 6) : test5 i := by
   fin_cases i
   · exact verify5_0
   · exact verify5_1
@@ -26114,7 +25348,7 @@ private theorem verify5 (i : Fin 6) : test5 i := by
 set_option maxRecDepth 90000 in
 set_option maxHeartbeats 0 in
 theorem signs5 (i : Fin 6) : PositiveOnBudget (axes (indices5 i)) (terms (indices5 i)) :=
-  (rules5 i).positive _ _ (verify5 i)
+  (rules5 i).positive _ _ (verifySigns5 i)
 
 end OMA.MDO4.RecursiveCatalogData
 
@@ -26570,7 +25804,7 @@ theorem divisor5_pos : PositiveOnBudget (FourSectionData.axes 36) divisor5 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,4,4,3,3] 224 0x502150802250a5808023100235b0680041e7f0a1e00080031000500021a7f0a8223811605815083330414000433138426831f0804100408011902001c047f02550735144f030c14841f1d8105010602010709066a81191c0665860a050208020d8222823b800a18041c0418010e092802046213846227821f18021c0218030e02072802010e000c0e003924047f190e12851f0a16050118031c01060680010c07000306000480030100010d
+def divisor6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,4,4,3,3] 224 0x602160802250b5808023100235b0680041e7f0b1e00080031000600021a7f0a82238115058150833a041300043a13842683200804100408011802001c047f02550738134f030c1484201d8106010502010709056a81181c0565860b060208020d8222823b800b19041c0419010e092802046213846227822019021c0219030e02072802010e000c0e003724047f180e1285200b15060119031c01050680010c07000305000480030100010d
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -26589,7 +25823,7 @@ def divisor7 : List (Term 5) := OMA.MDO4.PackedProofTables.t69
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2] 111 0x130811810808081c10068104801008050813010a821484010007011007062703350a8703010c0110010003000a83148c03030c03100a86050101030108000001000d
+private def cofactor7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2] 111 0x140811810808081c10068104801008060814010a821484010007011007052703380a8703010c0110010003000a83148c03030c03100a86060101030108000001000d
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -26641,7 +25875,7 @@ theorem divisor11_pos : PositiveOnBudget (FourSectionData.axes 37) divisor11 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,3] 183 0x175805150017041e7f05151352048031041201411381022f80000011100202000a033d0504800a00000007060006010005000608014b0c804b80158001072f1883128006034e81040b0439810f0c020402000306010c070603068030810304800f070680248107030003060e7f0001450103040e7f0001130c821a1880030c2f038006830c8404800c0306810480030100010d
+def divisor12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,3] 183 0x175806160017041e7f06161452048031041201411381022f80000011100202000b033d0604800b00000007050005010006000508014b0c804b80158001072f1883128005034e81040a0439810f0c020402000305010c070503068030810304800f070680248107030003060e7f0001450103040e7f0001140c821a1880030c2f038006830c8404800c0306810480030100010d
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -26656,11 +25890,11 @@ theorem divisor12_pos : PositiveOnBudget (FiveSectionData.axes 70) divisor12 :=
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-def divisor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 32 0xa0213000a0505010200020481010780080505050184000d
+def divisor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 32 0xb0214000b0606010200020481010780080606060184000d
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
-private def cofactor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,3,3,2,2] 39 0x1304802f1a131a0505050808050f800d800301030280010007800180010000000d
+private def cofactor13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,3,3,2,2] 39 0x1404802f1a141a0606060808060f800d800301030280010007800180010000000d
 
 set_option maxRecDepth 140000 in
 set_option maxHeartbeats 160000000 in
@@ -26956,11 +26190,11 @@ set_option maxHeartbeats 160000000 in
 private def certificate93 : Certificate 6 19 :=
   ⟨terms 93,
    constTable 6,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 25 0x4267f0401e87f010601b07f06467f0c227f2018207f030c2f0106367f0f0e0a7f08167f030c2300011f180104747f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 25 0x4267f0401e87f010601b07f06467f0c227f1f18207f030c2f0106367f0f0e0a7f08167f030c23000120190104747f,
    OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0x580c107f5a0331030a2c7f25,
    [⟨1, ![0, 2, 1, 1, 0, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 25 0x4707f0402d27f06287f0806627f0c687f67181e7f2c0e087f083a7f1035100806127f1035030008061f08042a7f,
-   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0xc1e7f2a331004267f100a0e7f31,
+   OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 25 0x4707f0402d27f06287f0806627f0c687f67181e7f2c0e087f083a7f1038100806127f1038030008052008042a7f,
+   OMA.MDO4.PackedProofTables.read ![1,3,3,2,2,2] 8 0xc1e7f2a3a1004267f100a0e7f31,
    [⟨1, ![0, 1, 2, 1, 0, 0]⟩],
    [⟨2, ![0, 1, 0, 0, 0, 0]⟩],
    [⟨2, ![0, 0, 1, 0, 0, 0]⟩],
@@ -26970,7 +26204,7 @@ private def certificate93 : Certificate 6 19 :=
    OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,2] 5 0x41a7f0a0e7f5a0101,
    [⟨3, ![0, 1, 0, 1, 0, 0]⟩,
     ⟨2, ![0, 1, 0, 1, 0, 1]⟩],
-   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 7 0x140e7f02817816,
+   OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 7 0x140e7f02817815,
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩,
     ⟨1, ![0, 1, 1, 0, 0, 0]⟩],
    [⟨2, ![0, 0, 0, 0, 0, 0]⟩],
@@ -27188,9 +26422,9 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate1 : Certificate 5 20 :=
   ⟨slope1, constTable 12,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 13 0x1f0067f3001887f3801c0047f38602c7f305a7f1b381b1b3830127f,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 13 0x1f0067f3001887f3601c0047f36602c7f305a7f1b361b1b3630127f,
    [⟨24, ![1, 0, 0, 1, 0]⟩],
-   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 9 0xc707f56066a7f1c403748727f2c28067f,
+   OMA.MDO4.PackedProofTables.read ![4,4,3,2,2] 9 0xc707f56066a7f1c403548727f2c28067f,
    [⟨8, ![1, 0, 0, 0, 1]⟩,
     ⟨48, ![2, 1, 0, 0, 1]⟩],
    OMA.MDO4.PackedProofTables.read ![4,4,2,2,2] 8 0xc4e7f281b36487f3c047f1c18507f0f,
@@ -27231,7 +26465,7 @@ set_option maxRecDepth 180000 in
 set_option maxHeartbeats 220000000 in
 private def certificate2 : Certificate 5 20 :=
   ⟨slope2, constTable 1,
-   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x5a0201887f0710060401867f00010000012a,
+   ![OMA.MDO4.PackedProofTables.read ![3,3,3,2,3] 12 0x5a0201887f0710050401867f00010000012a,
    [],
    [],
    [],
@@ -27405,27 +26639,27 @@ namespace OMA.MDO4.SixTwoSingletonData
 
 open SectionPolynomial (Term)
 
-def stripped : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3,2] 363 0x224401187f300009690009511700090405000901447f010017088030148042020601042f8003030b0a8203127f01ab81022d800104020a0001407f021a8000021a8011802e000204011a0b031009815003800502000401080400020002487f024d046a0201167f043004040b69068003167f021701800401bc810201167f001e01311a801e03230a811480311281115a010103230a801e000a42801612805808811a836e810180000404115a0c80191881040401160202190e067f03030c3f0c801f4c80000217061f06063a840201ca7f06804122801e061f4a810303468241061f030306810c0c48960a02020a811a812a810404148104040e0e0e831a801f02020606020201010e4a19190e0e0c8241000a010106810303060600000101000d
+def stripped : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3,2] 363 0x224401187f300009690009511700090406000901447f010017088030148042020501042f8003030a0a8203127f01ab81022d800104020b0001407f021a8000021a8011802e000204011a0a031009815003800602000401080400020002487f024d046a0201167f043004040a69068003167f021701800401bc810201167f001e01311a801e03230a811480311281115a010103230a801e000b42801512805808811a836e810180000404115a0c80181881040401150202180e067f03030c3f0c80204c80000217052005053a840201ca7f06804122801e05204a8103034682410520030306810c0c48960b02020a811a812a810404148104040e0e0e831a802002020505020201010e4a18180e0e0c8241000b010106810303050500000101000d
 
-private def row0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,2,2,2,2] 15 0x2a130501012e1a0800005013130d
+private def row0 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,2,2,2,2] 15 0x2a140601012e1a0800005014140d
 
-private def row1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,2] 48 0x104167f01160002190e267f432f0311120c7f1a031162010127260e247f08187f12087f0303220c7f2f030322047f00060e191a247f43770100100c7f1a010010087f01000c007f
+private def row1 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,3,3,3,2] 48 0x104167f01150002180e267f432f0311120c7f1a031162010127260e247f08187f12087f0303220c7f2f030322047f00050e181a247f43770100100c7f1a010010087f01000c007f
 
-private def row2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 104 0x2227f0323068018167f000a00040f2c04072d4c2a327f347700031a187f770c0f38047f0981420c7f1300031a047f0001604e42047f200f61242a307f5d40061130187f400c2674047f0981740c7f1a06116800077d6074027f0107213a4c48307f340e087f010116187f0e087f07113a047f0981320c7f1301016700010f1932047f000114111e007f
+private def row2 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 104 0x2227f0323068018167f000b00040f2c04072d4c2a327f337700031a187f770c0f38047f0981420c7f1400031a047f0001604e42047f1f0f61242a307f5d40051130187f400c2674047f0981740c7f1a05116800077d6074027f010721394c48307f330e087f010116187f0e087f07113a047f0981320c7f1401016700010f1832047f000113111e007f
 
-private def row3 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 163 0x11a02110a167f011a0b2b28047f08813c147f021133021113027f373c047f13027f391d027f7146267f1a02000a187f2f09801781460c7f1a010e36047f00012470027f7e0e820182087f02003302020347710203206e027f0182027f0182027f007d37018c027f6e027f46247f0a0a7f0112187f4008801480760c7f77062776067f143e7a027f02ae027f0c8201d20a7f014a06276076027f00113c0180027f6e027f01d2027f0c392473716e247f410008187f10087f03193c067f1580300c7f4b03193c047f0007481b740c82500a7f0023010c0e1b0003144e283e00030c2b1428007f
+private def row3 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 163 0x11a02110a167f011a0a2b28047f08813c147f02113a021113027f353c047f13027f371d027f7146267f1a02000a187f2f09801781460c7f1a010e36047f00012470027f7e0e820182087f02003a020203477102031f6e027f0182027f0182027f007d35018c027f6e027f46247f0a0a7f0112187f4008801480760c7f77052776067f133e7a027f02ae027f0c8201d20a7f014a05276076027f00113c0180027f6e027f01d2027f0c372473716e247f410008187f10087f03183c067f1580300c7f4b03183c047f0007481b740c82500a7f0023010c0e1b0003134e283e00030c2b1328007f
 
-private def row4 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 206 0xa088035108014127f02040c10087f1f027f3e50047f098150107f050b14660b1427027f3e50047f27027f2b27027f71461a7f1314802480140c7f1e0722067f0d811d8264087f04013f04114974027f0206140180027f01d0027f01f0027f10820196067f020b0314020b1d072464027f1d071b018c027f7e0196027f03373e018c027f64027f46187f2f0211240a7f19200c7f2f04265c047f0c8218800198087f021124047f02062066027f01e4067f24019e027f01e4027f0398027f0c8201dc0a7f19752048610198027f031462027f01ac027f018c027f01dc027f262b58027f0182027f7164187f4106120a7f067a4b010c32067f0a8060067f1880340a7f064a030f603800062b61610194027f0c82460a7f063d070f39480607283a597106070f2b141e007f
+private def row4 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 206 0xb088038108014127f02040c10087f1f027f3e50047f098150107f060a13660a1327027f3e50047f27027f2b27027f71461a7f1414802480140c7f1e0722067f0d811d8264087f04013f04114974027f0205130180027f01d0027f01f0027f10820196067f020a0313020a1d072464027f1d071b018c027f7e0196027f03353e018c027f64027f46187f2f0211240a7f18200c7f2f04265c047f0c8218800198087f021124047f02051f66027f01e4067f24019e027f01e4027f0398027f0c8201dc0a7f18751f48610198027f031362027f01ac027f018c027f01dc027f262b58027f0182027f7164187f4105120a7f057a4b010c32067f0a8060067f1880340a7f054a030f603600052b61610194027f0c82460a7f053d070f374805072839597105070f2b131e007f
 
-private def row5 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 234 0x202061809812c118014107f001d2d0f402f027f3e50047f09813c107f182d14662d1427027f373c047f27027f391d027f4c2a167f02001f1a812a8014087f02001800040454760e811e8250067f042d075609027f06387c027f04062870027f01c0027f01c8027f108266067f1d2d07141d2d1d03493e1d034864027f6e027f66027f072b37613c2a0c7f13040316067f1880300a7f0e1c087f04036702042d710182027f0e831a806c067f021d261b021d0c39018a027f01d8067f62027f019a027f01d4027f02ae027f0c8201860a7f0e1c067f391b4c027f6c027f07145a027f0180027f64027f0186027f20393e027f724c360c7f1e060c0a7f07120a7f065b063d01035434067f0a8044067f18801c0a7f074a0c0f7d49010659373a720c82200a7f0623070c202706032728262106030c14110c007f
+private def row5 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 234 0x202051909812c118014107f001d2d0f402f027f3e50047f09813c107f192d13662d1327027f353c047f27027f371d027f4c2a167f0200201a812a8014087f02001900040454760e811e8250067f042d075609027f05367c027f04052870027f01c0027f01c8027f108266067f1d2d07131d2d1d03493e1d034864027f6e027f66027f072b35613c2a0c7f14040316067f1880300a7f0e1c087f04036702042d710182027f0e831a806c067f021d261b021d0c37018a027f01d8067f62027f019a027f01d4027f02ae027f0c8201860a7f0e1c067f371b4c027f6c027f07135a027f0180027f64027f0186027f1f373e027f724c360c7f1e050c0a7f07120a7f055b053d01035434067f0a8044067f18801c0a7f074a0c0f7d490105593539720c82200a7f0523070c1f2705032728262105030c13110c007f
 
-private def row6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 243 0x404061809813511800a107f011d2d0c10087f1f027f2b28047f098118107f180b11330b1113027f0f2c13027f072d190e147f0c801f1c812c805a0204010600010b0b2126067f0e811e8222067f0b2d073f0b02377006801b58027f58027f108226067f1d0b03111d0b02002154020027472b4703190f270c0e087f0200160a8014067f1a801c0a7f113d040b191402040b2d3e027f3e0e831a8028067f041d2027041d190e7264067f374a027f62027f74027f0c822c0a7f113d0e20542b03114c7d475911070f2719100a7f06804122801e061f01010e4a0a804a188041061f030306810c0c0e0e0c8241000a010106810303060600000101000d
+private def row6 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 243 0x404051909813811800a107f011d2d0c10087f1f027f2b28047f098118107f190a113a0a1113027f0f2c13027f072d180e147f0c80201c812c805a0204010500010a0a2126067f0e811e8222067f0a2d073f0a02357006801b58027f58027f108226067f1d0a03111d0a02002154020027472b4703180f270c0e087f0200150a8014067f1a801c0a7f113d040a181302040a2d3e027f3e0e831a8028067f041d1f27041d180e7264067f354a027f62027f74027f0c822c0a7f113d0e1f542b03114c7d475911070f2718100a7f06804122801e052001010e4a0a804a1880410520030306810c0c0e0e0c8241000b010106810303050500000101000d
 
-private def row7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 176 0x21a8000021a8011802e000204011a0b031009815003800502000401080400020002147f08811a8334810180000404115a0c80191881040401160202190e067f03030c3f0c801f1280000217061f060648840a02020a811a812a810404148104040e0e0e831a801f02020606020201010e4a19190e0e0c8241000a010106810303060600000101000201c07f
+private def row7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,4,3,2] 176 0x21a8000021a8011802e000204011a0a031009815003800602000401080400020002147f08811a8334810180000404115a0c80181881040401150202180e067f03030c3f0c802012800002170520050548840b02020a811a812a810404148104040e0e0e831a802002020505020201010e4a18180e0e0c8241000b010106810303050500000101000201c07f
 
 def row : Fin 8 → List (Term 5) := ![row0,row1,row2,row3,row4,row5,row6,row7]
 
-private def gen0 : List (Term 5) := OMA.MDO4.PackedProofTables.t268
+private def gen0 : List (Term 5) := OMA.MDO4.PackedProofTables.t257
 
 private def gen1 : List (Term 5) := OMA.MDO4.PackedProofTables.t106
 
@@ -27448,19 +26682,19 @@ private def gen5 : List (Term 5) := [
 
 private def gen6 : List (Term 5) := OMA.MDO4.PackedProofTables.t67
 
-private def gen7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,1,2,2] 9 0x171705050180000d
+private def gen7 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,1,2,2] 9 0x171706060180000d
 
-private def gen8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x171705050180000d
+private def gen8 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x171706060180000d
 
-private def gen9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 12 0x291717150505050180000d
+private def gen9 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,2,2] 12 0x291717160606060180000d
 
 private def gen10 : List (Term 5) := OMA.MDO4.PackedProofTables.t66
 
-private def gen11 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2] 17 0x120004000a068205050180000d
+private def gen11 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,1,2,2,2] 17 0x120004000b068206060180000d
 
-private def gen12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 23 0x120512000400450884150505050180000d
+private def gen12 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,2,2,2] 23 0x120612000400450884160606060180000d
 
-private def gen13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,1,2,1] 8 0x50200000500000d
+private def gen13 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,2,1,2,1] 8 0x60200000600000d
 
 private def gen14 : List (Term 5) := OMA.MDO4.PackedProofTables.t82
 
@@ -27470,17 +26704,17 @@ private def gen16 : List (Term 5) := OMA.MDO4.PackedProofTables.t109
 
 private def gen17 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
 
-private def gen18 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 54 0xa0004071c04061d070c0e7f1300228120262c11070f0e7a1a06112c00072620470106192007120c7f1301013300010703550001030106007f
+private def gen18 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 54 0xb0004071c04051d070c0e7f140022811f262c11070f0e7a1a05112c0007261f470105181f07120c7f1401013a00010703550001030106007f
 
-private def gen19 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 69 0x2010802010b071c0b061d035b020008020200190c0200111420140003070c115b011f06110c2000010e2614260106070c030a0a7f000a010106810303060600000101000d
+private def gen19 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 69 0x2010802010a071c0a051d035b020008020200180c020011131f130003070c115b012005110c1f00010e2613260105070c030a0a7f000b010106810303050500000101000d
 
-private def gen20 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 50 0x3800502000401080400020013020200000217061f060612841e000a0101068103030606000001010002307f
+private def gen20 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,4,1,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b0101068103030505000001010002307f
 
-private def gen21 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 54 0xa0004071c04061d070c0e7f1300228120262c11070f0e7a1a06112c00072620470106192007120c7f1301013300010703550001030106007f
+private def gen21 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 54 0xb0004071c04051d070c0e7f140022811f262c11070f0e7a1a05112c0007261f470105181f07120c7f1401013a00010703550001030106007f
 
-private def gen22 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 69 0x2010802010b071c0b061d035b020008020200190c0200111420140003070c115b011f06110c2000010e2614260106070c030a0a7f000a010106810303060600000101000d
+private def gen22 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 69 0x2010802010a071c0a051d035b020008020200180c020011131f130003070c115b012005110c1f00010e2613260105070c030a0a7f000b010106810303050500000101000d
 
-private def gen23 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 50 0x3800502000401080400020013020200000217061f060612841e000a0101068103030606000001010002307f
+private def gen23 : List (Term 5) := OMA.MDO4.PackedProofTables.read ![4,1,4,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b0101068103030505000001010002307f
 
 def generatorTerms : Fin 24 → List (Term 5) := ![
   gen0, gen1, gen2, gen3, gen4, gen5, gen6, gen7,
@@ -27503,11 +26737,11 @@ def divisor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t78
 
 def cofactor17 : List (Term 5) := OMA.MDO4.PackedProofTables.t85
 
-def donor2 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 54 0xa0004071c04061d070c0e7f1300228120262c11070f0e7a1a06112c00072620470106192007120c7f1301013300010703550001030106007f
+def donor2 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 54 0xb0004071c04051d070c0e7f140022811f262c11070f0e7a1a05112c0007261f470105181f07120c7f1401013a00010703550001030106007f
 
-def donor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 69 0x2010802010b071c0b061d035b020008020200190c0200111420140003070c115b011f06110c2000010e2614260106070c030a0a7f000a010106810303060600000101000d
+def donor3 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 69 0x2010802010a071c0a051d035b020008020200180c020011131f130003070c115b012005110c1f00010e2613260105070c030a0a7f000b010106810303050500000101000d
 
-def donor4 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0x3800502000401080400020013020200000217061f060612841e000a0101068103030606000001010002307f
+def donor4 : List (Term 4) := OMA.MDO4.PackedProofTables.read ![4,4,3,2] 50 0x38006020004010804000200140202000002170520050512841e000b0101068103030505000001010002307f
 
 end OMA.MDO4.SixTwoSingletonData
 
@@ -28956,7 +28190,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 147 0x45800218800409025d802e8012046a13862d804d020957814a8602094880050051804380238501387f00050509128402091e851e020902020204800b04020401147f091305020108013118820f810905000000050603000307010380000480030100010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 147 0x45800218800409025d802e8012046a13862d804d020957814a8602094880060051804380238501387f00060609128402091e851e020902020204800a04020401147f091406020108013118820f810906000000060503000307010380000480030100010d
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
@@ -28979,7 +28213,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 118 0x4d2f803601147f0d85520e805a8615050005004c803e80208501427f09128402091d851e020902020204800b04020401187f1305020108013117850a05000000050603000307010380000480030100010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3] 118 0x4d2f803401147f0d85520e805a8616060006004c803e80208501427f09128402091d851e020902020204800a04020401187f1406020108013117850b06000000060503000307010380000480030100010d
 
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 48000000 in
@@ -29298,7 +28532,7 @@ private theorem psi_identity (a f g u b t : ℝ) (h : u*b=t) :
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g0 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2130002050500000d
+private def g0 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2140002060600000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29309,7 +28543,7 @@ private theorem value0 (p : Fin 6 → ℝ) : value p g0 = crossed (p 4) (p 2) ((
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x4001304800401830005000d
+private def g1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x4001404800401830006000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29320,7 +28554,7 @@ private theorem value1 (p : Fin 6 → ℝ) : value p g1 = spectralDff (p 4) (p 2
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x400450201040e7f0000130b010102011a040310032f01010111800406800b8202010803030001010180000108000d
+private def g2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x400450201040e7f0000140a010102011a040310032f01010111800406800b8202010803030001010180000108000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29331,7 +28565,7 @@ private theorem value2 (p : Fin 6 → ℝ) : value p g2 = (1+(p 2))*(1+((p 3)+(p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2050002050500000d
+private def g3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,2,1] 9 0x2060002060600000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29342,7 +28576,7 @@ private theorem value3 (p : Fin 6 → ℝ) : value p g3 = crossed (p 4) (p 3) ((
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6830401830005000d
+private def g4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,2,3,1] 17 0x6830401830006000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29353,7 +28587,7 @@ private theorem value4 (p : Fin 6 → ℝ) : value p g4 = spectralDff (p 4) (p 3
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x1a8502147f0b0e80030301010111850406800b8202010803030001010180000108000d
+private def g5 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,1,3,3,3,1] 51 0x1a8502147f0a0e80030301010111850406800b8202010803030001010180000108000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29364,7 +28598,7 @@ private theorem value5 (p : Fin 6 → ℝ) : value p g5 = (1+(p 3))*(1+((p 2)+(p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,1] 6 0x2050500000d
+private def g6 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,1] 6 0x2060600000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29375,7 +28609,7 @@ private theorem value6 (p : Fin 6 → ℝ) : value p g6 = crossed (p 4) (p 2) (p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,3,1] 11 0x401830005000d
+private def g7 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,3,1] 11 0x401830006000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29397,7 +28631,7 @@ private theorem value8 (p : Fin 6 → ℝ) : value p g8 = (1+(p 2))*(1+(p 3))*sp
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,1,2,2] 9 0x290500170180000d
+private def g9 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,2,1,2,2] 9 0x290600170180000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29408,7 +28642,7 @@ private theorem value9 (p : Fin 6 → ℝ) : value p g9 = crossed (p 2) (p 4) ((
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,1,2,2] 17 0x12018005000400050183000d
+private def g10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,1,3,1,2,2] 17 0x12018006000400060183000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29430,7 +28664,7 @@ private theorem value11 (p : Fin 6 → ℝ) : value p g11 = deltaForm (p 2) (p 5
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,3,1,2,2] 28 0x118758040a000a00000400050183000d
+private def g12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![2,2,3,1,2,2] 28 0x118758040b000b00000400060183000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29452,7 +28686,7 @@ private theorem value13 (p : Fin 6 → ℝ) : value p g13 = crossed (p 2) (p 4) 
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g14 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,2,2] 11 0x400050183000d
+private def g14 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,2,2] 11 0x400060183000d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29463,7 +28697,7 @@ private theorem value14 (p : Fin 6 → ℝ) : value p g14 = spectralDff (p 2) (p
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
-private def g15 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,3,3] 25 0x402000900000509830380000480030100010d
+private def g15 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,3,1,3,3] 25 0x402000900000609830380000480030100010d
 
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 24000000 in
@@ -29781,20 +29015,20 @@ open FiveFractionalBudget (spectralDff)
 
 open MixedCapCosts (FirstSigns spectral_nonneg weighted_spectral_nonneg)
 
-def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2130002050500000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x4001304800401830005000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2050002050500000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6830401830005000d,
-  OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 6 0x2050500000d,
-  OMA.MDO4.PackedProofTables.read ![2,1,3,1,2] 11 0x400000480050000000d,
-  OMA.MDO4.PackedProofTables.read ![3,1,3,1,3] 25 0x40203810d8009000380010301000500010000010d,
+def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2140002060600000d,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x4001404800401830006000d,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 9 0x2060002060600000d,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,3] 17 0x6830401830006000d,
+  OMA.MDO4.PackedProofTables.read ![1,1,2,2,2] 6 0x2060600000d,
+  OMA.MDO4.PackedProofTables.read ![2,1,3,1,2] 11 0x400000480060000000d,
+  OMA.MDO4.PackedProofTables.read ![3,1,3,1,3] 25 0x40203810d8009000380010301000600010000010d,
   [⟨1, ![0, 0, 0, 0, 1]⟩,
   ⟨1, ![0, 0, 1, 0, 0]⟩,
   ⟨-1, ![1, 0, 1, 0, 1]⟩],
   [⟨1, ![0, 0, 0, 0, 1]⟩,
   ⟨1, ![0, 0, 0, 1, 0]⟩,
   ⟨-1, ![1, 0, 0, 1, 1]⟩],
-  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 5 0x963050000,
+  OMA.MDO4.PackedProofTables.read ![2,1,2,2,2] 5 0x963060000,
   [⟨1, ![0, 0, 0, 0, 0]⟩,
   ⟨-1, ![0, 1, 1, 0, 0]⟩,
   ⟨1, ![1, 1, 0, 0, 0]⟩],
@@ -29819,9 +29053,9 @@ def generator : Fin 21 → List (Term 5) := ![OMA.MDO4.PackedProofTables.read ![
   [⟨1, ![0, 0, 0, 0, 2]⟩,
   ⟨-2, ![0, 0, 0, 1, 1]⟩,
   ⟨1, ![0, 0, 0, 2, 0]⟩],
-  OMA.MDO4.PackedProofTables.read ![3,3,3,1,1] 6 0x2147f1250051205,
-  OMA.MDO4.PackedProofTables.read ![3,3,1,1,3] 6 0x2147f1250051205,
-  OMA.MDO4.PackedProofTables.read ![3,3,1,1,1] 6 0xa040800040d]
+  OMA.MDO4.PackedProofTables.read ![3,3,3,1,1] 6 0x2147f1250061206,
+  OMA.MDO4.PackedProofTables.read ![3,3,1,1,3] 6 0x2147f1250061206,
+  OMA.MDO4.PackedProofTables.read ![3,3,1,1,1] 6 0xb040800040d]
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 22000000 in
@@ -30033,11 +29267,11 @@ open MixedCapLowGenerators (generator)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3] 154 0x17302209021202013a7f011201696a0004050b000203387f02161000253e8104267f36800a162e090236040504160a08043304230a0800030901026c00024b80020208040100023503140206100401121c0726805d0a1615080110012505010100011517301716100208291003671966061f2085310a160a040102021c0307000608040304012c140f010723080307010c0701035f
+def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,4,4,3] 154 0x17302209021202013a7f011201696a0004060a000203387f02151000253e8104267f36800b152e090234040604150b08043a04230b0800030901026c00024b80020208040100023803130205100401121c0726805d0b151608011001250601010001161730171510020829100367186605202085310b150b040102021c0307000508040304012c130f010723080307010c0701035f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![8,7,4,4,3] 392 0x404c27f02487f04127f080604467f04127f10011403e27f04487f08127f1c0110307f04127f1c06180c7f100727062114407f1000100c7f08014f0c2803827f02487f08127f1c0614307f06127f1c047f072a0c7f62193a0026302a7f100256804e020f38067f080028001b242049283a7f162c06180c7f1c07680f2802ea7f04127f080108307f2a2c061e0c7f1c191b0026282a7f3506160c7f4f0c70027f011b56067f101149003774113e027f48247f08040f021d56080028047f21381d2840047f0407040137012458027f392428387f02232c06100c7f1c074f0c1402d27f2a10017a05010700070c187f421002252c1944047f0e2a067f080328015924034c28167f45550159000e1e067f3d5a047f4801a4027f072456067f66275e027f035e027f740e713a227f02100b0f041d350403052c047f27241d0f24047f0b070b0059001b480e4714387f021610002564810402cc7f1625080135037a72810708127f304433021c040a10032e047f2740047f0e1a067f100c2803601b113914107f161a081d1a047f072b010e620414040152047f4e68027f071b2a067f35264e113a3a194718207f00024b80020208040100023503140206100401121c0726800403a47f0a1615080110012505010100011517301716100208291003671966061f2085310a160a040102021c0307000608040304012c140f010723080307010c0701035f
+private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![8,7,4,4,3] 392 0x404c27f02487f04127f080504467f04127f10011403e27f04487f08127f1c0110307f04127f1c05180c7f100727052114407f1000100c7f08014f0c2803827f02487f08127f1c0514307f06127f1c047f072a0c7f6218390026302a7f100256804e020f38067f080028001b241f49283a7f152c05180c7f1c07680f2802ea7f04127f080108307f2a2c051e0c7f1c181b0026282a7f3805160c7f4f0c70027f011b56067f101149003574113e027f48247f08040f021d56080028047f21361d2840047f0407040135012458027f372428387f02232c05100c7f1c074f0c1402d27f2a10017a06010700070c187f421002252c1844047f0e2a067f080328015924034c28167f45550159000e1e067f3d5a047f4801a4027f072456067f66275e027f035e027f740e713a227f02100a0f041d380403062c047f27241d0f24047f0a070a0059001b480e4714387f021510002564810402cc7f1525080138037a72810708127f30443a021c040b10032e047f2740047f0e1a067f100c2803601b113714107f151a081d1a047f072b010e620413040152047f4e68027f071b2a067f38264e113939184718207f00024b80020208040100023803130205100401121c0726800403a47f0b151608011001250601010001161730171510020829100367186605202085310b150b040102021c0307000508040304012c130f010723080307010c0701035f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
@@ -30183,11 +29417,11 @@ open MixedCapLowGenerators (generator)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 96 0x3481013a7f088102267f0a16151c8102227f30030e7f25836c050a0109052e853420811505010100011509021202170a01020200022917851e050008000a020009180609800a05010600030600010d
+def original : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 96 0x3481013a7f088102267f0b15161c8102227f30030e7f25836c060b0109062e853320811606010100011609021202170b01020200022917851e060008000b020009190509800b06010500030500010d
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
-private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![7,6,3,4,3] 219 0x202ea7f02307f2a050002407f08000802a27f04307f2a10000a2a7f165c08010700114c801c060c01da7f02307f2a33060e2a7f18015c33061e047f1114247f0a07093d0a55190f060e0c3a7f08011c060801c27f2a080106187f42180225101126000c12167f4518000e00073d08011a047f144c000e14247f16071210020109350c140619083a7f42810201bc7f080025050103000306127f1202441802030204598019000e2001190a107f08001a05041c030e01072318032000202601190a207f050a0109052e850201fc7f20811505010100011509021202170a01020200022917851e050008000a020009180609800a05010600030600010d
+private def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![7,6,3,4,3] 219 0x202ea7f02307f2a060002407f08000802a27f04307f2a10000a2a7f155c08010700114c801c050c01da7f02307f2a3a050e2a7f19015c3a051e047f1114247f0b07093d0b55180f050e0c3a7f08011c050801c27f2a080106187f42190225101126000c12167f4519000e00073d08011a047f134c000e14247f15071210020109380c130518083a7f42810201bc7f080025060103000306127f1202441902030204598018000e1f01180a107f08001a06041c030e01072319031f001f2601180a207f060b0109062e850201fc7f20811606010100011609021202170b01020200022917851e060008000b020009190509800b06010500030500010d
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 48000000 in
@@ -30412,19 +29646,19 @@ private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t58
 
 private def faceMap : Fin 5 → Fin 6 := ![0, 2, 3, 5, 4]
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 8 0x130a0181000d
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,1,2,2,2,2] 8 0x140b0181000d
 
-private def row1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 78 0x1a06107f18185b0a0223041f0003020101200406000e067f0106010619190306112f0509110a100200330103270003064a06030603190e06030377131a0a00010a800304801600058001010000000d
+private def row1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 78 0x1a06107f19195b0b0223042000030201011f0405000e067f0105010518180305112f0609110b1002003a0103270003054a05030503180e05030377141a0b00010a800304801500058001010000000d
 
-private def row2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 65 0x1306107f18180c127f16024b080000140206014a000600060c0e11060e0c107f4b771801014f11061c067f011101110c2706110712107f1a1a080001190a805a00010001061100010106487f
+private def row2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 65 0x1406107f19190c127f15024b080000130205014a000500050c0e11050e0c107f4b771901014f11051c067f011101110c2705110712107f1a1a080001180a805a00010001051100010106487f
 
-private def row3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![6,1,3,3,2,2] 42 0x2e0505081a7f1a81770500061101001908187f501c010012087f0801060e0001030e187f2e1800002f0500001000000601907f
+private def row3 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![6,1,3,3,2,2] 42 0x2e0606081a7f1a81770600051101001808187f501c010012087f0801050e0001030e187f2e1900002f0600001000000601907f
 
-private def row4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![7,1,2,2,1,2] 12 0x1e050001130801001a050502307f
+private def row4 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![7,1,2,2,1,2] 12 0x1e060001140801001a060602307f
 
-private def remainder1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 71 0x1a06107f18085b132f1f001001016706000e067f011681190306112f134b0a001000060f0006003f06060106190c06030377131a0a00010a800304801600058001010000000d
+private def remainder1 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![4,1,3,3,2,2] 71 0x1a06107f19085b142f20001001016705000e067f011681180305112f144b0b001000050f0005003f05050105180c05030377141a0b00010a800304801500058001010000000d
 
-private def remainder2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 63 0x1306107f18180c127f1a4b0800006606014a000600060c0e11060e0c107f4b2f1801014f03011c067f011101110c2701110712107f1a1a080001190a805a00010001061100010106487f
+private def remainder2 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![5,1,3,3,2,2] 63 0x1406107f19190c127f1a4b0800006605014a000500050c0e11050e0c107f4b2f1901014f03011c067f011101110c2701110712107f1a1a080001180a805a00010001051100010106487f
 
 private def rows : Fin 5 → List (Term 6) := ![liftTable faceMap faceDivisor, row1, row2, row3, row4]
 
@@ -30680,9 +29914,9 @@ private def faceQuotient : List (Term 5) := OMA.MDO4.PackedProofTables.t58
 
 private def faceMap : Fin 5 → Fin 6 := ![0, 2, 1, 4, 5]
 
-private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 12 0x15051313050182000d
+private def positiveFactor : List (Term 6) := OMA.MDO4.PackedProofTables.read ![1,2,2,2,2,2] 12 0x16061414060182000d
 
-private def slopeTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,2] 38 0xa00341c800101000005090012138145050513020004050880000a0500000800000d
+private def slopeTable : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,2] 38 0xb00331c800101000006090012138145060614020004060880000b0600000800000d
 
 private def dcfMap : Fin 3 ↪ Fin 6 := ⟨![0,2,4], by decide +kernel⟩
 
@@ -35117,27 +34351,6 @@ theorem eval_pos_iff {p : ℝ[X]} {s : ℕ} (h : Shape p s) (hs : 0 < s) {x : �
   rw [← show 0 < p.eval x / x^s ↔ 0 < p.eval x by rw [lt_div_iff₀ (pow_pos hx _)]; simp, ← hr]
   exact hm.lt_iff_gt (root_pos h) hx
 
-theorem eval_neg_iff {p : ℝ[X]} {s : ℕ} (h : Shape p s) (hs : 0 < s) {x : ℝ}
-    (hx : 0 < x) : p.eval x < 0 ↔ root h < x := by
-  have hr : p.eval (root h) / (root h)^s = 0 := by simp [eval_root]
-  have hm := normalized_antitone h hs
-  rw [← show p.eval x / x^s < 0 ↔ p.eval x < 0 by rw [div_lt_iff₀ (pow_pos hx _)]; simp, ← hr]
-  exact hm.lt_iff_gt hx (root_pos h)
-
-noncomputable def shifted (p : ℝ[X]) (a : ℝ) : ℝ[X] := p.comp (C a + X)
-
-theorem eval_shifted (p : ℝ[X]) (a t : ℝ) : (shifted p a).eval t = p.eval (a+t) := by
-  simp [shifted, eval_comp]
-
-theorem shifted_coeff_zero (p : ℝ[X]) (a : ℝ) : (shifted p a).coeff 0 = p.eval a := by
-  rw [coeff_zero_eq_eval_zero, eval_shifted, add_zero]
-
-theorem shifted_coeff_one (p : ℝ[X]) (a : ℝ) : (shifted p a).coeff 1 = p.derivative.eval a := by
-  have he : ((shifted p a).derivative).eval 0 = (shifted p a).coeff 1 := by
-    simp [← coeff_zero_eq_eval_zero, coeff_derivative]
-  rw [← he]
-  simp [shifted, derivative_comp, eval_comp]
-
 end OMA.MDO4.SignedRadialRoot
 
 namespace OMA.MDO4.MixedSingletonPolynomial
@@ -35240,14 +34453,6 @@ theorem coeff_zero (u : Fin 5 → ℝ) :
   have h := congrArg (MvPolynomial.eval₂Hom (Int.castRingHom ℝ) u) constant_polynomial
   rw [map_mul, map_sub, map_mul, map_ofNat, eval₂_polynomial, eval₂_polynomial, eval₂_polynomial] at h
   simpa only [coeffAt, P₀, eTerms, value, Int.cast_one, pow_one, one_mul, add_zero] using h
-
-theorem continuous_value {X : Type*} [TopologicalSpace X] {s : ℕ} (u : X → Fin s → ℝ)
-    (hu : Continuous u) (l : List (Term s)) : Continuous (fun x => value (u x) l) := by
-  induction l with
-  | nil => exact continuous_const
-  | cons t l ih =>
-    exact (continuous_const.mul (continuous_finsetProd _ fun i _ =>
-      ((continuous_apply i).comp hu).pow (t.powers i))).add ih
 
 def gap {R : Type*} [CommRing R] (x : Fin 6 → R) (i : Fin 14) : R :=
   (exceptionalInt (basisIndex i) : R) + ∑ j, x j * (ordinaryInt (axes j) (basisIndex i) : R)
@@ -35362,12 +34567,6 @@ theorem natDegree_le (S : Finset (Fin n)) (l : List (Term n)) (x : Fin n → ℝ
     simp [show degree S t ≠ j by omega]
   rw [he]
   rfl
-
-theorem continuous_coeff {B : Type*} [TopologicalSpace B] (S : Finset (Fin n))
-    (l : List (Term n)) (x : B → Fin n → ℝ) (hx : Continuous x) (j : ℕ) :
-    Continuous (fun b => (polynomial S l (x b)).coeff j) := by
-  simp_rw [coeff_polynomial]
-  exact MixedSingletonPolynomial.continuous_value x hx _
 
 end OMA.MDO4.CrossedScalePolynomial
 
@@ -35998,18 +35197,18 @@ open SectionPolynomial (Term)
 
 def coefficients : Fin 3 → Fin 3 → List (Term 6) :=
   ![
-    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 83 0x1380161e0216100025050008001502050d80050200000433021909180408025503350618020009180624800502050418021f05040602040e078001180206020162190e00031f05010600030600010d),
-     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x21604127f100108107f00080104127f1b801a00020100020c120c0a7f041003660778020201020620803104080423080502020704012c031c16031c140f010c1c0500060101070301035f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 42 0x2e0050002a02130500095708064b0917801e020a05050918010600160606000306000500010000010d)],
-    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x2161000250801100104227f00022580020208040100023503140206100401121c072080310a160a040102021c0307000608040304012c140f010723080307010c0701035f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 59 0x2100008107f00100608287f000b03020b2f000b10040f1d0110087f020b031d011c8008107f162509027f10020c01031016020c041121010c3508010303010c0c010708007f),
-     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 33 0x50005d1d31040104022f0404080150151d0100000808040210010300160108015f)],
-    ![(OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 42 0x138102227f050a0109050e851e050008000a020009180609800a05010600030600010d),
-     (OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 33 0x800042a7f04010404310a83500800251d010402100108050000080110015f),
-     (OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,1] 13 0x7b040a04051e130405000a050d)]]
+    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 83 0x1380151e0215100025060008001602060d8006020000043a021809190408025503380519020009190524800602060419022006040502040e078001190205020162180e00032006010500030500010d),
+     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x21504127f100108107f00080104127f1b801a00020100020c120c0a7f041003660778020201020520803104080423080602020704012c031c15031c130f010c1c0600050101070301035f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 42 0x2e0050002a02140600095708054b0917801e020b06060919010500150505000305000600010000010d)],
+    ![(OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 69 0x2151000250801100104227f00022580020208040100023803130205100401121c072080310b150b040102021c0307000508040304012c130f010723080307010c0701035f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,4,1,3,1] 59 0x2100008107f00100508287f000a03020a2f000a10040f1d0110087f020a031d011c8008107f152509027f10020c01031015020c041121010c3808010303010c0c010708007f),
+     (OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 33 0x50005d1d31040104022f0404080150161d0100000808040210010300150108015f)],
+    ![(OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 42 0x138102227f060b0109060e851e060008000b020009190509800b06010500030500010d),
+     (OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 33 0x800042a7f04010404310a83500800251d010402100108060000080110015f),
+     (OMA.MDO4.PackedProofTables.read ![3,3,3,1,2,1] 13 0x7b040b04061e140406000b060d)]]
 
 def remainder01 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 22 0x7b432a007b162a0500150a161516330057050008001a
+  OMA.MDO4.PackedProofTables.read ![3,3,4,1,3,1] 22 0x7b432a007b152a0600160b1516153a0057060008001a
 
 def remainder11 : List (Term 6) :=
   OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 39 0x1f0067f07c0027f02ac0a7f07c0027f02ac067f14d00a7f07c0047f14d0067f14d0027f07c0047f0cb0067f35d0047f05d0027f29a0067f14d0047f05d0027f138014d0067f0cb0067f1ae8027f03a4027f16c0027f14d0067f1ae8047f04a8027f4aa0027f07c0027f29a0027f29a0047f16c0027f14d0027f07c0027f29a0027f29a0027f05d0027f1aa0027f14d0007f
@@ -36018,10 +35217,10 @@ def remainder12 : List (Term 6) :=
   OMA.MDO4.PackedProofTables.read ![3,2,3,1,2,1] 14 0x5c41102f068023102303030308007f
 
 def small02 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 54 0x2e0650012a001301010001074b010301070e41011d801e00000001000005010706110c060608070e060c1406010503030003030d
+  OMA.MDO4.PackedProofTables.read ![3,4,3,1,3,1] 54 0x2e0550012a001401010001074b010301070e41011d801e00000001000006010705110c050508070e050c1305010603030003030d
 
 def largeRemainder02 : List (Term 6) :=
-  OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 37 0x3080e7f032118107f0310087f030c3f5c350c200e7f03214f0323230303212c0c4f0c2106140c032121032120007f
+  OMA.MDO4.PackedProofTables.read ![3,3,3,1,3,1] 37 0x3080e7f032118107f0310087f030c3f5c380c200e7f03214f0323230303212c0c4f0c2105130c032121032120007f
 
 end OMA.MDO4.SixChamberTriangleData
 
@@ -38344,6 +37543,7 @@ theorem either_order (axes : Fin 6 ↪ Fin 13) (r : Equiv.Perm (Fin 6))
     simp only [haxis,ContactOrbitData.ordinary_vertex,z,Function.comp_apply]
 
 end OMA.MDO4.GaleTwoPrincipalBudget
+
 
 namespace OMA.MDO4.LaurentFastValue
 
@@ -41141,176 +40341,6 @@ theorem budgetOn : BudgetOn support := budgetOn_face support (fun _ h => h) (by 
 
 end OMA.MDO4.PairedPureCycles
 
-namespace OMA.MDO4.HessianReferenceSigns
-
-open scoped BigOperators Matrix Polynomial Topology
-
-open Filter Matrix Polynomial Set
-
-private theorem coeff_at_nullity_ne_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ) (hA : A.IsSymm) : A.charpoly.coeff (Fintype.card ι - A.rank) ≠ 0 := by
-  classical
-  let h : A.IsHermitian := Matrix.isHermitian_iff_isSymm.mpr hA
-  let z := Finset.univ.filter (fun i => h.eigenvalues i = 0)
-  let nz := Finset.univ.filter (fun i => h.eigenvalues i ≠ 0)
-  have hc : z.card = Fintype.card ι - A.rank := by
-    rw [h.rank_eq_card_non_zero_eigs, ← Fintype.card_subtype_compl, Fintype.card_subtype]
-    congr 1
-    ext i
-    simp [z]
-  let f (i : ι) : ℝ[X] := X - C (h.eigenvalues i)
-  have hsplit : (∏ i, f i) = (∏ i ∈ z, f i) * ∏ i ∈ nz, f i := by
-    exact (Finset.prod_filter_mul_prod_filter_not Finset.univ (fun i => h.eigenvalues i = 0) f).symm
-  have hzero : (∏ i ∈ z, f i) = X ^ z.card := by
-    rw [← Finset.prod_const]
-    apply Finset.prod_congr rfl
-    intro i hi
-    have hz : h.eigenvalues i = 0 := (Finset.mem_filter.mp hi).2
-    simp [f, hz]
-  have he : A.charpoly = ∏ i, f i := by
-    simpa [f] using h.charpoly_eq
-  rw [← hc, he, hsplit, hzero, Polynomial.coeff_X_pow_mul', if_pos (le_refl _), Nat.sub_self]
-  rw [Polynomial.coeff_zero_eq_eval_zero, ← Polynomial.coe_evalRingHom, map_prod]
-  apply Finset.prod_ne_zero_iff.mpr
-  intro i hi
-  have hn : h.eigenvalues i ≠ 0 := (Finset.mem_filter.mp hi).2
-  simp [f, hn]
-
-private theorem coeff_two_eq_sum (A : Matrix (Fin 14) (Fin 14) ℝ) :
-    A.charpoly.coeff 2 = ∑ s ∈ (Finset.univ : Finset (Fin 14)).powersetCard 12,
-      (A.submatrix (Subtype.val : s → Fin 14) (Subtype.val : s → Fin 14)).det := by
-  have h := Matrix.charpoly_coeff_eq_sum_minors A 12 (by simp)
-  norm_num at h
-  exact h
-
-private theorem continuous_coeff_two {E : Type*} [TopologicalSpace E]
-    (A : E → Matrix (Fin 14) (Fin 14) ℝ) (hA : Continuous A) :
-    Continuous (fun x => (A x).charpoly.coeff 2) := by
-  simp_rw [coeff_two_eq_sum]
-  apply continuous_finsetSum _
-  intro s _
-  rw [show (fun x => ((A x).submatrix (Subtype.val : s → Fin 14) (Subtype.val : s → Fin 14)).det) =
-      fun x => ∑ σ : Equiv.Perm s, (Equiv.Perm.sign σ : ℤ) * ∏ i, A x (σ i) i by
-    funext x
-    rw [Matrix.det_apply']
-    rfl]
-  exact continuous_finsetSum _ fun σ _ => continuous_const.mul <|
-    continuous_finsetProd _ fun i _ => (continuous_apply (i : Fin 14)).comp <|
-      (continuous_apply (σ i : Fin 14)).comp hA
-
-theorem exists_negative_minor_on_preconnected {E : Type*} [TopologicalSpace E]
-    (A : E → Matrix (Fin 14) (Fin 14) ℝ) (hA : Continuous A) {S : Set E} (hS : IsPreconnected S)
-    (hSym : ∀ x ∈ S, (A x).IsSymm) (hRank : ∀ x ∈ S, (A x).rank = 12)
-    {x₀ x : E} (hx₀ : x₀ ∈ closure S) (hx : x ∈ S) (href : (A x₀).charpoly.coeff 2 < 0) :
-    ∃ e : Fin 12 ⊕ Fin 2 ≃ Fin 14, ((A x).submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)).det < 0 := by
-  let f (p : E) := (A p).charpoly.coeff 2
-  have hf : Continuous f := continuous_coeff_two A hA
-  have hnz (p : E) (hp : p ∈ S) : f p ≠ 0 := by
-    have h := coeff_at_nullity_ne_zero (A p) (hSym p hp)
-    simpa [f, hRank p hp] using h
-  have hnear : ∀ᶠ p in 𝓝 x₀, f p < 0 := (isOpen_Iio.preimage hf).mem_nhds href
-  obtain ⟨y, hyS, hyNeg⟩ := ((mem_closure_iff_frequently.mp hx₀).and_eventually hnear).exists
-  have hneg : f x < 0 := by
-    by_contra! hn
-    have h0 : (0 : ℝ) ∈ f '' S := (hS.image f hf.continuousOn).Icc_subset
-      ⟨y, hyS, rfl⟩ ⟨x, hx, rfl⟩ ⟨hyNeg.le, hn⟩
-    obtain ⟨p, hp, hf0⟩ := h0
-    exact hnz p hp hf0
-  change (A x).charpoly.coeff 2 < 0 at hneg
-  rw [coeff_two_eq_sum] at hneg
-  obtain ⟨s, hs, hMinor⟩ : ∃ s ∈ (Finset.univ : Finset (Fin 14)).powersetCard 12,
-      ((A x).submatrix (Subtype.val : s → Fin 14) (Subtype.val : s → Fin 14)).det < 0 := by
-    by_contra! hbad
-    exact hneg.not_ge (Finset.sum_nonneg hbad)
-  have hsc : s.card = 12 := (Finset.mem_powersetCard.mp hs).2
-  let e₁ : Fin 12 ≃ s := (Finset.equivFinOfCardEq hsc).symm
-  let e₂ : Fin 2 ≃ {i : Fin 14 // i ∉ s} := (Fintype.equivFinOfCardEq (by
-    rw [Fintype.card_subtype_compl, Fintype.card_coe, Fintype.card_fin, hsc])).symm
-  refine ⟨(e₁.sumCongr e₂).trans (Equiv.sumCompl (· ∈ s)), ?_⟩
-  change ((A x).submatrix (Subtype.val ∘ e₁) (Subtype.val ∘ e₁)).det < 0
-  rw [← Matrix.submatrix_submatrix, Matrix.det_submatrix_equiv_self]
-  exact hMinor
-
-end OMA.MDO4.HessianReferenceSigns
-
-namespace OMA.MDO4.HessianMatchingFamily
-
-open Matrix Polynomial Filter QuadraticForm Set SpectralMatching SpectralCubic
-
-open SpectralTangent (heightScore)
-
-open SpectralRootOrder (clearedHessian)
-
-open scoped Matrix Polynomial Topology
-
-private abbrev Curve := Fin 14 → ℝ[X]
-
-private theorem eval_quadratic (t : ℝ) (g : Curve) :
-    evalRingHom t (quadratic g) = quadratic (evalRingHom t ∘ g) := by
-  simp only [quadratic, SpectralEliminant.map_polar]
-  congr 1
-  funext i
-  simp [ones]
-
-theorem eval_cleared (g : Curve) (t : ℝ) :
-    (clearedHessian g).map (evalRingHom t) =
-      let v := evalRingHom t ∘ g
-      hessian (cubic v • ones - (3 * quadratic v) • v) := by
-  rw [clearedHessian, SpectralEliminant.map_hessian]
-  congr 1
-  funext i
-  have hc : evalRingHom t (cubic g) = cubic (evalRingHom t ∘ g) :=
-    SpectralEliminant.map_polar (evalRingHom t) g g g
-  simp only [Function.comp_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ones, mul_one,
-    map_sub, map_mul, map_ofNat, hc, eval_quadratic]
-
-section Family
-
-variable {B : Type*} [TopologicalSpace B] [PreconnectedSpace B]
-
-end Family
-
-end OMA.MDO4.HessianMatchingFamily
-
-namespace OMA.MDO4.HessianRadialFamily
-
-open scoped BigOperators Matrix Polynomial Topology
-
-open Matrix Polynomial SpectralCubic QuadraticForm Filter Set
-
-open BlockGapCoordinates (exceptionalInt ordinaryInt)
-
-open SpectralMatching (basisIndex hessian)
-
-open SpectralRootOrder (clearedHessian)
-
-open SpectralTangent (heightScore)
-
-open CrossedScalePolynomial (scale)
-
-open SectionPolynomial (Term value)
-
-variable {s : ℕ}
-
-def gap {R : Type*} [CommRing R] (axes : Fin s → Fin 13) (x : Fin s → R) (i : Fin 14) : R :=
-  (exceptionalInt (basisIndex i) : R) + ∑ j, x j * (ordinaryInt (axes j) (basisIndex i) : R)
-
-theorem eval_section_gap {R : Type*} [CommRing R] (axes : Fin s → Fin 13) (x : Fin s → R) :
-    MvPolynomial.eval₂Hom (Int.castRingHom R) x ∘ SpectralCoefficientBound.sectionGap axes = gap axes x := by
-  funext i
-  simp only [gap, SpectralCoefficientBound.sectionGap, Function.comp_apply, map_add, map_sum,
-    map_mul, MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X', Int.coe_castRingHom]
-
-theorem map_gap {R T : Type*} [CommRing R] [CommRing T] (f : R →+* T)
-    (axes : Fin s → Fin 13) (x : Fin s → R) : f ∘ gap axes x = gap axes (f ∘ x) := by
-  funext i
-  simp [gap, map_sum, Function.comp_apply]
-
-noncomputable def clearedReal (g : Fin 14 → ℝ) : Matrix (Fin 14) (Fin 14) ℝ :=
-  hessian (cubic g • ones - (3 * quadratic g) • g)
-
-end OMA.MDO4.HessianRadialFamily
-
 namespace OMA.MDO4.SixRow96Radial
 
 open scoped BigOperators Matrix Polynomial
@@ -41331,604 +40361,439 @@ abbrev axes : Fin 6 ↪ Fin 13 := SixSectionData.axes 96
 
 abbrev terms : List (Term 6) := SixSectionData.terms 96
 
-def moving : Finset (Fin 6) := {3,4,5}
-
-def coefficients (k j : Fin 5) : ℤ :=
-  (Nat.choose 5 (k.val+1) : ℤ) - (Nat.choose j.val (k.val+1) : ℤ)
-
-def weight (k : Fin 5) (j : ℕ) : ℤ := if h : j < 5 then coefficients k ⟨j,h⟩ else 0
-
-def weighted (k : Fin 5) (l : List (Term 6)) : List (Term 6) :=
-  l.map fun t => ⟨weight k (degree moving t)*t.coefficient,t.powers⟩
-
-abbrev wTable (k : Fin 5) := weighted k terms
-
-noncomputable def radial (x : Fin 6 → ℝ) : ℝ[X] := CrossedScalePolynomial.polynomial moving terms x
-
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-theorem degree_bound : ∀ t ∈ terms, degree moving t ≤ 5 := by decide +kernel
-
-theorem natDegree_le (x : Fin 6 → ℝ) : (radial x).natDegree ≤ 5 :=
-  CrossedScalePolynomial.natDegree_le _ _ _ _ degree_bound
-
-theorem eval_radial (x : Fin 6 → ℝ) (t : ℝ) : (radial x).eval t = value (scale moving x t) terms :=
-  CrossedScalePolynomial.eval_polynomial _ _ _ _
-
-theorem coeff_radial (x : Fin 6 → ℝ) (j : ℕ) : (radial x).coeff j = value x (slice moving terms j) :=
-  CrossedScalePolynomial.coeff_polynomial _ _ _ _
-
-private theorem value_weighted (x : Fin 6 → ℝ) (k : Fin 5) (l : List (Term 6)) :
-    value x (weighted k l) = ∑ j : Fin 5, (coefficients k j : ℝ)*value x (slice moving l j.val) := by
-  induction l with
-  | nil => simp [weighted,value,slice]
-  | cons t l ih =>
-    let d := degree moving t
-    let y := (t.coefficient : ℝ)*∏ i, x i^t.powers i
-    have hs (j : Fin 5) : value x (slice moving (t::l) j.val) =
-        (if d = j.val then y else 0)+value x (slice moving l j.val) := by
-      by_cases h : d = j.val <;> simp [slice,← show d = degree moving t from rfl,h,y,value]
-    simp_rw [hs,mul_add,Finset.sum_add_distrib,← ih]
-    have he : (∑ j : Fin 5, (coefficients k j : ℝ)*(if d = j.val then y else 0)) = (weight k d : ℝ)*y := by
-      by_cases hd : d < 5
-      · let j₀ : Fin 5 := ⟨d,hd⟩
-        rw [Finset.sum_eq_single j₀]
-        · simp [weight,hd,j₀]
-        · intro j _ hj
-          have hn : d ≠ j.val := fun he => hj (Fin.ext he.symm)
-          simp [hn]
-        · simp
-      · rw [Finset.sum_eq_zero]
-        · simp [weight,hd]
-        · intro j _
-          have hn : d ≠ j.val := fun he => hd (he ▸ j.isLt)
-          simp [hn]
-    rw [he]
-    simp [weighted,value,d,y,Int.cast_mul,mul_assoc]
-
-theorem value_wTable (x : Fin 6 → ℝ) (k : Fin 5) :
-    value x (wTable k) = ∑ j : Fin 5, (coefficients k j : ℝ)*(radial x).coeff j.val := by
-  simp_rw [coeff_radial]
-  exact value_weighted x k terms
-
-private theorem eval_formula (x : Fin 6 → ℝ) (t : ℝ) :
-    (radial x).eval t = (radial x).coeff 0+(radial x).coeff 1*t+(radial x).coeff 2*t^2+
-      (radial x).coeff 3*t^3+(radial x).coeff 4*t^4+(radial x).coeff 5*t^5 := by
-  rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le (natDegree_le x))]
-  norm_num [Finset.sum_range_succ]
-
-theorem derivative_one (x : Fin 6 → ℝ) :
-    (radial x).derivative.eval 1 = 5*(radial x).eval 1-value x (wTable 0) := by
-  rw [value_wTable,eval_formula]
-  conv_lhs => rw [(radial x).as_sum_range_C_mul_X_pow' (Nat.lt_succ_of_le (natDegree_le x))]
-  norm_num [Finset.sum_range_succ,Fin.sum_univ_five,coefficients,Nat.choose,derivative_add]
-  ring
-
-theorem leading_at_root (x : Fin 6 → ℝ) (hz : (radial x).eval 1 = 0) :
-    (radial x).coeff 5 = -value x (wTable 4) := by
-  rw [eval_formula] at hz
-  rw [value_wTable]
-  norm_num [Fin.sum_univ_five,coefficients,Nat.choose] at hz ⊢
-  linarith only [hz]
-
-theorem extrapolate (x : Fin 6 → ℝ) (u : ℝ) :
-    (1+u)^5*(radial x).eval 1-(radial x).eval (1+u) =
-      ∑ k : Fin 5, u^(k.val+1)*value x (wTable k) := by
-  simp_rw [value_wTable,eval_formula]
-  norm_num [Fin.sum_univ_five,coefficients,Nat.choose]
-  ring
-
-theorem scale_iterated {R : Type*} [CommRing R] (x : Fin 6 → R) (t u : R) :
-    scale moving (scale moving x t) u = scale moving x (u*t) := by
-  funext i
-  by_cases hi : i ∈ moving <;> simp [scale,hi,mul_assoc]
-
-private theorem extrapolate_pos (x : Fin 6 → ℝ) (h : ∀ k, 0 < value x (wTable k)) {u : ℝ} (hu : 0 < u) :
-    0 < (1+u)^5*(radial x).eval 1-(radial x).eval (1+u) := by
-  rw [extrapolate]
-  exact Finset.sum_pos (fun k _ => mul_pos (pow_pos hu _) (h k)) Finset.univ_nonempty
-
-theorem simple_unique (x : Fin 6 → ℝ) (hz : (radial x).eval 1 = 0)
-    (hs : ∀ t : ℝ, 0 < t → t ≤ 1 → ∀ k, 0 < value (scale moving x t) (wTable k)) :
-    (radial x).derivative.eval 1 < 0 ∧
-    (∀ t : ℝ, 0 < t → t < 1 → 0 < (radial x).eval t) ∧
-    (∀ t : ℝ, 1 < t → (radial x).eval t < 0) := by
-  have h₁ : ∀ k, 0 < value x (wTable k) := by simpa [CrossedScalePolynomial.scale_one] using hs 1 zero_lt_one le_rfl
-  refine ⟨?_,?_,?_⟩
-  · rw [derivative_one,hz]
-    linarith only [h₁ 0]
-  · intro t ht ht₁
-    have hst : 0 < 1/t-1 := sub_pos.mpr ((one_lt_div ht).2 ht₁)
-    have h := extrapolate_pos _ (hs t ht ht₁.le) hst
-    have he (u : ℝ) : (radial (scale moving x t)).eval u = (radial x).eval (u*t) := by
-      rw [eval_radial,eval_radial,scale_iterated]
-    rw [show 1+(1/t-1) = 1/t by ring, he 1, he (1/t), one_mul, one_div_mul_cancel ht.ne', hz, sub_zero] at h
-    exact (mul_pos_iff_of_pos_left (pow_pos (one_div_pos.mpr ht) _)).mp h
-  · intro t ht
-    have h := extrapolate_pos x h₁ (sub_pos.mpr ht)
-    rw [show 1+(t-1) = t by ring,hz,mul_zero,zero_sub] at h
-    exact neg_pos.mp h
-
-def chi (x : Fin 6 → ℝ) : ℝ := x 0^2+x 1^2+x 2^2-2*(x 0*x 1+x 0*x 2+x 1*x 2)
-
-def crossedMass (x : Fin 6 → ℝ) : ℝ := x 3*x 4*x 5*(x 3*x 4+x 3*x 5+x 4*x 5)
-
-private def chiExpr : Expr 6 :=
-  let a := coordinate 0
-  let b := coordinate 1
-  let c := coordinate 2
-  sub (.add (.add (power a 2) (power b 2)) (power c 2))
-    (.mul (constant 2) (.add (.add (.mul a b) (.mul a c)) (.mul b c)))
-
-private def massExpr : Expr 6 :=
-  let d := coordinate 3
-  let e := coordinate 4
-  let f := coordinate 5
-  .mul (.mul (.mul d e) f) (.add (.add (.mul d e) (.mul d f)) (.mul e f))
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-theorem coeff_five (x : Fin 6 → ℝ) : (radial x).coeff 5 = crossedMass x*chi x := by
-  rw [coeff_radial]
-  have h := SectionExpression.value_eq_of_checkMixedSlices ![2,2,2,2,2,2] 12
-    (.table (slice moving terms 5)) (.mul massExpr chiExpr) (by decide +kernel) x
-  simpa [massExpr,chiExpr,Expr.value,crossedMass,chi,FiveChamberCoordinates.power_value] using h
-
-private def constantExpr : Expr 6 := power (.mul (.mul (.add (constant 1) (coordinate 0))
-  (.add (constant 1) (coordinate 1))) (.add (constant 1) (coordinate 2))) 3
-
-set_option maxRecDepth 30000 in
-set_option maxHeartbeats 0 in
-theorem coeff_zero (x : Fin 6 → ℝ) : (radial x).coeff 0 = ((1+x 0)*(1+x 1)*(1+x 2))^3 := by
-  rw [coeff_radial]
-  have h := SectionExpression.value_eq_of_checkMixedSlices ![3,3,3,0,0,0] 14
-    (.table (slice moving terms 0)) constantExpr (by decide +kernel) x
-  simpa [constantExpr,Expr.value,FiveChamberCoordinates.power_value] using h
-
 end OMA.MDO4.SixRow96Radial
 
-namespace OMA.MDO4.SixRow96ChartsData
+namespace OMA.MDO4.SixRow96ChartGeometry
 
 open scoped Matrix
 
-open SectionPolynomial (Term)
+open LaurentSection (Represents)
 
-private def numerator0 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![1, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 1, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 1, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 1, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 1]⟩]]
+open SectionPolynomial (value)
 
-private def numerator1 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![1, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 1, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 1, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 1, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 1]⟩]]
+abbrev Vec := Fin 6 → ℝ
 
-private def numerator2 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![1, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t189,
-  [⟨1, ![0, 0, 1, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t233,
-  [⟨1, ![0, 0, 0, 0, 0, 1]⟩]]
+def cap (a b d : ℝ) : ℝ := (1+a)*(1+b)+d*(1-a*b)
 
-private def numerator3 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![1, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t189,
-  OMA.MDO4.PackedProofTables.read ![3,2,2,1,1,1] 10 0x50101080000000d,
-  [⟨1, ![0, 0, 0, 1, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t233,
-  OMA.MDO4.PackedProofTables.read ![4,2,2,1,1,2] 13 0x5151010133333180508080801]
+def Capped (x : Vec) : Prop :=
+  0 < cap (x 1) (x 2) (x 3) ∧ 0 < cap (x 0) (x 1) (x 4) ∧ 0 < cap (x 0) (x 2) (x 5)
 
-private def numerator4 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![0, 1, 0, 0, 0, 0]⟩,
-    ⟨1, ![1, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![0, 1, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.read ![1,3,2,1,1,1] 4 0x508000d,
-  OMA.MDO4.PackedProofTables.read ![1,4,2,2,1,1] 7 0x13330535101003,
-  OMA.MDO4.PackedProofTables.read ![2,3,1,1,2,1] 5 0x508051003,
-  OMA.MDO4.PackedProofTables.read ![2,4,2,1,1,2] 12 0x131805080813330535101003]
+end OMA.MDO4.SixRow96ChartGeometry
 
-def numerator : Fin 5 → Fin 6 → List (Term 6) := ![numerator0, numerator1, numerator2, numerator3, numerator4]
+namespace OMA.MDO4.Paired96Simplex
 
-private def denominator0 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![1, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![0, 1, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩,
-    ⟨1, ![0, 0, 1, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩]]
-
-private def denominator1 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t188,
-  OMA.MDO4.PackedProofTables.t187,
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩]]
-
-private def denominator2 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t188,
-  OMA.MDO4.PackedProofTables.t187,
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t431,
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩]]
-
-private def denominator3 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t188,
-  OMA.MDO4.PackedProofTables.read ![4,2,2,1,1,1] 12 0xa061f06060181000d,
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.t431,
-  OMA.MDO4.PackedProofTables.read ![3,1,2,1,1,2] 4 0xa0015]
-
-private def denominator4 : Fin 6 → List (Term 6) := ![
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  [⟨1, ![0, 0, 0, 0, 0, 0]⟩],
-  OMA.MDO4.PackedProofTables.read ![1,2,2,1,1,1] 4 0xd,
-  OMA.MDO4.PackedProofTables.read ![1,4,2,2,1,1] 6 0xa061f0125,
-  OMA.MDO4.PackedProofTables.read ![2,3,1,1,2,1] 8 0x182000108,
-  OMA.MDO4.PackedProofTables.read ![2,4,2,1,1,2] 14 0xa01160181000a061f0125]
-
-def denominator : Fin 5 → Fin 6 → List (Term 6) := ![denominator0, denominator1, denominator2, denominator3, denominator4]
-
-def box : Fin 5 → Fin 6 → ℕ := ![![3, 3, 3, 2, 2, 2], ![9, 3, 3, 2, 2, 2], ![16, 5, 3, 2, 2, 2], ![26, 10, 5, 2, 2, 2], ![7, 28, 7, 2, 2, 2]]
-
-def bits : Fin 5 → ℕ := ![21, 26, 32, 47, 49]
-
-end OMA.MDO4.SixRow96ChartsData
-
-namespace OMA.MDO4.SixRow96Packed
+open Matrix
 
 open scoped BigOperators Matrix
 
-open SectionExpression (Expr)
+open SixRow96ChartGeometry (Vec Capped cap)
 
-open SectionPolynomial (Term value)
+def vertices : Fin 4 → Fin 4 → Fin 3 → ℕ :=
+  ![![![0,0,0],![2,0,0],![1,1,0],![1,1,1]],
+    ![![2,0,0],![2,2,0],![1,1,0],![1,1,1]],
+    ![![2,0,0],![2,2,0],![2,1,1],![1,1,1]],
+    ![![2,2,0],![2,2,2],![2,1,1],![1,1,1]]]
 
-open LaurentSection (Chart Represents scalarProduct)
+def total (w : Fin 4 → ℝ) : ℝ := 2 * ∑ i, w i
 
-open SixRow96ChartsData (numerator denominator box bits)
+def coordinate (j : Fin 4) (w : Fin 4 → ℝ) (i : Fin 3) : ℝ := ∑ k, w k * vertices j k i
 
-open SixRow96Radial (terms wTable weighted)
+def first : Fin 3 → Fin 3 := ![1,0,0]
 
-private def basis (j i : Fin 12) : ℕ := if i = j then 1 else 0
+def second : Fin 3 → Fin 3 := ![2,1,2]
 
-private abbrev numIndex : Fin 6 → Fin 12 := Fin.castAdd 6
+def threshold : Fin 3 → Fin 4 := ![3,1,2]
 
-private abbrev denIndex : Fin 6 → Fin 12 := Fin.natAdd 6
+def capNumerator (j : Fin 4) (w : Fin 4 → ℝ) (i : Fin 3) : ℝ :=
+  coordinate j w (first i) + coordinate j w (second i)
 
-def chart (c : Fin 5) : Chart 6 6 12 where
-  factor := Fin.append (m := 6) (n := 6) (fun i => Expr.table (numerator c i)) (fun i => Expr.table (denominator c i))
-  numerator i := basis (numIndex i)
-  denominator i := basis (denIndex i)
+def numerator (j : Fin 4) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (i : Fin 6) : ℝ :=
+  Fin.addCases (coordinate j w) (fun k => if threshold k ≤ j then total w * t k else t k) i
 
-def degrees : Fin 6 → ℕ := ![3,3,3,2,2,2]
+def denominator (j : Fin 4) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (i : Fin 6) : ℝ :=
+  Fin.addCases (fun k => total w-coordinate j w k)
+    (fun k => if threshold k ≤ j then capNumerator j w k+(capNumerator j w k-total w)*t k else 1) i
 
-def clearing : Fin 12 → ℕ := Fin.append (m := 6) (n := 6) (fun _ => 0) degrees
+private theorem vertex_cap (j : Fin 4) (i : Fin 4) (k : Fin 3) (h : threshold k ≤ j) :
+    2 ≤ vertices j i (first k)+vertices j i (second k) := by
+  revert j i k
+  decide +kernel
 
-def cacheCaps : Fin 12 → ℕ := Fin.append degrees degrees
+theorem total_le_cap (j : Fin 4) (w : Fin 4 → ℝ) (k : Fin 3) (hw : ∀ i, 0 ≤ w i)
+    (h : threshold k ≤ j) : total w ≤ capNumerator j w k := by
+  unfold capNumerator coordinate total
+  rw [mul_comm,Finset.sum_mul,← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro l _
+  rw [← mul_add]
+  exact mul_le_mul_of_nonneg_left (by exact_mod_cast vertex_cap j l k h) (hw l)
 
-def lower (k : Fin 5) : List (Term 6) := ⟨-1,![0,0,1,0,0,0]⟩ :: wTable k
+private theorem affine_cover (A B C : ℝ) (hAB : B ≤ A) (hBC : C ≤ B) (hC : 0 ≤ C) (hA : A ≤ 1) :
+    ∃ j : Fin 4, ∃ w : Fin 4 → ℝ, (∀ i, 0 ≤ w i) ∧ total w = 2 ∧
+      ∀ i, coordinate j w i = 2*(![A,B,C] : Fin 3 → ℝ) i := by
+  by_cases h₁ : A+B ≤ 1
+  · refine ⟨0, ![1-A-B,A-B,2*(B-C),2*C], ?_, ?_, ?_⟩
+    · intro i
+      fin_cases i
+      · exact (by linarith only [h₁] : 0 ≤ 1-A-B)
+      · exact sub_nonneg.mpr hAB
+      · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sub_nonneg.mpr hBC)
+      · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hC
+    · simp [total,Fin.sum_univ_four]; ring
+    · intro i; fin_cases i <;> simp [coordinate,vertices,Fin.sum_univ_four] <;> ring
+  · by_cases h₂ : A+C ≤ 1
+    · refine ⟨1, ![A-B,A+B-1,2*(1-A-C),2*C], ?_, ?_, ?_⟩
+      · intro i
+        fin_cases i
+        · exact sub_nonneg.mpr hAB
+        · exact sub_nonneg.mpr (le_of_lt (lt_of_not_ge h₁))
+        · exact (by linarith only [h₂] : 0 ≤ 2*(1-A-C))
+        · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hC
+      · simp [total,Fin.sum_univ_four]; ring
+      · intro i; fin_cases i <;> simp [coordinate,vertices,Fin.sum_univ_four] <;> ring
+    · by_cases h₃ : B+C ≤ 1
+      · refine ⟨2, ![1-B-C,B-C,2*(A+C-1),2*(1-A)], ?_, ?_, ?_⟩
+        · intro i
+          fin_cases i
+          · exact (by linarith only [h₃] : 0 ≤ 1-B-C)
+          · exact sub_nonneg.mpr hBC
+          · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sub_nonneg.mpr (le_of_lt (lt_of_not_ge h₂)))
+          · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sub_nonneg.mpr hA)
+        · simp [total,Fin.sum_univ_four]; ring
+        · intro i; fin_cases i <;> simp [coordinate,vertices,Fin.sum_univ_four] <;> ring
+      · refine ⟨3, ![B-C,B+C-1,2*(A-B),2*(1-A)], ?_, ?_, ?_⟩
+        · intro i
+          fin_cases i
+          · exact sub_nonneg.mpr hBC
+          · exact sub_nonneg.mpr (le_of_lt (lt_of_not_ge h₃))
+          · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sub_nonneg.mpr hAB)
+          · exact mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sub_nonneg.mpr hA)
+        · simp [total,Fin.sum_univ_four]; ring
+        · intro i; fin_cases i <;> simp [coordinate,vertices,Fin.sum_univ_four] <;> ring
 
-private theorem lower_value (k : Fin 5) (x : Fin 6 → ℝ) : value x (lower k) = value x (wTable k)-x 2 := by
-  simp [lower,value,Fin.prod_univ_six,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.cons_val_two,Matrix.cons_val_three,Matrix.cons_val_four]
+private noncomputable def normalized (x : ℝ) : ℝ := x/(1+x)
+
+private theorem normalized_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : normalized a ≤ normalized b := by
+  unfold normalized
+  apply (div_le_div_iff₀ (by positivity : 0 < 1+a) (by linarith : 0 < 1+b)).mpr
+  linarith only [hab]
+
+private theorem normalized_lt_one (a : ℝ) (ha : 0 ≤ a) : normalized a < 1 := by
+  unfold normalized
+  exact (div_lt_one (by positivity)).mpr (by linarith)
+
+private theorem normalized_nonneg (a : ℝ) (ha : 0 ≤ a) : 0 ≤ normalized a :=
+  div_nonneg ha (by positivity)
+
+private theorem normalized_cap (a b z : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : 0 < cap a b z) :
+    0 < 1+z*(1-normalized a-normalized b) := by
+  have pa : 0 < 1+a := by positivity
+  have pb : 0 < 1+b := by positivity
+  have he : (1+a)*(1+b)*(1+z*(1-normalized a-normalized b)) = cap a b z := by
+    unfold normalized cap
+    field_simp [pa.ne',pb.ne']
+    ring
+  exact pos_of_mul_pos_right (he.symm ▸ h) (mul_nonneg pa.le pb.le)
+
+private theorem cross_lift (s l z : ℝ) (hs : 0 < s) (hl : s ≤ l) (hz : 0 ≤ z)
+    (hc : 0 < s + (s-l)*z) : ∃ t, 0 ≤ t ∧ 0 < l+(l-s)*t ∧ z*(l+(l-s)*t)=s*t := by
+  let t := l*z/(s+(s-l)*z)
+  have hp := hs.trans_le hl
+  have ht : 0 ≤ t := div_nonneg (mul_nonneg hp.le hz) hc.le
+  have he : t*(s+(s-l)*z) = l*z := div_mul_cancel₀ _ hc.ne'
+  refine ⟨t,ht,add_pos_of_pos_of_nonneg hp (mul_nonneg (sub_nonneg.mpr hl) ht),?_⟩
+  linear_combination -he
+
+theorem cover (x : Vec) (hx : ∀ i, 0 ≤ x i) (ho : x 2 ≤ x 1 ∧ x 1 ≤ x 0) (hc : Capped x) :
+    ∃ j : Fin 4, ∃ w : Fin 4 → ℝ, ∃ t : Fin 3 → ℝ,
+      (∀ i, 0 ≤ w i) ∧ total w = 2 ∧ (∀ i, 0 ≤ t i) ∧
+      ∀ i, 0 < denominator j w t i ∧ x i*denominator j w t i = numerator j w t i := by
+  let y : Fin 3 → ℝ := fun i => normalized (x (Fin.castAdd 3 i))
+  obtain ⟨j,w,hw,hS,hcoord⟩ := affine_cover (y 0) (y 1) (y 2)
+    (normalized_mono (hx _) ho.2) (normalized_mono (hx _) ho.1) (normalized_nonneg _ (hx _))
+    (normalized_lt_one _ (hx _)).le
+  have hcoord' (i : Fin 3) : coordinate j w i = 2*y i := by
+    rw [hcoord]
+    fin_cases i <;> rfl
+  have hc' (i : Fin 3) : 0 < 1+x (Fin.natAdd 3 i)*(1-y (first i)-y (second i)) := by
+    fin_cases i
+    · exact normalized_cap _ _ _ (hx _) (hx _) hc.1
+    · exact normalized_cap _ _ _ (hx _) (hx _) hc.2.1
+    · exact normalized_cap _ _ _ (hx _) (hx _) hc.2.2
+  have hL (i : Fin 3) : capNumerator j w i = 2*(y (first i)+y (second i)) := by
+    unfold capNumerator
+    rw [hcoord',hcoord']
+    ring
+  have hval (i : Fin 3) : ∃ t : ℝ, 0 ≤ t ∧
+      0 < (if threshold i ≤ j then capNumerator j w i+(capNumerator j w i-total w)*t else 1) ∧
+      x (Fin.natAdd 3 i)*(if threshold i ≤ j then capNumerator j w i+(capNumerator j w i-total w)*t else 1) =
+        (if threshold i ≤ j then total w*t else t) := by
+    by_cases h : threshold i ≤ j
+    · simp only [if_pos h]
+      have hy : 0 < total w+(total w-capNumerator j w i)*x (Fin.natAdd 3 i) := by
+        rw [hS,hL]
+        linarith only [hc' i]
+      exact cross_lift _ _ _ (by rw [hS]; norm_num) (total_le_cap j w i hw h) (hx _) hy
+    · exact ⟨x (Fin.natAdd 3 i),hx _,by simp [h],by simp [h]⟩
+  choose t ht hden hnum using hval
+  refine ⟨j,w,t,hw,hS,ht,?_⟩
+  intro i
+  refine Fin.addCases (m := 3) (n := 3) ?_ (fun k => ?_) i
+  swap
+  · simpa only [denominator,numerator,Fin.addCases_right] using And.intro (hden k) (hnum k)
+  intro k
+  have hk : 0 < 1+x (Fin.castAdd 3 k) := by have := hx (Fin.castAdd 3 k); positivity
+  simp only [denominator,numerator,Fin.addCases_left]
+  change 0 < total w-coordinate j w k ∧ x (Fin.castAdd 3 k)*(total w-coordinate j w k) = coordinate j w k
+  rw [hS,hcoord']
+  refine ⟨by linarith only [normalized_lt_one _ (hx (Fin.castAdd 3 k))], ?_⟩
+  dsimp [y,normalized]
+  field_simp [hk.ne']
   ring
 
-private theorem basis_value (c : Fin 5) (z : Fin 6 → ℝ) (j : Fin 12) :
-    scalarProduct (chart c) z (basis j) = ((chart c).factor j).value z := by
-  rw [scalarProduct,Finset.prod_eq_single j]
-  · simp [basis]
-  · intro i _ hi
-    simp [basis,hi]
-  · simp
+end OMA.MDO4.Paired96Simplex
 
-theorem represents_of_tables (c : Fin 5) (x z : Fin 6 → ℝ)
-    (h : ∀ i, 0 < value z (denominator c i) ∧ x i*value z (denominator c i) = value z (numerator c i)) :
-    Represents (chart c) x z := by
-  constructor
-  · intro i
-    change 0 < scalarProduct (chart c) z (basis (denIndex i))
-    rw [basis_value]
-    simpa only [chart,Fin.append_right,Expr.value] using (h i).1
-  · intro i
-    change _ * scalarProduct (chart c) z (basis (denIndex i)) = scalarProduct (chart c) z (basis (numIndex i))
-    rw [basis_value,basis_value]
-    simpa only [chart,Fin.append_right,Fin.append_left,Expr.value] using (h i).2
+namespace OMA.MDO4.Paired96Matching
 
-private theorem clearing_pos (c : Fin 5) (x z : Fin 6 → ℝ) (h : Represents (chart c) x z) :
-    0 < scalarProduct (chart c) z clearing := by
-  rw [scalarProduct,Fin.prod_univ_add (a := 6) (b := 6)]
-  simp only [clearing, Fin.append_left, Fin.append_right, pow_zero, Finset.prod_const_one, one_mul]
-  apply Finset.prod_pos
-  intro i _
-  have hp := h.positive i
-  change 0 < scalarProduct (chart c) z (basis (denIndex i)) at hp
-  rw [basis_value] at hp
-  exact pow_pos hp _
+open Matrix SpectralCubic
 
-set_option maxRecDepth 40000 in
-set_option maxHeartbeats 0 in
-private theorem degree_source : ∀ t ∈ terms, ∀ i, t.powers i ≤ degrees i := by decide +kernel
+open BlockGapCoordinates (exceptional exceptionalInt ordinary ordinaryInt)
 
-private theorem degree_lower (k : Fin 5) {t : Term 6} (ht : t ∈ lower k) : ∀ i, t.powers i ≤ degrees i := by
-  rcases List.mem_cons.mp ht with rfl | hm
-  · intro i
-    fin_cases i <;> decide
-  · obtain ⟨u,hu,rfl⟩ := List.mem_map.mp hm
-    exact degree_source u hu
+open BlockGapRelabel (Mat)
 
-private theorem bounds (c : Fin 5) (t : Term 6) (h : ∀ i, t.powers i ≤ degrees i) :
-    LaurentSection.termBound (chart c) clearing t := by
-  intro j
-  change (∑ i, basis (denIndex i) j*t.powers i) ≤ clearing j + ∑ i, basis (numIndex i) j*t.powers i
-  refine Fin.addCases (m := 6) (n := 6) ?_ ?_ j
-  · intro k
-    have hNe (i : Fin 6) : numIndex k ≠ denIndex i := by
-      intro he
-      have hh := congrArg Fin.val he
-      simp only [Fin.val_castAdd,Fin.val_natAdd] at hh
-      omega
-    simp only [basis,hNe,if_false,zero_mul,Finset.sum_const_zero,Nat.zero_le]
-  · intro k
-    have he : (∑ i : Fin 6, basis (denIndex i) (denIndex k)*t.powers i) = t.powers k := by
-      rw [Finset.sum_eq_single k]
-      · simp [basis]
-      · intro i _ hi
-        have hn : denIndex k ≠ denIndex i := fun hh => hi ((Fin.natAdd_injective 6 6 hh).symm)
-        simp only [basis,hn,if_false,zero_mul]
-      · simp
-    rw [he]
-    rw [show clearing (denIndex k) = degrees k from Fin.append_right _ _ _]
-    exact (h k).trans (Nat.le_add_right _ _)
+open PairedMatchingReference (rectangleValue scoreDiscriminant)
 
-def expression (c k : Fin 5) : Expr 6 := LaurentSection.cleared (chart c) clearing (lower k)
+open RelaxedOrders (permutation)
 
-def fast (c k : Fin 5) (x : Fin 6 → ℤ) : ℤ :=
-  LaurentFastValue.evaluateWithCaps (chart c) clearing (lower k) cacheCaps x
+open SixRow96Radial (axes)
 
-theorem fast_eq (c k : Fin 5) (x : Fin 6 → ℤ) : fast c k x = (expression c k).value x :=
-  LaurentFastValue.evaluateWithCaps_eq _ _ _ _ _
+open scoped Matrix BigOperators
 
-def check (c k : Fin 5) : Bool :=
-  SectionExpression.checkNonnegativeAtWith (box c) (bits c) (expression c k) (fast c k)
+def K {R : Type*} [CommRing R] (d e f : R) : R := 1+d+e+f+d*e+d*f+e*f
 
-theorem lower_bound_of_sign (c k : Fin 5) (x z : Fin 6 → ℝ)
-    (hn : 0 ≤ (expression c k).value z) (h : Represents (chart c) x z) : x 2 ≤ value x (wTable k) := by
-  rw [expression,LaurentSection.cleared_value _ _ _ x z h (fun t ht => bounds c t (degree_lower k ht))] at hn
-  have hp := (mul_nonneg_iff_of_pos_left (clearing_pos c x z h)).mp hn
-  rw [lower_value] at hp
-  exact sub_nonneg.mp hp
+def P {R : Type*} [CommRing R] (a b c d e f : R) : R :=
+  K d e f+(1+a)*(1+b)*(1+c)-1+a*d+b*f+c*e
 
-theorem lower_bound (c k : Fin 5) (hCheck : check c k = true) (x z : Fin 6 → ℝ)
-    (hz : ∀ i, 0 ≤ z i) (h : Represents (chart c) x z) : x 2 ≤ value x (wTable k) :=
-  lower_bound_of_sign c k x z (SectionExpression.nonneg_of_checkNonnegativeAtWith _ _ _ _ (fast_eq c k) hCheck z hz) h
+def delta {R : Type*} [CommRing R] (a b c d e f : R) : R :=
+  let A := K d e f*(K d e f+a*b+a+b+a*d+b*f)-P a b c d e f*(1+d+f)
+  let B := (a*d+d*e+d*f+d+e*f)*(b*f+d*e+d*f+e*f+f)
+  let C := ((1+a)*(1+b)+e)*(e-c)
+  (A-B-C)^2-4*B*C
 
-end OMA.MDO4.SixRow96Packed
+private def gap (x : Fin 6 → ℝ) (p : Fin 24) : ℝ := exceptional p + ∑ i, x i * ordinary (axes i) p
 
-namespace OMA.MDO4.SixRow96PackedReuse
+private def score (m : ℝ) (x : Fin 6 → ℝ) (p : Fin 24) : ℝ := m-gap x p
 
-open scoped BigOperators Matrix
+private theorem axes_eq : (axes : Fin 6 → Fin 13) = ![3,4,5,8,9,11] := by decide +kernel
 
-open SectionPolynomial (Term)
+private theorem gaps (a b c d e f : ℝ) : gap ![a,b,c,d,e,f] =
+    ![a+b+c+2,a+b+e+1,a+1,a+e+f+1,a,a+c+f+1,c+1,0,0,f,d,c+d+f+1,1,0,b+1,b,0,0,0,c,b+d+e+1,b+c+d+1,e,0] := by
+  funext p
+  fin_cases p <;>
+    simp only [gap,axes_eq,ordinary,ordinaryInt,exceptional,exceptionalInt,Fin.sum_univ_six,
+      Matrix.cons_val_succ',Matrix.cons_val_zero',Matrix.cons_val] <;> norm_num <;> ring
 
-open SectionExpression (Expr)
-
-open CrossedScalePolynomial (slice degree)
-
-open SixRow96Radial (moving terms weighted coefficients)
-
-open SixRow96Packed (chart clearing cacheCaps lower expression fast check)
-
-open SixRow96ChartsData (box bits)
-
-open PackedSignCertificate (checkBox place)
-
-private def exponents (c : LaurentSection.Chart 6 6 12) (t : Term 6) (j : Fin 12) : ℕ :=
-  clearing j+(∑ i, c.numerator i j*t.powers i)-(∑ i, c.denominator i j*t.powers i)
-
-private def factorProduct (c : Fin 5) (z : Fin 6 → ℤ) (t : Term 6) : ℤ :=
-  (LaurentSection.factors (chart c) (exponents (chart c) t)).value z
-
-private theorem cons_value (c : Fin 5) (z : Fin 6 → ℤ) (t : Term 6) (l : List (Term 6)) :
-    (LaurentSection.cleared (chart c) clearing (t::l)).value z =
-      t.coefficient*factorProduct c z t+(LaurentSection.cleared (chart c) clearing l).value z := by
-  change (FiveChamberCertificate.constant t.coefficient : Expr 6).value z * factorProduct c z t + _ = _
-  rw [FiveChamberCertificate.constant_value,Int.cast_id]
-
-private theorem weighted_cleared (c k : Fin 5) (z : Fin 6 → ℤ) (l : List (Term 6)) :
-    (LaurentSection.cleared (chart c) clearing (weighted k l)).value z =
-    ∑ j : Fin 5, coefficients k j*(LaurentSection.cleared (chart c) clearing (slice moving l j.val)).value z := by
-  induction l with
-  | nil => simp [weighted,slice,LaurentSection.cleared]
-  | cons t l ih =>
-    let d := degree moving t
-    let y := t.coefficient*factorProduct c z t
-    have hs (j : Fin 5) : (LaurentSection.cleared (chart c) clearing (slice moving (t::l) j.val)).value z =
-        (if d = j.val then y else 0)+(LaurentSection.cleared (chart c) clearing (slice moving l j.val)).value z := by
-      by_cases h : d = j.val <;> simp [slice,← show d = degree moving t from rfl,h,y,cons_value]
-    simp_rw [hs,mul_add,Finset.sum_add_distrib,← ih]
-    have he : (∑ j : Fin 5, coefficients k j*(if d = j.val then y else 0)) = SixRow96Radial.weight k d*y := by
-      by_cases hd : d < 5
-      · let j₀ : Fin 5 := ⟨d,hd⟩
-        rw [Finset.sum_eq_single j₀]
-        · simp [SixRow96Radial.weight,hd,j₀]
-        · intro j _ hj
-          have hn : d ≠ j.val := fun he => hj (Fin.ext he.symm)
-          simp [hn]
-        · simp
-      · rw [Finset.sum_eq_zero]
-        · simp [SixRow96Radial.weight,hd]
-        · intro j _
-          have hn : d ≠ j.val := fun he => hd (he ▸ j.isLt)
-          simp [hn]
-    rw [he]
-    simp only [weighted,List.map_cons,cons_value]
-    change _ * t.coefficient * factorProduct c z t + _ = _
-    simp only [d,y,mul_assoc]
-
-private def anchor : Term 6 := ⟨-1,![0,0,1,0,0,0]⟩
-
-private def packedPoint {n : ℕ} (d : Fin n → ℕ) (w : ℕ) (i : Fin n) : ℤ :=
-  ↑((1 : ℕ) <<< ((w+1)*place d i))
-
-private def evaluateSlice (c : Fin 5) (j : ℕ) (x : Fin 6 → ℤ) : ℤ :=
-  LaurentFastValue.evaluateWithCaps (chart c) clearing (slice moving terms j) cacheCaps x
-
-private def evaluateAnchor (c : Fin 5) (x : Fin 6 → ℤ) : ℤ :=
-  LaurentFastValue.evaluateWithCaps (chart c) clearing [anchor] cacheCaps x
-
-private def mix (k : Fin 5) (v : Fin 5 → ℤ) (vA : ℤ) : ℤ :=
-  vA+coefficients k 0*v 0+coefficients k 1*v 1+coefficients k 2*v 2+coefficients k 3*v 3+coefficients k 4*v 4
-
-private theorem mix_cleared (c k : Fin 5) (x : Fin 6 → ℤ) (l : List (Term 6)) :
-    mix k (fun j => (LaurentSection.cleared (chart c) clearing (slice moving l j.val)).value x)
-      ((LaurentSection.cleared (chart c) clearing [anchor]).value x) =
-      (LaurentSection.cleared (chart c) clearing (anchor::weighted k l)).value x := by
-  unfold mix
-  rw [cons_value c _ anchor [],cons_value c _ anchor (weighted k l),weighted_cleared,Fin.sum_univ_five]
-  have hn : (LaurentSection.cleared (chart c) clearing []).value x = 0 := by
-    simp only [LaurentSection.cleared,FiveChamberCertificate.constant_value,Int.cast_id]
-  have h0 : (0 : Fin 5).val = 0 := rfl
-  have h1 : (1 : Fin 5).val = 1 := rfl
-  have h2 : (2 : Fin 5).val = 2 := rfl
-  have h3 : (3 : Fin 5).val = 3 := rfl
-  have h4 : (4 : Fin 5).val = 4 := rfl
-  simp only [hn,add_zero,h0,h1,h2,h3,h4,add_assoc]
-
-private theorem mix_eq (c k : Fin 5) (x : Fin 6 → ℤ) :
-    mix k (fun j => evaluateSlice c j.val x) (evaluateAnchor c x) = fast c k x := by
-  simp only [evaluateSlice,evaluateAnchor,fast,LaurentFastValue.evaluateWithCaps_eq]
-  exact mix_cleared c k x terms
-
-private def force {α : Type*} (x : ℤ) (f : ℤ → α) : α :=
-  match x with
-  | .ofNat n => f (.ofNat n)
-  | .negSucc n => f (.negSucc n)
-
-@[simp] private theorem force_eq {α : Type*} (x : ℤ) (f : ℤ → α) : force x f = f x := by cases x <;> rfl
-
-private def gather {α : Type*} (c : Fin 5) (x : Fin 6 → ℤ) (next : (Fin 5 → ℤ) → ℤ → α) : α :=
-  force (evaluateSlice c 0 x) fun v0 =>
-  force (evaluateSlice c 1 x) fun v1 =>
-  force (evaluateSlice c 2 x) fun v2 =>
-  force (evaluateSlice c 3 x) fun v3 =>
-  force (evaluateSlice c 4 x) fun v4 =>
-  force (evaluateAnchor c x) fun vA => next ![v0,v1,v2,v3,v4] vA
-
-private theorem gather_eq {α : Type*} (c : Fin 5) (x : Fin 6 → ℤ) (next : (Fin 5 → ℤ) → ℤ → α) :
-    gather c x next = next (fun j => evaluateSlice c j.val x) (evaluateAnchor c x) := by
-  simp only [gather,force_eq]
-  congr 1
+private theorem basis (a b c d e f : ℝ) : gap ![a,b,c,d,e,f] ∘ SpectralMatching.basisIndex =
+    ![a+b+c+2,a+b+e+1,a+1,a+e+f+1,a,c+1,0,0,f,d,1,0,0,0] := by
+  rw [gaps]
   funext i
   fin_cases i <;> rfl
 
-def checkedSigns (c : Fin 5) : Bool :=
-  gather c (packedPoint (box c) (bits c)) fun v a =>
-    (List.finRange 5).all fun k => checkBox (box c) (bits c) (fun _ => mix k v a)
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 23000000 in
+private theorem invariants (a b c d e f : ℝ) :
+    quadratic (gap ![a,b,c,d,e,f] ∘ SpectralMatching.basisIndex) = 2*K d e f ∧
+    cubic (gap ![a,b,c,d,e,f] ∘ SpectralMatching.basisIndex) = 6*P a b c d e f := by
+  rw [basis]
+  constructor <;> simp [quadratic,cubic,polar,ones,K,P,SpectralMatching.hessian,
+    Matrix.mulVec,dotProduct,SpectralMatching.sum14] <;> ring
 
-def checkedBounds (c : Fin 5) : Bool := (List.finRange 5).all fun k =>
-  SectionExpression.checkBounds (box c) (bits c) (expression c k)
+private theorem height (A : Mat) (hA : A.rank ≤ 2) (m a b c d e f : ℝ)
+    (h : ∀ p, (products A p).re = score m ![a,b,c,d,e,f] p) : m*K d e f = P a b c d e f := by
+  have hs : (fun i => (coordinates A i).re) = m • (ones : Fin 14 → ℝ)-
+      gap ![a,b,c,d,e,f] ∘ SpectralMatching.basisIndex := by
+    funext i
+    simpa only [coordinates,ones,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,mul_one,Function.comp_apply,score]
+      using h (SpectralMatching.basisIndex i)
+  have hC := (real_constraints_of_rank_le_two A hA).1
+  obtain ⟨hK,hP⟩ := invariants a b c d e f
+  rw [hs,cubic_negShift,hK,hP] at hC
+  linarith only [hC]
 
-private theorem boundsAt (c k : Fin 5) (h : checkedBounds c = true) :
-    SectionExpression.checkBounds (box c) (bits c) (expression c k) = true :=
-  List.all_eq_true.mp h k (List.mem_finRange k)
+private def row : Equiv.Perm (Fin 4) := Equiv.swap 0 1
 
-private theorem check_const_eq {n : ℕ} (d : Fin n → ℕ) (w : ℕ) (f : (Fin n → ℤ) → ℤ)
-    (v : ℤ) (h : v = f (packedPoint d w)) : checkBox d w (fun _ => v) = checkBox d w f :=
-  congrArg (fun u => checkBox d w (fun _ => u)) h
+private def col : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2
 
-private theorem accepted {n : ℕ} (d : Fin n → ℕ) (w : ℕ) (e : Expr n) (f : (Fin n → ℤ) → ℤ)
-    (hb : SectionExpression.checkBounds d w e = true) (hs : checkBox d w f = true) :
-    SectionExpression.checkNonnegativeAtWith d w e f = true := by
-  simpa only [SectionExpression.checkBounds,SectionExpression.checkNonnegativeAtWith,hs,Bool.and_true] using hb
+private def index : Fin 24 → Fin 24 := ![14,15,0,1,21,20,8,9,2,3,23,22,6,7,12,13,18,19,11,10,17,16,4,5]
 
-theorem checked (c k : Fin 5) (hb : checkedBounds c = true) (hs : checkedSigns c = true) : check c k = true := by
-  let d := box c
-  let w := bits c
-  let x := packedPoint d w
-  let next (v : Fin 5 → ℤ) (a : ℤ) := (List.finRange 5).all fun k => checkBox d w (fun _ => mix k v a)
-  have hall := (gather_eq c x next).symm.trans hs
-  have hOne := List.all_eq_true.mp hall k (List.mem_finRange k)
-  have hh := check_const_eq d w (fast c k) _ (mix_eq c k x)
-  exact accepted d w (expression c k) (fast c k) (boundsAt c k hb) (hh.symm.trans hOne)
+private theorem index_correct : ∀ j, permutation (index j) =
+    BlockGapRelabel.relabelPerm row col (permutation j) := by decide +kernel
 
-private def perm : Equiv.Perm (Fin 6) := Equiv.swap 0 5
+private def rectangles (m a b c d e f : ℝ) : Fin 6 → ℝ :=
+  ![K d e f,K d e f+a*b+a+b+a*d+b*f-m*(1+d+f), (a*d+d*e+d*f+d+e*f),
+    b*f+d*e+d*f+e*f+f, -((1+a)*(1+b)+e), c-e]
 
-private def fixedBox (c : Fin 5) (i : Fin 6) : ℕ := if i = 5 then 2 else box c i
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 17000 in
+private theorem rectangles_eq (m a b c d e f : ℝ) (i : Fin 6) :
+    rectangleValue (score m ![a,b,c,d,e,f] ∘ index) i = rectangles m a b c d e f i := by
+  fin_cases i <;>
+    simp only [rectangles,PairedMatchingReference.rectangleValue,PairedMatchingReference.cellValue,
+      PairedMatchingReference.expansion,gaps,score,Matrix.cons_val_succ',Matrix.cons_val_zero',
+      Matrix.cons_val,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,index,Function.comp_apply,K] <;>
+    norm_num <;> ring
 
-private def tailBox (c : Fin 5) : Fin 5 → ℕ := fixedBox c ∘ perm.symm ∘ Fin.succ
+private theorem disc_eq (m a b c d e f : ℝ) (h : m*K d e f = P a b c d e f) :
+    scoreDiscriminant (score m ![a,b,c,d,e,f] ∘ index) = delta a b c d e f := by
+  simp only [scoreDiscriminant,rectangles_eq,rectangles,Matrix.cons_val]
+  have h' : K d e f*(K d e f+a*b+a+b+a*d+b*f-m*(1+d+f)) =
+      K d e f*(K d e f+a*b+a+b+a*d+b*f)-P a b c d e f*(1+d+f) := by
+    linear_combination -(1+d+f)*h
+  rw [h']
+  unfold PairedMatchingDiscriminant.discriminant delta
+  ring
 
-private def sliceBits (c : Fin 5) : ℕ := bits c+1
+theorem nonneg_of_matching (A : Mat) (hA : A.rank ≤ 2) (m : ℝ) (x : Fin 6 → ℝ)
+    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) :
+    0 ≤ delta (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
+  have hx : (![x 0,x 1,x 2,x 3,x 4,x 5] : Fin 6 → ℝ) = x := by funext i; fin_cases i <;> rfl
+  have hs (p : Fin 24) : (products A p).re = score m ![x 0,x 1,x 2,x 3,x 4,x 5] p := by
+    rw [hx]
+    exact h p
+  let B := A.submatrix row col
+  have hB : B.rank ≤ 2 := (Matrix.rank_submatrix A row col).le.trans hA
+  have he (p : Fin 24) : (products B p).re = (score m ![x 0,x 1,x 2,x 3,x 4,x 5] ∘ index) p := by
+    change (∏ i, B i (permutation p i)).re = score m ![x 0,x 1,x 2,x 3,x 4,x 5] (index p)
+    rw [BlockGapRelabel.prod_submatrix, ← index_correct p]
+    exact hs (index p)
+  have hn := PairedMatchingReference.nonneg_of_rank_two B hB
+  rwa [funext he,disc_eq _ _ _ _ _ _ _ (height A hA _ _ _ _ _ _ _ hs)] at hn
 
-private theorem box_eq (c : Fin 5) : fixedBox c = box c := by
-  funext i
-  revert c i
+end OMA.MDO4.Paired96Matching
+
+
+namespace OMA.MDO4.Paired96Polynomial
+
+open Matrix SectionExpression
+
+open FiveChamberCertificate (constant coordinate sub constant_value coordinate_value sub_value)
+
+open FiveChamberCoordinates (power power_value)
+
+open Paired96Matching (K P delta)
+
+open SectionPolynomial (Term value)
+
+private def expression : Expr 6 :=
+  let o := constant 1
+  let a := coordinate 0
+  let b := coordinate 1
+  let c := coordinate 2
+  let d := coordinate 3
+  let e := coordinate 4
+  let f := coordinate 5
+  let k := Expr.add (.add (.add (.add (.add (.add o d) e) f) (.mul d e)) (.mul d f)) (.mul e f)
+  let p := Expr.add (.add (.add (sub (.add k (.mul (.mul (.add o a) (.add o b)) (.add o c))) o)
+    (.mul a d)) (.mul b f)) (.mul c e)
+  let A := sub (.mul k (.add (.add (.add (.add (.add k (.mul a b)) a) b) (.mul a d)) (.mul b f)))
+    (.mul p (.add (.add o d) f))
+  let B := Expr.mul (.add (.add (.add (.add (.mul a d) (.mul d e)) (.mul d f)) d) (.mul e f))
+    (.add (.add (.add (.add (.mul b f) (.mul d e)) (.mul d f)) (.mul e f)) f)
+  let C := Expr.mul (.add (.mul (.add o a) (.add o b)) e) (sub e c)
+  sub (power (sub (sub A B) C) 2) (.mul (.mul (constant 4) B) C)
+
+private theorem expr_value {R : Type*} [CommRing R] (x : Fin 6 → R) :
+    expression.value x = delta (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
+  simp [expression,Expr.value,constant_value,coordinate_value,sub_value,power_value,delta,K,P]
+
+private def packed : ℤ := expression.value (GaleSectionValue.point 6)
+
+def pairedTerms : List (Term 6) := GaleFastSectionDecode.fromRadix 6 packed
+
+set_option maxRecDepth 65000 in
+set_option maxHeartbeats 70000000 in
+private theorem integer_identity : checkMixedSlices ![4,4,4,4,4,4] 18 (.table pairedTerms) expression = true := by
   decide +kernel
 
-private def weights : Fin 3 → Fin 3 → ℤ := ![![2,0,0],![-3,4,-1],![1,-2,1]]
+theorem paired_value {R : Type*} [CommRing R] (x : Fin 6 → R) :
+    value x pairedTerms = delta (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
+  have h := value_eq_of_checkMixedSlices _ _ _ _ integer_identity x
+  exact h.trans (expr_value x)
 
-private theorem interp : PackedSignSlicing.Interpolates weights 2 := by
-  unfold PackedSignSlicing.Interpolates
-  decide +kernel
+private def scaleTerm {s : ℕ} (n : ℤ) (t : Term s) : Term s := ⟨n*t.coefficient,t.powers⟩
 
-private def point (c : Fin 5) (i : Fin 3) : Fin 6 → ℤ :=
-  PackedSignSlicing.sample perm (i.val : ℤ) (packedPoint (tailBox c) (sliceBits c))
+private theorem value_scale {s : ℕ} {R : Type*} [CommRing R] (n : ℤ) (x : Fin s → R) (l : List (Term s)) :
+    value x (l.map (scaleTerm n)) = (n : R)*value x l := by
+  induction l with
+  | nil => simp [value]
+  | cons t l ih => simp only [List.map_cons,value,ih,scaleTerm,Int.cast_mul,mul_add,mul_assoc]
 
-def checkedSlices (c : Fin 5) : Bool :=
-  gather c (point c 0) fun u a =>
-  gather c (point c 1) fun v b =>
-  gather c (point c 2) fun w d =>
-    (List.finRange 5).all fun k => (List.finRange 3).all fun j =>
-      checkBox (tailBox c) (sliceBits c) (fun _ =>
-        PackedSignSlicing.weightedValue weights j ![mix k u a,mix k v b,mix k w d])
+private theorem value_append {s : ℕ} {R : Type*} [CommRing R] (x : Fin s → R) (l r : List (Term s)) :
+    value x (l++r) = value x l+value x r := by
+  induction l with
+  | nil => simp [value]
+  | cons t l ih => simp only [List.cons_append,value,ih,add_assoc]
 
-theorem sliced_nonneg (c k : Fin 5) (hb : checkedBounds c = true) (hc : checkedSlices c = true)
-    (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 ≤ (expression c k).value x := by
-  have hsize : (2:ℤ)*(2:ℤ)^bits c ≤ (2:ℤ)^sliceBits c := by
-    rw [sliceBits,pow_succ,mul_comm]
-  have hmeta : SectionExpression.checkNonnegativeAtWith (fixedBox c) (bits c) (expression c k) (fun _ => 0) = true := by
-    rw [box_eq]
-    exact SectionExpression.checkNonnegativeAtWith_zero_of_bounds _ _ _ (boundsAt c k hb)
-  have hco (j : Fin 3) : checkBox (tailBox c) (sliceBits c)
-      (fun z => PackedSignSlicing.weightedValue weights j (fun t => fast c k (PackedSignSlicing.sample perm (t.val : ℤ) z))) = true := by
-    simp only [checkedSlices,gather_eq] at hc
-    have hK := List.all_eq_true.mp hc k (List.mem_finRange k)
-    have h := List.all_eq_true.mp hK j (List.mem_finRange j)
-    have hf : (![mix k (fun n => evaluateSlice c n.val (point c 0)) (evaluateAnchor c (point c 0)),
-                 mix k (fun n => evaluateSlice c n.val (point c 1)) (evaluateAnchor c (point c 1)),
-                 mix k (fun n => evaluateSlice c n.val (point c 2)) (evaluateAnchor c (point c 2))] : Fin 3 → ℤ) =
-        fun t => fast c k (point c t) := by
-      funext t
-      fin_cases t
-      · exact mix_eq c k (point c 0)
-      · exact mix_eq c k (point c 1)
-      · exact mix_eq c k (point c 2)
-    let f (z : Fin 5 → ℤ) := PackedSignSlicing.weightedValue weights j
-      (fun t => fast c k (PackedSignSlicing.sample perm (t.val : ℤ) z))
-    have he := check_const_eq (tailBox c) (sliceBits c) f _
-      (congrArg (PackedSignSlicing.weightedValue weights j) hf)
-    exact he.symm.trans h
-  change 0 ≤ (expression c k).value x
-  exact SectionExpression.nonneg_of_interpolation_signs (fixedBox c) (bits c) (sliceBits c) perm (expression c k)
-    2 (by decide) hsize hmeta weights interp (fast c k) (SixRow96Packed.fast_eq c k) hco x hx
+def marginTerms : List (Term 6) :=
+  ((SixSectionData.terms 96).map (scaleTerm 4))++(pairedTerms.map (scaleTerm (-1)))
 
-end OMA.MDO4.SixRow96PackedReuse
+theorem margin_value (x : Fin 6 → ℝ) : value x marginTerms = 4*value x (SixSectionData.terms 96)-
+    delta (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
+  simp [marginTerms,value_append,value_scale,paired_value,sub_eq_add_neg]
+
+def degrees : Fin 6 → ℕ := ![3,3,3,2,2,2]
+
+set_option maxRecDepth 65000 in
+set_option maxHeartbeats 45000000 in
+theorem fits : ∀ t ∈ marginTerms, ∀ i, t.powers i ≤ degrees i := by decide +kernel
+
+end OMA.MDO4.Paired96Polynomial
+
+namespace OMA.MDO4.Paired96ChartData
+
+open Matrix SectionExpression
+
+open LaurentSection (Chart)
+
+open FiveChamberCertificate (constant coordinate)
+
+open Paired96Simplex (vertices threshold first second)
+
+open Paired96Polynomial (degrees)
+
+def lambda : Fin 4 → Expr 6 := Fin.cons (constant 1) (coordinate ∘ Fin.castAdd 3)
+
+def linear (v : Fin 4 → ℤ) : Expr 6 :=
+  .add (.add (.mul (constant (v 0)) (lambda 0)) (.mul (constant (v 1)) (lambda 1)))
+    (.add (.mul (constant (v 2)) (lambda 2)) (.mul (constant (v 3)) (lambda 3)))
+
+def total : Expr 6 := linear (fun _ => 2)
+
+def bound (c : Fin 4) (i : Fin 3) (j : Fin 4) : ℤ := vertices c j (first i) + vertices c j (second i)
+
+def up (c : Fin 4) : Fin 6 → Expr 6 :=
+  Fin.addCases (m := 3) (n := 3) (fun i => linear (fun j => vertices c j i)) (fun i =>
+    let t := coordinate (Fin.natAdd 3 i)
+    if threshold i ≤ c then .mul total t else t)
+
+def down (c : Fin 4) : Fin 6 → Expr 6 :=
+  Fin.addCases (m := 3) (n := 3) (fun i => linear (fun j => 2-vertices c j i)) (fun i =>
+    if threshold i ≤ c then
+      .add (linear (bound c i)) (.mul (linear (fun j => bound c i j-2)) (coordinate (Fin.natAdd 3 i)))
+    else constant 1)
+
+def chart (c : Fin 4) : Chart 6 6 12 where
+  factor i := Fin.addCases (m := 6) (n := 6) (up c) (down c) i
+  numerator i j := if j = Fin.castAdd 6 i then 1 else 0
+  denominator i j := if j = Fin.natAdd 6 i then 1 else 0
+
+def clearing : Fin 12 → ℕ := Fin.addCases (m := 6) (n := 6) (fun _ => 0) degrees
+
+def box (c : Fin 4) : Fin 6 → ℕ := Fin.addCases (m := 3) (n := 3) (fun _ => 9+2*c.val) (fun _ => 2)
+
+def bits (c : Fin 4) : ℕ := (![36,43,50,59] : Fin 4 → ℕ) c
+
+end OMA.MDO4.Paired96ChartData
 
 namespace OMA.MDO4.CompactTail96Metrics
 
@@ -42022,557 +40887,692 @@ theorem degree_cleared_le {s n m : ℕ} (c : Chart s n m) (D : Fin m → ℕ) (l
 
 end OMA.MDO4.CompactTail96Metrics
 
-namespace OMA.MDO4.CompactTail96Bounds
+namespace OMA.MDO4.Paired96Bounds
 
-open scoped Matrix BigOperators
+open Matrix SectionExpression
+
+open LaurentSection (cleared termBound)
+
+open Paired96ChartData (chart up down clearing box bits)
+
+open Paired96Polynomial (marginTerms degrees fits)
 
 open SectionPolynomial (Term)
 
-open SectionExpression (Expr)
-
-open LaurentSection (cleared)
-
-open SixRow96Radial (terms weighted moving weight)
-
-open SixRow96Packed (chart clearing degrees expression lower)
-
-open SixRow96ChartsData (box bits)
-
 open CompactTail96Metrics (powers bound_cleared degree_cleared_le)
 
-private abbrev N : Fin 6 ↪ Fin 12 := Fin.castAddEmb 6
+open scoped BigOperators
 
-private abbrev D : Fin 6 ↪ Fin 12 := Fin.natAddEmb 6
+private def left : Fin 6 ↪ Fin 12 := ⟨Fin.castAdd 6,Fin.castAdd_injective 6 6⟩
 
-private def code : Fin 5 → Fin 12 → ℕ := ![
-  ![65,257,1025,4097,16385,65537,66,258,1026,1,1,1],
-  ![66,257,1025,4097,16385,65537,1,324,1092,1,1,1],
-  ![66,389,1025,4097,16777,65537,1,324,1092,1,16772,1],
-  ![66,389,1421,4097,16777,67041,1,324,1492,1,16772,66692],
-  ![323,258,1541,5915,16972,67428,1,1,1284,5900,16970,67414]]
+private def right : Fin 6 ↪ Fin 12 := ⟨Fin.natAdd 6,Fin.natAdd_injective 6 6⟩
 
-private def factorMass (c : Fin 5) (j : Fin 12) : ℕ := code c j % 64
-
-private def factorDegree (c : Fin 5) (i : Fin 6) (j : Fin 12) : ℕ := (code c j >>> (6+2*i.val)) % 4
-
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
-private theorem factors_exact (c : Fin 5) (j : Fin 12) :
-    ((chart c).factor j).coefficientBound = factorMass c j ∧
-      ∀ i, ((chart c).factor j).coordinateDegree i = factorDegree c i j := by
-  revert c j
-  decide +kernel
-
-private theorem sum_pick (f : Fin 6 ↪ Fin 12) (t : Term 6) (j : Fin 6) :
-    (∑ i, (if f j = f i then 1 else 0)*t.powers i) = t.powers j := by
-  have he (i : Fin 6) : (if f j = f i then 1 else 0)*t.powers i = if i = j then t.powers i else 0 := by
-    by_cases h : i = j
-    · simp [h]
-    · have hn : f j ≠ f i := fun hh => h (f.injective hh).symm
-      simp [h,hn]
-  simp_rw [he]
-  simp
-
-private theorem disjoint_indices (i j : Fin 6) : N i ≠ D j := by
+private theorem disjoint (i j : Fin 6) : left i ≠ right j := by
   intro h
-  have he := congrArg Fin.val h
-  change i.val = 6+j.val at he
+  have hr := congrArg Fin.val h
+  change i.val = 6+j.val at hr
   omega
 
-private def factoredPowers (t : Term 6) : Fin 12 → ℕ :=
-  Fin.append (m := 6) (n := 6) t.powers (fun j => degrees j-t.powers j)
+private theorem select_sum (f : Fin 6 ↪ Fin 12) (p : Fin 6 → ℕ) (j : Fin 6) :
+    (∑ i, (if f j = f i then 1 else 0)*p i) = p j := by
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro i _ hi
+    simp [show f j ≠ f i from fun h => hi (f.injective h).symm]
+  · simp
 
-private theorem powers_eq (c : Fin 5) (t : Term 6) : powers (chart c) clearing t = factoredPowers t := by
+theorem powers_eq (c : Fin 4) (t : Term 6) : powers (chart c) clearing t =
+    Fin.append t.powers (fun i => degrees i-t.powers i) := by
   funext j
   refine Fin.addCases (m := 6) (n := 6) ?_ ?_ j
   · intro i
-    unfold powers
-    rw [show clearing (Fin.castAdd 6 i) = 0 from Fin.append_left _ _ _]
-    change 0+(∑ k, (if N i = N k then 1 else 0)*t.powers k)-
-      (∑ k, (if N i = D k then 1 else 0)*t.powers k) = factoredPowers t (Fin.castAdd 6 i)
-    simp only [sum_pick,disjoint_indices,if_false,zero_mul,Finset.sum_const_zero,zero_add,
-      Nat.sub_zero,factoredPowers,Fin.append_left]
+    change clearing (Fin.castAdd 6 i)+(∑ k, (if left i = left k then 1 else 0)*t.powers k)-
+      (∑ k, (if left i = right k then 1 else 0)*t.powers k) = _
+    simp only [clearing,Fin.addCases_left,select_sum,disjoint,if_false,zero_mul,
+      Finset.sum_const_zero,zero_add,Nat.sub_zero,Fin.append_left]
   · intro i
-    have hd (k : Fin 6) : D i ≠ N k := (disjoint_indices k i).symm
-    unfold powers
-    rw [show clearing (Fin.natAdd 6 i) = degrees i from Fin.append_right _ _ _]
-    change degrees i+(∑ k, (if D i = N k then 1 else 0)*t.powers k)-
-      (∑ k, (if D i = D k then 1 else 0)*t.powers k) = factoredPowers t (Fin.natAdd 6 i)
-    simp only [sum_pick,hd,if_false,zero_mul,Finset.sum_const_zero,Nat.add_zero,
-      factoredPowers,Fin.append_right]
+    have h (j : Fin 6) := (disjoint j i).symm
+    change clearing (Fin.natAdd 6 i)+(∑ k, (if right i = left k then 1 else 0)*t.powers k)-
+      (∑ k, (if right i = right k then 1 else 0)*t.powers k) = _
+    simp only [clearing,Fin.addCases_right,select_sum,h,if_false,zero_mul,Finset.sum_const_zero,
+      add_zero,Fin.append_right]
 
-private def termMass (c : Fin 5) (t : Term 6) : ℕ := ∏ j, factorMass c j^(factoredPowers t j)
+private def maxDegree (c : Fin 4) (i j : Fin 6) : ℕ :=
+  max ((up c j).coordinateDegree i) ((down c j).coordinateDegree i)
 
-private def radius (t : Term 6) : ℕ := t.powers 3+t.powers 4+t.powers 5
+private def maxMass (c : Fin 4) (j : Fin 6) : ℕ :=
+  max ((up c j).coefficientBound) ((down c j).coefficientBound)
 
-private theorem radius_eq (t : Term 6) : CrossedScalePolynomial.degree moving t = radius t := by
-  simp [CrossedScalePolynomial.degree,moving,radius,Finset.sum_insert,add_assoc]
+private theorem degree_envelope (c : Fin 4) (i : Fin 6) :
+    (∑ j, maxDegree c i j*degrees j) ≤ box c i := by revert c i; decide +kernel
 
-private def envelope (j : ℕ) : ℕ := if h : j < 5 then (![10,10,10,9,6] : Fin 5 → ℕ) ⟨j,h⟩ else 0
-
-private theorem weight_le (k : Fin 5) (j : ℕ) : (SixRow96Radial.weight k j).natAbs ≤ envelope j := by
-  by_cases hj : j < 5
-  · have h : ∀ k u : Fin 5, (SixRow96Radial.coefficients k u).natAbs ≤ (![10,10,10,9,6] : Fin 5 → ℕ) u := by decide +kernel
-    simpa only [SixRow96Radial.weight,envelope,dif_pos hj] using h k ⟨j,hj⟩
-  · simp [SixRow96Radial.weight,envelope,hj]
-
-private def anchor : Term 6 := ⟨-1,![0,0,1,0,0,0]⟩
-
-private def massEnvelope (c : Fin 5) (l : List (Term 6)) : ℕ := termMass c anchor +
-  (l.map fun t => envelope (radius t)*t.coefficient.natAbs*termMass c t).sum
-
-private theorem summed_mass (c k : Fin 5) (l : List (Term 6)) :
-    ((weighted k l).map fun t => t.coefficient.natAbs*termMass c t).sum ≤
-      (l.map fun t => envelope (radius t)*t.coefficient.natAbs*termMass c t).sum := by
-  induction l with
-  | nil => exact le_rfl
-  | cons t l ih =>
-      simp only [weighted,List.map_cons,List.sum_cons,Int.natAbs_mul,radius_eq]
-      simp only [weighted,radius_eq] at ih
-      exact Nat.add_le_add (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (weight_le k _))) ih
-
-private theorem bound_envelope (c k : Fin 5) (l : List (Term 6)) :
-    (cleared (chart c) clearing (anchor::weighted k l)).coefficientBound ≤ massEnvelope c l := by
-  have ht (t : Term 6) : (∏ j, ((chart c).factor j).coefficientBound^(powers (chart c) clearing t j)) =
-      termMass c t := by
-    simp only [powers_eq,(factors_exact _ _).1,termMass]
-  rw [bound_cleared,massEnvelope]
-  simp only [ht,List.map_cons,List.sum_cons]
-  rw [show anchor.coefficient.natAbs = 1 from rfl,one_mul]
-  exact Nat.add_le_add_left (summed_mass c k l) _
-
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-private theorem mass_valid (c : Fin 5) : massEnvelope c terms < 2^bits c := by
-  fin_cases c <;> decide +kernel
-
-private def Fits (t : Term 6) : Prop := (∀ i, t.powers i ≤ degrees i) ∧ t.powers 0+t.powers 1+t.powers 5 ≤ 6
-
-private instance (t : Term 6) : Decidable (Fits t) := inferInstanceAs (Decidable
-  ((∀ i, t.powers i ≤ degrees i) ∧ t.powers 0+t.powers 1+t.powers 5 ≤ 6))
-
-set_option maxRecDepth 36000 in
-set_option maxHeartbeats 0 in
-private theorem all_fit : ∀ t ∈ terms, Fits t := by decide +kernel
-
-private theorem fit_lower (k : Fin 5) (t : Term 6) (h : t ∈ lower k) : Fits t := by
-  rcases List.mem_cons.mp h with rfl | h
-  · decide +kernel
-  · obtain ⟨u,hu,rfl⟩ := List.mem_map.mp h
-    exact all_fit u hu
-
-private def degreeCap (c : Fin 5) (i : Fin 6) : ℕ :=
-  ∑ j : Fin 6, max (factorDegree c i (N j)) (factorDegree c i (D j))*degrees j
-
-private theorem cap_check (c : Fin 5) (i : Fin 6) : c = 3 ∧ i = 0 ∨ degreeCap c i ≤ box c i := by
-  revert c i
-  decide +kernel
-
-private theorem degree_chart (c : Fin 5) (i : Fin 6) (t : Term 6) (h : Fits t) :
-    (∑ j, factorDegree c i j*factoredPowers t j) ≤ box c i := by
-  rw [Fin.sum_univ_add (a := 6) (b := 6),← Finset.sum_add_distrib]
-  simp only [factoredPowers,Fin.append_left,Fin.append_right]
-  rcases cap_check c i with ⟨rfl,rfl⟩ | hb
-  · have ⟨hh,he⟩ := h
-    have hb₀ := hh 1
-    have hc₀ := hh 2
-    have hf₀ := hh 5
-    simp only [Fin.sum_univ_six]
-    change 1*t.powers 0+0*(3-t.powers 0)+(2*t.powers 1+1*(3-t.powers 1))+
-      (2*t.powers 2+3*(3-t.powers 2))+(0*t.powers 3+0*(2-t.powers 3))+
-      (2*t.powers 4+2*(2-t.powers 4))+(3*t.powers 5+2*(2-t.powers 5)) ≤ 26
-    have he₀ := hh 4
-    change t.powers 1 ≤ 3 at hb₀
-    change t.powers 2 ≤ 3 at hc₀
-    change t.powers 5 ≤ 2 at hf₀
-    change t.powers 4 ≤ 2 at he₀
-    omega
-  · apply le_trans _ hb
-    apply Finset.sum_le_sum
-    intro j _
-    let u := factorDegree c i (N j)
-    let v := factorDegree c i (D j)
-    let b := max u v
-    have he := add_le_add (Nat.mul_le_mul_right (t.powers j) (le_max_left u v))
-      (Nat.mul_le_mul_right (degrees j-t.powers j) (le_max_right u v))
-    change _ ≤ b*degrees j
-    refine he.trans_eq ?_
-    rw [← Nat.mul_add,Nat.add_comm (t.powers j),Nat.sub_add_cancel (h.1 j)]
-
-private theorem bounded_expression (c k : Fin 5) (i : Fin 6) : (expression c k).coordinateDegree i ≤ box c i := by
+private theorem bounded_degree (c : Fin 4) (i : Fin 6) :
+    (cleared (chart c) clearing marginTerms).coordinateDegree i ≤ box c i := by
   apply degree_cleared_le
   intro t ht
-  simp only [powers_eq,(factors_exact _ _).2]
-  exact degree_chart c i t (fit_lower k t ht)
-
-theorem checked (c : Fin 5) : SixRow96PackedReuse.checkedBounds c = true := by
-  apply List.all_eq_true.mpr
-  intro k _
-  simp only [SectionExpression.checkBounds,Bool.and_eq_true,decide_eq_true_eq]
-  exact ⟨(bound_envelope c k terms).trans_lt (mass_valid c),bounded_expression c k⟩
-
-end OMA.MDO4.CompactTail96Bounds
-
-namespace OMA.MDO4.SixRow96ChartGeometry
-
-open scoped Matrix
-
-open LaurentSection (Represents)
-
-open SixRow96Packed (chart represents_of_tables)
-
-open SixRow96ChartsData (numerator denominator)
-
-open SectionPolynomial (value)
-
-abbrev Vec := Fin 6 → ℝ
-
-def cap (a b d : ℝ) : ℝ := (1+a)*(1+b)+d*(1-a*b)
-
-def Capped (x : Vec) : Prop :=
-  0 < cap (x 1) (x 2) (x 3) ∧ 0 < cap (x 0) (x 1) (x 4) ∧ 0 < cap (x 0) (x 2) (x 5)
-
-def Generic (x : Vec) : Prop := ∀ i j : Fin 3, i ≠ j →
-  x (Fin.castAdd 3 i) ≠ 1 ∧ x (Fin.castAdd 3 i) ≠ x (Fin.castAdd 3 j) ∧
-    x (Fin.castAdd 3 i)*x (Fin.castAdd 3 j) ≠ 1
-
-private def ratios (i : Fin 5) (z : Vec) : Fin 6 → ℝ × ℝ :=
-  let A := z 0
-  let B := z 1
-  let C := z 2
-  let D := z 3
-  let E := z 4
-  let F := z 5
-  let a := 1+A
-  let bn := 1+a^2*B
-  let bd := a*(1+B)
-  let cn := bn+a*C*bd
-  let cd := a*bn*(1+C)
-  let en := (1+a)*(1+a*B)*E
-  let ed := a*A*B*(1+E)
-  let fn := (1+a)*(bn+a*C*(1+a*B))*F
-  let fd := a*A*C*(1+F)
-  let v := 1+B
-  let u := v+A
-  let p := 1+v^2*C
-  let q := v*(1+C)
-  (![![(A,1+A),(B,1+B),(C,1+C),(D,1),(E,1),(F,1)],
-    ![(a,1),(B,bd),(C,a*(1+C)),(D,1),(E,1),(F,1)],
-    ![(a,1),(bn,bd),(C,a*(1+C)),(D,1),(en,ed),(F,1)],
-    ![(a,1),(bn,bd),(cn,cd),(D,1),(en,ed),(fn,fd)],
-    ![(u,1),(v,1),(p,q),((1+v)*(p+q)*D,(v*p-q)*(1+D)),
-      ((1+u)*(1+v)*E,(u*v-1)*(1+E)),((1+u)*(p+q)*F,(u*p-q)*(1+F))]] : Fin 5 → Fin 6 → ℝ × ℝ) i
-
-private theorem powers_literal (a b c d e f : ℕ) :
-    let p : Fin 6 → ℕ := Fin.cons a (Fin.cons b (Fin.cons c (Fin.cons d
-      (Fin.cons e (Fin.cons f (Fin.elim0 : Fin 0 → ℕ))))))
-    p 0 = a ∧ p 1 = b ∧ p 2 = c ∧ p 3 = d ∧ p 4 = e ∧ p 5 = f := ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
-
-set_option maxRecDepth 13000 in
-set_option maxHeartbeats 0 in
-private theorem numerator_value (i : Fin 5) (j : Fin 6) (z : Vec) :
-    value z (numerator i j) = (ratios i z j).1 := by
-  fin_cases i <;> fin_cases j <;>
-    (conv_lhs => arg 2; cbv) <;>
-    norm_num [ratios,value,Fin.prod_univ_six,powers_literal,Matrix.cons_val_succ',Matrix.cons_val_zero'] <;> ring
-
-set_option maxRecDepth 13000 in
-set_option maxHeartbeats 0 in
-private theorem denominator_value (i : Fin 5) (j : Fin 6) (z : Vec) :
-    value z (denominator i j) = (ratios i z j).2 := by
-  fin_cases i <;> fin_cases j <;>
-    (conv_lhs => arg 2; cbv) <;>
-    norm_num [ratios,value,Fin.prod_univ_six,powers_literal,Matrix.cons_val_succ',Matrix.cons_val_zero'] <;> ring
-
-private theorem replay (i : Fin 5) (x z : Vec) (h : ∀ j, 0 < (ratios i z j).2 ∧
-    x j*(ratios i z j).2 = (ratios i z j).1) : Represents (chart i) x z :=
-  represents_of_tables _ _ _ fun j => by simpa only [numerator_value,denominator_value] using h j
-
-private theorem logistic {w : ℝ} (hw : 0 < w) (hw₁ : w < 1) :
-    let s := w/(1-w)
-    0 < s ∧ w*(1+s) = s := by
-  have h := sub_pos.mpr hw₁
-  refine ⟨div_pos hw h,?_⟩
-  field_simp [h.ne']
-  ring
-
-private theorem above {a b : ℝ} (ha : 0 < a) (hb : b < a) (hab : 1 < a*b) :
-    let B := (a*b-1)/(a*(a-b))
-    0 < B ∧ b*(a*(1+B)) = 1+a^2*B := by
-  have h := mul_pos ha (sub_pos.mpr hb)
-  refine ⟨div_pos (sub_pos.mpr hab) h,?_⟩
-  field_simp [ha.ne',(sub_pos.mpr hb).ne']
-  ring
-
-private theorem cap_lift {a b d : ℝ} (hd : 0 < d)
-    (hab : 1 < a*b) (hcap : 0 < cap a b d) :
-    let Z := d*(a*b-1)/cap a b d
-    0 < Z ∧ d*((a*b-1)*(1+Z)) = (1+a)*(1+b)*Z := by
-  refine ⟨div_pos (mul_pos hd (sub_pos.mpr hab)) hcap,?_⟩
-  field_simp [hcap.ne']
-  unfold cap
-  ring
-
-private theorem transport {d s A B a b : ℝ} (hB : B ≠ 0)
-    (h : d*(B*(1+s)) = A*s) (hRatio : A*b = a*B) : d*(b*(1+s)) = a*s := by
-  apply mul_right_cancel₀ hB
+  rw [powers_eq,Fin.sum_univ_add (a := 6) (b := 6)]
+  simp only [chart,Fin.addCases_left,Fin.addCases_right,Fin.append_left,Fin.append_right]
+  rw [← Finset.sum_add_distrib]
+  refine (Finset.sum_le_sum (fun j _ => ?_)).trans (degree_envelope c i)
   calc
-    _ = (d*(B*(1+s)))*b := by ring
-    _ = _ := by rw [h]; linear_combination s*hRatio
+    _ ≤ maxDegree c i j*t.powers j+maxDegree c i j*(degrees j-t.powers j) :=
+      add_le_add (Nat.mul_le_mul_right _ (le_max_left _ _)) (Nat.mul_le_mul_right _ (le_max_right _ _))
+    _ = _ := by rw [← Nat.mul_add,add_comm (t.powers j),Nat.sub_add_cancel (fits t ht j)]
 
-private theorem cap_e_ratio (a b B : ℝ) (ha : 0 < a) (hB : 0 < B)
-    (hb : b*(a*(1+B)) = 1+a^2*B) :
-    ((1+a)*(1+b))*(a*(a-1)*B) = ((1+a)*(1+a*B))*(a*b-1) := by
-  rw [show b = (1+a^2*B)/(a*(1+B)) from (eq_div_iff (by positivity)).2 hb]
-  field_simp [ha.ne',show (1+B) ≠ 0 by positivity]
+private def massEnvelope (c : Fin 4) : ℕ := ∏ j, maxMass c j^degrees j
+
+private theorem bounded_mass (c : Fin 4) :
+    (cleared (chart c) clearing marginTerms).coefficientBound ≤ SectionPolynomial.mass marginTerms*massEnvelope c := by
+  rw [bound_cleared]
+  have h (t : Term 6) (ht : t ∈ marginTerms) :
+      (∏ j, ((chart c).factor j).coefficientBound^(powers (chart c) clearing t j)) ≤ massEnvelope c := by
+    rw [powers_eq,Fin.prod_univ_add (a := 6) (b := 6)]
+    simp only [chart,Fin.addCases_left,Fin.addCases_right,Fin.append_left,Fin.append_right]
+    rw [← Finset.prod_mul_distrib]
+    apply Finset.prod_le_prod'
+    intro j _
+    calc
+      _ ≤ maxMass c j^t.powers j*maxMass c j^(degrees j-t.powers j) :=
+        Nat.mul_le_mul (Nat.pow_le_pow_left (le_max_left ..) _) (Nat.pow_le_pow_left (le_max_right ..) _)
+      _ = _ := by rw [← pow_add,add_comm (t.powers j),Nat.sub_add_cancel (fits t ht j)]
+  generalize marginTerms = l at h ⊢
+  induction l with
+  | nil => simp [SectionPolynomial.mass]
+  | cons t l ih =>
+    simp only [List.map_cons,List.sum_cons,SectionPolynomial.mass,add_mul]
+    exact add_le_add (Nat.mul_le_mul_left _ (h t List.mem_cons_self))
+      (ih fun u hu => h u (List.mem_cons_of_mem _ hu))
+
+set_option maxRecDepth 65000 in
+set_option maxHeartbeats 35000000 in
+private theorem width (c : Fin 4) : SectionPolynomial.mass marginTerms*massEnvelope c < 2^(bits c) := by
+  revert c
+  decide +kernel
+
+theorem checkedBounds (c : Fin 4) : checkBounds (box c) (bits c) (cleared (chart c) clearing marginTerms) = true := by
+  simp only [checkBounds,Bool.and_eq_true,decide_eq_true_eq]
+  exact ⟨(bounded_mass c).trans_lt (width c),bounded_degree c⟩
+
+end OMA.MDO4.Paired96Bounds
+
+namespace OMA.MDO4.Paired96Grouped
+
+open Matrix SectionPolynomial
+
+open scoped BigOperators
+
+open Paired96ChartData (up down chart clearing box bits)
+
+open Paired96Polynomial (marginTerms degrees fits)
+
+private def key (t : Term 6) : ℕ := t.powers 3+3*t.powers 4+9*t.powers 5
+
+private def digit (r : ℕ) (i : Fin 3) : ℕ := (r/(3^i.val))%3
+
+private theorem digits (d e f : Fin 3) (i : Fin 3) :
+    digit (d.val+3*e.val+9*f.val) i = (![d.val,e.val,f.val] : Fin 3 → ℕ) i := by
+  revert d e f i
+  decide +kernel
+
+private theorem key_lt (t : Term 6) (ht : t ∈ marginTerms) : key t < 27 := by
+  have h₃ := fits t ht 3
+  have h₄ := fits t ht 4
+  have h₅ := fits t ht 5
+  change t.powers 3 ≤ 2 at h₃
+  change t.powers 4 ≤ 2 at h₄
+  change t.powers 5 ≤ 2 at h₅
+  unfold key
+  omega
+
+private theorem digit_key (t : Term 6) (ht : t ∈ marginTerms) (i : Fin 3) :
+    digit (key t) i = t.powers (Fin.natAdd 3 i) := by
+  let d : Fin 3 := ⟨t.powers 3,Nat.lt_succ_of_le (fits t ht 3)⟩
+  let e : Fin 3 := ⟨t.powers 4,Nat.lt_succ_of_le (fits t ht 4)⟩
+  let f : Fin 3 := ⟨t.powers 5,Nat.lt_succ_of_le (fits t ht 5)⟩
+  have h := digits d e f i
+  fin_cases i <;> exact h
+
+private def withInt {α : Type*} (v : ℤ) (f : ℤ → α) : α :=
+  match v with
+  | .ofNat n => f (.ofNat n)
+  | .negSucc n => f (.negSucc n)
+
+private theorem withInt_eq {α : Type*} (v : ℤ) (f : ℤ → α) : withInt v f = f v := by cases v <;> rfl
+
+private def collect {α : Type*} (f : α → ℤ) : List α → ℤ → ℤ
+  | [], v => v
+  | a::l, v => withInt (v+f a) (collect f l)
+
+private theorem collect_eq {α : Type*} (f : α → ℤ) (l : List α) (v : ℤ) :
+    collect f l v = v+(l.map f).sum := by
+  induction l generalizing v with
+  | nil => simp [collect]
+  | cons a l ih => simp only [collect,withInt_eq,ih,List.map_cons,List.sum_cons,add_assoc]
+
+private def word (u v : Fin 6 → ℤ) (i : Fin 6) (p : ℕ) : ℤ := u i^p*v i^(degrees i-p)
+
+private def left (u v : Fin 6 → ℤ) (t : Term 6) : ℤ :=
+  t.coefficient*word u v 0 (t.powers 0)*word u v 1 (t.powers 1)*word u v 2 (t.powers 2)
+
+private def right (u v : Fin 6 → ℤ) (r : ℕ) : ℤ :=
+  word u v 3 (digit r 0)*word u v 4 (digit r 1)*word u v 5 (digit r 2)
+
+private def grouped (u v : Fin 6 → ℤ) (l : List (Term 6)) : ℤ :=
+  collect (fun r : Fin 27 =>
+    collect (fun t => if key t = r.val then left u v t else 0) l 0*right u v r.val)
+    (List.finRange 27) 0
+
+private theorem word_product (u v : Fin 6 → ℤ) (t : Term 6) (ht : t ∈ marginTerms) :
+    left u v t*right u v (key t) = t.coefficient*∏ i, word u v i (t.powers i) := by
+  have h₀ : digit (key t) 0 = t.powers 3 := digit_key t ht 0
+  have h₁ : digit (key t) 1 = t.powers 4 := digit_key t ht 1
+  have h₂ : digit (key t) 2 = t.powers 5 := digit_key t ht 2
+  simp only [left,right,h₀,h₁,h₂,Fin.prod_univ_six]
   ring
 
-private theorem cap_f_ratio (a b c B C : ℝ) (ha : 0 < a) (hB : 0 < B) (hC : 0 < C)
-    (hb : b*(a*(1+B)) = 1+a^2*B) (hc : c*(a*b*(1+C)) = b+a*C) :
-    ((1+a)*(1+c))*(a*(a-1)*C) = ((1+a)*(1+a^2*B+a*C*(1+a*B)))*(a*c-1) := by
-  have hb' : 0 < b := by
-    rw [show b = (1+a^2*B)/(a*(1+B)) from (eq_div_iff (by positivity)).2 hb]
-    positivity
-  rw [show c = (b+a*C)/(a*b*(1+C)) from (eq_div_iff (by positivity)).2 hc]
-  rw [show b = (1+a^2*B)/(a*(1+B)) from (eq_div_iff (by positivity)).2 hb]
-  field_simp [ha.ne',show (1+B) ≠ 0 by positivity,show (1+C) ≠ 0 by positivity,
-    show (1+a^2*B) ≠ 0 by positivity]
+private theorem grouped_eq (u v : Fin 6 → ℤ) (l : List (Term 6)) (hl : ∀ t ∈ l, t ∈ marginTerms) :
+    grouped u v l = (l.map (fun t => t.coefficient*∏ i, word u v i (t.powers i))).sum := by
+  simp only [grouped,collect_eq,zero_add,← List.ofFn_id,List.map_ofFn,Function.comp_apply,id_eq,List.sum_ofFn]
+  induction l with
+  | nil => simp
+  | cons t l ih =>
+    have ht := hl t List.mem_cons_self
+    have ih' := ih (fun p hp => hl p (List.mem_cons_of_mem _ hp))
+    simp only [List.map_cons,List.sum_cons,add_mul,Finset.sum_add_distrib,ih']
+    congr 1
+    let r₀ : Fin 27 := ⟨key t,key_lt t ht⟩
+    rw [Finset.sum_eq_single r₀]
+    · simp only [r₀,if_true]
+      exact word_product u v t ht
+    · intro r _ hr
+      have hnr : key t ≠ r.val := fun h => hr (Fin.ext h.symm)
+      simp [hnr]
+    · simp
+
+private def forceVec {α : Type*} (g : Fin 6 → ℤ) (f : (Fin 6 → ℤ) → α) : α :=
+  withInt (g 0) fun a => withInt (g 1) fun b => withInt (g 2) fun c =>
+  withInt (g 3) fun d => withInt (g 4) fun e => withInt (g 5) fun f₅ =>
+    f ![a,b,c,d,e,f₅]
+
+private theorem forceVec_eq {α : Type*} (g : Fin 6 → ℤ) (f : (Fin 6 → ℤ) → α) : forceVec g f = f g := by
+  simp only [forceVec,withInt_eq]
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
+def evaluate (c : Fin 4) (z : Fin 6 → ℤ) : ℤ :=
+  forceVec (fun i => (up c i).value z) fun u =>
+  forceVec (fun i => (down c i).value z) fun v => grouped u v marginTerms
+
+theorem evaluate_eq (c : Fin 4) (z : Fin 6 → ℤ) :
+    evaluate c z = (LaurentSection.cleared (chart c) clearing marginTerms).value z := by
+  rw [evaluate,forceVec_eq,forceVec_eq,grouped_eq _ _ _ (fun _ h => h)]
+  generalize marginTerms = l
+  induction l with
+  | nil => simp [LaurentSection.cleared,FiveChamberCertificate.constant_value]
+  | cons t l ih =>
+    change t.coefficient*(∏ i, word _ _ i (t.powers i))+(l.map _).sum =
+      (FiveChamberCertificate.constant t.coefficient : SectionExpression.Expr 6).value z*
+        (LaurentSection.factors (chart c) (CompactTail96Metrics.powers (chart c) clearing t)).value z+
+        (LaurentSection.cleared (chart c) clearing l).value z
+    rw [ih,FiveChamberCertificate.constant_value,Int.cast_id]
+    congr 1
+    rw [LaurentFastValue.factors_value_at,Paired96Bounds.powers_eq,Fin.prod_univ_add (a := 6) (b := 6),
+      ← Finset.prod_mul_distrib]
+    simp only [word,Fin.append_left,Fin.append_right,chart,Fin.addCases_left,Fin.addCases_right]
+
+end OMA.MDO4.Paired96Grouped
+
+namespace OMA.MDO4.Paired96ChartMeaning
+
+open Matrix SectionExpression
+
+open FiveChamberCertificate (constant_value coordinate coordinate_value)
+
+open Paired96ChartData (lambda linear total bound up down)
+
+open scoped BigOperators
+
+def weights (z : Fin 6 → ℝ) : Fin 4 → ℝ := Fin.cons 1 (z ∘ Fin.castAdd 3)
+
+def crossed (z : Fin 6 → ℝ) : Fin 3 → ℝ := z ∘ Fin.natAdd 3
+
+private theorem lambda_value (z : Fin 6 → ℝ) (i : Fin 4) : (lambda i).value z = weights z i := by
+  refine Fin.cases ?_ (fun k => ?_) i
+  · simp [lambda,weights,constant_value]
+  · simp [lambda,weights,Function.comp_apply,coordinate_value]
+
+private theorem linear_value (v : Fin 4 → ℤ) (z : Fin 6 → ℝ) : (linear v).value z =
+    ∑ i, weights z i*(v i : ℝ) := by
+  simp [linear,Expr.value,constant_value,lambda_value,Fin.sum_univ_four]
   ring
 
-private theorem small (x : Vec) (hx : ∀ i, 0 < x i) (h : ∀ j : Fin 3, x (Fin.castAdd 3 j) < 1) :
-    ∃ z, (∀ i, 0 ≤ z i) ∧ Represents (chart 0) x z := by
-  let z : Vec := ![x 0/(1-x 0),x 1/(1-x 1),x 2/(1-x 2),x 3,x 4,x 5]
-  obtain ⟨ha,he₀⟩ := logistic (hx 0) (h 0)
-  obtain ⟨hb,he₁⟩ := logistic (hx 1) (h 1)
-  obtain ⟨hc,he₂⟩ := logistic (hx 2) (h 2)
-  refine ⟨z,?_,replay 0 x z ?_⟩
-  · intro i
-    fin_cases i <;> first | exact ha.le | exact hb.le | exact hc.le | exact (hx _).le
-  · intro i
-    fin_cases i
-    · exact ⟨add_pos zero_lt_one ha,he₀⟩
-    · exact ⟨add_pos zero_lt_one hb,he₁⟩
-    · exact ⟨add_pos zero_lt_one hc,he₂⟩
-    all_goals exact ⟨zero_lt_one,mul_one _⟩
+private theorem total_value (z : Fin 6 → ℝ) : total.value z = Paired96Simplex.total (weights z) := by
+  simp only [total,linear_value,Paired96Simplex.total,Int.cast_ofNat,Finset.mul_sum,mul_comm]
 
-private theorem large (x : Vec) (hx : ∀ i, 0 < x i) (ha : 1 < x 0)
-    (hab : x 0*x 1 < 1) (hac : x 0*x 2 < 1) :
-    ∃ z, (∀ i, 0 ≤ z i) ∧ Represents (chart 1) x z := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  let B := a*b/(1-a*b)
-  let C := a*c/(1-a*c)
-  let z : Vec := ![a-1,B,C,x 3,x 4,x 5]
-  have ha₀ : 0 < a := hx 0
-  have hA : 0 < a-1 := sub_pos.mpr ha
-  obtain ⟨hB,hbe⟩ := logistic (mul_pos (hx 0) (hx 1)) hab
-  obtain ⟨hC,hce⟩ := logistic (mul_pos (hx 0) (hx 2)) hac
-  have ha' : 1+(a-1) = a := by ring
-  refine ⟨z,?_,replay 1 x z ?_⟩
-  · intro i
-    fin_cases i <;> first | exact hA.le | exact hB.le | exact hC.le | exact (hx _).le
-  · intro i
-    fin_cases i
-    · exact ⟨zero_lt_one,(mul_one _).trans ha'.symm⟩
-    · change 0 < (1+(a-1))*(1+B) ∧ b*((1+(a-1))*(1+B)) = B
-      rw [ha']
-      exact ⟨by positivity, (show b*(a*(1+B))=(a*b)*(1+B) by ring).trans hbe⟩
-    · change 0 < (1+(a-1))*(1+C) ∧ c*((1+(a-1))*(1+C)) = C
-      rw [ha']
-      exact ⟨by positivity, (show c*(a*(1+C))=(a*c)*(1+C) by ring).trans hce⟩
-    all_goals exact ⟨zero_lt_one,mul_one _⟩
+private theorem bound_value (c : Fin 4) (z : Fin 6 → ℝ) (i : Fin 3) :
+    (linear (bound c i)).value z = Paired96Simplex.capNumerator c (weights z) i := by
+  simp only [bound,linear_value,Paired96Simplex.capNumerator,Paired96Simplex.coordinate,
+    Int.cast_add,Int.cast_natCast,mul_add,Finset.sum_add_distrib]
 
-private theorem one_cap (x : Vec) (hx : ∀ i, 0 < x i) (ha : 1 < x 0) (hb : x 1 < x 0)
-    (hab : 1 < x 0*x 1) (hac : x 0*x 2 < 1) (heCap : 0 < cap (x 0) (x 1) (x 4)) :
-    ∃ z, (∀ i, 0 ≤ z i) ∧ Represents (chart 2) x z := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  let e := x 4
-  let B := (a*b-1)/(a*(a-b))
-  let C := a*c/(1-a*c)
-  let E := e*(a*b-1)/cap a b e
-  let z : Vec := ![a-1,B,C,x 3,E,x 5]
-  have ha₀ : 0 < a := hx 0
-  have hA : 0 < a-1 := sub_pos.mpr ha
-  obtain ⟨hB,hbe⟩ := above ha₀ hb hab
-  have hB' : 0 < B := hB
-  obtain ⟨hC,hce⟩ := logistic (mul_pos (hx 0) (hx 2)) hac
-  have hC' : 0 < C := hC
-  obtain ⟨hE,hee⟩ := cap_lift (hx 4) hab heCap
-  have hE' : 0 < E := hE
-  have ha' : 1+(a-1) = a := by ring
-  refine ⟨z,?_,replay 2 x z ?_⟩
-  · intro i
-    fin_cases i <;> first | exact hA.le | exact hB.le | exact hC.le | exact hE.le | exact (hx _).le
-  · intro i
-    fin_cases i
-    · exact ⟨zero_lt_one,(mul_one _).trans ha'.symm⟩
-    · change 0 < (1+(a-1))*(1+B) ∧ b*((1+(a-1))*(1+B)) = 1+(1+(a-1))^2*B
-      rw [ha']
-      exact ⟨by positivity,hbe⟩
-    · change 0 < (1+(a-1))*(1+C) ∧ c*((1+(a-1))*(1+C)) = C
-      rw [ha']
-      exact ⟨by positivity, (show c*(a*(1+C))=(a*c)*(1+C) by ring).trans hce⟩
-    · exact ⟨zero_lt_one,mul_one _⟩
-    · change 0 < (1+(a-1))*(a-1)*B*(1+E) ∧
-        e*((1+(a-1))*(a-1)*B*(1+E)) = (1+(1+(a-1)))*(1+(1+(a-1))*B)*E
-      rw [ha']
-      exact ⟨by positivity,transport (sub_pos.mpr hab).ne' hee (cap_e_ratio a b B ha₀ hB' hbe)⟩
-    · exact ⟨zero_lt_one,mul_one _⟩
+theorem numerator_value (c : Fin 4) (z : Fin 6 → ℝ) (i : Fin 6) :
+    (up c i).value z = Paired96Simplex.numerator c (weights z) (crossed z) i := by
+  refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+  · intro k
+    simp only [up,Paired96Simplex.numerator,Fin.addCases_left,linear_value,Paired96Simplex.coordinate,
+      Int.cast_natCast]
+  · intro k
+    simp only [up,Paired96Simplex.numerator,Fin.addCases_right]
+    split <;> simp [Expr.value,total_value,crossed,coordinate_value]
 
-set_option maxHeartbeats 1700000 in
-private theorem two_caps (x : Vec) (hx : ∀ i, 0 < x i) (ha : 1 < x 0) (hb : x 1 < x 0)
-    (hab : 1 < x 0*x 1) (hac : 1 < x 0*x 2) (hbc : x 1*x 2 < 1)
-    (heCap : 0 < cap (x 0) (x 1) (x 4)) (hfCap : 0 < cap (x 0) (x 2) (x 5)) :
-    ∃ z, (∀ i, 0 ≤ z i) ∧ Represents (chart 3) x z := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  let e := x 4
-  let f := x 5
-  let B := (a*b-1)/(a*(a-b))
-  let C := b*(a*c-1)/(a*(1-b*c))
-  let E := e*(a*b-1)/cap a b e
-  let F := f*(a*c-1)/cap a c f
-  let z : Vec := ![a-1,B,C,x 3,E,F]
-  have ha₀ : 0 < a := hx 0
-  have hb₀ : 0 < b := hx 1
-  have hA : 0 < a-1 := sub_pos.mpr ha
-  obtain ⟨hB,hbe⟩ := above ha₀ hb hab
-  have hB' : 0 < B := hB
-  have hC : 0 < C := div_pos (mul_pos hb₀ (sub_pos.mpr hac)) (mul_pos ha₀ (sub_pos.mpr hbc))
-  have hce : c*(a*b*(1+C)) = b+a*C := by
-    have h : C*(a*(1-b*c)) = b*(a*c-1) := div_mul_cancel₀ _ (mul_pos ha₀ (sub_pos.mpr hbc)).ne'
-    linear_combination -h
-  obtain ⟨hE,hee⟩ := cap_lift (hx 4) hab heCap
-  obtain ⟨hF,hfe⟩ := cap_lift (hx 5) hac hfCap
-  have hE' : 0 < E := hE
-  have hF' : 0 < F := hF
-  have ha' : 1+(a-1) = a := by ring
-  refine ⟨z,?_,replay 3 x z ?_⟩
-  · intro i
-    fin_cases i <;> first | exact hA.le | exact hB.le | exact hC.le | exact hE.le | exact hF.le | exact (hx _).le
-  · intro i
-    fin_cases i
-    · exact ⟨zero_lt_one,(mul_one _).trans ha'.symm⟩
-    · change 0 < (1+(a-1))*(1+B) ∧ b*((1+(a-1))*(1+B)) = 1+(1+(a-1))^2*B
-      rw [ha']
-      exact ⟨by positivity,hbe⟩
-    · change 0 < (1+(a-1))*(1+(1+(a-1))^2*B)*(1+C) ∧
-        c*((1+(a-1))*(1+(1+(a-1))^2*B)*(1+C)) =
-          1+(1+(a-1))^2*B+(1+(a-1))*C*((1+(a-1))*(1+B))
-      rw [ha',← hbe]
-      refine ⟨by positivity,?_⟩
+theorem denominator_value (c : Fin 4) (z : Fin 6 → ℝ) (i : Fin 6) :
+    (down c i).value z = Paired96Simplex.denominator c (weights z) (crossed z) i := by
+  refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+  · intro k
+    simp only [down,Paired96Simplex.denominator,Fin.addCases_left,linear_value,Paired96Simplex.total,
+      Paired96Simplex.coordinate,Int.cast_sub,Int.cast_ofNat,Int.cast_natCast,mul_sub,
+      Finset.sum_sub_distrib,Finset.mul_sum]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  · intro k
+    simp only [down,Paired96Simplex.denominator,Fin.addCases_right]
+    split
+    · have hlin : (linear (fun j => bound c k j-2)).value z =
+          Paired96Simplex.capNumerator c (weights z) k-Paired96Simplex.total (weights z) := by
+        rw [← bound_value,linear_value,linear_value,Paired96Simplex.total,Finset.mul_sum,
+          ← Finset.sum_sub_distrib]
+        apply Finset.sum_congr rfl
+        intro i _
+        push_cast
+        ring
+      change ((linear (bound c k)).value z) +
+        (linear (fun j => bound c k j-2)).value z * (coordinate (Fin.natAdd 3 k)).value z = _
+      rw [bound_value,hlin,coordinate_value]
+      rfl
+    · simp [constant_value]
+
+end OMA.MDO4.Paired96ChartMeaning
+
+namespace OMA.MDO4.Paired96Anchor
+
+open Matrix SectionExpression
+
+open SectionPolynomial (Term value)
+
+open FiveChamberCertificate (constant coordinate constant_value coordinate_value)
+
+open FiveChamberCoordinates (power power_value)
+
+open Paired96Polynomial (marginTerms margin_value)
+
+private def removeCrossed : List (Term 6) → List (Term 3) :=
+  List.filterMap fun t =>
+    if t.powers 3 = 0 ∧ t.powers 4 = 0 ∧ t.powers 5 = 0 then
+      some ⟨t.coefficient,t.powers ∘ Fin.castAdd 3⟩
+    else none
+
+private theorem value_remove (a b c : ℝ) (l : List (Term 6)) :
+    value ![a,b,c] (removeCrossed l) = value ![a,b,c,0,0,0] l := by
+  induction l with
+  | nil => rfl
+  | cons t l ih =>
+    by_cases h₃ : t.powers 3 = 0 <;> by_cases h₄ : t.powers 4 = 0 <;> by_cases h₅ : t.powers 5 = 0 <;>
+      simp [removeCrossed,SectionPolynomial.value,← ih,Fin.prod_univ_three,Fin.prod_univ_six,h₃,h₄,h₅]
+
+private def anchorExpression : Expr 3 := power
+  (.mul (.mul (.add (constant 1) (coordinate 0)) (.add (constant 1) (coordinate 1)))
+    (.add (constant 1) (coordinate 2))) 3
+
+set_option maxRecDepth 65000 in
+set_option maxHeartbeats 52000000 in
+private theorem anchor_checked : checkMixedSlices ![3,3,3] 12
+    (.table (removeCrossed (SixSectionData.terms 96))) anchorExpression = true := by decide +kernel
+
+private theorem anchor (a b c : ℝ) : value ![a,b,c,0,0,0] (SixSectionData.terms 96) =
+    ((1+a)*(1+b)*(1+c))^3 := by
+  have h := value_eq_of_checkMixedSlices _ _ _ _ anchor_checked (![a,b,c] : Fin 3 → ℝ)
+  change value ![a,b,c] (removeCrossed _) = _ at h
+  rw [value_remove] at h
+  simpa [anchorExpression,constant_value,coordinate_value,Expr.value,power_value] using h
+
+theorem margin_at_zero (a b c : ℝ) : value ![a,b,c,0,0,0] marginTerms =
+    4*((1+a)*(1+b)*(1+c))^3 := by
+  rw [margin_value]
+  simp only [Matrix.cons_val,anchor,Paired96Matching.delta,Paired96Matching.K,Paired96Matching.P]
+  ring
+
+end OMA.MDO4.Paired96Anchor
+
+namespace OMA.MDO4.Paired96Comparison
+
+open Matrix Filter Set
+
+open scoped BigOperators Topology
+
+open Paired96Simplex (vertices threshold coordinate total capNumerator numerator denominator)
+
+open Paired96Polynomial (marginTerms degrees fits)
+
+open SectionPolynomial (Term value)
+
+private def termValue (c : Fin 4) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (p : Term 6) : ℝ :=
+  (p.coefficient : ℝ)*∏ i, numerator c w t i^p.powers i * denominator c w t i^(degrees i-p.powers i)
+
+private def rawValue (c : Fin 4) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) : ℝ :=
+  (marginTerms.map (termValue c w t)).sum
+
+private theorem raw_identity (c : Fin 4) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (x : Fin 6 → ℝ)
+    (hx : ∀ i, x i*denominator c w t i = numerator c w t i) :
+    rawValue c w t = (∏ i, denominator c w t i^degrees i)*value x marginTerms := by
+  have he (p : Term 6) (hp : p ∈ marginTerms) : termValue c w t p =
+      (∏ i, denominator c w t i^degrees i)*((p.coefficient : ℝ)*∏ i, x i^p.powers i) := by
+    have hi (i : Fin 6) : numerator c w t i^p.powers i * denominator c w t i^(degrees i-p.powers i) =
+        denominator c w t i^degrees i*x i^p.powers i := by
+      rw [← hx i,mul_pow,mul_assoc,← pow_add,add_comm (p.powers i),Nat.sub_add_cancel (fits p hp i)]
+      exact mul_comm _ _
+    simp only [termValue,hi,Finset.prod_mul_distrib]
+    ring
+  unfold rawValue
+  generalize marginTerms = l at he ⊢
+  induction l with
+  | nil => simp [value]
+  | cons p l ih =>
+    simp only [List.map_cons,List.sum_cons,value,mul_add,he p List.mem_cons_self,
+      ih (fun v hv => he v (List.mem_cons_of_mem _ hv))]
+
+private theorem raw_gauge (c : Fin 4) (z : Fin 6 → ℝ) :
+    rawValue c (Paired96ChartMeaning.weights z) (Paired96ChartMeaning.crossed z) =
+    (LaurentSection.cleared (Paired96ChartData.chart c) Paired96ChartData.clearing marginTerms).value z := by
+  unfold rawValue
+  generalize marginTerms = l
+  induction l with
+  | nil => simp [LaurentSection.cleared,FiveChamberCertificate.constant_value]
+  | cons p l ih =>
+    change termValue c _ _ p + (l.map _).sum =
+      (FiveChamberCertificate.constant p.coefficient : SectionExpression.Expr 6).value z*
+      (LaurentSection.factors (Paired96ChartData.chart c)
+        (CompactTail96Metrics.powers (Paired96ChartData.chart c) Paired96ChartData.clearing p)).value z +
+        (LaurentSection.cleared (Paired96ChartData.chart c) Paired96ChartData.clearing l).value z
+    rw [ih,FiveChamberCertificate.constant_value]
+    congr 1
+    rw [LaurentSection.factors_value,Paired96Bounds.powers_eq]
+    unfold LaurentSection.scalarProduct termValue
+    rw [Fin.prod_univ_add (a := 6) (b := 6),Finset.prod_mul_distrib]
+    simp only [Fin.append_left,Fin.append_right,Paired96ChartData.chart,Fin.addCases_left,Fin.addCases_right,
+      Paired96ChartMeaning.numerator_value,Paired96ChartMeaning.denominator_value]
+
+private def scaleAt (c : Fin 4) (r : ℝ) (i : Fin 6) : ℝ :=
+  Fin.addCases (m := 3) (n := 3) (fun _ => r) (fun j => if threshold j ≤ c then r else 1) i
+
+private theorem total_mul (r : ℝ) (w : Fin 4 → ℝ) : total (r • w) = r*total w := by
+  change 2*(∑ i, r*w i) = r*(2*∑ i, w i)
+  rw [← Finset.mul_sum]
+  ring
+
+private theorem coord_mul (c : Fin 4) (r : ℝ) (w : Fin 4 → ℝ) (i : Fin 3) :
+    coordinate c (r • w) i = r*coordinate c w i := by
+  simp only [coordinate,Pi.smul_apply,smul_eq_mul,Finset.mul_sum,mul_assoc]
+
+private theorem cap_mul (c : Fin 4) (r : ℝ) (w : Fin 4 → ℝ) (i : Fin 3) :
+    capNumerator c (r • w) i = r*capNumerator c w i := by
+  simp [capNumerator,coord_mul,mul_add]
+
+private theorem num_scale (c : Fin 4) (r : ℝ) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (i : Fin 6) :
+    numerator c (r • w) t i = scaleAt c r i*numerator c w t i := by
+  refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+  · intro j
+    simp only [numerator,scaleAt,Fin.addCases_left,coord_mul]
+  · intro j
+    simp only [numerator,scaleAt,Fin.addCases_right,total_mul]
+    split <;> simp [mul_assoc]
+
+private theorem den_scale (c : Fin 4) (r : ℝ) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (i : Fin 6) :
+    denominator c (r • w) t i = scaleAt c r i*denominator c w t i := by
+  refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+  · intro j
+    simp only [denominator,scaleAt,Fin.addCases_left,total_mul,coord_mul,mul_sub]
+  · intro j
+    simp only [denominator,scaleAt,Fin.addCases_right,total_mul,cap_mul]
+    split <;> simp [mul_add,mul_sub,mul_assoc,sub_mul]
+
+private theorem raw_scale (c : Fin 4) (r : ℝ) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) :
+    rawValue c (r • w) t = (∏ i, scaleAt c r i^degrees i)*rawValue c w t := by
+  have hm (p : Term 6) (hp : p ∈ marginTerms) : termValue c (r • w) t p =
+      (∏ i, scaleAt c r i^degrees i)*termValue c w t p := by
+    have h (i : Fin 6) :
+        numerator c (r • w) t i^p.powers i * denominator c (r • w) t i^(degrees i-p.powers i) =
+        scaleAt c r i^degrees i*(numerator c w t i^p.powers i*denominator c w t i^(degrees i-p.powers i)) := by
+      rw [num_scale,den_scale,mul_pow,mul_pow]
       calc
-        _ = (a*(1+B))*(c*(a*b*(1+C))) := by ring
-        _ = _ := by rw [hce]; ring
-    · exact ⟨zero_lt_one,mul_one _⟩
-    · change 0 < (1+(a-1))*(a-1)*B*(1+E) ∧
-        e*((1+(a-1))*(a-1)*B*(1+E)) = (1+(1+(a-1)))*(1+(1+(a-1))*B)*E
-      rw [ha']
-      exact ⟨by positivity,transport (sub_pos.mpr hab).ne' hee (cap_e_ratio a b B ha₀ hB' hbe)⟩
-    · change 0 < (1+(a-1))*(a-1)*C*(1+F) ∧
-        f*((1+(a-1))*(a-1)*C*(1+F)) = (1+(1+(a-1)))*(1+(1+(a-1))^2*B+
-          (1+(a-1))*C*(1+(1+(a-1))*B))*F
-      rw [ha']
-      exact ⟨by positivity,transport (sub_pos.mpr hac).ne' hfe (cap_f_ratio a b c B C ha₀ hB' hC hbe hce)⟩
+        _ = (scaleAt c r i^p.powers i*scaleAt c r i^(degrees i-p.powers i))*
+            (numerator c w t i^p.powers i*denominator c w t i^(degrees i-p.powers i)) := by ring
+        _ = _ := by rw [← pow_add,add_comm (p.powers i),Nat.sub_add_cancel (fits p hp i)]
+    simp only [termValue,h,Finset.prod_mul_distrib]
+    ring
+  unfold rawValue
+  generalize marginTerms = l at hm ⊢
+  induction l with
+  | nil => simp
+  | cons p l ih =>
+    simp only [List.map_cons,List.sum_cons,mul_add,hm p List.mem_cons_self,
+      ih (fun v hv => hm v (List.mem_cons_of_mem _ hv))]
 
-set_option maxHeartbeats 1700000 in
-private theorem three_caps (x : Vec) (hx : ∀ i, 0 < x i) (hOrder : x 2 < x 1 ∧ x 1 < x 0)
-    (hb : 1 < x 1) (hab : 1 < x 0*x 1) (hac : 1 < x 0*x 2)
-    (hbc : 1 < x 1*x 2) (hCap : Capped x) :
-    ∃ z, (∀ i, 0 ≤ z i) ∧ Represents (chart 4) x z := by
-  let a := x 0
-  let b := x 1
-  let c := x 2
-  let d := x 3
-  let e := x 4
-  let f := x 5
-  let C := (b*c-1)/(b*(b-c))
-  let D := d*(b*c-1)/cap b c d
-  let E := e*(a*b-1)/cap a b e
-  let F := f*(a*c-1)/cap a c f
-  let z : Vec := ![a-b,b-1,C,D,E,F]
-  let p := 1+b^2*C
-  let q := b*(1+C)
-  have hb₀ : 0 < b := hx 1
-  have hA : 0 ≤ a-b := sub_nonneg.mpr hOrder.2.le
-  have hB : 0 ≤ b-1 := sub_nonneg.mpr hb.le
-  obtain ⟨hC,hce⟩ := above hb₀ hOrder.1 hbc
-  have hC' : 0 < C := hC
-  have hce' : c*q = p := hce
-  have hq : 0 < q := by dsimp only [q]; positivity
-  obtain ⟨hD,hde⟩ := cap_lift (hx 3) hbc hCap.1
-  obtain ⟨hE,hee⟩ := cap_lift (hx 4) hab hCap.2.1
-  obtain ⟨hF,hfe⟩ := cap_lift (hx 5) hac hCap.2.2
-  have hD' : 0 < D := hD
-  have hE' : 0 < E := hE
-  have hF' : 0 < F := hF
-  have hb' : 1+(b-1) = b := by ring
-  have ha' : b+(a-b) = a := by ring
-  let v := 1+(b-1)
-  let u := v+(a-b)
-  refine ⟨z,?_,replay 4 x z ?_⟩
+private theorem raw_continuous (c : Fin 4) (t : Fin 3 → ℝ) : Continuous (fun w => rawValue c w t) := by
+  have hcoord (i : Fin 3) : Continuous (fun w : Fin 4 → ℝ => coordinate c w i) := by
+    unfold coordinate
+    exact continuous_finsetSum _ (fun j _ => (continuous_apply j).mul continuous_const)
+  have htot : Continuous total := by
+    unfold total
+    exact continuous_const.mul (continuous_finsetSum _ (fun j _ => continuous_apply j))
+  have hp (i : Fin 3) : Continuous (fun w => capNumerator c w i) := by
+    exact (hcoord _).add (hcoord _)
+  have hN (i : Fin 6) : Continuous (fun w => numerator c w t i) := by
+    refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+    · intro j
+      simpa only [numerator,Fin.addCases_left] using hcoord j
+    · intro j
+      simp only [numerator,Fin.addCases_right]
+      by_cases h : threshold j ≤ c
+      · have hconst : Continuous (fun _ : Fin 4 → ℝ => t j) := continuous_const
+        simp only [if_pos h]
+        change Continuous (total * fun _ => t j)
+        exact htot.mul hconst
+      · simp only [if_neg h]
+        exact continuous_const
+  have hD (i : Fin 6) : Continuous (fun w => denominator c w t i) := by
+    refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+    · intro j
+      simp only [denominator,Fin.addCases_left]
+      change Continuous (total - fun w => coordinate c w j)
+      exact htot.sub (hcoord j)
+    · intro j
+      simp only [denominator,Fin.addCases_right]
+      by_cases h : threshold j ≤ c
+      · simp only [if_pos h]
+        change Continuous ((fun w => capNumerator c w j) +
+          (((fun w => capNumerator c w j) - total)*(fun _ => t j)))
+        exact (hp j).add (((hp j).sub htot).mul continuous_const)
+      · simp only [if_neg h]
+        exact continuous_const
+  unfold rawValue
+  generalize marginTerms = l
+  induction l with
+  | nil => exact continuous_const
+  | cons p l ih =>
+    exact (continuous_const.mul (continuous_finsetProd _ fun i _ =>
+      ((hN i).pow _).mul ((hD i).pow _))).add ih
+
+private def point (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) : Fin 6 → ℝ := Fin.append (w ∘ Fin.succ) t
+
+private theorem point_left (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (i : Fin 3) :
+    point w t (Fin.castAdd 3 i) = w i.succ := Fin.append_left _ _ i
+
+private theorem point_right (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (i : Fin 3) :
+    point w t (Fin.natAdd 3 i) = t i := Fin.append_right _ _ i
+
+private theorem gauge_weights (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) (h : w 0 = 1) :
+    Paired96ChartMeaning.weights (point w t) = w := by
+  funext i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · simp [Paired96ChartMeaning.weights,h]
+  · exact point_left w t j
+
+private theorem gauge_cross (w : Fin 4 → ℝ) (t : Fin 3 → ℝ) : Paired96ChartMeaning.crossed (point w t) = t := by
+  funext i
+  exact point_right w t i
+
+def GaugeMonotone (c : Fin 4) : Prop := ∀ (z z' : Fin 6 → ℝ), (∀ i, 0 ≤ z i) → (∀ i, z i ≤ z' i) →
+  (LaurentSection.cleared (Paired96ChartData.chart c) Paired96ChartData.clearing marginTerms).value z ≤
+  (LaurentSection.cleared (Paired96ChartData.chart c) Paired96ChartData.clearing marginTerms).value z'
+
+set_option maxRecDepth 16000 in
+private theorem monotone_open (c : Fin 4) (h : GaugeMonotone c) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (h0 : 0 < w 0) (ht : ∀ i, 0 ≤ t i) : rawValue c w 0 ≤ rawValue c w t := by
+  let r := w 0
+  let v := r⁻¹ • w
+  have hv (i : Fin 4) : 0 ≤ v i := mul_nonneg (inv_nonneg.mpr h0.le) (hw i)
+  have hv0 : v 0 = 1 := inv_mul_cancel₀ h0.ne'
+  have he : r • v = w := by
+    dsimp [v]
+    rw [smul_smul,mul_inv_cancel₀ h0.ne',one_smul]
+  have hz (i : Fin 6) : 0 ≤ point v 0 i := by
+    refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+    · intro j
+      rw [point_left]
+      exact hv j.succ
+    · intro j
+      rw [point_right]
+      exact le_rfl
+  have hle (i : Fin 6) : point v 0 i ≤ point v t i := by
+    refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+    · intro j
+      rw [point_left,point_left]
+    · intro j
+      rw [point_right,point_right]
+      exact ht j
+  have ha := h _ _ hz hle
+  rw [← raw_gauge,← raw_gauge,gauge_weights _ _ hv0,gauge_weights _ _ hv0,gauge_cross,gauge_cross] at ha
+  have hp : 0 ≤ ∏ i, scaleAt c r i^degrees i := by
+    apply Finset.prod_nonneg
+    intro i _
+    apply pow_nonneg
+    refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+    · intro j
+      simpa only [scaleAt,Fin.addCases_left] using h0.le
+    · intro j
+      simp only [scaleAt,Fin.addCases_right]
+      split <;> positivity
+  rw [← he,raw_scale c r v 0,raw_scale c r v t]
+  exact mul_le_mul_of_nonneg_left ha hp
+
+set_option maxRecDepth 16000 in
+private theorem monotone_closed (c : Fin 4) (h : GaugeMonotone c) (w : Fin 4 → ℝ) (t : Fin 3 → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (ht : ∀ i, 0 ≤ t i) : rawValue c w 0 ≤ rawValue c w t := by
+  let w' (r : ℝ) (i : Fin 4) := w i + if i = 0 then r else 0
+  have hc : Continuous w' := continuous_pi fun i => by
+    by_cases hi : i = 0
+    · simp only [w',if_pos hi]
+      fun_prop
+    · simp only [w',if_neg hi,add_zero]
+      exact continuous_const
+  have ht0 : w' 0 = w := by funext i; simp [w']
+  have hlim : Tendsto (fun r => rawValue c (w' r) t - rawValue c (w' r) 0)
+      (𝓝[>] (0:ℝ)) (𝓝 (rawValue c w t-rawValue c w 0)) := by
+    have he := ((raw_continuous c t).comp hc).sub ((raw_continuous c 0).comp hc)
+    have hp := he.continuousAt (x := 0) |>.continuousWithinAt (s := Set.Ioi (0:ℝ))
+    change Tendsto _ _ (𝓝 (rawValue c (w' 0) t - rawValue c (w' 0) 0)) at hp
+    rwa [ht0] at hp
+  apply sub_nonneg.mp
+  apply le_of_tendsto_of_tendsto tendsto_const_nhds hlim
+  filter_upwards [self_mem_nhdsWithin] with r hr
+  have hr' : 0 < r := hr
+  apply sub_nonneg.mpr (monotone_open c h _ t ?_ ?_ ht)
   · intro i
-    fin_cases i <;> first | exact hA | exact hB | exact hC.le | exact hD.le | exact hE.le | exact hF.le
-  · intro i
-    fin_cases i
-    · exact ⟨zero_lt_one,by change a*1 = 1+(b-1)+(a-b); rw [hb',ha',mul_one]⟩
-    · exact ⟨zero_lt_one,(mul_one _).trans hb'.symm⟩
-    · change 0 < (1+(b-1))*(1+C) ∧ c*((1+(b-1))*(1+C)) = 1+(1+(b-1))^2*C
-      rw [hb']
-      exact ⟨hq,hce'⟩
-    · change 0 < (v*(1+v^2*C)-v*(1+C))*(1+D) ∧
-        d*((v*(1+v^2*C)-v*(1+C))*(1+D)) = (1+v)*((1+v^2*C)+v*(1+C))*D
-      have hPos : 0 < b*p-q := by rw [← hce']; nlinarith only [mul_pos hq (sub_pos.mpr hbc)]
-      simp only [v,hb']
-      change 0 < (b*p-q)*(1+D) ∧ d*((b*p-q)*(1+D)) = (1+b)*(p+q)*D
-      refine ⟨by positivity,?_⟩
-      rw [← hce']
-      linear_combination q*hde
-    · change 0 < (u*v-1)*(1+E) ∧ e*((u*v-1)*(1+E)) = (1+u)*(1+v)*E
-      simp only [u,v,hb',ha']
-      exact ⟨mul_pos (sub_pos.mpr hab) (by positivity),hee⟩
-    · change 0 < (u*(1+v^2*C)-v*(1+C))*(1+F) ∧
-        f*((u*(1+v^2*C)-v*(1+C))*(1+F)) = (1+u)*((1+v^2*C)+v*(1+C))*F
-      have hPos : 0 < a*p-q := by rw [← hce']; nlinarith only [mul_pos hq (sub_pos.mpr hac)]
-      simp only [u,v,hb',ha']
-      change 0 < (a*p-q)*(1+F) ∧ f*((a*p-q)*(1+F)) = (1+a)*(p+q)*F
-      refine ⟨by positivity,?_⟩
-      rw [← hce']
-      linear_combination q*hfe
+    by_cases hi : i = 0
+    · simpa only [w',if_pos hi] using add_nonneg (hw i) hr'.le
+    · simpa only [w',if_neg hi,add_zero] using hw i
+  · simpa only [w',if_true] using add_pos_of_nonneg_of_pos (hw 0) hr'
 
-theorem cover (x : Vec) (hx : ∀ i, 0 < x i) (hs : x 2 < x 1 ∧ x 1 < x 0)
-    (hg : Generic x) (hc : Capped x) : ∃ i z, (∀ j, 0 ≤ z j) ∧ Represents (chart i) x z := by
-  have ha : x 0 ≠ 1 := (hg 0 1 (by decide)).1
-  have hab : x 0*x 1 ≠ 1 := (hg 0 1 (by decide)).2.2
-  have hac : x 0*x 2 ≠ 1 := (hg 0 2 (by decide)).2.2
-  have hbc : x 1*x 2 ≠ 1 := (hg 1 2 (by decide)).2.2
-  rcases lt_or_gt_of_ne ha with hsa | hla
-  · obtain ⟨z,hz,hr⟩ := small x hx (fun j => by fin_cases j <;> first | exact hsa | exact hs.2.trans hsa |
-      exact hs.1.trans (hs.2.trans hsa))
-    exact ⟨0,z,hz,hr⟩
-  rcases lt_or_gt_of_ne hab with hsab | hlab
-  · have hsac := (mul_lt_mul_of_pos_left hs.1 (hx 0)).trans hsab
-    obtain ⟨z,hz,hr⟩ := large x hx hla hsab hsac
-    exact ⟨1,z,hz,hr⟩
-  rcases lt_or_gt_of_ne hac with hsac | hlac
-  · obtain ⟨z,hz,hr⟩ := one_cap x hx hla hs.2 hlab hsac hc.2.1
-    exact ⟨2,z,hz,hr⟩
-  rcases lt_or_gt_of_ne hbc with hsbc | hlbc
-  · obtain ⟨z,hz,hr⟩ := two_caps x hx hla hs.2 hlab hlac hsbc hc.2.1 hc.2.2
-    exact ⟨3,z,hz,hr⟩
-  have hb : 1 < x 1 := by
-    by_contra! hn
-    have hl : x 1*x 2 ≤ 1 := by
-      simpa using mul_le_mul hn (hs.1.le.trans hn) (hx 2).le (zero_le_one : (0:ℝ)≤1)
-    exact hlbc.not_ge hl
-  obtain ⟨z,hz,hr⟩ := three_caps x hx hs hb hlab hlac hlbc hc
-  exact ⟨4,z,hz,hr⟩
+theorem positive_on_ordered_caps (h : ∀ c, GaugeMonotone c) (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (ho : x 2 ≤ x 1 ∧ x 1 ≤ x 0) (hc : SixRow96ChartGeometry.Capped x) : 0 < value x marginTerms := by
+  obtain ⟨c,w,t,hw,hS,ht,hcoord⟩ := Paired96Simplex.cover x hx ho hc
+  let x₀ : Fin 6 → ℝ := ![x 0,x 1,x 2,0,0,0]
+  have hprod : 0 ≤ ∏ i, denominator c w t i^degrees i :=
+    Finset.prod_nonneg fun i _ => pow_nonneg (hcoord i).1.le _
+  have hzero (i : Fin 6) : 0 < denominator c w 0 i ∧ x₀ i*denominator c w 0 i = numerator c w 0 i := by
+    refine Fin.addCases (m := 3) (n := 3) ?_ ?_ i
+    · intro j
+      have he : x₀ (Fin.castAdd 3 j) = x (Fin.castAdd 3 j) := by fin_cases j <;> rfl
+      simpa only [numerator,denominator,Fin.addCases_left,he] using hcoord (Fin.castAdd 3 j)
+    · intro j
+      have he : x₀ (Fin.natAdd 3 j) = 0 := by fin_cases j <;> rfl
+      simp only [numerator,denominator,Fin.addCases_right,he,Pi.zero_apply,mul_zero,zero_mul,add_zero]
+      split
+      · have hle := Paired96Simplex.total_le_cap c w j hw ‹_›
+        exact ⟨(by norm_num [hS] : 0 < total w).trans_le hle,rfl⟩
+      · exact ⟨zero_lt_one,rfl⟩
+  have hm : 0 < value x₀ marginTerms := by
+    change 0 < value ![x 0,x 1,x 2,0,0,0] marginTerms
+    rw [Paired96Anchor.margin_at_zero]
+    have := hx 0
+    have := hx 1
+    have := hx 2
+    positivity
+  have hs : 0 < rawValue c w 0 := by
+    rw [raw_identity c w 0 x₀ (fun i => (hzero i).2)]
+    exact mul_pos (Finset.prod_pos fun i _ => pow_pos (hzero i).1 _) hm
+  have hb := hs.trans_le (monotone_closed c (h c) w t hw ht)
+  rw [raw_identity c w t x (fun i => (hcoord i).2)] at hb
+  exact pos_of_mul_pos_right hb hprod
 
-end OMA.MDO4.SixRow96ChartGeometry
+end OMA.MDO4.Paired96Comparison
+
+namespace OMA.MDO4.Paired96Signs
+
+open Paired96ChartData (box bits chart clearing)
+
+open Paired96Grouped (evaluate evaluate_eq)
+
+open Paired96Polynomial (marginTerms)
+
+open SectionExpression (checkBounds checkNonnegativeAtWith monotone_of_checkNonnegativeAtWith)
+
+def check (c : Fin 4) : Bool := PackedSignCertificate.checkBox (box c) (bits c) (evaluate c)
+
+set_option maxRecDepth 70000 in
+set_option maxHeartbeats 210000000 in
+private theorem signs0 : check 0 = true := by decide +kernel
+
+set_option maxRecDepth 70000 in
+set_option maxHeartbeats 210000000 in
+private theorem signs1 : check 1 = true := by decide +kernel
+
+set_option maxRecDepth 70000 in
+set_option maxHeartbeats 210000000 in
+private theorem signs2 : check 2 = true := by decide +kernel
+
+set_option maxRecDepth 70000 in
+set_option maxHeartbeats 210000000 in
+private theorem signs3 : check 3 = true := by decide +kernel
+
+theorem checks (c : Fin 4) : check c = true := by
+  fin_cases c
+  · exact signs0
+  · exact signs1
+  · exact signs2
+  · exact signs3
+
+theorem monotone (c : Fin 4) : Paired96Comparison.GaugeMonotone c := by
+  intro x y hx hxy
+  apply monotone_of_checkNonnegativeAtWith (box c) (bits c) _ (evaluate c) (evaluate_eq c) _ x y hx hxy
+  have hb := Paired96Bounds.checkedBounds c
+  simp only [checkBounds,Bool.and_eq_true] at hb
+  simp only [checkNonnegativeAtWith,Bool.and_eq_true]
+  exact ⟨hb.1,hb.2,checks c⟩
+
+end OMA.MDO4.Paired96Signs
 
 namespace OMA.MDO4.SixRow96Scalar
 
@@ -42580,9 +41580,9 @@ open scoped BigOperators Matrix Polynomial Topology
 
 open Filter Set
 
-open SixRow96ChartGeometry (Vec cap Capped Generic)
+open SixRow96ChartGeometry (Vec cap Capped)
 
-open SixRow96Radial (axes terms moving radial wTable value_wTable)
+open SixRow96Radial (axes terms)
 
 open CrossedScalePolynomial (scale)
 
@@ -42611,1489 +41611,127 @@ theorem caps_of_budget (U : Unitary4) (x : Vec) (hx : ∀ i, 0 ≤ x i)
    ccf U x hx hc 0 ⟨![4,0,1],by decide +kernel⟩ (by decide +kernel),
    ccf U x hx hc 2 ⟨![5,0,2],by decide +kernel⟩ (by decide +kernel)⟩
 
-private theorem cap_scale {a b d t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (ht : 0 < t) (ht₁ : t ≤ 1)
-    (hp : 0 < cap a b d) : 0 < cap a b (t*d) := by
-  have hs := add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht₁)
-    (mul_nonneg (add_nonneg zero_le_one ha) (add_nonneg zero_le_one hb))) (mul_pos ht hp)
-  unfold cap at hs ⊢
-  linarith only [show (1-t)*((1+a)*(1+b))+t*((1+a)*(1+b)+d*(1-a*b)) =
-    (1+a)*(1+b)+(t*d)*(1-a*b) by ring,hs]
-
-theorem caps_scale (x : Vec) (hx : ∀ i, 0 ≤ x i) (hc : Capped x) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) :
-    Capped (scale moving x t) := by
-  change 0 < cap (x 1) (x 2) (t*x 3) ∧ 0 < cap (x 0) (x 1) (t*x 4) ∧ 0 < cap (x 0) (x 2) (t*x 5)
-  exact ⟨cap_scale (hx 1) (hx 2) ht ht₁ hc.1, cap_scale (hx 0) (hx 1) ht ht₁ hc.2.1,
-    cap_scale (hx 0) (hx 2) ht ht₁ hc.2.2⟩
-
-theorem scale_positive (x : Vec) (hx : ∀ i, 0 < x i) {t : ℝ} (ht : 0 < t) : ∀ i, 0 < scale moving x t i := by
-  intro i
-  unfold scale
-  split <;> first | exact mul_pos ht (hx i) | exact hx i
-
-private def swap (s : Fin 2) : Fin 6 ↪ Fin 6 :=
-  ![⟨![1,0,2,5,4,3],by decide +kernel⟩,⟨![0,2,1,3,5,4],by decide +kernel⟩] s
-
-private def swapSmall (s : Fin 2) : Equiv.Perm (Fin 3) := ![Equiv.swap 0 1,Equiv.swap 1 2] s
-
-private theorem swap_single (s : Fin 2) (i : Fin 3) : swap s (Fin.castAdd 3 i) = Fin.castAdd 3 (swapSmall s i) := by
-  revert s i
-  decide +kernel
-
-private theorem swap_scale {R : Type*} [CommRing R] (s : Fin 2) (x : Fin 6 → R) (t : R) :
-    scale moving (x ∘ swap s) t = scale moving x t ∘ swap s := by
-  have h : ∀ i, swap s i ∈ moving ↔ i ∈ moving := by revert s; decide +kernel
-  funext i
-  simp [scale,Function.comp_apply,h]
-
-private def pack (t : SectionPolynomial.Term 6) : ℤ × List ℕ := (t.coefficient,List.ofFn t.powers)
-
-private theorem pack_injective : Function.Injective pack := by
-  rintro ⟨a,p⟩ ⟨b,q⟩ h
-  obtain ⟨h₁,h₂⟩ := Prod.mk.inj h
-  obtain rfl := List.ofFn_injective h₂
-  obtain rfl := h₁
-  rfl
-
-private def permuteTable (s : Fin 2) (l : List (SectionPolynomial.Term 6)) : List (SectionPolynomial.Term 6) :=
-  l.map fun t => ⟨t.coefficient,t.powers ∘ swap s⟩
-
-private theorem involutive_swap (s : Fin 2) (i : Fin 6) : swap s (swap s i) = i := by
-  revert s i
-  decide +kernel
-
-private theorem lift_permute (s : Fin 2) (l : List (SectionPolynomial.Term 6)) :
-    SectionEmbedding.liftTable (swap s) l = permuteTable s l := by
-  unfold SectionEmbedding.liftTable permuteTable
-  congr 1
-  funext t
-  congr 1
-  funext j
-  change (∑ i : Fin 6, if swap s i = j then t.powers i else 0) = t.powers (swap s j)
-  rw [Finset.sum_eq_single (swap s j)]
-  · rw [if_pos (involutive_swap s j)]
-  · intro i _ hn
-    have hNe : swap s i ≠ j := fun hh => hn ((involutive_swap s i).symm.trans (congrArg (swap s).toFun hh))
-    exact if_neg hNe
-  · simp
-
-set_option maxRecDepth 33000 in
-set_option maxHeartbeats 0 in
-private theorem permuted_swap (s : Fin 2) : ((permuteTable s terms).map pack).isPerm (terms.map pack) = true := by
-  fin_cases s <;> decide +kernel
-
-private theorem value_perm {R : Type*} [CommRing R] (x : Fin 6 → R)
-    {a b : List (SectionPolynomial.Term 6)} (h : a.Perm b) : value x a = value x b := by
-  induction h with
-  | nil => rfl
-  | cons _ _ ih => simp [value,ih]
-  | swap => simp only [value]; ac_rfl
-  | trans _ _ ha hb => exact ha.trans hb
-
-private theorem swap_value {R : Type*} [CommRing R] (s : Fin 2) (x : Fin 6 → R) :
-    value (x ∘ swap s) terms = value x terms := by
-  rw [← SectionEmbedding.value_lift (swap s) (swap s).injective,lift_permute]
-  apply value_perm x
-  exact (List.map_perm_map_iff pack_injective).1 (List.isPerm_iff.mp (permuted_swap s))
-
-private theorem swap_radial (s : Fin 2) (x : Vec) : radial (x ∘ swap s) = radial x := by
-  change value (scale moving ((Polynomial.C : ℝ →+* ℝ[X]) ∘ (x ∘ swap s)) Polynomial.X) terms = _
-  change value (scale moving (((Polynomial.C : ℝ →+* ℝ[X]) ∘ x) ∘ swap s) Polynomial.X) terms = _
-  rw [swap_scale,swap_value]
-  rfl
-
-private theorem swap_w (s : Fin 2) (x : Vec) (k : Fin 5) : value (x ∘ swap s) (wTable k) = value x (wTable k) := by
-  rw [value_wTable,value_wTable,swap_radial]
-
-private theorem swap_generic (s : Fin 2) (x : Vec) (h : Generic x) : Generic (x ∘ swap s) := by
-  intro i j hij
-  simp only [Function.comp_apply,swap_single]
-  exact h (swapSmall s i) (swapSmall s j) (fun he => hij ((swapSmall s).injective he))
-
-private theorem cap_symm (a b d : ℝ) : cap a b d = cap b a d := by unfold cap; ring
-
-private theorem swap_caps (s : Fin 2) (x : Vec) (h : Capped x) : Capped (x ∘ swap s) := by
-  fin_cases s
-  · change 0 < cap (x 0) (x 2) (x 5) ∧ 0 < cap (x 1) (x 0) (x 4) ∧ 0 < cap (x 1) (x 2) (x 3)
-    exact ⟨h.2.2,by rw [cap_symm]; exact h.2.1,h.1⟩
-  · change 0 < cap (x 2) (x 1) (x 3) ∧ 0 < cap (x 0) (x 2) (x 5) ∧ 0 < cap (x 0) (x 1) (x 4)
-    exact ⟨by rw [cap_symm]; exact h.1,h.2.2,h.2.1⟩
-
-private def smallest (x : Vec) : ℝ := min (x 0) (min (x 1) (x 2))
-
-private theorem swap_smallest (s : Fin 2) (x : Vec) : smallest (x ∘ swap s) = smallest x := by
-  fin_cases s
-  · change min (x 1) (min (x 0) (x 2)) = min (x 0) (min (x 1) (x 2))
-    exact min_left_comm _ _ _
-  · change min (x 0) (min (x 2) (x 1)) = min (x 0) (min (x 1) (x 2))
-    rw [min_comm (x 2) (x 1)]
-
-private def Goal (x : Vec) : Prop := ∀ k, smallest x ≤ value x (wTable k)
-
-private theorem transfer (s : Fin 2) (x : Vec) (h : Goal (x ∘ swap s)) : Goal x := by
-  simpa only [Goal,swap_w,swap_smallest] using h
-
-private theorem distinct01 (x : Vec) (h : Generic x) : x 0 ≠ x 1 := (h 0 1 (by decide)).2.1
-
-private theorem distinct12 (x : Vec) (h : Generic x) : x 1 ≠ x 2 := (h 1 2 (by decide)).2.1
-
-def ChartLower : Prop := ∀ (c k : Fin 5) (x z : Vec), (∀ j, 0 ≤ z j) →
-  LaurentSection.Represents (SixRow96Packed.chart c) x z → x 2 ≤ value x (wTable k)
-
-private theorem generic_lower (hCheck : ChartLower) (x : Vec)
-    (hx : ∀ i, 0 < x i) (hg : Generic x) (hc : Capped x) : Goal x := by
-  have sorted (v : Vec) (hv : ∀ i, 0 < v i) (hg : Generic v) (hc : Capped v)
-      (ho : v 2 < v 1 ∧ v 1 < v 0) : Goal v := by
-    obtain ⟨c,z,hz,hr⟩ := SixRow96ChartGeometry.cover v hv ho hg hc
-    have h (k : Fin 5) := hCheck c k v z hz hr
-    have hs : smallest v ≤ v 2 := (min_le_right _ _).trans (min_le_right _ _)
-    exact fun k => hs.trans (h k)
-  have below (v : Vec) (hv : ∀ i, 0 < v i) (hg : Generic v) (hc : Capped v)
-      (h₁ : v 2 < v 1) (h₀ : v 2 < v 0) : Goal v := by
-    rcases lt_or_gt_of_ne (distinct01 v hg) with h | h
-    · apply transfer 0 v
-      exact sorted (v ∘ swap 0) (fun i => hv _) (swap_generic 0 v hg) (swap_caps 0 v hc) ⟨h₀,h⟩
-    · exact sorted v hv hg hc ⟨h₁,h⟩
-  have first_two (v : Vec) (hv : ∀ i, 0 < v i) (hg : Generic v) (hc : Capped v) (h₀ : v 1 < v 0) : Goal v := by
-    rcases lt_or_gt_of_ne (distinct12 v hg) with h | h
-    · apply transfer 1 v
-      exact below (v ∘ swap 1) (fun i => hv _) (swap_generic 1 v hg) (swap_caps 1 v hc) h h₀
-    · exact sorted v hv hg hc ⟨h,h₀⟩
-  rcases lt_or_gt_of_ne (distinct01 x hg) with h | h
-  · apply transfer 0 x
-    exact first_two (x ∘ swap 0) (fun i => hx _) (swap_generic 0 x hg) (swap_caps 0 x hc) h
-  · exact first_two x hx hg hc h
-
-private def perturb (x : Vec) (t : ℝ) (i : Fin 6) : ℝ :=
-  if i.val < 3 then x i+((i.val:ℝ)+1)*t else x i
-
-private theorem perturb_zero (x : Vec) : perturb x 0 = x := by funext i; simp [perturb]
-
-private theorem perturb_single (x : Vec) (t : ℝ) (i : Fin 3) :
-    perturb x t (Fin.castAdd 3 i) = x (Fin.castAdd 3 i)+((i.val:ℝ)+1)*t := by simp [perturb,i.isLt]
-
-private theorem perturb_cont (x : Vec) : Continuous (perturb x) := by
-  apply continuous_pi
-  intro i
-  unfold perturb
-  split <;> fun_prop
-
-private theorem eventually_avoid {g : ℝ → ℝ} (hg : Continuous g) (u : ℝ)
-    (hf : g 0 = u → ∀ t > 0, g t ≠ u) : ∀ᶠ t in 𝓝[>] (0 : ℝ), g t ≠ u := by
-  by_cases h : g 0 = u
-  · apply Filter.Eventually.mono self_mem_nhdsWithin
-    exact fun t ht => hf h t ht
-  · have hOpen : IsOpen {x | g x ≠ u} := isOpen_ne.preimage hg
-    have hn : ∀ᶠ t in 𝓝 (0:ℝ), g t ≠ u := hOpen.mem_nhds h
-    exact hn.filter_mono nhdsWithin_le_nhds
-
-private theorem generic_perturb (x : Vec) (hx : ∀ i, 0 < x i) : ∀ᶠ t in 𝓝[>] (0 : ℝ), Generic (perturb x t) := by
-  simp only [Generic,Filter.eventually_all]
-  intro i j hij
-  have hc (i : Fin 3) : Continuous (fun t => perturb x t (Fin.castAdd 3 i)) :=
-    (continuous_apply (Fin.castAdd 3 i)).comp (perturb_cont x)
-  have h₁ := eventually_avoid (hc i) 1 (fun he t ht => by
-    rw [perturb_zero] at he
-    rw [perturb_single,he]
-    have hs : 0 < ((i.val:ℝ)+1)*t := by positivity
-    linarith only [hs])
-  have h₂ := eventually_avoid ((hc i).sub (hc j)) 0 (fun he t ht => by
-    change perturb x 0 (Fin.castAdd 3 i)-perturb x 0 (Fin.castAdd 3 j) = 0 at he
-    rw [perturb_zero] at he
-    change perturb x t (Fin.castAdd 3 i)-perturb x t (Fin.castAdd 3 j) ≠ 0
-    simp only [perturb_single]
-    have hin : (i.val:ℝ) ≠ (j.val:ℝ) := by exact_mod_cast (Fin.val_ne_of_ne hij)
-    intro hz
-    have hd : ((i.val:ℝ)-(j.val:ℝ))*t = 0 := by linear_combination hz-he
-    exact (mul_ne_zero (sub_ne_zero.mpr hin) ht.ne') hd)
-  have h₃ := eventually_avoid ((hc i).mul (hc j)) 1 (fun he t ht => by
-    change perturb x 0 (Fin.castAdd 3 i)*perturb x 0 (Fin.castAdd 3 j) = 1 at he
-    rw [perturb_zero] at he
-    change perturb x t (Fin.castAdd 3 i)*perturb x t (Fin.castAdd 3 j) ≠ 1
-    simp only [perturb_single]
-    have hp (l : Fin 3) : x (Fin.castAdd 3 l) < x (Fin.castAdd 3 l)+((l.val:ℝ)+1)*t := by
-      have hp : 0 < ((l.val:ℝ)+1)*t := by positivity
-      linarith only [hp]
-    have hMul := (mul_lt_mul_of_pos_right (hp i) (hx (Fin.castAdd 3 j))).trans
-      (mul_lt_mul_of_pos_left (hp j) ((hx (Fin.castAdd 3 i)).trans (hp i)))
-    rw [he] at hMul
-    exact hMul.ne')
-  filter_upwards [h₁,h₂,h₃] with t h₁ h₂ h₃
-  exact ⟨h₁,sub_ne_zero.mp h₂,h₃⟩
-
-theorem extrapolator_pos (hCheck : ChartLower) (x : Vec)
-    (hx : ∀ i, 0 < x i) (hc : Capped x) (k : Fin 5) : 0 < value x (wTable k) := by
-  let f := perturb x
-  have hCont := perturb_cont x
-  have hG := generic_perturb x hx
-  have hp : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i, 0 < f t i := by
-    rw [Filter.eventually_all]
-    intro i
-    have hi : Continuous (fun t => f t i) := (continuous_apply i).comp hCont
-    have hn : ∀ᶠ t in 𝓝 (0:ℝ), 0 < f t i := (isOpen_lt continuous_const hi).mem_nhds
-      (by simpa only [Set.mem_ofPred_eq,f,perturb_zero] using hx i)
-    exact hn.filter_mono nhdsWithin_le_nhds
-  have hCap (i j l : Fin 6) (hc₀ : 0 < cap (x i) (x j) (x l)) :
-      ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < cap (f t i) (f t j) (f t l) := by
-    have h' (r : Fin 6) : Continuous (fun t => f t r) := (continuous_apply r).comp hCont
-    have he : Continuous (fun t => cap (f t i) (f t j) (f t l)) := by unfold cap; fun_prop
-    have hn : ∀ᶠ t in 𝓝 (0:ℝ), 0 < cap (f t i) (f t j) (f t l) := (isOpen_lt continuous_const he).mem_nhds
-      (by simpa only [Set.mem_ofPred_eq,f,perturb_zero] using hc₀)
-    exact hn.filter_mono nhdsWithin_le_nhds
-  have h : ∀ᶠ t in 𝓝[>] (0 : ℝ), smallest (f t) ≤ value (f t) (wTable k) := by
-    filter_upwards [hG,hp,hCap 1 2 3 hc.1,hCap 0 1 4 hc.2.1,hCap 0 2 5 hc.2.2] with t hg hp hd he hf
-    exact generic_lower hCheck (f t) hp hg ⟨hd,he,hf⟩ k
-  have hs (i : Fin 6) : Continuous (fun t => f t i) := (continuous_apply i).comp hCont
-  have hL : Continuous (fun t => smallest (f t)) := (hs 0).min ((hs 1).min (hs 2))
-  have hR : Continuous (fun t => value (f t) (wTable k)) := MixedSingletonPolynomial.continuous_value f hCont _
-  have he := le_of_tendsto_of_tendsto (hL.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
-    (hR.continuousAt.tendsto.mono_left nhdsWithin_le_nhds) h
-  have hp0 : 0 < smallest x := lt_min (hx 0) (lt_min (hx 1) (hx 2))
-  exact hp0.trans_le (by simpa only [f,perturb_zero] using he)
-
 end OMA.MDO4.SixRow96Scalar
 
-namespace OMA.MDO4.SixRow96SeedData
-
-open scoped Matrix
-
-def doubledGap : Fin 14 → ℤ := ![7, 32, 3, 59, 1, 3, 0, 0, 28, 28, 2, 0, 0, 0]
-
-def quadraticValue : ℤ := 5048
-
-def cubicValue : ℤ := 31410
-
-def congruence : Matrix (Fin 14) (Fin 14) ℤ := ![
-  ![1, 483, -35149, -215380, -231137090, 540167379330, 2563634779558769, -394653278691, -859763641667, -2968723220602, 954201136241867, 122350706240258312149, 350197440768682271, 3919297556261],
-  ![0, 1745, -35149, 237818, 327181072, 5544427720368, -29025079116126480, -84716013955, -6989346368325, 49875234866325, 31451566641977490, -135536367686181943976250, -93775837082711070, -3819349892711595],
-  ![0, 0, 0, 0, 0, 0, 5391411010351319, -192986167666, 491069073238, -10799268845122, -395498813495848, 139734917978705502154, -75486078004925370, 3880094172405],
-  ![0, 0, 0, 453198, 550968641, 3015453226339, -15785897639884665, -522306458390, -1307814997590, 24616401071010, 26150655672600270, -102655496605443287594100, -492226849961030820, 2894202277269405],
-  ![0, 0, 0, 0, 7349521, 1988807114699, -10411405245449265, 437590444435, -3017927322525, 18107563935150, 4059896135382255, -32824043787724667388615, 762364536694289355, 928108186293405],
-  ![0, 0, 3786, 8133, 6335607, 84991896813, -444932579816055, -12201570480, -66594696750, 1311696284175, -395687684530875, 141304264994555539410, -75486078004925370, 3880094172405],
-  ![0, 0, 0, 0, 0, 1750170045480, -9162140188087800, 0, 0, 18107563935150, 3405890246348460, -24543073065073491138765, -818191752397497255, -692691065988555],
-  ![0, 0, 0, 0, 0, 0, 0, 605001333075, 4052498144715, -5384072938410, -2145000903608955, 302298026934799820685, -536063836823641785, 7796389589565],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 7990812144630, -3346245645345, -317154255636435, 261027847429334920410, -2798755538944719690, 4402125876309885],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 18107563935150, 3405890246348460, 78089686943367756507000, 1027759177767475200, -2196698369611875],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48444880669170, -5148368494583558415, 2469619924525875, -141747807075],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8210683537512262656075, 22128482226243345, -231608900096355],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1569347015850037256, 1391081826387221],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 463004178421725]]
-
-def signedDiagonal : Fin 14 → ℤ := ![-62820, 100049896080, 12992095359216, -59954187926844, 77177469016957290480, 56615316319127644350047928720, -1551555482171864897133042247355562000, 16269542463505463265941892000, -730416027819831787763278236000, 6642300557089245661147312686000, -1150670870473628444956524228831915600, 1016076666210365809167724583001982521217092801600, 57297025260183840680108234377916623972800, 2422196451072190270758580983763200]
-
-def referenceCoefficients : Fin 6 → ℚ := ![(19683/512), (24057/256), (15633/128), (4895/64), 24, (-9/4)]
-
-end OMA.MDO4.SixRow96SeedData
-
-namespace OMA.MDO4.SixRow96Spectrum
-
-open scoped BigOperators Matrix Polynomial
-
-open Matrix Polynomial SpectralCubic
-
-open SixRow96Radial (axes terms moving radial eval_radial)
-
-open CrossedScalePolynomial (scale)
-
-open HessianRadialFamily (gap clearedReal)
-
-open SpectralMatching (basisIndex hessian sum14)
-
-open SpectralRootOrder (clearedHessian)
-
-open BlockGapCoordinates (exceptionalInt ordinaryInt)
-
-theorem section_square : SpectralEliminant.eliminant (SpectralCoefficientBound.sectionGap axes) =
-    -(432 : MvPolynomial (Fin 6) ℤ) * (SectionPolynomial.polynomial terms)^2 :=
-  SixKroneckerSquare.square_of_checked 96 (fun i => SixKroneckerBatch93.checked 3 i)
-
-private def basisRows : Matrix (Fin 7) (Fin 14) ℤ :=
-  ![![2,1,1,1,0,1,0,0,0,0,1,0,0,0],
-    ![1,1,1,1,1,0,0,0,0,0,0,0,0,0],
-    ![1,1,0,0,0,0,0,0,0,0,0,0,0,0],
-    ![1,0,0,0,0,1,0,0,0,0,0,0,0,0],
-    ![0,0,0,0,0,0,0,0,0,1,0,0,0,0],
-    ![0,1,0,1,0,0,0,0,0,0,0,0,0,0],
-    ![0,0,0,1,0,0,0,0,1,0,0,0,0,0]]
-
-private theorem basis_rows : ∀ i : Fin 14, exceptionalInt (basisIndex i) = basisRows 0 i ∧
-    ∀ j : Fin 6, ordinaryInt (axes j) (basisIndex i) = basisRows j.succ i := by decide +kernel
-
-theorem gap_formula (a b c d e f : ℝ) : gap axes ![a,b,c,d,e,f] =
-    ![2+a+b+c,1+a+b+e,1+a,1+a+e+f,a,1+c,0,0,f,d,1,0,0,0] := by
-  funext i
-  obtain ⟨h₀,h⟩ := basis_rows i
-  simp only [gap,h₀,h,Fin.sum_univ_succ,Fin.sum_univ_zero,basisRows,
-    Matrix.cons_val_zero,Matrix.cons_val_succ,add_zero]
-  fin_cases i <;> norm_num only [Matrix.cons_val_zero',Matrix.cons_val_succ',Int.cast_zero,Int.cast_one,
-    Int.cast_ofNat,mul_one,mul_zero,zero_add,add_zero] <;> ring
-
-set_option maxHeartbeats 4500000 in
-theorem quadratic_formula (x : Fin 6 → ℝ) : quadratic (gap axes x) =
-    2*(1+x 3+x 4+x 5+x 3*x 4+x 3*x 5+x 4*x 5) := by
-  have hx : ![x 0,x 1,x 2,x 3,x 4,x 5] = x := by
-    funext i
-    fin_cases i <;> rfl
-  rw [show gap axes x = gap axes ![x 0,x 1,x 2,x 3,x 4,x 5] from congrArg (gap axes) hx.symm, gap_formula]
-  simp [quadratic,polar,hessian,ones,Matrix.mulVec,dotProduct,sum14]
-  ring
-
-theorem quadratic_pos (x : Fin 6 → ℝ) (hx : ∀ i, 0 ≤ x i) : 0 < quadratic (gap axes x) := by
-  have hd := hx 3
-  have he := hx 4
-  have hf := hx 5
-  rw [quadratic_formula]
-  positivity
-
-noncomputable def line (x : Fin 6 → ℝ) : Fin 6 → ℝ[X] := scale moving (C ∘ x) (C 1+X)
-
-noncomputable def curve (x : Fin 6 → ℝ) : Fin 14 → ℝ[X] := gap axes (line x)
-
-noncomputable def shifted (x : Fin 6 → ℝ) : ℝ[X] := C 4 * SignedRadialRoot.shifted (radial x) 1
-
-theorem eval_curve (x : Fin 6 → ℝ) (t : ℝ) : evalRingHom t ∘ curve x = gap axes (scale moving x (1+t)) := by
-  have hc : evalRingHom t ∘ (C ∘ x) = x := by funext i; simp [Function.comp_apply]
-  rw [curve,HessianRadialFamily.map_gap,line,CrossedScalePolynomial.map_scale,hc]
-  change gap axes (scale moving x ((C (1:ℝ)+X).eval t)) = _
-  simp
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 4000000 in
-private theorem shifted_eq (x : Fin 6 → ℝ) : shifted x = 4 * SectionPolynomial.value (line x) terms := by
-  let F := Polynomial.compRingHom (C (1:ℝ)+X)
-  have h : F ∘ (C ∘ x) = C ∘ x := by funext i; exact C_comp
-  change C 4 * ((radial x).comp (C 1+X)) = _
-  change C 4 * F (SectionPolynomial.value (scale moving (C ∘ x) X) terms) = _
-  rw [SectionFactorization.map_value,CrossedScalePolynomial.map_scale,h]
-  rw [show F X = C 1+X from X_comp]
-  change C 4 * SectionPolynomial.value (line x) terms = _
-  rw [C_ofNat]
-
-set_option maxRecDepth 15000 in
-set_option maxHeartbeats 4000000 in
-theorem curve_determinant (x : Fin 6 → ℝ) : (clearedHessian (curve x)).det =
-    (shifted x)^2 * (-(3 : ℝ[X])^14 * quadratic (curve x)^12) := by
-  apply SpectralTangent.cleared_det_of_eliminant_square
-  have h := congrArg (MvPolynomial.eval₂Hom (Int.castRingHom ℝ[X]) (line x)) section_square
-  rw [SpectralEliminant.map_eliminant,HessianRadialFamily.eval_section_gap,map_mul,map_neg,map_ofNat,map_pow,
-    SectionPolynomial.eval₂_polynomial] at h
-  change SpectralEliminant.eliminant (curve x) = _ at h
-  rw [h,shifted_eq]
-  ring
-
-noncomputable def along (x : Fin 6 → ℝ) (t : ℝ) : Matrix (Fin 14) (Fin 14) ℝ :=
-  clearedReal (gap axes (scale moving x t))
-
-theorem eval_hessian (x : Fin 6 → ℝ) (t : ℝ) :
-    (clearedHessian (curve x)).map (evalRingHom t) = along x (1+t) := by
-  rw [HessianMatchingFamily.eval_cleared,eval_curve]
-  rfl
-
-theorem along_symm (x : Fin 6 → ℝ) (t : ℝ) : (along x t).IsSymm := hessian_transpose _
-
-theorem det_ne_zero (x : Fin 6 → ℝ) {t : ℝ} (ht : 0 ≤ t) (hx : ∀ i, 0 ≤ x i)
-    (hq : (radial x).eval t ≠ 0) : (along x t).det ≠ 0 := by
-  have hk := (quadratic_pos (scale moving x t) (fun i => by
-    unfold scale
-    split <;> first | exact mul_nonneg ht (hx i) | exact hx i)).ne'
-  have h := congrArg (evalRingHom (t-1)) (curve_determinant x)
-  rw [RingHom.map_det] at h
-  change ((clearedHessian (curve x)).map (evalRingHom (t-1))).det = _ at h
-  rw [eval_hessian,show 1+(t-1)=t by ring] at h
-  simp only [map_mul,map_pow,map_neg,map_ofNat,quadratic,SpectralEliminant.map_polar] at h
-  have ho : evalRingHom (t-1) ∘ (ones : Fin 14 → ℝ[X]) = ones := by funext i; simp [ones]
-  rw [ho,eval_curve,show 1+(t-1)=t by ring] at h
-  have he : evalRingHom (t-1) (shifted x) = 4*(radial x).eval t := by
-    change (C 4*SignedRadialRoot.shifted (radial x) 1).eval (t-1) = _
-    rw [eval_mul,eval_C,SignedRadialRoot.eval_shifted,show 1+(t-1)=t by ring]
-  rw [he] at h
-  rw [h]
-  exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero (by norm_num) hq)) (mul_ne_zero (by norm_num) (pow_ne_zero _ hk))
-
-private theorem continuous_hessian : Continuous (hessian : (Fin 14 → ℝ) → Matrix (Fin 14) (Fin 14) ℝ) :=
-  (show Continuous (⟨⟨hessian,hessian_add⟩,hessian_smul⟩ :
-    (Fin 14 → ℝ) →ₗ[ℝ] Matrix (Fin 14) (Fin 14) ℝ) from LinearMap.continuous_of_finiteDimensional _)
-
-private theorem continuous_polar : Continuous (fun z : (Fin 14 → ℝ) × (Fin 14 → ℝ) × (Fin 14 → ℝ) =>
-    polar z.1 z.2.1 z.2.2) := by
-  have he : Continuous (fun z : (Fin 14 → ℝ) × (Fin 14 → ℝ) × (Fin 14 → ℝ) => hessian z.2.1) :=
-    continuous_hessian.comp (continuous_fst.comp continuous_snd)
-  simp only [polar,Matrix.mulVec,dotProduct]
-  fun_prop
-
-set_option maxRecDepth 6000 in
-set_option maxHeartbeats 4000000 in
-theorem continuous_along : Continuous (fun z : (Fin 6 → ℝ) × ℝ => along z.1 z.2) := by
-  let G (z : (Fin 6 → ℝ) × ℝ) := gap axes (scale moving z.1 z.2)
-  have hg : Continuous G := by
-    apply continuous_pi
-    intro i
-    apply continuous_const.add
-    apply continuous_finsetSum
-    intro j _
-    apply Continuous.mul_const
-    by_cases hj : j ∈ moving <;> simp only [scale,hj,if_true,if_false]
-    · exact continuous_snd.mul ((continuous_apply j).comp continuous_fst)
-    · exact (continuous_apply j).comp continuous_fst
-  have hc : Continuous (fun z => cubic (G z)) := continuous_polar.comp (hg.prodMk (hg.prodMk hg))
-  have hk : Continuous (fun z => quadratic (G z)) := continuous_polar.comp (hg.prodMk (continuous_const.prodMk hg))
-  exact continuous_hessian.comp ((hc.smul continuous_const).sub ((continuous_const.mul hk).smul hg))
-
-end OMA.MDO4.SixRow96Spectrum
-
-namespace OMA.MDO4.HessianDiagonalCertificate
-
-open Matrix QuadraticForm QuadraticMap Set
-
-open scoped Matrix BigOperators
-
-private theorem form_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ) (v : ι → ℝ) :
-    A.toQuadraticForm' v = v ⬝ᵥ (A *ᵥ v) := by
-  simp [Matrix.toQuadraticForm', Matrix.toLinearMap₂'_apply']
-
-theorem sigNeg_of_congruence {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A B : Matrix ι ι ℝ) (d : ι → ℝ) (hd : ∀ i, d i ≠ 0)
-    (h : Bᵀ * A * B = diagonal d) :
-    sigNeg A.toQuadraticForm' = {i | d i < 0}.ncard := by
-  have hb : B.det ≠ 0 := by
-    intro hb
-    have he := congrArg Matrix.det h
-    rw [det_mul, det_mul, det_transpose, hb, zero_mul, zero_mul, det_diagonal] at he
-    exact (Finset.prod_ne_zero_iff.mpr (fun i _ => hd i)) he.symm
-  have hInj : Function.Injective B.mulVecLin := Matrix.mulVec_injective_of_det_ne_zero hb
-  let T := LinearEquiv.ofBijective B.mulVecLin ⟨hInj, LinearMap.injective_iff_surjective.mp hInj⟩
-  have he : QuadraticMap.Equivalent (weightedSumSquares ℝ d) A.toQuadraticForm' := by
-    refine ⟨{ toLinearEquiv := T, map_app' := fun v => ?_ }⟩
-    change A.toQuadraticForm' (B *ᵥ v) = weightedSumSquares ℝ d v
-    rw [form_apply]
-    calc
-      _ = v ⬝ᵥ ((Bᵀ * A * B) *ᵥ v) := by
-        simp only [← mulVec_mulVec, dotProduct_transpose_mulVec]
-        exact dotProduct_comm _ _
-      _ = _ := by
-        rw [h, weightedSumSquares_apply, dotProduct]
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [Matrix.mulVec_diagonal, smul_eq_mul]
-        ring
-  rw [← he.sigNeg_eq, sigNeg_weightedSumSquares]
-
-theorem sigNeg_of_int_congruence {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A B : Matrix ι ι ℤ) (d : ι → ℤ) (hd : ∀ i, d i ≠ 0)
-    (h : Bᵀ * A * B = diagonal d) :
-    sigNeg (A.map (Int.castRingHom ℝ)).toQuadraticForm' = (Finset.univ.filter (fun i => d i < 0)).card := by
-  have hc := congrArg (fun M : Matrix ι ι ℤ => M.map (Int.castRingHom ℝ)) h
-  have hdiag : (diagonal d).map (Int.castRingHom ℝ) = diagonal (fun i => (d i : ℝ)) := by
-    ext i j
-    by_cases hij : i = j <;> simp [hij]
-  simp only [Matrix.map_mul, Matrix.transpose_map, hdiag] at hc
-  rw [sigNeg_of_congruence _ _ (fun i => (d i : ℝ)) (fun i => by exact_mod_cast hd i) hc]
-  simp only [Int.cast_lt_zero]
-  have he : ({i | d i < 0} : Set ι) = ↑(Finset.univ.filter (fun i => d i < 0)) := by
-    ext i
-    simp
-  rw [he, Set.ncard_coe_finset]
-
-theorem sigNeg_pos_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (A : Matrix ι ι ℝ) {c : ℝ} (hc : 0 < c) :
-    sigNeg (c • A).toQuadraticForm' = sigNeg A.toQuadraticForm' := by
-  let d := Real.sqrt c
-  have hd : 0 < d := Real.sqrt_pos.2 hc
-  let E := LinearEquiv.smulOfNeZero ℝ (ι → ℝ) d hd.ne'
-  have he : QuadraticMap.Equivalent (c • A).toQuadraticForm' A.toQuadraticForm' := by
-    refine ⟨{ toLinearEquiv := E, map_app' := fun v => ?_ }⟩
-    change A.toQuadraticForm' (d • v) = (c • A).toQuadraticForm' v
-    rw [form_apply, form_apply, Matrix.mulVec_smul, Matrix.smul_mulVec]
-    simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]
-    have h : d^2 = c := Real.sq_sqrt hc.le
-    nlinarith only [congrArg (fun a => a * (v ⬝ᵥ (A *ᵥ v))) h]
-  exact he.sigNeg_eq
-
-end OMA.MDO4.HessianDiagonalCertificate
-
-namespace OMA.MDO4.PureSixCycleData
-
-open scoped BigOperators Matrix Polynomial
-
-open BlockGapCoordinates (exceptionalInt ordinaryInt)
-
-open SectionPolynomial (Term value)
-
-open SpectralMatching SpectralCubic
-
-abbrev axes : Fin 6 ↪ Fin 13 := SixSectionData.axes 102
-
-def gap {R : Type*} [CommRing R] (x : Fin 6 → R) (i : Fin 14) : R :=
-  (exceptionalInt (basisIndex i) : R) + ∑ j, x j * (ordinaryInt (axes j) (basisIndex i) : R)
-
-theorem map_gap {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (x : Fin 6 → R) :
-    φ ∘ gap x = gap (φ ∘ x) := by
-  funext i
-  simp [gap, map_sum, Function.comp_apply]
-
-end OMA.MDO4.PureSixCycleData
-
-namespace OMA.MDO4.PureSixCycleSeed
-
-open Matrix QuadraticForm SpectralMatching SpectralCubic
-
-open PureSixCycleData (gap map_gap)
-
-open scoped Matrix BigOperators
-
-private abbrev Mat := Matrix (Fin 14) (Fin 14) ℤ
-
-private abbrev Vec (R : Type*) := Fin 14 → R
-
-private def congruenceBasis : Fin 2 → Matrix (Fin 14) (Fin 14) ℤ :=
-  ![![![1,1,1,1,-1,1,0,2,-2,0,-1,1,1,0],
-     ![0,2,1,-1,1,3,2,2,-1,1,-2,0,0,0],
-     ![0,0,0,2,-2,0,0,0,0,0,0,0,0,0],
-     ![0,0,0,0,0,0,0,0,1,1,-1,1,1,1],
-     ![0,0,0,0,0,2,2,0,0,0,-1,-3,2,1],
-     ![0,0,0,0,0,0,0,2,-2,0,0,0,0,0],
-     ![0,0,1,-1,1,1,1,1,-1,1,-1,-1,-1,0],
-     ![0,0,0,0,0,0,1,1,-1,1,0,-2,-2,-1],
-     ![0,0,0,0,0,0,0,0,0,2,-1,1,-4,-1],
-     ![0,0,0,0,1,1,1,1,-1,1,-1,-3,2,1],
-     ![0,0,0,0,0,0,0,0,0,0,1,1,1,1],
-     ![0,0,0,0,0,0,0,0,0,0,0,2,2,1],
-     ![0,0,0,0,0,0,0,0,0,0,0,0,5,2],
-     ![0,0,0,0,0,0,0,0,0,0,0,0,0,1]],
-   ![![1,73,73,-383,6672,-120096,1197523945,58520825,-730456619,-11520385391,1009392943,-1369179325,-178082933,-476536],
-     ![0,134,73,-347,145241,-14795977,2973991377,133131345,-225153567,21136972869,-16791195870,-1488647808,-122129208,-430542],
-     ![0,0,0,0,0,0,1173384649,55838681,-1007020559,120471091021,9402046124,-926436932,-122129208,-430542],
-     ![0,0,0,36,34240,-3478928,699264528,34166784,59075709,86192480913,-23954208745,-31228625,39097969,307253],
-     ![0,0,0,0,104329,-11196953,2250587553,98964561,-1190707518,94840858266,-2722755163,-1938445655,25747996,328847],
-     ![0,0,61,-323,-5814,1546326,-310811526,-2326374,-682521228,-28676463372,9680213448,-1488647808,-122129208,-430542],
-     ![0,0,0,0,0,1220976,-245416176,0,0,55196801352,-6526138413,6107492133,-111319875,1016256],
-     ![0,0,0,0,0,0,0,4023216,414845910,70311161574,7358162978,-2729646980,-70418704,-601403],
-     ![0,0,0,0,0,0,0,0,1359717363,28453826727,-16893337191,-474720795,-57700020,2306589],
-     ![0,0,0,0,0,0,0,0,0,140437431288,-16604478747,6715512321,37188618,-1153941],
-     ![0,0,0,0,0,0,0,0,0,0,20667652799,-347709155,631289,-64847],
-     ![0,0,0,0,0,0,0,0,0,0,0,8823803106,37188618,-1153941],
-     ![0,0,0,0,0,0,0,0,0,0,0,0,140552719,-1923334],
-     ![0,0,0,0,0,0,0,0,0,0,0,0,0,2864739]]]
-
-private def signedDiagonal : Fin 2 → Fin 14 → ℤ :=
-  ![![-12,12,12,-12,12,-12,12,-12,12,-12,12,-60,60,-12],
-   ![-2412,8975052,-803736,22535064,-764299230624,8596046971184544,-347288893682826762144,667393271336527776,-2665772784811845911664,-24433346603945136811692816,1535167922658292491316092,-52200418632357904057260,-33894812310750205380,-4486665128417100]]
-
-def scale (j : Fin 2) : ℤ := ![0,2] j
-
-private def integerGap (j : Fin 2) : Vec ℤ := gap (fun _ => scale j)
-
-private def cubicValue (j : Fin 2) : ℤ := ![6,1206] j
-
-private def quadraticValue (j : Fin 2) : ℤ := ![2,122] j
-
-private def integerHessian (j : Fin 2) : Mat :=
-  hessian (cubicValue j • ones - (3 * quadraticValue j) • integerGap j)
-
-set_option maxRecDepth 46000 in
-set_option maxHeartbeats 13000000 in
-private theorem invariants (j : Fin 2) :
-    cubic (integerGap j) = cubicValue j ∧ quadratic (integerGap j) = quadraticValue j := by
-  fin_cases j <;> decide +kernel
-
-set_option maxRecDepth 46000 in
-set_option maxHeartbeats 23000000 in
-private theorem congruence_check (j : Fin 2) :
-    (congruenceBasis j)ᵀ * integerHessian j * congruenceBasis j = diagonal (signedDiagonal j) := by
-  fin_cases j <;> decide +kernel
-
-private theorem diagonal_check (j : Fin 2) : ∀ i, signedDiagonal j i ≠ 0 := by
-  fin_cases j <;> decide +kernel
-
-private theorem map_integer_gap (j : Fin 2) :
-    (Int.castRingHom ℝ) ∘ integerGap j = gap (fun _ => (scale j : ℝ)) :=
-  map_gap (Int.castRingHom ℝ) (fun _ => scale j)
-
-private theorem map_integer_hessian (j : Fin 2) :
-    (integerHessian j).map (Int.castRingHom ℝ) =
-      let g := gap (fun _ => (scale j : ℝ))
-      hessian (cubic g • ones - (3 * quadratic g) • g) := by
-  let f := Int.castRingHom ℝ
-  let g := integerGap j
-  have h₁ : f (cubicValue j) = cubic (f ∘ g) := by
-    rw [← (invariants j).1]
-    exact SpectralEliminant.map_polar f g g g
-  have h₂ : f (quadraticValue j) = quadratic (f ∘ g) := by
-    have ho : f ∘ (ones : Vec ℤ) = (ones : Vec ℝ) := by funext i; simp [f, ones]
-    rw [← (invariants j).2, quadratic, SpectralEliminant.map_polar, ho]
-    rfl
-  rw [integerHessian, SpectralEliminant.map_hessian, ← map_integer_gap]
-  congr 1
-  funext i
-  change f (cubicValue j * 1 - (3 * quadraticValue j) * g i) =
-    cubic (f ∘ g) * 1 - (3 * quadratic (f ∘ g)) * f (g i)
-  simp only [map_sub, map_mul, map_one, map_ofNat, h₁, h₂]
-
-theorem index (j : Fin 2) :
-    let g := gap (fun _ => (scale j : ℝ))
-    sigNeg (hessian (cubic g • ones - (3 * quadratic g) • g)).toQuadraticForm' =
-      (![7,9] j : ℕ) := by
-  have he := map_integer_hessian j
-  dsimp only at he ⊢
-  rw [← he]
-  rw [HessianDiagonalCertificate.sigNeg_of_int_congruence _ _ _ (diagonal_check j) (congruence_check j)]
-  fin_cases j <;> decide +kernel
-
-end OMA.MDO4.PureSixCycleSeed
-
-namespace OMA.MDO4.SixRow96Seed
-
-open scoped Matrix BigOperators Polynomial
-
-open Matrix Polynomial SpectralCubic QuadraticForm
-
-open SpectralMatching (hessian)
-
-open SixRow96Radial (axes terms radial moving coeff_radial eval_radial)
-
-open SixRow96Spectrum (along gap_formula)
-
-open SixRow96SeedData (doubledGap quadraticValue cubicValue congruence signedDiagonal referenceCoefficients)
-
-open CrossedScalePolynomial (scale slice)
-
-open HessianRadialFamily (gap clearedReal)
-
-open SectionPolynomial (value)
-
-def reference {R : Type*} [DivisionRing R] : Fin 6 → R := ![1/2,1/2,1/2,1,1,1]
-
-private def integerHessian : Matrix (Fin 14) (Fin 14) ℤ :=
-  hessian (cubicValue • ones - (3*quadraticValue) • doubledGap)
-
-private theorem invariants : cubic doubledGap = cubicValue ∧ quadratic doubledGap = quadraticValue := by
-  decide +kernel
-
-set_option maxRecDepth 35000 in
-set_option maxHeartbeats 16000000 in
-private theorem congruence_check : congruenceᵀ*integerHessian*congruence = diagonal signedDiagonal := by
-  decide +kernel
-
-private theorem diagonal_check : ∀ i, signedDiagonal i ≠ 0 := by decide +kernel
-
-private theorem doubled_gap_real : (Int.castRingHom ℝ) ∘ doubledGap =
-    (2:ℝ) • gap axes (scale moving (reference (R := ℝ)) 14) := by
-  have h : scale moving (reference (R := ℝ)) 14 = (![1/2,1/2,1/2,14,14,14] : Fin 6 → ℝ) := by
-    funext i
-    fin_cases i <;> norm_num [reference,scale,moving,Matrix.cons_val_succ',Matrix.cons_val_zero'] <;> decide +kernel
-  rw [h,gap_formula]
-  funext i
-  fin_cases i <;> norm_num [doubledGap,Matrix.cons_val_succ',Matrix.cons_val_zero']
-
-private theorem map_hessian : integerHessian.map (Int.castRingHom ℝ) =
-    clearedReal ((Int.castRingHom ℝ) ∘ doubledGap) := by
-  let f := Int.castRingHom ℝ
-  have ho : f ∘ (ones : Fin 14 → ℤ) = (ones : Fin 14 → ℝ) := by funext i; simp [f,ones]
-  have hc : f cubicValue = cubic (f ∘ doubledGap) := by
-    rw [← invariants.1]
-    exact SpectralEliminant.map_polar _ _ _ _
-  have hq : f quadraticValue = quadratic (f ∘ doubledGap) := by
-    rw [← invariants.2,quadratic,SpectralEliminant.map_polar,ho]
-    rfl
-  rw [integerHessian,SpectralEliminant.map_hessian,clearedReal]
-  congr 1
-  funext i
-  change f (cubicValue*1-3*quadraticValue*doubledGap i) = cubic (f ∘ doubledGap)*1-
-    3*quadratic (f ∘ doubledGap)*f (doubledGap i)
-  simp only [map_sub,map_mul,map_one,map_ofNat,hc,hq]
-
-private theorem cleared_double (g : Fin 14 → ℝ) : clearedReal ((2:ℝ) • g) = (8:ℝ) • clearedReal g := by
-  have hC : cubic ((2:ℝ) • g) = 8*cubic g := by
-    simp only [cubic,polar,hessian_smul,smul_mulVec,mulVec_smul,smul_dotProduct,dotProduct_smul,smul_eq_mul]
-    ring
-  have hK : quadratic ((2:ℝ) • g) = 4*quadratic g := by
-    simp only [quadratic,polar,mulVec_smul,smul_dotProduct,dotProduct_smul,smul_eq_mul]
-    ring
-  rw [clearedReal,clearedReal,← hessian_smul]
-  congr 1
-  funext i
-  simp only [hC,hK,Pi.smul_apply,Pi.sub_apply,smul_eq_mul,ones]
-  ring
-
-theorem reference_index : sigNeg (along (reference (R := ℝ)) 14).toQuadraticForm' = 5 := by
-  have hc := HessianDiagonalCertificate.sigNeg_of_int_congruence _ _ _ diagonal_check congruence_check
-  rw [map_hessian,doubled_gap_real,cleared_double,HessianDiagonalCertificate.sigNeg_pos_smul _ (by norm_num : 0 < (8:ℝ))] at hc
-  have hi : (Finset.univ.filter (fun i => signedDiagonal i < 0)).card = 5 := by decide +kernel
-  exact hc.trans hi
-
-theorem origin_index : sigNeg (along (fun _ => 0) 0).toQuadraticForm' = 7 := by
-  have h : gap axes (scale moving (fun _ => 0) (0:ℝ)) =
-      PureSixCycleData.gap (fun _ => (PureSixCycleSeed.scale 0 : ℝ)) := by
-    funext i
-    simp [gap,scale,PureSixCycleData.gap,PureSixCycleSeed.scale]
-  have he := PureSixCycleSeed.index 0
-  change sigNeg (along (fun _ => 0) 0).toQuadraticForm' = _
-  rw [along,h,clearedReal]
-  exact he
-
-set_option maxRecDepth 32000 in
-set_option maxHeartbeats 0 in
-private theorem coefficients_rat (j : Fin 6) :
-    value (reference (R := ℚ)) (slice moving terms j.val) = referenceCoefficients j := by
-  fin_cases j <;> decide +kernel
-
-private theorem coefficients_real (j : Fin 6) :
-    (radial (reference (R := ℝ))).coeff j.val = (referenceCoefficients j : ℝ) := by
-  rw [coeff_radial]
-  have hx : Rat.castHom ℝ ∘ reference (R := ℚ) = reference (R := ℝ) := by
-    funext i
-    fin_cases i <;> norm_num [reference,Matrix.cons_val_succ',Matrix.cons_val_zero']
-  have h := SectionFactorization.map_value (Rat.castHom ℝ) (reference (R := ℚ)) (slice moving terms j.val)
-  rw [coefficients_rat,hx] at h
-  exact h.symm
-
-private theorem coefficient_signs :
-    (∀ i : Fin 5, 0 < (radial (reference (R := ℝ))).coeff i.val) ∧
-      (radial (reference (R := ℝ))).coeff 5 < 0 := by
-  constructor
-  · intro i
-    rw [show i.val = (i.castSucc : Fin 6).val from rfl,coefficients_real]
-    have h : ∀ i : Fin 5, 0 < referenceCoefficients i.castSucc := by decide +kernel
-    exact_mod_cast h i
-  · rw [show (5:ℕ) = (5:Fin 6).val from rfl,coefficients_real]
-    exact_mod_cast (show referenceCoefficients 5 < 0 by decide +kernel)
-
-private theorem shape : SignedRadialRoot.Shape (radial (reference (R := ℝ))) 5 := by
-  have hn : (radial (reference (R := ℝ))).natDegree = 5 := by
-    apply le_antisymm (SixRow96Radial.natDegree_le _)
-    exact le_natDegree_of_ne_zero coefficient_signs.2.ne
-  refine ⟨coefficient_signs.1 0,by rw [hn]; norm_num,?_,?_,?_⟩
-  · rw [Polynomial.leadingCoeff,hn]
-    exact coefficient_signs.2
-  · intro i hi
-    exact (coefficient_signs.1 ⟨i,hi⟩).le
-  · intro i hi
-    rw [coeff_eq_zero_of_natDegree_lt (hn ▸ hi)]
-
-set_option maxRecDepth 35000 in
-set_option maxHeartbeats 0 in
-private theorem value_fourteen_negative : (radial (reference (R := ℝ))).eval 14 < 0 := by
-  rw [eval_radial]
-  let w : Fin 6 → ℚ := ![1/2,1/2,1/2,14,14,14]
-  have h : Rat.castHom ℝ ∘ w = scale moving (reference (R := ℝ)) 14 := by
-    funext i
-    fin_cases i <;> norm_num [w,reference,scale,moving,Matrix.cons_val_succ',Matrix.cons_val_zero'] <;> decide +kernel
-  have hn : value w terms < 0 := by decide +kernel
-  rw [← h,← SectionFactorization.map_value]
-  change ((value w terms : ℚ) : ℝ) < 0
-  exact_mod_cast hn
-
-theorem reference_tail {t : ℝ} (ht : 14 ≤ t) : (radial (reference (R := ℝ))).eval t < 0 := by
-  have h₀ := (SignedRadialRoot.eval_neg_iff shape (by decide) (by norm_num : (0:ℝ)<14)).mp value_fourteen_negative
-  exact (SignedRadialRoot.eval_neg_iff shape (by decide) ((by norm_num : (0:ℝ)<14).trans_le ht)).mpr (h₀.trans_le ht)
-
-end OMA.MDO4.SixRow96Seed
-
-namespace OMA.MDO4.SixRow96Tail
-
-open scoped BigOperators Matrix Polynomial Topology
-
-open Set Matrix Polynomial QuadraticForm
-
-open SixRow96Radial (axes terms moving radial chi crossedMass coeff_five coeff_zero natDegree_le)
-
-open SixRow96Spectrum (along continuous_along along_symm det_ne_zero)
-
-open SixRow96Seed (reference)
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private abbrev Vec := Fin 6 → ℝ
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-def domain : Set Vec := {z | (∀ i, 0 < z i) ∧ z 0<z 1+z 2 ∧ z 1<z 0+z 2 ∧ z 2<z 0+z 1}
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem convex_domain : Convex ℝ domain := by
-  apply convex_iff_forall_pos.mpr
-  intro u hu v hv a b ha hb _
-  have h₀ (i : Fin 6) : 0 < a*u i+b*v i := add_pos (mul_pos ha (hu.1 i)) (mul_pos hb (hv.1 i))
-  refine ⟨h₀,?_,?_,?_⟩
-  · change a*u 0+b*v 0 < a*u 1+b*v 1+(a*u 2+b*v 2)
-    linarith only [mul_lt_mul_of_pos_left hu.2.1 ha,mul_lt_mul_of_pos_left hv.2.1 hb]
-  · change a*u 1+b*v 1 < a*u 0+b*v 0+(a*u 2+b*v 2)
-    linarith only [mul_lt_mul_of_pos_left hu.2.2.1 ha,mul_lt_mul_of_pos_left hv.2.2.1 hb]
-  · change a*u 2+b*v 2 < a*u 0+b*v 0+(a*u 1+b*v 1)
-    linarith only [mul_lt_mul_of_pos_left hu.2.2.2 ha,mul_lt_mul_of_pos_left hv.2.2.2 hb]
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-abbrev Parameters := {z : Vec // z ∈ domain}
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-def input (z : Parameters) (i : Fin 6) : ℝ := if i.val < 3 then (z.val i)^2 else z.val i
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private theorem square_triangle (z : Vec) (hz : ∀ i, 0 < z i) :
-    PrincipalTriangleDomain.Triangle (z ∘ Fin.castAdd 3) ↔
-      z 0<z 1+z 2 ∧ z 1<z 0+z 2 ∧ z 2<z 0+z 1 := by
-  let u : Fin 3 → ℝ := z ∘ Fin.castAdd 3
-  have h₀ : (∑ j ∈ Finset.univ.erase (0:Fin 3), u j) = z 1+z 2 := by
-    have h := PrincipalTriangleDomain.sum_complement u 0
-    change (∑ j ∈ Finset.univ.erase (0:Fin 3), u j)+z 0 = z 0+z 1+z 2 at h
-    linarith only [h]
-  have h₁ : (∑ j ∈ Finset.univ.erase (1:Fin 3), u j) = z 0+z 2 := by
-    have h := PrincipalTriangleDomain.sum_complement u 1
-    change (∑ j ∈ Finset.univ.erase (1:Fin 3), u j)+z 1 = z 0+z 1+z 2 at h
-    linarith only [h]
-  have h₂ : (∑ j ∈ Finset.univ.erase (2:Fin 3), u j) = z 0+z 1 := by
-    have h := PrincipalTriangleDomain.sum_complement u 2
-    change (∑ j ∈ Finset.univ.erase (2:Fin 3), u j)+z 2 = z 0+z 1+z 2 at h
-    linarith only [h]
-  constructor
-  · intro h
-    exact ⟨(h 0).2.trans_eq h₀,(h 1).2.trans_eq h₁,(h 2).2.trans_eq h₂⟩
-  · rintro ⟨h0,h1,h2⟩ i
-    refine ⟨hz _,?_⟩
-    fin_cases i <;> first | exact h₀.symm ▸ h0 | exact h₁.symm ▸ h1 | exact h₂.symm ▸ h2
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private theorem triangle_chi (z : Vec) (hz : ∀ i, 0 < z i) :
-    z ∈ domain ↔ chi (fun i => if i.val < 3 then (z i)^2 else z i) < 0 := by
-  have h₀ := square_triangle z hz
-  have h₁ := PrincipalTriangleDomain.triangle_iff (z ∘ Fin.castAdd 3) (fun i => hz _)
-  constructor
-  · intro h
-    have hD := h₁.mp (h₀.mpr h.2)
-    simp only [chi,PrincipalTriangleDomain.discriminant,Function.comp_apply] at *
-    change (z 0)^4+(z 1)^4+(z 2)^4-2*((z 0)^2*(z 1)^2+(z 0)^2*(z 2)^2+(z 1)^2*(z 2)^2) < 0 at hD
-    change ((z 0)^2)^2+((z 1)^2)^2+((z 2)^2)^2-
-      2*((z 0)^2*(z 1)^2+(z 0)^2*(z 2)^2+(z 1)^2*(z 2)^2) < 0
-    simpa only [← pow_mul] using hD
-  · intro h
-    refine ⟨hz,h₀.mp (h₁.mpr ?_)⟩
-    change (z 0)^4+(z 1)^4+(z 2)^4-2*((z 0)^2*(z 1)^2+(z 0)^2*(z 2)^2+(z 1)^2*(z 2)^2) < 0
-    change ((z 0)^2)^2+((z 1)^2)^2+((z 2)^2)^2-
-      2*((z 0)^2*(z 1)^2+(z 0)^2*(z 2)^2+(z 1)^2*(z 2)^2) < 0 at h
-    simpa only [← pow_mul] using h
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem input_pos (z : Parameters) : ∀ i, 0 < input z i := by
-  intro i
-  unfold input
-  split <;> first | exact sq_pos_of_pos (z.property.1 i) | exact z.property.1 i
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem input_chi (z : Parameters) : chi (input z) < 0 := (triangle_chi z.val z.property.1).mp z.property
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem exists_input (x : Vec) (hx : ∀ i, 0 < x i) (hchi : chi x < 0) : ∃ z : Parameters, input z = x := by
-  let v (i : Fin 6) := if i.val < 3 then Real.sqrt (x i) else x i
-  have hv (i : Fin 6) : 0 < v i := by unfold v; split <;> first | exact Real.sqrt_pos.mpr (hx i) | exact hx i
-  have he : (fun i : Fin 6 => if i.val < 3 then (v i)^2 else v i) = x := by
-    funext i
-    by_cases hi : i.val < 3 <;> simp [v,hi,Real.sq_sqrt (hx i).le]
-  exact ⟨⟨v,(triangle_chi v hv).mpr (by rw [he]; exact hchi)⟩,he⟩
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem continuous_input : Continuous input := by
-  apply continuous_pi
-  intro i
-  have hi : Continuous (fun z : Parameters => z.val i) := (continuous_apply i).comp continuous_subtype_val
-  unfold input
-  split
-  · exact hi.pow 2
-  · exact hi
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private theorem coeff_negative (x : Vec) (hx : ∀ i, 0 < x i) (hchi : chi x < 0) : (radial x).coeff 5 < 0 := by
-  rw [coeff_five]
-  have h3 := hx 3
-  have h4 := hx 4
-  have h5 := hx 5
-  exact mul_neg_of_pos_of_neg (by unfold crossedMass; positivity) hchi
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private noncomputable def mass (x : Vec) : ℝ := ∑ j : Fin 5, |(radial x).coeff j.val|
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-noncomputable def far (x : Vec) : ℝ := 14+mass x/(-(radial x).coeff 5)
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private theorem mass_nonneg (x : Vec) : 0 ≤ mass x := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem far_lower (x : Vec) (hx : ∀ i, 0 < x i) (hchi : chi x < 0) : 14 ≤ far x :=
-  le_add_of_nonneg_right (div_nonneg (mass_nonneg x) (neg_pos.mpr (coeff_negative x hx hchi)).le)
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem continuous_far : Continuous (fun z : Parameters => far (input z)) := by
-  have hc (j : ℕ) : Continuous (fun z : Parameters => (radial (input z)).coeff j) :=
-    CrossedScalePolynomial.continuous_coeff moving terms input continuous_input j
-  exact continuous_const.add ((continuous_finsetSum _ fun (j : Fin 5) _ => (hc j.val).abs).div
-    ((hc 5).neg) fun z => neg_ne_zero.mpr (coeff_negative _ (input_pos z) (input_chi z)).ne)
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-private theorem eval_lower_sum (p : ℝ[X]) (hp : p.natDegree ≤ 5) (t : ℝ) :
-    p.eval t = (∑ j : Fin 5, p.coeff j.val*t^j.val)+p.coeff 5*t^5 := by
-  rw [Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hp),Finset.sum_range_succ]
-  rw [Fin.sum_univ_eq_sum_range (fun j => p.coeff j*t^j)]
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem far_negative (x : Vec) (hx : ∀ i, 0 < x i) (hchi : chi x < 0) :
-    (radial x).eval (far x) < 0 := by
-  let t := far x
-  let a := -(radial x).coeff 5
-  have ha : 0 < a := neg_pos.mpr (coeff_negative x hx hchi)
-  have ht : (1:ℝ) ≤ t := (by norm_num : (1:ℝ)≤14).trans (far_lower x hx hchi)
-  have hterm (i : Fin 5) : (radial x).coeff i.val*t^i.val ≤ |(radial x).coeff i.val| * t^4 := by
-    exact (mul_le_mul_of_nonneg_right (le_abs_self _) (pow_nonneg (zero_le_one.trans ht) _)).trans
-      (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ ht (by omega : i.val ≤ 4)) (abs_nonneg _))
-  have hsum : (∑ i : Fin 5, (radial x).coeff i.val*t^i.val) ≤ mass x*t^4 := by
-    rw [mass,Finset.sum_mul]
-    exact Finset.sum_le_sum fun i _ => hterm i
-  have hf : mass x < a*t := by
-    change mass x < a*(14+mass x/a)
-    rw [mul_add,← mul_div_assoc,mul_div_cancel_left₀ _ ha.ne']
-    exact lt_add_of_pos_left _ (mul_pos ha (by norm_num : (0:ℝ)<14))
-  have ht₄ : 0 < t^4 := pow_pos (zero_lt_one.trans_le ht) _
-  change (radial x).eval t < 0
-  calc
-    _ = (∑ j : Fin 5, (radial x).coeff j.val*t^j.val)+(radial x).coeff 5*t^5 := eval_lower_sum _ (natDegree_le x) t
-    _ ≤ mass x*t^4+(radial x).coeff 5*t^5 := add_le_add_left hsum _
-    _ < (a*t)*t^4+(radial x).coeff 5*t^5 := add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_right hf ht₄) le_rfl
-    _ = 0 := by dsimp only [a]; ring
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-noncomputable def ref : Parameters := ⟨![Real.sqrt (1/2),Real.sqrt (1/2),Real.sqrt (1/2),1,1,1],by
-  have hd : 0 < Real.sqrt (1/2) := Real.sqrt_pos.mpr (by norm_num)
-  refine ⟨fun i => ?_,?_,?_,?_⟩
-  · fin_cases i <;> first | exact hd | exact zero_lt_one
-  all_goals change Real.sqrt (1/2) < Real.sqrt (1/2)+Real.sqrt (1/2); linarith only [hd]⟩
-
-set_option maxHeartbeats 4500000 in
-set_option maxRecDepth 9000 in
-theorem ref_input : input ref = (reference (R := ℝ)) := by
-  funext i
-  fin_cases i <;> first | exact Real.sq_sqrt (by norm_num : (0:ℝ)≤1/2) | rfl
-
-end OMA.MDO4.SixRow96Tail
-
-namespace OMA.MDO4.SixRow96Tail
-
-open scoped BigOperators Matrix Polynomial Topology
-
-open Set Matrix Polynomial QuadraticForm
-
-open SixRow96Radial (axes terms moving radial chi crossedMass coeff_five coeff_zero natDegree_le)
-
-open SixRow96Spectrum (along continuous_along along_symm det_ne_zero)
-
-open SixRow96Seed (reference)
-
-set_option maxHeartbeats 800000 in
-set_option maxRecDepth 9000 in
-private abbrev TailVec := Fin 6 → ℝ
-
-set_option maxHeartbeats 800000 in
-set_option maxRecDepth 9000 in
-theorem continuous_path {T : Type*} [TopologicalSpace T] (x : T → TailVec) (t : T → ℝ)
-    (hx : Continuous x) (ht : Continuous t) : Continuous (fun u => along (x u) (t u)) := by
-  let pair : T → TailVec × ℝ := fun u => (x u,t u)
-  have hp : Continuous pair := hx.prodMk ht
-  change Continuous ((fun p : TailVec × ℝ => along p.1 p.2) ∘ pair)
-  exact Continuous.comp (f := pair) (g := fun p : TailVec × ℝ => along p.1 p.2) continuous_along hp
-
-set_option maxHeartbeats 800000 in
-set_option maxRecDepth 9000 in
-private theorem reference_far_index (t : ℝ) (ht : 14 ≤ t) :
-    sigNeg (along (reference (R := ℝ)) t).toQuadraticForm' = 5 := by
-  have hRefPos (i : Fin 6) : 0 < reference (R := ℝ) i := by
-    have h := input_pos ref i
-    rw [ref_input] at h
-    exact h
-  let B : ℝ → Matrix (Fin 14) (Fin 14) ℝ := fun u => along reference u
-  have hB : Continuous B := continuous_path (fun _ => reference) id continuous_const continuous_id
-  have hBS (u : ℝ) (_ : u ∈ Ici 14) : (B u).IsSymm := along_symm _ u
-  have hBD (u : ℝ) (hu : u ∈ Ici 14) : (B u).det ≠ 0 :=
-    det_ne_zero reference ((by norm_num : (0:ℝ)≤14).trans hu) (fun i => (hRefPos i).le) (SixRow96Seed.reference_tail hu).ne
-  have h₀ : (14:ℝ) ∈ Ici 14 := mem_Ici.mpr le_rfl
-  have h := SpectralInertia.sigNeg_eq_on_preconnected B hB (isPreconnected_Ici (a:=14)) hBS hBD ht h₀
-  exact h.trans SixRow96Seed.reference_index
-
-set_option maxHeartbeats 800000 in
-set_option maxRecDepth 9000 in
-theorem far_index (x : TailVec) (hx : ∀ i, 0 < x i) (hchi : chi x < 0) :
-    sigNeg (along x (far x)).toQuadraticForm' = 5 := by
-  obtain ⟨z,hz⟩ := exists_input x hx hchi
-  let _ : PreconnectedSpace Parameters := isPreconnected_iff_preconnectedSpace.mp convex_domain.isPreconnected
-  let A (u : Parameters) : Matrix (Fin 14) (Fin 14) ℝ := along (input u) (far (input u))
-  have hA : Continuous A := continuous_path input (fun u => far (input u)) continuous_input continuous_far
-  have hsym (u : Parameters) : (A u).IsSymm := along_symm _ _
-  have hdet (u : Parameters) : (A u).det ≠ 0 := det_ne_zero _
-    ((by norm_num : (0:ℝ)≤14).trans (far_lower _ (input_pos u) (input_chi u)))
-    (fun i => (input_pos u i).le) (far_negative _ (input_pos u) (input_chi u)).ne
-  have he := (SpectralInertia.sigNeg_locallyConstant A hA hsym hdet).apply_eq_of_preconnectedSpace z ref
-  have hF : (14:ℝ) ≤ far reference := ref_input ▸ far_lower _ (input_pos ref) (input_chi ref)
-  have href : sigNeg (A ref).toQuadraticForm' = 5 := by
-    change sigNeg (along (input ref) (far (input ref))).toQuadraticForm' = 5
-    exact ref_input.symm ▸ reference_far_index (far reference) hF
-  have hZ : sigNeg (along (input z) (far (input z))).toQuadraticForm' = 5 := he.trans href
-  exact hz ▸ hZ
-
-set_option maxHeartbeats 800000 in
-set_option maxRecDepth 9000 in
-theorem start_index (x : TailVec) (hx : ∀ i, 0 ≤ x i) : sigNeg (along x 0).toQuadraticForm' = 7 := by
-  let S : Set TailVec := Set.pi Set.univ (fun _ => Ici (0:ℝ))
-  let A (z : TailVec) := along z 0
-  have hA : Continuous A := continuous_path id (fun _ => 0) continuous_id continuous_const
-  have hDet (z : TailVec) (hz : z ∈ S) : (A z).det ≠ 0 := by
-    have h₀ (i) : 0 ≤ z i := hz _ (mem_univ i)
-    apply det_ne_zero z le_rfl h₀
-    rw [← Polynomial.coeff_zero_eq_eval_zero,coeff_zero]
-    have h0 := h₀ 0
-    have h1 := h₀ 1
-    have h2 := h₀ 2
-    positivity
-  have he := SpectralInertia.sigNeg_eq_on_preconnected A hA (s := S)
-    (convex_pi (fun _ _ => convex_Ici _)).isPreconnected (fun z _ => along_symm z 0) hDet
-    (show x ∈ S from fun i _ => hx i) (show (fun _ => (0:ℝ)) ∈ S from fun _ _ => mem_Ici.mpr le_rfl)
-  exact he.trans SixRow96Seed.origin_index
-
-end OMA.MDO4.SixRow96Tail
-
-namespace OMA.MDO4.SixRow96InertiaParity
-
-open scoped Matrix BigOperators Polynomial Topology
-
-open Matrix Polynomial QuadraticForm QuadraticMap Filter Set
-
-private abbrev H := Matrix (Fin 14) (Fin 14) ℝ
-
-private theorem form_apply (A : H) (v : Fin 14 → ℝ) : A.toQuadraticForm' v = v ⬝ᵥ (A *ᵥ v) := by
-  simp [Matrix.toQuadraticForm',Matrix.toLinearMap₂'_apply']
-
-private theorem sigNeg_eigenvalues (A : H) (hA : A.IsHermitian) :
-    sigNeg A.toQuadraticForm' = (Finset.univ.filter fun i => hA.eigenvalues i < 0).card := by
-  let B : H := hA.eigenvectorUnitary
-  have hb : Bᵀ*B = 1 := by
-    rw [← Matrix.conjTranspose_eq_transpose_of_trivial]
-    exact Unitary.coe_star_mul_self hA.eigenvectorUnitary
-  have hd : B.det ≠ 0 := by
-    intro hz
-    have he := congrArg Matrix.det hb
-    rw [Matrix.det_mul,Matrix.det_transpose,hz,zero_mul,Matrix.det_one] at he
-    exact zero_ne_one he
-  have hBD : Bᵀ*A*B = diagonal hA.eigenvalues := by
-    have he := hA.conjStarAlgAut_star_eigenvectorUnitary
-    rw [Unitary.conjStarAlgAut_star_apply] at he
-    change Bᴴ*A*B = diagonal hA.eigenvalues at he
-    rwa [Matrix.conjTranspose_eq_transpose_of_trivial] at he
-  have hInj : Function.Injective B.mulVecLin := Matrix.mulVec_injective_of_det_ne_zero hd
-  let E := LinearEquiv.ofBijective B.mulVecLin ⟨hInj,LinearMap.injective_iff_surjective.mp hInj⟩
-  have hh : QuadraticMap.Equivalent (weightedSumSquares ℝ hA.eigenvalues) A.toQuadraticForm' := by
-    refine ⟨{ toLinearEquiv := E, map_app' := fun v => ?_ }⟩
-    change A.toQuadraticForm' (B *ᵥ v) = weightedSumSquares ℝ hA.eigenvalues v
-    rw [form_apply]
-    calc
-      _ = v ⬝ᵥ ((Bᵀ*A*B) *ᵥ v) := by
-        simp only [← mulVec_mulVec,dotProduct_transpose_mulVec]
-        exact dotProduct_comm _ _
-      _ = _ := by
-        rw [hBD,weightedSumSquares_apply,dotProduct]
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [Matrix.mulVec_diagonal,smul_eq_mul]
-        ring
-  rw [← hh.sigNeg_eq,sigNeg_weightedSumSquares]
-  rw [← Set.ncard_coe_finset]
-  congr 1
-  ext i
-  simp
-
-private theorem coeff_two_negative (A : H) (hsym : A.IsSymm) (hr : A.rank = 12)
-    (hindex : sigNeg A.toQuadraticForm' = 5) : A.charpoly.coeff 2 < 0 := by
-  classical
-  let hA : A.IsHermitian := isHermitian_iff_isSymm.mpr hsym
-  let Z := Finset.univ.filter (fun i => hA.eigenvalues i = 0)
-  let S := Finset.univ.filter (fun i => hA.eigenvalues i ≠ 0)
-  let P := Finset.univ.filter (fun i => 0 < hA.eigenvalues i)
-  let N := Finset.univ.filter (fun i => hA.eigenvalues i < 0)
-  have hS : S.card = 12 := by
-    have hc := hA.rank_eq_card_non_zero_eigs
-    rw [Fintype.card_subtype,hr] at hc
-    exact hc.symm
-  have hZ : Z.card = 2 := by
-    have hc := Finset.card_filter_add_card_filter_not (s := Finset.univ) (p := fun i => hA.eigenvalues i = 0)
-    change Z.card+S.card = _ at hc
-    rw [Finset.card_univ,Fintype.card_fin,hS] at hc
-    omega
-  have hN : N.card = 5 := (sigNeg_eigenvalues A hA).symm.trans hindex
-  have hSplit : P ∪ N = S := by
-    ext i
-    simp [P,N,S,ne_comm]
-  have hdis : Disjoint P N := by
-    rw [Finset.disjoint_left]
-    simp only [P,N,Finset.mem_filter,Finset.mem_univ,true_and]
-    exact fun i hp hn => (hp.trans hn).false
-  have hP : P.card = 7 := by
-    have hc := Finset.card_union_of_disjoint hdis
-    rw [hSplit,hS,hN] at hc
-    omega
-  let f (i : Fin 14) : ℝ[X] := X-C (hA.eigenvalues i)
-  have he : A.charpoly = ∏ i, f i := hA.charpoly_eq
-  have hz : (∏ i ∈ Z, f i) = X^Z.card := by
-    rw [← Finset.prod_const]
-    apply Finset.prod_congr rfl
-    intro i hi
-    have hv := (Finset.mem_filter.mp hi).2
-    simp [f,hv]
-  rw [← hZ,he,← Finset.prod_filter_mul_prod_filter_not Finset.univ
-    (fun i => hA.eigenvalues i = 0) f]
-  change ((∏ i ∈ Z, f i)*(∏ i ∈ S, f i)).coeff Z.card < 0
-  rw [hz,Polynomial.coeff_X_pow_mul',if_pos (le_refl _),Nat.sub_self,Polynomial.coeff_zero_eq_eval_zero]
-  rw [← Polynomial.coe_evalRingHom,map_prod,← hSplit,Finset.prod_union hdis]
-  simp only [f,Polynomial.coe_evalRingHom,eval_sub,eval_X,eval_C,zero_sub]
-  apply mul_neg_of_neg_of_pos
-  · rw [Finset.prod_neg,hP,show (-1:ℝ)^7 = -1 by norm_num,neg_one_mul]
-    exact neg_lt_zero.mpr (Finset.prod_pos fun i hi => (Finset.mem_filter.mp hi).2)
-  · exact Finset.prod_pos fun i hi => neg_pos.mpr (Finset.mem_filter.mp hi).2
-
-theorem negative_minor (A : H) (hsym : A.IsSymm) (hr : A.rank = 12) (hindex : sigNeg A.toQuadraticForm' = 5) :
-    ∃ e : Fin 12 ⊕ Fin 2 ≃ Fin 14, ((A.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl))).det < 0 := by
-  exact HessianReferenceSigns.exists_negative_minor_on_preconnected
-    (fun _ : ℝ => A) continuous_const (S := univ) isPreconnected_univ
-    (fun _ _ => hsym) (fun _ _ => hr) (x₀ := 0) (x := 0)
-    (by rw [closure_univ]; trivial) (mem_univ _) (coeff_two_negative A hsym hr hindex)
-
-theorem junction_index (A : ℝ → H) (hA : Continuous A) (hsym : (A 0).IsSymm) (hr : (A 0).rank = 12)
-    (h5 : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A t).toQuadraticForm' = 5)
-    (h7 : ∃ᶠ t in 𝓝 (0 : ℝ), sigNeg (A t).toQuadraticForm' = 7) : sigNeg (A 0).toQuadraticForm' = 5 := by
-  have hv : Continuous (fun p : ℝ × (Fin 14 → ℝ) => (A p.1).toQuadraticForm' p.2) := by
-    simp only [form_apply,dotProduct,Matrix.mulVec]
-    fun_prop
-  have hb := SpectralInertia.sigNeg_eventually_bounds (fun t => (A t).toQuadraticForm') hv 0
-  have hker := LinearMap.finrank_range_add_finrank_ker (A 0).mulVecLin
-  change (A 0).rank+Module.finrank ℝ (LinearMap.ker (A 0).mulVecLin) = _ at hker
-  rw [hr,Module.finrank_fintype_fun_eq_card,Fintype.card_fin] at hker
-  rw [SpectralInertia.radical_eq_ker _ hsym] at hb
-  obtain ⟨u,hu,hbu⟩ := (h5.and_eventually hb).exists
-  obtain ⟨v,hv,hbv⟩ := (h7.and_eventually hb).exists
-  omega
-
-end OMA.MDO4.SixRow96InertiaParity
-
-namespace OMA.MDO4.HessianSectionBudget
+namespace OMA.MDO4.Paired96Budget
 
 open Matrix SpectralCubic
 
-open SectionBudget (evaluate evaluate_sectionGap)
+open scoped BigOperators Matrix
+
+open BlockGapCoordinates (exceptional ordinary expectation ordinaryCost)
 
 open BlockGapRelabel (Mat rankTwoGap)
 
-open SpectralCoefficientBound (sectionGap)
+open BudgetSymmetry (BudgetOn stabilizerMatrix stabilizerUnitary)
 
-open SpectralTangent (heightScore)
-
-open SpectralMatching (basisIndex hessian)
-
-open BlockGapCoordinates (ordinary ordinaryCost expectation exceptional)
+open ContactOrbitData (axis vertex)
 
 open SevenContactTarget (positiveSupport)
 
-open SpectralOrbit (Unitary4)
-
-open scoped BigOperators Matrix
-
-private theorem cubic_scale (a : ℝ) (g : Fin 14 → ℝ) : cubic (a • g) = a^3 * cubic g := by
-  simp only [cubic, polar, SpectralCubic.hessian_smul, Matrix.smul_mulVec, Matrix.mulVec_smul,
-    smul_dotProduct, dotProduct_smul, smul_eq_mul]
-  ring
-
-theorem contradiction_of_root_exclusion {s : ℕ} (axes : Fin s ↪ Fin 13) (q : MvPolynomial (Fin s) ℤ)
-    (hSquare : SpectralEliminant.eliminant (sectionGap axes) =
-      -(432 : MvPolynomial (Fin s) ℤ) * q^2)
-    (U : Unitary4) (A : Mat) (M μ : ℝ) (x : Fin 13 → ℝ) (hr : A.rank ≤ 2) (hμ : 0 < μ)
-    (hx : ∀ i, 0 ≤ x i) (hgap : ∀ p, rankTwoGap A M p = μ * (exceptional p + ∑ i, x i * ordinary i p))
-    (hs : positiveSupport x = Finset.univ.map axes)
-    (hFailure : (∑ i, x i * ordinaryCost (weight U) i) < -expectation (weight U) exceptional)
-    (hExclude : ∀ y : Fin s → ℝ, y = x ∘ axes → (∀ i, 0 < y i) →
-      (∑ a, y a * ordinaryCost (weight U) (axes a)) < -expectation (weight U) exceptional →
-      evaluate y q = 0 →
-      let g := evaluate y ∘ sectionGap axes
-      quadratic g ≠ 0 ∧ ¬ ∃ z : Fin 14 → ℂ,
-        (fun i => (z i).re) = heightScore g ∧ hessian z *ᵥ z = 0) : False := by
-  let y : Fin s → ℝ := x ∘ axes
-  have hy (i : Fin s) : 0 < y i := by
-    have hm : axes i ∈ positiveSupport x := by
-      rw [hs]
-      exact Finset.mem_map.mpr ⟨i, Finset.mem_univ _, rfl⟩
-    change 0 < x (axes i)
-    simpa [positiveSupport] using hm
-  have hsum (v : Fin 13 → ℝ) : (∑ i, x i * v i) = ∑ i : Fin s, y i * v (axes i) := by
-    have h : (∑ i, x i * v i) = ∑ i ∈ Finset.univ.map axes, x i * v i := by
-      symm
-      apply Finset.sum_subset (Finset.subset_univ _)
-      intro i _ hi
-      have hn : ¬ 0 < x i := fun hp => hi (hs ▸ (by simpa [positiveSupport] using hp : i ∈ positiveSupport x))
-      rw [le_antisymm (le_of_not_gt hn) (hx i), zero_mul]
-    rw [h, Finset.sum_map]
-    rfl
-  let g := evaluate y ∘ sectionGap axes
-  have hg (i : Fin 14) : M - (coordinates A i).re = μ * g i := by
-    have h := hgap (basisIndex i)
-    change M - (coordinates A i).re = _ at h
-    unfold g
-    rw [Function.comp_apply, evaluate_sectionGap, ← hsum (fun j => ordinary j (basisIndex i))]
-    exact h
-  have he := SpectralEliminant.map_eliminant (evaluate y) (sectionGap axes)
-  change evaluate y (SpectralEliminant.eliminant (sectionGap axes)) = SpectralEliminant.eliminant g at he
-  rw [SectionBudget.eliminant_zero_of_scaled_gap A M μ g hr hμ hg, hSquare,
-    map_mul, map_neg, map_ofNat, map_pow] at he
-  have hq : evaluate y q = 0 := by
-    by_contra h
-    exact (mul_ne_zero (by norm_num) (pow_ne_zero _ h)) he
-  rw [hsum] at hFailure
-  obtain ⟨hk, hno⟩ := hExclude y rfl hy hFailure hq
-  have hscores : (fun i => (coordinates A i).re) = μ • ((M/μ) • ones - g) := by
-    funext i
-    change (coordinates A i).re = μ * ((M/μ)*1 - g i)
-    calc
-      _ = M - μ * g i := by linarith only [hg i]
-      _ = _ := by field_simp [hμ.ne']
-  have hc := (real_constraints_of_rank_le_two A hr).1
-  rw [hscores, cubic_scale] at hc
-  have hc' := (mul_eq_zero.mp hc).resolve_left (pow_ne_zero _ hμ.ne')
-  have hheight : M/μ = cubic g / (3*quadratic g) := by
-    rw [cubic_negShift] at hc'
-    apply (eq_div_iff (mul_ne_zero (by norm_num) hk)).mpr
-    nlinarith only [hc']
-  rw [hheight] at hscores
-  exact SpectralTangent.no_scaled_rank_two_of_no_matching_lift (heightScore g) hno μ hμ.ne' A hr hscores
-
-end OMA.MDO4.HessianSectionBudget
-
-namespace OMA.MDO4.SixRow96Budget
-
-open scoped BigOperators Matrix Polynomial Topology
-
-open Set Filter Matrix Polynomial QuadraticForm SpectralCubic
-
-open SixRow96Radial (axes terms moving radial wTable coeff_zero coeff_five chi crossedMass)
-
-open SixRow96Spectrum (along curve shifted eval_curve eval_hessian along_symm continuous_along det_ne_zero quadratic_pos)
-
-open SixRow96Tail (far far_index start_index continuous_path)
-
-open SpectralTangent (heightScore)
-
-open SpectralMatching (hessian)
-
-open SpectralRootOrder (clearedHessian)
-
 open SectionPolynomial (value)
 
-open CrossedScalePolynomial (scale)
+open SixRow96Radial (axes terms)
 
-open SixRow96ChartGeometry (Vec Capped)
+open SpectralOrbit (Unitary4)
 
-set_option maxRecDepth 14000 in
-set_option maxHeartbeats 2500000 in
-private theorem chi_negative (x : Vec) (hx : ∀ i, 0 < x i) (hz : (radial x).eval 1 = 0)
-    (h : 0 < value x (wTable 4)) : chi x < 0 := by
-  have h5 := SixRow96Radial.leading_at_root x hz
-  rw [coeff_five] at h5
-  have hcross : 0 ≤ crossedMass x := by
-    unfold crossedMass
-    exact mul_nonneg (mul_nonneg (mul_nonneg (hx 3).le (hx 4).le) (hx 5).le)
-      (add_nonneg (add_nonneg (mul_nonneg (hx 3).le (hx 4).le) (mul_nonneg (hx 3).le (hx 5).le))
-        (mul_nonneg (hx 4).le (hx 5).le))
-  exact neg_of_mul_neg_right (h5.trans_lt (neg_lt_zero.mpr h)) hcross
+private def reorder (r : Fin 6) : Fin 6 → Fin 6 :=
+  ![![0,1,2,3,4,5],![0,2,1,3,5,4],![1,0,2,5,4,3],
+    ![1,2,0,5,3,4],![2,0,1,4,5,3],![2,1,0,4,3,5]] r
 
-set_option maxRecDepth 14000 in
-set_option maxHeartbeats 2500000 in
-private theorem left_index (x : Vec) (hx : ∀ i, 0 ≤ x i)
-    (hP : ∀ t : ℝ, 0 < t → t < 1 → 0 < (radial x).eval t) {t : ℝ} (ht : t ∈ Ico 0 1) :
-    sigNeg (along x t).toQuadraticForm' = 7 := by
-  have hA : Continuous (along x) := continuous_path (fun _ => x) id continuous_const continuous_id
-  have hn (u : ℝ) (hu : u ∈ Ico 0 1) : (along x u).det ≠ 0 := by
-    apply det_ne_zero x hu.1 hx
-    rcases hu.1.eq_or_lt with h | h
-    · rw [← h,← Polynomial.coeff_zero_eq_eval_zero,coeff_zero]
-      have hPos (i : Fin 6) : 0 < 1+x i := zero_lt_one.trans_le (le_add_of_nonneg_right (hx i))
-      exact (pow_pos (mul_pos (mul_pos (hPos 0) (hPos 1)) (hPos 2)) 3).ne'
-    · exact (hP u h hu.2).ne'
-  exact (SpectralInertia.sigNeg_eq_on_preconnected _ hA isPreconnected_Ico (fun u _ => along_symm x u)
-    hn ht (by norm_num : (0:ℝ) ∈ Ico 0 1)).trans (start_index x hx)
+private theorem reorder_injective : ∀ r, Function.Injective (reorder r) := by decide +kernel
 
-set_option maxRecDepth 14000 in
-set_option maxHeartbeats 2500000 in
-private theorem right_index (x : Vec) (hx : ∀ i, 0 < x i) (hchi : chi x < 0)
-    (hN : ∀ t : ℝ, 1 < t → (radial x).eval t < 0) {t : ℝ} (ht : t ∈ Ioi 1) :
-    sigNeg (along x t).toQuadraticForm' = 5 := by
-  have hA : Continuous (along x) := continuous_path (fun _ => x) id continuous_const continuous_id
-  have hn (u : ℝ) (hu : u ∈ Ioi 1) : (along x u).det ≠ 0 :=
-    det_ne_zero x (zero_le_one.trans (mem_Ioi.mp hu).le) (fun i => (hx i).le) (hN u hu).ne
-  have hf : far x ∈ Ioi 1 := (by norm_num : (1:ℝ)<14).trans_le (SixRow96Tail.far_lower x hx hchi)
-  exact (SpectralInertia.sigNeg_eq_on_preconnected _ hA isPreconnected_Ioi (fun u _ => along_symm x u)
-    hn ht hf).trans (far_index x hx hchi)
+private noncomputable def permute (r : Fin 6) : Equiv.Perm (Fin 6) :=
+  Equiv.ofBijective (reorder r) (Finite.injective_iff_bijective.mp (reorder_injective r))
 
-set_option maxRecDepth 14000 in
-set_option maxHeartbeats 4000000 in
-private theorem no_lift (x : Vec) (hx : ∀ i, 0 < x i) (hz : (radial x).eval 1 = 0)
-    (hSigns : ∀ t : ℝ, 0 < t → t ≤ 1 → ∀ k, 0 < value (scale moving x t) (wTable k)) :
-    ¬ ∃ z : Fin 14 → ℂ, (fun i => (z i).re) = heightScore (HessianRadialFamily.gap axes x) ∧
-      hessian z *ᵥ z = 0 := by
-  let g := curve x
-  let q := shifted x
-  let A (t : ℝ) := (clearedHessian g).map (evalRingHom t)
-  obtain ⟨hDer,hL,hR⟩ := SixRow96Radial.simple_unique x hz hSigns
-  have hχ : chi x < 0 := chi_negative x hx hz (by simpa [CrossedScalePolynomial.scale_one] using hSigns 1 zero_lt_one le_rfl 4)
-  have hCoe₀ : q.coeff 0 = 0 := by
-    change (shifted x).coeff 0 = 0
-    rw [shifted,Polynomial.coeff_C_mul,SignedRadialRoot.shifted_coeff_zero,hz,mul_zero]
-  have hCoe₁ : q.coeff 1 ≠ 0 := by
-    change (shifted x).coeff 1 ≠ 0
-    rw [shifted,Polynomial.coeff_C_mul,SignedRadialRoot.shifted_coeff_one]
-    exact mul_ne_zero (by norm_num) hDer.ne
-  have hG₀ : evalRingHom 0 ∘ g = HessianRadialFamily.gap axes x := by
-    change evalRingHom 0 ∘ curve x = _
-    rw [eval_curve,add_zero,CrossedScalePolynomial.scale_one]
-  have hK : 0 < quadratic (evalRingHom 0 ∘ g) := by
-    rw [hG₀]
-    exact quadratic_pos x (fun i => (hx i).le)
-  have hA : Continuous A := by
-    apply continuous_pi
-    intro i
-    apply continuous_pi
-    intro j
-    exact Polynomial.continuous _
-  have hA₀ : A 0 = (3*quadratic (evalRingHom 0 ∘ g)) • hessian (heightScore (evalRingHom 0 ∘ g)) :=
-    SpectralRootOrder.eval_clearedHessian g 0 hK.ne'
-  have hP : (0:ℝ) ∈ closure (Ioi 0) := by simp [closure_Ioi]
-  have hN : (0:ℝ) ∈ closure (Ioo (-1) 0) := by
-    rw [closure_Ioo ((by norm_num : (-1:ℝ)<0).ne)]
-    exact ⟨by norm_num,le_rfl⟩
-  have h5 : ∃ᶠ t in 𝓝 (0:ℝ), sigNeg (A t).toQuadraticForm' = 5 := by
-    apply (mem_closure_iff_frequently.mp hP).mono
-    intro t ht
-    change sigNeg ((clearedHessian (curve x)).map (evalRingHom t)).toQuadraticForm' = 5
-    rw [eval_hessian]
-    exact right_index x hx hχ hR (t := 1+t) (mem_Ioi.mpr (lt_add_of_pos_right _ (mem_Ioi.mp ht)))
-  have h7 : ∃ᶠ t in 𝓝 (0:ℝ), sigNeg (A t).toQuadraticForm' = 5+2 := by
-    apply (mem_closure_iff_frequently.mp hN).mono
-    intro t ht
-    change sigNeg ((clearedHessian (curve x)).map (evalRingHom t)).toQuadraticForm' = 7
-    rw [eval_hessian]
-    exact left_index x (fun i => (hx i).le) hL (t := 1+t) ⟨by linarith only [ht.1],by linarith only [ht.2]⟩
-  have hD := SixRow96Spectrum.curve_determinant x
-  let H := hessian (heightScore (evalRingHom 0 ∘ g))
-  have hr : H.rank = 12 := SpectralRootOrder.rank_hessian_at_simple_matching_root g q hD hCoe₀ hCoe₁ hK.ne' 5 h5 h7
-  have hs : 0 < 3*quadratic (evalRingHom 0 ∘ g) := mul_pos (by norm_num) hK
-  have hrA : (A 0).rank = 12 := by
-    rw [hA₀,Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_iff_ne_zero.mpr hs.ne')]
-    exact hr
-  have hSym : (A 0).IsSymm := by
-    change (((clearedHessian (curve x)).map (evalRingHom 0)) : Matrix (Fin 14) (Fin 14) ℝ).IsSymm
-    rw [eval_hessian]
-    exact along_symm _ _
-  have hi := SixRow96InertiaParity.junction_index A hA hSym hrA h5 h7
-  rw [hA₀,HessianDiagonalCertificate.sigNeg_pos_smul _ hs] at hi
-  obtain ⟨e,he⟩ := SixRow96InertiaParity.negative_minor H (hessian_transpose _) hr hi
-  have hb := SpectralTangent.no_matching_lift_of_simple_matching_root g q e hD hCoe₀ hCoe₁ hK.ne' 5 h5 h7 he
-  rwa [hG₀] at hb
+private def action (r : Fin 6) : Fin 24 := ![0,2,6,8,12,14] r
 
-set_option maxRecDepth 14000 in
-set_option maxHeartbeats 2500000 in
-theorem budgetOn_of_checked (hCheck : SixRow96Scalar.ChartLower) :
-    BudgetSymmetry.BudgetOn ({3,4,5,8,9,11} : Finset (Fin 13)) := by
-  rw [show ({3,4,5,8,9,11} : Finset (Fin 13)) = Finset.univ.map axes by decide +kernel]
-  intro U A M μ x hr hμ hx hgap hs _
-  by_contra! hf
-  apply HessianSectionBudget.contradiction_of_root_exclusion axes (SectionPolynomial.polynomial terms)
-    SixRow96Spectrum.section_square U A M μ x hr hμ hx hgap hs hf
-  intro y _ hy hc hq
-  have hCap := SixRow96Scalar.caps_of_budget U y (fun i => (hy i).le) hc
-  have hZ : (radial y).eval 1 = 0 := by
-    change MvPolynomial.eval₂Hom (Int.castRingHom ℝ) y (SectionPolynomial.polynomial terms) = 0 at hq
-    rw [SectionPolynomial.eval₂_polynomial] at hq
-    simpa only [SixRow96Radial.eval_radial,CrossedScalePolynomial.scale_one] using hq
-  have hSigns (t : ℝ) (ht : 0 < t) (ht₁ : t ≤ 1) (k : Fin 5) :
-      0 < value (scale moving y t) (wTable k) :=
-    SixRow96Scalar.extrapolator_pos hCheck _ (SixRow96Scalar.scale_positive y hy ht)
-      (SixRow96Scalar.caps_scale y (fun i => (hy i).le) hCap ht ht₁) k
-  have hGap : SectionBudget.evaluate y ∘ SpectralCoefficientBound.sectionGap axes = HessianRadialFamily.gap axes y :=
-    HessianRadialFamily.eval_section_gap axes y
-  change quadratic (SectionBudget.evaluate y ∘ SpectralCoefficientBound.sectionGap axes) ≠ 0 ∧
-    ¬ ∃ v : Fin 14 → ℂ, (fun i => (v i).re) =
-      heightScore (SectionBudget.evaluate y ∘ SpectralCoefficientBound.sectionGap axes) ∧ hessian v *ᵥ v = 0
-  rw [hGap]
-  exact ⟨(quadratic_pos y (fun i => (hy i).le)).ne',no_lift y hy hZ hSigns⟩
+private theorem action_axes : ∀ (r : Fin 6) (i : Fin 6), axis (action r) (axes i) = axes (reorder r i) := by
+  decide +kernel
 
-end OMA.MDO4.SixRow96Budget
+private theorem order (x : Fin 6 → ℝ) : ∃ r, x (reorder r 2) ≤ x (reorder r 1) ∧ x (reorder r 1) ≤ x (reorder r 0) := by
+  rcases le_total (x 1) (x 0) with h₁|h₁
+  · rcases le_total (x 2) (x 1) with h₂|h₂
+    · exact ⟨0,h₂,h₁⟩
+    · rcases le_total (x 2) (x 0) with h₃|h₃
+      · exact ⟨1,h₂,h₃⟩
+      · exact ⟨4,h₁,h₃⟩
+  · rcases le_total (x 2) (x 0) with h₂|h₂
+    · exact ⟨2,h₂,h₁⟩
+    · rcases le_total (x 2) (x 1) with h₃|h₃
+      · exact ⟨3,h₂,h₃⟩
+      · exact ⟨5,h₁,h₃⟩
 
-namespace OMA.MDO4.SixRow96Signs
+def MatchingRoot : Prop := ∀ (A : Mat) (m : ℝ) (x : Fin 6 → ℝ), A.rank ≤ 2 → (∀ i, 0 ≤ x i) →
+  (∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) → value x terms = 0
 
-open SixRow96PackedReuse (checkedSigns checkedSlices)
+theorem excluded_of_charts_from_root (hSigns : ∀ c, Paired96Comparison.GaugeMonotone c)
+    (hroot : MatchingRoot) (U : Unitary4) (A : Mat) (m : ℝ)
+    (x : Fin 6 → ℝ) (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
+    (hU : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : False := by
+  obtain ⟨r,hr⟩ := order x
+  let y := x ∘ reorder r
+  let W := stabilizerUnitary (action r) U
+  let B := stabilizerMatrix (action r) A
+  have hy (i : Fin 6) : 0 ≤ y i := hx (reorder r i)
+  have hB : B.rank ≤ 2 := by
+    change (stabilizerMatrix (action r) A).rank ≤ 2
+    rw [BudgetSymmetry.rank_stabilizerMatrix]
+    exact hA
+  have hcost : (∑ i, y i*ordinaryCost (weight W) (axes i)) = ∑ i, x i*ordinaryCost (weight U) (axes i) := by
+    simp only [y,W,Function.comp_apply,BudgetSymmetry.ordinaryCost_stabilizer,action_axes]
+    simpa only [permute_eq] using
+      Equiv.sum_comp (permute r) (fun i => x i*ordinaryCost (weight U) (axes i))
+  have hu : (∑ i, y i*ordinaryCost (weight W) (axes i)) < -expectation (weight W) exceptional := by
+    rw [hcost]
+    change _ < -expectation (weight (stabilizerUnitary (action r) U)) exceptional
+    rw [BudgetSymmetry.exceptional_stabilizer]
+    exact hU
+  have hc := SixRow96Scalar.caps_of_budget W y hy hu
+  have hb (p : Fin 24) : rankTwoGap B m p = exceptional p+∑ i, y i*ordinary (axes i) p := by
+    change rankTwoGap (stabilizerMatrix (action r) A) m p = _
+    rw [BudgetSymmetry.gap_stabilizer]
+    change m-(products A (vertex (action r) p)).re = _
+    rw [h,ContactOrbitData.exceptional_vertex,sub_sub_cancel]
+    congr 1
+    rw [← Equiv.sum_comp (permute r) (fun i => x i*ordinary (axes i) (vertex (action r) p))]
+    simp only [permute_eq,← action_axes,ContactOrbitData.ordinary_vertex,y,Function.comp_apply]
+  have hs (p : Fin 24) : (products B p).re = m-(exceptional p+∑ i, y i*ordinary (axes i) p) := by
+    have h₀ := hb p
+    change m-(products B p).re = _ at h₀
+    linarith only [h₀]
+  have hn := Paired96Matching.nonneg_of_matching B hB m y hs
+  have hz := hroot B m y hB hy hs
+  have hp := Paired96Comparison.positive_on_ordered_caps hSigns y hy hr hc
+  rw [Paired96Polynomial.margin_value,hz] at hp
+  linarith only [hp,hn]
 
-set_option maxRecDepth 70000 in
-set_option maxHeartbeats 0 in
-theorem signs0 : checkedSigns 0 = true := by decide +kernel
+end OMA.MDO4.Paired96Budget
 
-set_option maxRecDepth 70000 in
-set_option maxHeartbeats 0 in
-theorem signs1 : checkedSigns 1 = true := by decide +kernel
+namespace OMA.MDO4.Paired96Certified
 
-set_option maxRecDepth 70000 in
-set_option maxHeartbeats 0 in
-theorem signs2 : checkedSigns 2 = true := by decide +kernel
+open BlockGapCoordinates (exceptional ordinary ordinaryCost expectation)
 
-set_option maxRecDepth 70000 in
-set_option maxHeartbeats 0 in
-theorem signs3 : checkedSlices 3 = true := by decide +kernel
+open BlockGapRelabel (Mat)
 
-set_option maxRecDepth 70000 in
-set_option maxHeartbeats 0 in
-theorem signs4 : checkedSlices 4 = true := by decide +kernel
+open BudgetSymmetry (BudgetOn)
 
-end OMA.MDO4.SixRow96Signs
+open SixRow96Radial (axes terms)
 
-namespace OMA.MDO4.CompactTail96
+open SpectralCubic (products)
 
-open SixRow96Signs (signs0 signs1 signs2 signs3 signs4)
+open SpectralOrbit (Unitary4)
 
-set_option maxRecDepth 9000 in
-private theorem charts_checked : SixRow96Scalar.ChartLower := by
-  intro c k x z hz h
-  fin_cases c
-  · exact SixRow96Packed.lower_bound 0 k
-      (SixRow96PackedReuse.checked 0 k (CompactTail96Bounds.checked 0) signs0) x z hz h
-  · exact SixRow96Packed.lower_bound 1 k
-      (SixRow96PackedReuse.checked 1 k (CompactTail96Bounds.checked 1) signs1) x z hz h
-  · exact SixRow96Packed.lower_bound 2 k
-      (SixRow96PackedReuse.checked 2 k (CompactTail96Bounds.checked 2) signs2) x z hz h
-  · exact SixRow96Packed.lower_bound_of_sign 3 k x z
-      (SixRow96PackedReuse.sliced_nonneg 3 k (CompactTail96Bounds.checked 3) signs3 z hz) h
-  · exact SixRow96Packed.lower_bound_of_sign 4 k x z
-      (SixRow96PackedReuse.sliced_nonneg 4 k (CompactTail96Bounds.checked 4) signs4 z hz) h
+open scoped BigOperators
 
-theorem budgetOn : BudgetSymmetry.BudgetOn ({3,4,5,8,9,11} : Finset (Fin 13)) :=
-  SixRow96Budget.budgetOn_of_checked charts_checked
+theorem no_matching_of_root (hroot : Paired96Budget.MatchingRoot) (U : Unitary4) (A : Mat) (m : ℝ)
+    (x : Fin 6 → ℝ) (hA : A.rank ≤ 2) (hx : ∀ i, 0 ≤ x i)
+    (hU : (∑ i, x i*ordinaryCost (weight U) (axes i)) < -expectation (weight U) exceptional)
+    (h : ∀ p, (products A p).re = m-(exceptional p+∑ i, x i*ordinary (axes i) p)) : False :=
+  Paired96Budget.excluded_of_charts_from_root Paired96Signs.monotone hroot U A m x hA hx hU h
 
-end OMA.MDO4.CompactTail96
+end OMA.MDO4.Paired96Certified
 
 namespace OMA.MDO4.RationalSectionExpression
 
@@ -45293,35 +42931,35 @@ private def low00 : List (Term 6) := OMA.MDO4.PackedProofTables.t180
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low01 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,1,2] 46 0x154609220f80092905150508150525461244011c7f052e123b0513291825124412031c7f123b082508104308101a081001
+private def low01 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,1,2] 46 0x164609220f80092906160608160625461244011c7f062e123b0614291925124412031c7f123b082508104308101a081001
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low02 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,1,3] 25 0xf862a3401487f01187f222a4236222a0a580a150a05
+private def low02 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,1,3] 25 0xf862a3301487f01187f222a4234222a0b580b160b06
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low10 : List (Term 6) := OMA.MDO4.PackedProofTables.t232
+private def low10 : List (Term 6) := OMA.MDO4.PackedProofTables.t223
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 37 0x6b7b2903587f02287f01207f01187f1a04207f6b7b3b07587f02287f01207f46294b08187f29513b07387f6b7b1a7808187f1a50294b2f134b7823
+private def low11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 37 0x6b7b2903587f02287f01207f01187f1a04207f6b7b3b07587f02287f01207f46294b08187f29513b07387f6b7b1a7808187f1a50294b2f144b7823
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 24 0x101847f1504487f7b155d343403607f01307f362222225d360301847f255d3425152531
+private def low12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,2,3] 24 0x101847f1604487f7b165d333303607f01307f342222225d340301847f255d3325162531
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low20 : List (Term 6) := OMA.MDO4.PackedProofTables.t259
+private def low20 : List (Term 6) := OMA.MDO4.PackedProofTables.t248
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 24 0x340101b47f363436340301907f343604487f033c7f15433625431525222225152531
+private def low21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 24 0x330101b47f343334330301907f333404487f033c7f16433425431625222225162531
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def low22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 19 0x201a27f026c7f5e0101907f017e7f3642026c7f016c7f3401367f2a5e34422a2a2a2e
+private def low22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 19 0x201a27f026c7f5e0101907f017e7f3442026c7f016c7f3301367f2a5e33422a2a2a2e
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
@@ -45329,7 +42967,7 @@ private def mid00 : List (Term 6) := OMA.MDO4.PackedProofTables.t180
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid01 : List (Term 6) := OMA.MDO4.PackedProofTables.t197
+private def mid01 : List (Term 6) := OMA.MDO4.PackedProofTables.t190
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
@@ -45337,27 +42975,27 @@ private def mid02 : List (Term 6) := OMA.MDO4.PackedProofTables.t164
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid10 : List (Term 6) := OMA.MDO4.PackedProofTables.t232
+private def mid10 : List (Term 6) := OMA.MDO4.PackedProofTables.t223
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 83 0x368108167f02690407187f03207f031e7f0007087f07187f300251690207167f1a041a7f30021a7f307b178007507f230008187f1a16421a16460223063f0308167f02300403167f04690b07307f160043160004167f01128108107f160123011a3029063d0323130623073f0310
+private def mid11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 83 0x368108167f02690407187f03207f031e7f0007087f07187f300251690207167f1a041a7f30021a7f307b178007507f230008187f1a15421a15460223053f0308167f02300403167f04690a07307f150043150004167f01128108107f150123011a3029053d0323140523073f0310
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,3] 107 0x3413020004227f026a0403247f01307f012c7f00003b0803247f4d02363b000203207f00310104267f290002267f2900341f8103787f1a02005d0480011a7f15130201167f02021a0206188004227f022902046c043b040b03487f1e00341e0002227f011783431e011a0001154d22064b0103311e00061a01072f010316
+private def mid12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,3] 107 0x3314020004227f026a0403247f01307f012c7f00003b0803247f4d02343b000203207f00310104267f290002267f2900331f8103787f1a02005d0480011a7f16140201167f02021a0205188004227f022902046c043b040a03487f1e00331e0002227f011783431e011a0001164d22054b0103311e00051a01072f010315
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid20 : List (Term 6) := OMA.MDO4.PackedProofTables.t259
+private def mid20 : List (Term 6) := OMA.MDO4.PackedProofTables.t248
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 49 0x3227f0004227f0203247f03487f03467f03800203227f34045104487f5d310004227f011a7f310104467f04033a7f000580360e8004167f00310131026a220131150131011a
+private def mid21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,2] 49 0x3227f0004227f0203247f03487f03467f03800203227f33045104487f5d310004227f011a7f310104467f04033a7f000580340e8004167f00310131026a220131160131011a
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def mid22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 68 0x1347f0d8001367f01687f05016a7f04805e0201327f0002347f02043602687f095e2e0002327f026c09088002687f020401587f0d816b0201347f148202227f000f802e0263024605812e000145000115
+private def mid22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,3,3,3] 68 0x1347f0d8001367f01687f06016a7f04805e0201327f0002347f02043402687f095e2e0002327f026c09088002687f020401587f0d816b0201347f148202227f000f802e0263024605812e000145000116
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
@@ -45365,7 +43003,7 @@ private def high00 : List (Term 6) := OMA.MDO4.PackedProofTables.t180
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high01 : List (Term 6) := OMA.MDO4.PackedProofTables.t197
+private def high01 : List (Term 6) := OMA.MDO4.PackedProofTables.t190
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
@@ -45373,27 +43011,27 @@ private def high02 : List (Term 6) := OMA.MDO4.PackedProofTables.t164
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,1] 112 0x7005b0001011a0b816a15882d86031a7f020820804422813b125101010301311b8d1a04020b023b04040b0403167f0004003212010003001a118316050805020807060701080101070307015f
+private def high10 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,1] 112 0x7005b0001011a0b816a15882d86031a7f020820804422813b125101010301311b8d1a04020a023b04040a0403167f0004003212010003001a118315060806020807050701080101070307015f
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 195 0xf00010110147f010403001069800b0453040b0407147f04042f08107f321207167f010b000b010f047f3207107f1b8053020404070e7f01320b01530232070e7f0808100804167f040103050308107f323a8002167f3a8507107f690407307f1003010c00030108147f0832010b53092f81013501010322040302100f060c072f8108107f0b02040b5304040b07107f0b040b0b530b0b0b072c7f080b00010b0f067f0b07087f1001030c00010308107f030120875c160123011a120309030f06070e800d800a030603030f070c0c0f03030308007f
+private def high11 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,2] 195 0xf00010110147f010403001069800a0453040a0407147f04042f08107f321207167f010a000a010f047f3207107f1b8053020404070e7f01320a01530232070e7f0808100804167f040103060308107f323a8002167f3a8507107f690407307f1003010c00030108147f0832010a53092f81013801010322040302100f050c072f8108107f0a02040a5304040a07107f0a040a0a530a0a0a072c7f080a00010a0f067f0a07087f1001030c00010308107f030120875c150123011a120309030f05070e800d800b030503030f070c0c0f03030308007f
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,3] 244 0x1c2181081e7f057980000112431202120432041204031e7f09041a124330020803227f01040000128108040851248032428003167f01300401010b0002040803167f0829801001080104207f0901010005428030090404006b47853c806a0403487f1608010302000801041e7f0a30052580093a82012305010102420401020201120702061007398128801202090b0b020402040b511204120b0b040b04040b03427f0a1200050b07087f040b441605031000000103430801298b04127f1e011a000115170817031c060613850813010006080307010703010c0701030101035f
+private def high12 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,2,3] 244 0x1c2181081e7f067980000112431202120432041204031e7f09041a124330020803227f01040000128108040851248032428003167f01300401010a0002040803167f0829801001080104207f0901010006428030090404006b47853c806a0403487f1508010302000801041e7f0b30062580093a82012306010102420401020201120702051007398128801202090a0a020402040a511204120a0a040a04040a03427f0b1200060a07087f040a441506031000000103430801298b04127f1e011a000116170817031c050513850814010005080307010703010c0701030101035f
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high20 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,1] 137 0x6020050000049800d8246188a368701287f508027804229822202053605010100012e209115090212022209040402046c000200000405170e811517851e050008000a020009180609800a05010600030600010d
+private def high20 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,1] 137 0x5020050000049800d8246188a368701287f508027804229822202063406010100012e209116090212022209040402046c000200000406170e811617851e060008000b020009190509800b06010500030500010d
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 244 0x1c01a08108207f01026f800010433002800b0241800203207f0402083b433b1203227f0030000b0032123251208069098003167f003b0b000b0204023203167f130808050802227f5f80078001433b040204055845875112160203487f1a0300100100030004207f0812083a800a803981002f2c800946021602101c01060c063a83433002040469040404513002800b04040b0b0403447f080400010001040b011604441a13800916804316012e8b04147f160001012301010125120102040901070906071384160a01050603010680070c030701010303015f
+private def high21 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,2] 244 0x1c01a08108207f01026f800010433002800a0241800203207f0402083b433b1203227f0030000a0032123251208069098003167f003b0a000a0204023203167f140808060802227f5f80078001433b040204065845875112150203487f1a0300100100030004207f0812083a800a803981002f2c800946021502101c01050c053a83433002040469040404513002800a04040a0a0403447f080400010001040a011504441a13800916804315012e8b04147f150001012301010125120102040901070905071384150b01060503010680070c030701010303015f
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
-private def high22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,3] 312 0x1f09088104307f0502018b816d80344d028012020904120201307f09020a29093422020501347f002900001480040502080405362a806a53806c00220400001215800204056c1e000833800501080002327f788009815480220902026b80022c7f57884980171e02016c7f15080001268000080002307f0a170a0504120c814982002505000002090201187f02130202010906090002061006498432804d0209043b0b800204364d041204040204800b04020401667f0a095280050404000113020442150501010217002280341e013d91581e0005011a148000012a17050209170106021706061b881e130000050006080109820703000306000480030100010d
+private def high22 : List (Term 6) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3,3] 312 0x2009088104307f0602018b816d80334d028012020904120201307f09020b29093322020601347f002900001480040602080406342a806a53806c00220400001215800204066c1e000833800601080002327f788009815480220902026b80022c7f57884980171e02016c7f16080001268000080002307f0b170b0604120c814982002506000002090201187f02140202010905090002051005498432804d0209043b0b800204344d041204040204800a04020401667f0b095280060404000114020442160601010217002280331e013d91581e0006011a148000012a17060209170105021705051b881e140000060005080109820703000305000480030100010d
 
 set_option maxRecDepth 96000 in
 set_option maxHeartbeats 0 in
@@ -49659,7 +47297,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 161 0x3020106107f0000000115108203107f0200091505047f0b0b1a86120432468403287f12091509040402042237824402000004054d000100062508031101070f801e01040101238808031901140c060757090205047f0444120b0b040b03227f000400000b0830080133030300010a1985410801100116040604010e001409801f18070e060f0e060706007f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 161 0x3020106107f0000000116108203107f0200091605047f0a0a1a86120432468403287f12091609040402042237824402000004064d000100052508031101070f801e01040101238808031801130c050757090205047f0444120a0a040a03227f000400000a083008013a030300010b1985410801100115040504010e001309802019070e050f0e050706007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -49881,7 +47519,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 137 0x5583121d1d1683108102123e8401407f020202043383460002054d000100062505010300070f8031000200001e88050111000c19060706127f090222090404020436170405170500101111010316198541050008000a020602030e012009801f18070e060f0e060706007f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 137 0x5583121d1d1683108102123e8401407f020202043383460002064d000100052506010300070f8031000200001e88060111000c18050706127f090222090404020434170406170600101111010315198541060008000b020502030e011f09802019070e050f0e050706007f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -50074,7 +47712,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,4,3] 51 0x68e1505010109910a05010600030600010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![2,2,2,4,3] 51 0x68e1606010109910b06010500030500010d
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -50392,7 +48030,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 132 0x8002e05004509040402044601447f09021202461b8005010100012a0102002512020400452e8244040503107f0902630803030103500004050b000230080003090102292085251204320444120b0b040b03227f010401010b08300e812517853108011001160401121c07098016080307010c0701035f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 132 0x8002e06004509040402044601447f09021202461b8006010100012a0102002512020400452e8244040603107f0902630803030103500004060a000230080003090102292085251204320444120a0a040a03227f010401010a08300e812517853108011001150401121c07098015080307010c0701035f
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -50607,7 +48245,7 @@ open SectionPolynomial (Term value)
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 128 0x17420902012a7f172205002a0b82344b8219822e00050015170200452b8222174609026305010100012a1581170a010202000229208515090212022209040402046c000200000405170e811517851e050008000a020009180609800a05010600030600010d
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![3,3,3,4,3] 128 0x17420902012a7f172206002a0b82334b8219822e00060016170200452b8222174609026306010100012a1581170b010202000229208516090212022209040402046c000200000406170e811617851e060008000b020009190509800b06010500030500010d
 
 set_option maxRecDepth 48000 in
 set_option maxHeartbeats 20000000 in
@@ -50749,7 +48387,7 @@ def generator : Fin 4 → List (Term 5) := ![[⟨1, ![0, 0, 0, 1, 0]⟩,
   ⟨1, ![0, 0, 1, 0, 0]⟩,
   ⟨-1, ![1, 0, 1, 0, 1]⟩],
   OMA.MDO4.PackedProofTables.t67,
-  OMA.MDO4.PackedProofTables.read ![3,1,1,3,3] 25 0x402000900000509830380000480030100010d]
+  OMA.MDO4.PackedProofTables.read ![3,1,1,3,3] 25 0x402000900000609830380000480030100010d]
 
 theorem nonneg (U : SpectralOrbit.Unitary4) (x : Fin 5 → ℝ) (hx : ∀ i, 0 ≤ x i)
     (hc : (∑ i, x i*ordinaryCost (weight U) ((![0,3,5,9,10] : Fin 5 → Fin 13) i)) <
@@ -50792,7 +48430,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x5150203002305090601061a7f05021023020302040f032c0906320c0710187f0201051818020b3d0c06350b1d0305047f11030a267f5712030c0a7f0404000306127f57331122067f120607066032047f040409001928160c7f10043d180660040732047f000300593a033a3a0900112826201b1a067f050410041802191228040020021167281b002626000711488011140a247f08107f07100e7f010708127f5c55192c0a7f1427063a027f40087f0614190c591c0c7f3d3f18143a047f2740047f030703243e073e3e5a800e4854144875163d100635142c047f1927000e1403484806542101070307211403140c247f2e01040e7f00012a1508010a0a7f0303000c0e087f3380060757161605033503550101010f1401140c1b80030c0306071f0a16050118031c01060680010c07000306000480030100010202a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x6160203002306090501061a7f06021023020302040f032c0905320c0710187f0201061919020a3d0c05380a1d0305047f11030a267f5712030c0a7f0404000306127f573a1122067f120507056032047f040409001828160c7f10043d190560040732047f000300593903393909001128261f1b1a067f06041004190218122804001f021167281b002626000711488011130a247f08107f07100e7f010708127f5c55182c0a7f1327053a027f40087f0513180c591c0c7f3d3f19133a047f2740047f030703243e073e3e5a800e4854134875153d100538132c047f1827000e1303484805542101070307211303130c247f2e01040e7f00012a1608010a0a7f0303000c0e087f3380050757151506033803550101010f1301130c1b80030c030507200b15060119031c01050680010c07000305000480030100010202a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -50827,7 +48465,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f060006207f081a08020f014006120f07181a7f0a181f043d0f062c041d0705047f140714387f57090106247f100c7f100f2e067f170103281e127f572c032e067f182049064954067f0101284c26242c0c7f08021f232802011e047f011a047f2824014c2c047f070e071b2b0e2b14367f0a107f030a247f180c7f3521460a7f070c117d2e127f794f0c46067f182b6106617c047f0106074e48203e400c7f235a330732047f0c2e047f0720014e3e06483a011907191b4707471c367f50015d5c1007180a7f0303011410127f251c0356080c21012128047f17800f140327140c7f161608036603350103010f270114660101010c0701070802a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f050006207f081a08020f014005120f07181a7f0b1920043d0f052c041d0705047f130714387f57090106247f100c7f100f2e067f170103281e127f572c032e067f191f49054954067f0101284c26242c0c7f080220232802011e047f011a047f2824014c2c047f070e071b2b0e2b14367f0a107f030a247f180c7f3821460a7f070c117d2e127f794f0c46067f192b6105617c047f0105074e481f3e400c7f235a3a0732047f0c2e047f071f014e3e054839011807181b4707471c367f50015d5c1007180a7f0303011310127f251c0356080c21012128047f17800f130327140c7f151508036603380103010f270113660101010c0701070802a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -50860,7 +48498,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f102f0a0c0110207f0513160c003f0203091403144a7f5e0e0c7f050712247f0e0c7f2c0f30067f050739111b24127f151c004a33071b003924047f011901212b192b14487f04367f180c7f180e20247f180c7f1c047f2750067f05145403483c127f2562067510144800543c047f0603062154035420487f5e7908030e247f791c077505030c001418127f1510010e067f050314000c5605030700070c02a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x602327f102f0b0c0110207f0614150c003f0203091303144a7f5e0e0c7f060712247f0e0c7f2c0f30067f060737111b24127f161c004a3a071b003724047f011801212b182b14487f04367f180c7f190e20247f180c7f1c047f2750067f06135403483c127f2562057510134800543c047f0503052154035420487f5e7908030e247f791c077506030c001318127f1610010e067f060313000c5606030700070c02a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -50893,7 +48531,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081a0a11000a387f5d7910070e127f251c030e067f08031401140a367f08247f120c7f10071a127f5c1c031a067f050319001912367f5d5c08010c127f2508017a08010801a27f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081a0b11000a387f5d7910070e127f251c030e067f08031301130a367f08247f120c7f10071a127f5c1c031a067f060318001812367f5d5c08010c127f2508017a08010801a27f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -50913,7 +48551,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t405
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t390
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51165,7 +48803,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 315 0x20816051180011c000812030608187f020100041c1c020407041d21074f12030b047f140c14167f000406081010042d3f1403662d0b113207110c147f1509010c0a7f14800c12087f178001075c08023d09060c020c34047f040b001119037049020b1d0900141b1c067f0504350b6200030411700b194901c9813a7203727209000c1b2127374f02080b1c1d03020214321b1d0027020c1c047f1b3700212167804f80070f0c127f2e010e0e7f0014160e7f060c79160e0a7f011a047f263e0a7f212b077252087f11270e204e22067f0a14067f16067f1c2152047f2b7202070e0764027f68027f0e68027f62027f01070326494c263a26067f1f3f3311672738047f0e5401262607493a034c47060c110c2b0f110f0e127f2e01060e7f0003060e7f0001151641031c0712087f3380060f12087f36801b81231801180c2c070e1b8003210f060f0e1b80030c0306071f0a16050118031c01060680010c07000306000480030100010202a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 315 0x20815061180011c000812030508187f020100041c1c020407041d21074f12030b047f130c14167f000405081010042d3f1303662d0a113207110c147f1609010c0a7f14800c12087f178001075c08023d09050c020c34047f040a001118037049020a1d0900131b1c067f0604380a6200030411700a184901c981397203727209000c1b2127354f02080a1c1d03020213321b1d0027020c1c047f1b3500212167804f80070f0c127f2e010e0e7f0013160e7f050c79150e0a7f011a047f263e0a7f212b077252087f11270e1f4e22067f0b14067f16067f1c2152047f2b7202070e0764027f68027f0e68027f62027f01070326494c263926067f203f3a11672738047f0e54012626074939034c47050c110c2b0f110f0e127f2e01060e7f0003060e7f0001161541031c0712087f3380050f12087f36801b81231901190c2c070e1b8003210f050f0e1b80030c030507200b15060119031c01050680010c07000305000480030100010202a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51204,7 +48842,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x5150207003d050907060c1a7f05021c3d0207021d1b076809070b047f2b0f28187f0206051c1c022d562b0728047f2d2d140b047f39141e267f571203120a7f041d00070c127f57100332067f12010c017060047f041d09062024340c7f10044a080170040c60047f0011003e027f7e027f117e027f0194027f09061924491b7346067f05041c1d1c022012241d06480219682473064971000f270f3e3727371e247f08107f071a0e7f011412127f5c5519460a7f0c59065c027f0188087f062139265e027f4a0c7f3d1a067f180c5c047f590188047f010e016a027f01a6027f0e01a6027f01ce027f000707396c027f56027f4c7460067f1614067f62061a047f215e047f394a027f00394c076c027f740756027f38032614263e3a027f143a027f28247f06107f030c0e7f000306127f571c07220a7f0c0f065932087f010c071121160c7f233d180c2c047f0f32047f0307034e3a073a3a1b80072b27192b1a067f0a231801330c4f0720000719032b2b062726000306030f0c060c0a02a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 270 0x6160207003d060907050c1a7f06021c3d0207021d1b076809070b047f2b0f28187f0205061c1c022d562b0728047f2d2d130b047f37131e267f571203120a7f041d00070c127f57100332067f12010c017060047f041d09051f24340c7f10044a080170040c60047f0011003e027f7e027f117e027f0194027f09051824491b7346067f06041c1d1c021f12241d05480218682473054971000f270f3e3527351e247f08107f071a0e7f011312127f5c5518460a7f0c59055c027f0188087f052137265e027f4a0c7f3d1a067f190c5c047f590188047f010e016a027f01a6027f0e01a6027f01ce027f000707376c027f56027f4c7460067f1514067f62051a047f215e047f374a027f00374c076c027f740756027f36032613263e3a027f133a027f28247f06107f030c0e7f000306127f571c07220a7f0c0f055932087f010c071121160c7f233d190c2c047f0f32047f0307034e390739391b80072b27182b1a067f0b2319013a0c4f071f000718032b2b052726000305030f0c050c0a02a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51239,7 +48877,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f030008207f081a0802210120087f03122b0c281a7f0a1023043f2b0328047f040b14322b1428387f57090108247f100c7f18203c067f1706031b30127f5767063c067f081456027f0156027f0184067f06011b242873500c7f080223231b0206680124047f1b73062450047f0c210c3e3e213e28367f0a107f030e247f1a0c7f3554620a7f072011494e127f7922047f0c62067f184774027f0674027f01d2047f0103074c027f56027f39747c0c7f230e067f330744047f204e047f0739014c027f740356027f7c027f011414143e2414243c367f06107f0106247f100c7f1c142e0a7f030701271e127f5766072e067f180f4e064e54047f17802128111b2c0c7f161f08031c047f071e047f011101211b06282c047f0106010f0f060f1402a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 192 0x8040e7f030008207f081a0802210120087f03122b0c281a7f0b1023043f2b0328047f040a13322b1328387f57090108247f100c7f191f3c067f1705031b30127f5767053c067f081356027f0156027f0184067f05011b242873500c7f080223231b0205680124047f1b73052450047f0c210c3e3e213e28367f0a107f030e247f1a0c7f3854620a7f071f11494e127f7922047f0c62067f194774027f0574027f01d2047f0103074c027f56027f37747c0c7f230e067f3a0744047f1f4e047f0737014c027f740356027f7c027f011313133e2413243c367f06107f0106247f100c7f1c132e0a7f030701271e127f5766072e067f190f4e054e54047f17802128111b2c0c7f152008031c047f071e047f011101211b05282c047f0105010f0f050f1402a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51272,7 +48910,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x502327f102f0a140114207f051316140014067f02110939111e4a7f5e0e0c7f050716247f0e0c7f67203a067f050747113732127f151c0016067f330737004732047f010e012b370e371e487f04367f1a0c7f180e28247f1a0c7f1e047f3968067f05144c033a56127f25620628067f10143a004c56047f0611062b1b111b32487f5e0e0c7f080312247f0e0c7f350c30067f050314000f24127f1510014a05030f001424067f05030c000c1402a07f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,4,4,3,3] 117 0x602327f102f0b130114207f061415130014067f02110937111e4a7f5e0e0c7f060716247f0e0c7f671f3a067f060747113532127f161c0016067f3a0735004732047f010e012b350e351e487f04367f1a0c7f190e28247f1a0c7f1e047f3768067f06134c033956127f25620528067f101339004c56047f0511052b1b111b32487f5e0e0c7f080312247f0e0c7f380c30067f060313000f24127f1610014a06030f001324067f06030c000c1402a07f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51305,7 +48943,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081a0a07000c387f5d79100710127f251c033f08030f010f0c367f08247f140c7f10071e127f5c1c031e067f05030c000c16367f5d7908010e127f2508010e0c7f08010a01a27f
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.read ![5,3,3,3,3] 50 0x804207f081a0b07000c387f5d79100710127f251c033f08030f010f0c367f08247f140c7f10071e127f5c1c031e067f06030c000c16367f5d7908010e127f2508010e0c7f08010a01a27f
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51325,7 +48963,7 @@ open DisjointConeGenerators (generator)
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
-def p : List (Term 5) := OMA.MDO4.PackedProofTables.t405
+def p : List (Term 5) := OMA.MDO4.PackedProofTables.t390
 
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
@@ -51424,8 +49062,12 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
     exact he ▸ PairedTwoPrincipalSquare.cycles
   · exact PairedSectionBudget.singleton
   · exact PairedSectionBudget.cycle
-  · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ CompactTail96.budgetOn
+  · apply PairedSectionBudget.of_exclusion 96 (Finset.Subset.refl _)
+    intro U A m x hA hx _ hU hm _
+    apply Paired96Certified.no_matching_of_root _ U A m x hA hx hU hm
+    intro B t y hB _ hs
+    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using
+      SectionBudget.evaluate_zero_of_matching (axes 96) _ (SixKroneckerValue.square 96) B hB t y hs
   · exact PairedCrossSectionBudget.singleton (Finset.Subset.refl _)
   · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
     exact he ▸ PairedPureCycles.budgetOn
