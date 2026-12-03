@@ -74,7 +74,7 @@ To replay the nested registry files, use a verifier checkout at `5e4a62190f817d5
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `7a7ae4b07e140a19aac3f911281d676939f227ed`. Its 485 research commits were copied from the original working branch through `a91f3c2e67ace46417fbf5c015c1a167cad61637`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `77f0f769fa6ec0927c53873c4b65b0f52c71c7ba`. Its 492 research commits were copied from the original working branch through `73635ac34685fa80f9fdc21ed2a7e29c1e86df7f`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
