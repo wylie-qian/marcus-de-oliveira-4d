@@ -1,6 +1,6 @@
 import MDO4.SpectralCubic
 
-/-! Two common imaginary quadrics can exclude a prescribed real matching score. -/
+/-! Obstructions to lifting real matching scores through the common imaginary quadrics. -/
 namespace OMA.MDO4.CommonImaginaryQuadrics
 
 open scoped BigOperators Matrix
@@ -16,6 +16,47 @@ theorem quadrics_of_rank_le_two (M : Matrix (Fin 4) (Fin 4) ℂ) (hM : M.rank �
   dsimp only at h ⊢
   rw [hx] at h
   exact ⟨h.1, h.2.symm⟩
+
+/-- The real and imaginary parts must have the same fixed quadratic value.
+An orientation `ε` permits either sign to exclude a lift. -/
+theorem no_rank_two_of_quadratic_sign (x : Fin 14 → ℝ) (ε : ℝ)
+    (hx : 0 < ε * quadratic x)
+    (hkernel : ∀ y : Fin 14 → ℝ, hessian x *ᵥ y = 0 → ε * quadratic y ≤ 0)
+    (M : Matrix (Fin 4) (Fin 4) ℂ) (hM : M.rank ≤ 2) :
+    (fun i => (coordinates M i).re) ≠ x := by
+  intro hreal
+  obtain ⟨hk, hq⟩ := quadrics_of_rank_le_two M hM hreal
+  have he : quadratic (fun i => (coordinates M i).im) = quadratic x :=
+    polar_eq_of_quadrics _ _ hq ones
+  have hy := hkernel _ hk
+  rw [he] at hy
+  exact hx.not_ge hy
+
+/-- A negative oriented first Gram entry and nonnegative Gram determinant
+give a nonpositive oriented quadratic on a spanning pair for the kernel. -/
+theorem quadratic_kernel_nonpos_of_gram (x u v : Fin 14 → ℝ) (ε : ℝ)
+    (hspan : ∀ y : Fin 14 → ℝ, hessian x *ᵥ y = 0 → ∃ s t : ℝ, y = s • u + t • v)
+    (hu : ε * quadratic u < 0)
+    (hdet : 0 ≤ quadratic u * quadratic v - (polar u ones v)^2) :
+    ∀ y : Fin 14 → ℝ, hessian x *ᵥ y = 0 → ε * quadratic y ≤ 0 := by
+  intro y hk
+  obtain ⟨s, t, rfl⟩ := hspan y hk
+  have hvalue : quadratic (s • u + t • v) =
+      s^2 * quadratic u + 2*s*t*polar u ones v + t^2 * quadratic v := by
+    have hsym := polar_exchange_outer u (ones : Fin 14 → ℝ) v
+    unfold quadratic
+    simp only [polar, add_dotProduct, smul_dotProduct, mulVec_add, mulVec_smul,
+      dotProduct_add, dotProduct_smul, smul_eq_mul] at hsym ⊢
+    rw [← hsym]
+    ring
+  apply nonpos_of_mul_nonneg_right _ hu
+  calc
+    0 ≤ ε^2 * ((quadratic u * s + polar u ones v * t)^2 +
+        (quadratic u * quadratic v - (polar u ones v)^2)*t^2) :=
+      mul_nonneg (sq_nonneg _) (add_nonneg (sq_nonneg _) (mul_nonneg hdet (sq_nonneg _)))
+    _ = (ε * quadratic u) * (ε * quadratic (s • u + t • v)) := by
+      rw [hvalue]
+      ring
 
 /-- The coefficients of `s²`, `s*t`, `t²` and the right-hand side on a kernel plane. -/
 def coefficientTable {R : Type*} [CommRing R] (x v w : Fin 14 → R) : Matrix (Fin 14) (Fin 4) R :=
