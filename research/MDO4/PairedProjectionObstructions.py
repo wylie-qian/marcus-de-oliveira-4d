@@ -80,7 +80,7 @@ PAIRS = tuple(combinations(POINTS, 2))
 X = Polynomial((0, 1))
 
 CASES = {
-    2: ((0, 1, 2, 3, 4, 9), (Q(1,2), Q(1,4), Q(1,6), Q(1,64), X, 32), Q(22427,4235), Q(29216,5517)),
+    2: ((0, 1, 2, 3, 4, 9), (Q(1,64), Q(1,4), Q(1,6), Q(1,8), 16, X), Q(225871,6071), Q(65183,1752)),
     4: ((0, 1, 2, 3, 7, 8), (Q(1,6), Q(1,4), X, 128, 8, Q(1,8)), Q(2666,11081), Q(4763,19797)),
     5: ((0, 1, 2, 3, 7, 9), (Q(1,2), Q(1,4), Q(1,6), X, Q(1,64), 32), Q(39493,6990), Q(35555,6293)),
 }
@@ -119,13 +119,24 @@ def paired_discriminants(rectangles):
             yield (x-y-z)**2-4*y*z
 
 
-def violated_cost(row, x):
+def cost_tests(row, x):
+    """A violated cost and the other coupled costs retained by the witness."""
     a,b,c,d,e,f = x
     if row == 2:
-        return (1-a*(b+c))*(d+e+f)-a*(d+e)*f
+        merged = (1-a*(b+c))*(d+e+f)-a*(d+e)*f
+        ccf = (1+d)*(1+e)+f*(1-d*e)
+        return ccf, (merged,)
     if row == 4:
-        return d+e-c*d*e
-    return (1-a*(b+c))*(d+f)-a*d*f
+        u = 1-c*(a+b)
+
+        def dff(z):
+            return ((u+e)*(u+z)+c*(u*u-e*z),
+                    (1+c)*u*u+(1+c+c*c)*u*(e+z)+(1+c-2*c*c)*e*z)
+
+        return d+e-c*d*e, dff(f)+dff(f+d)
+    left = (1-a*(b+c))*(d+f)-a*d*f
+    right = (1-c*(a+b))*(d+e)-c*d*e
+    return left, (right,)
 
 
 def verify():
@@ -162,8 +173,9 @@ def verify():
         require(len(deltas) == 210 and all(
             all(c >= 0 for c in delta.interval_coefficients(lo, hi)) for delta in deltas),
             f"A paired inequality fails in row {row}")
-        require(positive(-violated_cost(row, x)), f"The genuine matrix cost does not separate row {row}")
-        print(f"Row {row}: one simple root in ({lo}, {hi}), positive K, 210 paired inequalities, strict cost violation.")
+        violates, retains = cost_tests(row, x)
+        require(positive(-violates) and all(map(positive, retains)), f"Incorrect genuine cost signs in row {row}")
+        print(f"Row {row}: one simple root in ({lo}, {hi}), positive K, 210 paired inequalities, separated costs.")
 
 
 if __name__ == "__main__":
