@@ -1,0 +1,55 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "method_reductions": {
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1": "15e6c0e47a328f10282835156848f6501484140baa5d34a02f2a5417f0133a27",
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1": "58a59b310eef76d6dba4f8fa5df84ad1816e2d5e243b858a5dcaf3ed673bde0d",
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1": "c0fcf8a801f64530b3645590a39d779582d8151d63def7f57b685bcf33c8638a",
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1": "f159593d0edb4bea3d36283d5dd9d8342326d8dde7b9e43605d16f995f591389",
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1": "673c8409669c3ba1f73d0438916dec0117ac891b6f56548c2033621b0e700658",
+    "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1": "7a4864e81c0444179cd97b4edbadaec459eaef001d71e40d0e183f9eaf5aee7d"
+  },
+  "files": {
+    "ExpandedCrossedBudgets": {
+      "source": "MDO4/ExpandedCrossedBudgets.lean",
+      "log": "ExpandedCrossedBudgets.log",
+      "seconds": 35.83,
+      "exit": 0,
+      "source_sha256": "6594d75e69c0dd08851d92f821bdd9071c1900ee9942e9d5a2a658c2c182c5e6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "AllThreePrincipalBranch": {
+      "source": "MDO4/AllThreePrincipalBranch.lean",
+      "log": "AllThreePrincipalBranch.log",
+      "seconds": 31.03,
+      "exit": 0,
+      "source_sha256": "2b4fe6d546c5fbfb5671157a6d97907c46300568c2b3d5b8bfb6e47d94653c01",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ExpandedOriginalComposition": {
+      "source": "MDO4/ExpandedOriginalComposition.lean",
+      "log": "ExpandedOriginalComposition.log",
+      "seconds": 29.06,
+      "exit": 0,
+      "source_sha256": "53e8d338ee9c4ba62ccd581b6a6748a07d0f248cfba18cd1e24582afefd465f2",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Remaining": {
+      "source": "Remaining.lean",
+      "log": "Remaining.log",
+      "seconds": 22.56,
+      "exit": 0,
+      "source_sha256": "91a830df79dd7593a204da040f0b99f015862d79dc43352726d7427c88446e3c",
+      "log_sha256": "22b12d5b347f35a283dac64cea74fd7239dfb512ece511e1e4ba01bd8d01d5fc",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2"
+    },
+    "FourDimensional": {
+      "source": "FourDimensional.lean",
+      "log": "FourDimensional.log",
+      "seconds": 22.11,
+      "exit": 0,
+      "source_sha256": "34e0ff8b118b45744ee0d677b652a3b51150d9fccbcfeea75a6d863b31849e2d",
+      "log_sha256": "35586e03a135a2e16a5e5bb87f3a89ea166c512239b8614ca1620ac1c3a6f563",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1"
+    }
+  }
+}

@@ -701,6 +701,32 @@
       "seconds": 36.61,
       "sha256": "7a4864e81c0444179cd97b4edbadaec459eaef001d71e40d0e183f9eaf5aee7d",
       "git_blob": "6441b6eb6235abaf3ace4f9f27fe885b7d65dab1"
+    },
+    "two_principal_sparse_crossed_methods": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1.H3",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H3_R1.main",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.lean",
+      "bytes": 5630,
+      "seconds": 42.17,
+      "sha256": "673c8409669c3ba1f73d0438916dec0117ac891b6f56548c2033621b0e700658",
+      "git_blob": "10c1771254aa426733246f4c78d75fc2a6fcc1c2"
+    },
+    "two_principal_closed_section41_zero": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+      "bytes": 461839,
+      "seconds": 292.72,
+      "sha256": "15e5a4c4db752a0a2fd113f6759918e9bbabb777abc0e0aebe576672fe312211",
+      "git_blob": "81a5cf8f12ccb03f568b1a1d47eac45dc8884c73"
     }
   },
   "completed_subtrees": {
