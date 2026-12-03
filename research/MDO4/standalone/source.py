@@ -131,7 +131,7 @@ def make_open_filter(sources, required):
     return filter_open
 
 
-def selected_modules(build, inventory, ordinary, parent):
+def selected_modules(build, inventory, ordinary, parent, include_solution=True):
     src = build / "MDO4"
     source_rows = inventory.read_text(encoding="utf8").splitlines()
     required = {line.split("\t")[1] for line in source_rows}
@@ -211,9 +211,10 @@ def selected_modules(build, inventory, ordinary, parent):
             lines += pending + block.splitlines() + [""]
             pending.clear()
         output[key] = "\n".join(lines) + "\n"
-    entry = "FourDimensionalParent" if parent else "RemainingH2"
-    source = (HERE / "entries" / (entry+".lean")).read_text(encoding="utf8")
-    output[next(reversed(output))] += "theorem OMA.solution" + strip_comments(source).split("theorem OMA.solution")[1] + "\n"
+    if include_solution:
+        entry = "FourDimensionalParent" if parent else "RemainingH2"
+        source = (HERE / "entries" / (entry+".lean")).read_text(encoding="utf8")
+        output[next(reversed(output))] += "theorem OMA.solution" + strip_comments(source).split("theorem OMA.solution")[1] + "\n"
     header = ("import " + (PARENT_MODULE if parent else CHILD_MODULE) + "\nimport Mathlib\n\n"
               "/-! Forward fixed-unitary contact growth and its reduction to the canonical budget. -/\n\n")
     return header, output
