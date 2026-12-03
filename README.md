@@ -102,7 +102,7 @@ For the expanded composition, compile `ExpandedCrossedBudgets` and `AllThreePrin
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `0dae1d18025e7c8562258d8b47197ae2cd8edd14`. Its 500 research commits were copied from the original working branch through `da3d32ea2bb61f2026b9a38fb5fc9ce76fbd7b7f`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `29bbad18a3b03f4510ba98f140efa62b1e3b773e`. Its 501 research commits were copied from the original working branch through `a716d78e97aac6bd3b9cd7cf8b67d812e689cf87`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |

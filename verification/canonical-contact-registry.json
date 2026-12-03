@@ -1117,6 +1117,19 @@
       "seconds": 244.2,
       "sha256": "e1f3391fbe49f2251319316f97ff997900fa6e6471e3e8c60186ca4f9928e030",
       "git_blob": "eed90e4819db4b69a77c44ba5462446606c40f59"
+    },
+    "two_principal_sparse_section_22_zero": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H3_R1_H3_R1_H3_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1.lean",
+      "bytes": 256022,
+      "seconds": 269.33,
+      "sha256": "7c6e3211c3dcc0e44468957027f110a90a123b7523e95e1638f0d6d508123adc",
+      "git_blob": "691df44a5ed8676f0fe30fcb349267181bfa053f"
     }
   },
   "completed_subtrees": {
