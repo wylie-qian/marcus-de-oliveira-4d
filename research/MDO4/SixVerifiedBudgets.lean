@@ -6,7 +6,7 @@ import MDO4.PairedPrincipalCycle
 import MDO4.PairedPureCycles
 import MDO4.PairedSectionBudget
 import MDO4.PairedSingletonBudget
-import MDO4.CompactTail96
+import MDO4.Paired96Certified
 import MDO4.CompactSharedSection
 import MDO4.SixPrincipalSingleton
 import MDO4.SixHarmonicRow1
@@ -55,8 +55,12 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
     exact he ▸ PairedTwoPrincipalSquare.cycles
   · exact PairedSectionBudget.singleton
   · exact PairedSectionBudget.cycle
-  · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ CompactTail96.budgetOn
+  · apply PairedSectionBudget.of_exclusion 96 (Finset.Subset.refl _)
+    intro U A m x hA hx _ hU hm _
+    apply Paired96Certified.no_matching_of_root _ U A m x hA hx hU hm
+    intro B t y hB _ hs
+    simpa only [SectionBudget.evaluate, SectionPolynomial.eval₂_polynomial] using
+      SectionBudget.evaluate_zero_of_matching (axes 96) _ (SixKroneckerValue.square 96) B hB t y hs
   · exact PairedCrossSectionBudget.singleton (Finset.Subset.refl _)
   · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
     exact he ▸ PairedPureCycles.budgetOn

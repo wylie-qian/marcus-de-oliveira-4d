@@ -22,6 +22,7 @@ LIMIT = re.compile(r"set_option (maxRecDepth|maxHeartbeats|synthInstance\.maxHea
 PRIVATE_ALIASES = {
     "SpectralEliminantContinuity": {"Vec": "ContinuityVec", "Mat": "ContinuityMat"},
     "SixRow96Tail": {"Vec": "TailVec"},
+    **{f"RecursiveCatalogSigns{i}": {f"verify{i}": f"verifySigns{i}"} for i in (3,4,5)},
 }
 SOURCE_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|«[^»]*»|[\w\'!?]+(?:\.[\w\'!?]+)*')
 

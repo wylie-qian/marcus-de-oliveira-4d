@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from SectionTree import FAMILIES
+from standalone.source import commands
 from standalone.tables import inline
 from verify import HERE
 
@@ -43,6 +44,27 @@ def evaluator_source():
     return core.rstrip() + "\n\nend OMA.MDO4.GaleSectionValue\n\n" + decoder
 
 
+def remove_verified_subset(source, evaluator, namespace):
+    scope = f"namespace OMA.MDO4.{namespace}\n"
+    close = f"end OMA.MDO4.{namespace}\n"
+    if scope not in source:
+        return source
+    if source.count(scope) != 1:
+        raise ValueError(f"Expected one source fragment for {namespace}")
+    start = source.index(scope)
+    if start < source.index("end OMA.MDO4.SectionTreeData\n"):
+        raise ValueError(f"The shared declarations in {namespace} precede the replacement table")
+    stop = source.index(close, start) + len(close)
+    ref_start = evaluator.index(scope)
+    ref_stop = evaluator.index(close, ref_start) + len(close)
+    reference = iter(block.split() for _, _, block in commands(evaluator[ref_start:ref_stop]))
+    for _, _, block in commands(source[start:stop]):
+        tokens = block.split()
+        if not any(candidate == tokens for candidate in reference):
+            raise ValueError(f"The shared declarations in {namespace} differ")
+    return source[:start] + source[stop:]
+
+
 def replace_section_tree(source):
     """Keep every axis table and compute its ordered coefficients with the Gale evaluator."""
     start = "namespace OMA.MDO4.SectionTree\n"
@@ -57,11 +79,17 @@ def replace_section_tree(source):
         at = source.index(scope)
         if source.count(scope) != 1 or at < source.index(end):
             raise ValueError("Unexpected placement of the signed matching rows")
-        views = source.index("abbrev Row := Matching", at)
-        shared = " ".join(source[at:views].split())
-        if not " ".join(evaluator.split()).startswith(shared):
-            raise ValueError("The signed numerator and the evaluator use different matching rows")
-        source = source[:at] + scope + "\n" + source[views:]
+        close = "end OMA.MDO4.GaleSectionValue\n"
+        stop = source.index(close, at) + len(close)
+        views = source.find("abbrev Row := Matching", at, stop)
+        if views >= 0:
+            shared = " ".join(source[at:views].split())
+            if not " ".join(evaluator.split()).startswith(shared):
+                raise ValueError("The signed numerator and the evaluator use different matching rows")
+            source = source[:at] + scope + "\n" + source[views:]
+        else:
+            source = remove_verified_subset(source, evaluator, "GaleSectionValue")
+    source = remove_verified_subset(source, evaluator, "GaleFastSectionDecode")
     lo = source.index(start)
     hi = source.index(end, lo) + len(end)
     source = source[:lo] + evaluator + source[hi:]
