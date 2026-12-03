@@ -1,0 +1,35 @@
+{
+  "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+  "files": {
+    "reduction": {
+      "file": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1",
+      "theorem": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.main",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "verification/four-dimensional-upstream/reduction.lean",
+      "upstream_pr": 44345,
+      "upstream_author": "Ico-NLE",
+      "git_blob": "e3168966df0fa4390880b4bce465a0b3af2a865c",
+      "sha256": "da0929b2ca2c58826a8b750b11bf8328dcb3678743f12009498d3c3b0e53bea1",
+      "bytes": 13711,
+      "seconds": 52.11
+    },
+    "sibling": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "verification/four-dimensional-upstream/sibling.lean",
+      "upstream_pr": 48275,
+      "upstream_author": "Ico-NLE",
+      "git_blob": "df6b816a1b4de3d9ce618d6593426bc1257e2b41",
+      "sha256": "828548436488d115319730fd8975540f62f01799bece09c5aa12c116c6ad07bf",
+      "bytes": 30789,
+      "seconds": 45.67
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "files": {
+    "PrincipalFreeBranch": {
+      "source": "MDO4/PrincipalFreeBranch.lean",
+      "source_sha256": "b596f9d1622a5d474868e771897cfb55b43f42f848840b8ec18a91be1f3e5427",
+      "log": "PrincipalFreeBranch.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 32.7,
+      "exit": 0
+    },
+    "OriginalRegistryComposition": {
+      "source": "MDO4/OriginalRegistryComposition.lean",
+      "source_sha256": "20f945ef57686109a7f25a7bec4b8e774f5abcb84c52a1ae2cd38fb7fa910884",
+      "log": "OriginalRegistryComposition.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 28.7,
+      "exit": 0
+    },
+    "Remaining": {
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2",
+      "source": "Remaining.lean",
+      "source_sha256": "6ed80c3a1058d322fffcc78cc01884fb6f87ec894f4019df03bab84e1ef3fdfa",
+      "log": "Remaining.log",
+      "log_sha256": "22b12d5b347f35a283dac64cea74fd7239dfb512ece511e1e4ba01bd8d01d5fc",
+      "seconds": 26.62,
+      "exit": 0
+    },
+    "FourDimensional": {
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1",
+      "source": "FourDimensional.lean",
+      "source_sha256": "4b279d8fc81469b7ed51345538436387c48ffe887f9cf38fde21822fbb98e5ab",
+      "log": "FourDimensional.log",
+      "log_sha256": "35586e03a135a2e16a5e5bb87f3a89ea166c512239b8614ca1620ac1c3a6f563",
+      "seconds": 35.48,
+      "exit": 0
+    }
+  }
+}

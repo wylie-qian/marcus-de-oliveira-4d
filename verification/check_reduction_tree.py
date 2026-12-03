@@ -11,6 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 512 * 1024
 ORIGINAL = 'DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2'
+FOUR_DIMENSIONAL = ORIGINAL.removesuffix('.R1.H2')
 
 
 def namespace(identifier):
@@ -35,7 +36,9 @@ def load_submissions():
     verification = ROOT / 'verification'
     canonical = json.loads((verification / 'canonical-contact-registry.json').read_bytes())
     first = json.loads((verification / 'seven-contact-registry.json').read_bytes())
-    entries = [(r['archived'], r['file'], r, r) for r in canonical['files'].values()]
+    upstream = json.loads((verification / 'four-dimensional-upstream/registry.json').read_bytes())
+    entries = [(r['archived'], r['file'], r, r) for manifest in (canonical, upstream)
+               for r in manifest['files'].values()]
     for r in first['files'].values():
         entries.append((r['file'], r['verdict']['file'], r, r['verdict']))
 
@@ -97,6 +100,7 @@ def report(target):
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('target', nargs='?', default=ORIGINAL)
+    parser.add_argument('target', nargs='?', default=ORIGINAL,
+                        help=f'registry step ID or "four" for {FOUR_DIMENSIONAL}')
     args = parser.parse_args()
-    print(json.dumps(report(args.target), indent=2))
+    print(json.dumps(report(FOUR_DIMENSIONAL if args.target == 'four' else args.target), indent=2))
