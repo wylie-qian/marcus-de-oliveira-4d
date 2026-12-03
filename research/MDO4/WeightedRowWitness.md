@@ -1,0 +1,31 @@
+# A joint bound for real row tests
+
+Let \(U\) be unitary, \(w_\sigma\) its real signed determinant weights and \(B_{ij}=|U_{ij}|^2\). For every real matrix \(T=(t_{ij})\),
+
+\[
+\left(\sum_\sigma w_\sigma\prod_i t_{i,\sigma(i)}\right)^2
+\leq \prod_i\sum_j B_{ij}t_{ij}^2.
+\]
+
+The weighted sum is the real part of \(\det(T\circ U)\overline{\det U}\), with \(\circ\) denoting entrywise multiplication. Its square is at most \(|\det(T\circ U)|^2\). Hadamard's inequality bounds the latter by the product of the squared row norms. For a zero row both sides vanish. For nonzero rows the formal proof normalizes them and applies \(\lambda\leq\exp(\lambda-1)\) to the nonnegative eigenvalues of their Gram matrix. Its trace equals the number of rows. Testing with the incidence matrix of one permutation recovers the individual atom-square bound. [Unitary row test](WeightedRowBound.lean) · [Marginal identity](Weights.lean)
+
+For the all-orders relaxed law with denominator \(D=10000\), take
+
+\[
+T=\begin{pmatrix}
+2&1&3&-2\\
+1&2&-2&3\\
+1&-3&-5&1\\
+3&-1&-1&5
+\end{pmatrix}.
+\]
+
+The numerator of the weighted sum is \(-38948\). The four numerators of the row second moments are \(18381,18381,21064,21064\). After taking square roots and clearing denominators, the claimed upper bound would require \(389480000\leq387177384\). This fixed law satisfies all 70 block conditions, all 24 individual atom-square conditions and every real assignment-variance inequality. The joint row test supplies a separate exact unitary exclusion. [Integer certificate and strict violation](WeightedRowWitness.lean) · [Relaxed law](RelaxedWitness.lean) · [Variance certificate](AssignmentVariance.md)
+
+The test can use only three retained rows. In one-based indexing take the first row constant \(1\) and the other three rows \((0,3,-3,-2)\), \((0,1,6,1)\) and \((1,0,0,0)\). The last row restricts the mean to the six permutations sending row four to column one. The mean numerator is \(-4359\). The four row numerators are \(10000,13663,11526,1203\), giving the positive cleared squared gap \(5\,606\,851\,860\,000\). Simultaneously relabeling rows and columns by the four translations of the Klein four-group puts the constant row at any prescribed position. Lean checks the constant row, the mean and all four energies for each choice. [All four deleted rows](WeightedRowWitness.lean)
+
+The standard-library checker reconstructs the moments and the weighted sums directly from all 24 permutations.
+
+```sh
+python -E -s -B -OO research/MDO4/WeightedRowWitness.py
+```

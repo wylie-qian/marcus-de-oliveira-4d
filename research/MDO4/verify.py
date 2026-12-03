@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FC = Path(os.environ.get("OMA_FC", ROOT / ".oma" / "formal-conjectures")).resolve()
 H1 = ROOT / "proofs" / "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H1.lean"
-MODULES = ("Weights", "PairMarginal", "AssignmentVariance", "AssignmentVarianceWitness", "Gram", "Certificate", "ZeroDiagonal", "Flat",
+MODULES = ("Weights", "PairMarginal", "AssignmentVariance", "AssignmentVarianceWitness", "WeightedRowBound", "WeightedRowWitness", "Gram", "Certificate", "ZeroDiagonal", "Flat",
            "FacetBoundData", "FacetBound", "Neighborhood", "DenseNodes", "Repeated",
            "MergedH1", "Closure", "PhaseMinor", "LiftedBlocks", "RealReduction", "ThreePhase",
            "FourPhase", "RealEndpoints", "RealSupport", "RationalUnitary", "RealRational",
@@ -142,7 +142,8 @@ if __name__ == "__main__":
     check_pins()
     for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
                    "Neighborhood.py", "RealSigns.py", "BlockCone.py", "CayleyGap.py",
-                   "SevenFacet.py", "RelaxedWitness.py", "WitnessNeighborhood.py",
+                   "SevenFacet.py", "RelaxedWitness.py", "AssignmentVarianceWitness.py", "WeightedRowWitness.py",
+                   "WitnessNeighborhood.py",
                    "ParametricGram.py", "IsoclinicGlobalFamily.py", "SpectralOrbitTen.py",
                    "SpectralOrbitLimit.py", "SevenContacts.py", "HoldenAxes.py",
                    "HoldenTriples.py", "HoldenFourAxes.py", "HoldenFourCycleLine.py",
