@@ -24,6 +24,8 @@ The numerator of the weighted sum is \(-38948\). The four numerators of the row 
 
 The test can use only three retained rows. In one-based indexing take the first row constant \(1\) and the other three rows \((0,3,-3,-2)\), \((0,1,6,1)\) and \((1,0,0,0)\). The last row restricts the mean to the six permutations sending row four to column one. The mean numerator is \(-4359\). The four row numerators are \(10000,13663,11526,1203\), giving the positive cleared squared gap \(5\,606\,851\,860\,000\). Simultaneously relabeling rows and columns by the four translations of the Klein four-group puts the constant row at any prescribed position. Lean checks the constant row, the mean and all four energies for each choice. [All four deleted rows](WeightedRowWitness.lean)
 
+Every test with only two varying rows holds for this same law, for arbitrary real multipliers on the two rows. Write the two row values as random variables in the signed assignment sum. Nonnegativity of every squared real linear combination gives Cauchy–Schwarz for these two variables. The exact assignment-square certificate proves the premise for this law. Three is therefore the least number of varying rows that detects it. [Two-row implication and its specialization](JointTwoRowTests.lean) · [Assignment-square certificate](AssignmentVarianceWitness.lean)
+
 The standard-library checker reconstructs the moments and the weighted sums directly from all 24 permutations.
 
 ```sh
