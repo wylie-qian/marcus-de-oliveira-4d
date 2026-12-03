@@ -67,7 +67,9 @@ One standalone proof now covers closed sections 66, 70, 71, 78, 80 and 84 with o
 
 The two-principal closed catalog covers sections 14, 18, 23, 25 and 31. The registry checker accepted the 4,123-byte reduction and its two child proofs of 519,055 and 469,992 bytes. Fixed Lean combined the two providers at the exact parent type in 29.62 seconds. [Parent composition](verification/two-principal-closed-catalog/PrincipalCrossedCatalogSplitComposition.lean) · [Exact inputs and digests](verification/two-principal-closed-catalog/audit.json)
 
-Two further modular proofs cover closed sections 48 and 61. Each uses a positive polynomial multiplier to prove the sign of its longest projected factor directly from unitary inequalities. The unmodified size and syntax checks passed for the 515,056-byte and 493,336-byte exports. [Section 48](research/MDO4/OnePrincipalClosedFaces48.lean) · [Section 61](research/MDO4/OnePrincipalClosedProjected61.lean) · [Factor identities](research/MDO4/PrincipalSupportRegistry.md#six-closed-sections-with-one-positive-principal-coordinate)
+Three further modular proofs cover closed sections 48, 57 and 61. Each uses a positive polynomial multiplier to prove the sign of a projected factor directly from unitary inequalities. Sections 57 and 61 share their five-coordinate factor. The unmodified size and syntax checks passed for exports of 515,056, 524,031 and 493,336 bytes, respectively. [Section 48](research/MDO4/OnePrincipalClosedFaces48.lean) · [Section 57](research/MDO4/OnePrincipalClosedDisjoint57.lean) · [Section 61](research/MDO4/OnePrincipalClosedProjected61.lean)
+
+The sparse two-principal branch for full supports 17, 21, 22 and 26 closes with seven accepted proofs and four accepted reductions. On the first three supports a realized matching forces a polynomial to vanish, while a strict unitary budget violation forces that same polynomial to be positive. Fixed Lean composed the checked statements at the original type of this branch. The eleven standalone files total 2,600,079 bytes and the largest has 506,446 bytes. [Typed composition](verification/two-principal-sparse-special/SparseSectionSplitTyped.lean) · [Verification and file digests](verification/two-principal-sparse-special/audit.json)
 
 ## Reproduce the checks
 
@@ -104,7 +106,7 @@ For the expanded composition, compile `ExpandedCrossedBudgets` and `AllThreePrin
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `62cdbc826cfcc973bef0f85acb7b46ebb7444389`. Its 502 research commits were copied from the original working branch through `279dbb254a37d904fe3c556c46254a4687a40575`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `f7266f1a439f3dde3d882c0554c451dbf1f08277`. Its 503 research commits were copied from the original working branch through `9ffc730a2ed6c5cc97bec6773ce3164759397c89`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
