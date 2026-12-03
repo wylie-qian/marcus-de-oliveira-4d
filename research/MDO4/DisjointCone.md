@@ -13,3 +13,14 @@ Both rows use four nonnegative polynomials on the same projected budget. They ar
 Let \(M=6\) for row 24 and \(M=7\) for row 28. The polynomial \(a^2(1+T)^M q\), expressed in the projected coordinates, has constant coefficient \(a^2q_{43}\), where \(q_{43}\) is the strictly positive matching factor for the five-axis budget above. There are respectively five and six nonzero higher coefficients in \(T\). Each is a nonnegative polynomial combination of the four generators after writing \(a=1+s\) when \(a\ge1\), or \(a=s/(1+s)\) when \(a<1\), and clearing positive denominators. The two intervals include every positive \(a\) and the shared endpoint is evaluated in the first. [Interval certificate](UnitIntervalCone.lean) · [Constant coefficient](DisjointConeHead.lean) · [Row 24](DisjointConeRow24.lean) · [Row 28](DisjointConeRow28.lean)
 
 The generator reads the two original integer sections, checks the common constant term against row 43, and recomputes every coefficient and every nonnegative remainder with rational arithmetic. The largest clearing multiplier among the 22 conic certificates is 18. Run `python -E -s -B research/MDO4/DisjointConeData.py OUTPUT_DIRECTORY` to reproduce 14 Lean files. [Generator](DisjointConeData.py) · [Exact rational weights](disjoint-compressed-weights.json)
+
+The five-variable constant coefficient also has a direct proof from the two possible orders of the singleton coordinates. Its three-coordinate face polynomial is the spectral consequence of the crossed-pair cost. On a four-coordinate face write
+\[
+B=a^2c+(1+a)(1+b+c)-abc,\qquad C=1+a+(1+a+a^2)(c+d)+(1+a-2a^2)cd,
+\qquad T=(a^2+a+1)c+a+1.
+\]
+The joint-cost bound gives $b+c-abc\geq0$, so $B=1+a+a(b+c)+a^2c+(b+c-abc)>0$. The crossed-pair cost gives $C>0$. For the signed four-coordinate face factor $R$, the checked identity
+\[
+TR=B\big((1+c)C+bT(1+d)\big)+ba^2cd(ac-a-c-1)^2
+\]
+proves $R>0$. The same factor occurs on two different faces of section 43. The two singleton orders now give $q_{43}>0$ on its projected unitary budget, hence $a^2q_{43}>0$ for $a>0$. [Ordered five-variable proof](DisjointOrderedHead.lean) · [Four-coordinate identity](FourAxisFactors.md)
