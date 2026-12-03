@@ -7,7 +7,9 @@ from math import lcm, prod
 from pathlib import Path
 import json
 
-from RecursiveSectionPrograms import Program, ROWS, cone_terms, donor_reference, ordered, table, vector
+from RecursiveSectionPrograms import (
+    Program, ROWS, cone_terms, donor_reference, ordered, replace_dispatcher, table, vector,
+)
 from RecursiveSectionSigns import ACTIONS, HERE, Signs, add_scaled, decode_powers, decode_support, require
 
 # Ordinary rows with original-coordinate certificates beyond the seed-free batch.
@@ -221,20 +223,46 @@ def make_header(imports, desc):
             'set_option maxHeartbeats 0','']
 
 
+def rewire_dispatcher(source, groups):
+    """Replace only the ordinary branches supplied by the checked catalog."""
+    ids = [j for group in groups.values() for j in group]
+    retained = ''.join(line for line in source.splitlines(keepends=True)
+                       if not line.startswith('import MDO4.RecursiveCatalogSigns'))
+    updated = replace_dispatcher(retained, ids)
+    imports = ''.join(f'import MDO4.RecursiveCatalogSigns{k}\n' for k in groups)
+    for k, batch in groups.items():
+        for i, j in enumerate(batch):
+            before = f'· exact RecursiveSixSigns.row6_{j}_pos'
+            require(updated.count(before) == 1, f'Expected one ordinary branch for row {j}')
+            updated = updated.replace(before, f'· exact RecursiveCatalogData.signs{k} {i}', 1)
+    legacy = 'import MDO4.RecursiveSixSigns\n' if 'RecursiveSixSigns.' in updated else ''
+    return updated.replace('import MDO4.RecursiveSixSigns\n', imports + legacy, 1)
+
+
 if __name__=='__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
     parser.add_argument('--rows',type=int,nargs='+')
+    parser.add_argument('--retain',type=int,nargs='*',default=[],help='leave these rows on the existing dispatcher')
+    parser.add_argument('--dispatcher',type=Path,help='also reproduce the selected ordinary branch substitutions')
     parser.add_argument('--check', action='store_true', help='compare against the generated sources')
     args=parser.parse_args()
     covered = set(ROWS+CONDITIONAL+CROSSED) | ELEMENTARY.keys()
     rows = tuple(args.rows or sorted(covered))
     require(len(set(rows)) == len(rows) and set(rows) <= covered, 'Expected distinct covered rows')
+    require(set(args.retain) <= set(rows), 'Retained rows must be in the input catalog')
     catalog=Catalog(rows)
     output={'RecursiveCatalogData':catalog.lower_source()}
+    groups = {}
     for k in range(0,len(rows),6):
         name=str(k//6)
-        output['RecursiveCatalogSigns'+name]=catalog.rows(name,rows[k:k+6])
+        batch = tuple(j for j in rows[k:k+6] if j not in args.retain)
+        if batch:
+            groups[name] = batch
+            output['RecursiveCatalogSigns'+name]=catalog.rows(name,batch)
+    if args.dispatcher is not None:
+        require(groups, 'At least one replacement is needed')
+        output['RectangleRemainderSigns'] = rewire_dispatcher(args.dispatcher.read_text(encoding='utf8'),groups)
     if not args.check:
         args.output.mkdir(exist_ok=True, parents=True)
     for name, text in output.items():
@@ -243,5 +271,5 @@ if __name__=='__main__':
             require(path.read_text(encoding='utf8') == text, f'Source differs for {name}')
         else:
             path.write_text(text, encoding='utf8', newline='\n')
-    print(len(rows),'rows with',sum(map(len,catalog.donors.values())), 'donor choices;',
+    print(sum(map(len,groups.values())),'rows with',sum(map(len,catalog.donors.values())), 'donor choices;',
           sum(len(body.encode('utf8')) for body in output.values()),'bytes generated.')

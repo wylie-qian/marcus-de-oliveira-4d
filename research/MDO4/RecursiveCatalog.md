@@ -24,27 +24,33 @@ with the existing exact box test.
 [Radix evaluation](RecursiveRadixValue.lean)
 
 The generator recovers 52 ordinary rules from the existing certificate
-book. Twelve are direct coefficient or principal checks. The other
-forty use 182 divisor choices from 56 proper faces. The generated Lean
-tables use 51,366 UTF-8 bytes before the common proof code.
+book. The ordinary dispatcher uses 50, including twelve direct
+coefficient or principal checks. It reuses a catalog of 182 divisor
+choices from 56 proper faces. The selected Lean tables use 45,625
+UTF-8 bytes before the common proof code. Rows `48` and `93` retain
+their original proofs after their replacement checks reached the
+kernel limit configured by `--memory=7300`.
+[Ordinary dispatcher](RectangleRemainderSigns.lean)
 
 ```sh
-python -E -s -S -B -OO RecursiveCatalogPrograms.py output
-python -E -s -S -B -OO RecursiveCatalogPrograms.py output --check
+python -E -s -S -B -OO RecursiveCatalogPrograms.py . --retain 48 93 --dispatcher RectangleRemainderSigns.lean --check
 ```
 
-The fixed Lean build checked five representatives end to end. Rows
+The fixed Lean build checked all 182 donors and all 50 selected rows.
+Both original `OMA.solution` declarations rechecked through the updated
+dispatcher with `propext`, `Classical.choice`, and `Quot.sound` as their
+only axioms. Rows
 `11`, `25`, `33`, `59`, and `3` exercise the principal, reconstructed
-factor, CFF, coefficient, and product rules respectively. The same tables
-can be reproduced separately.
+factor, CFF, coefficient, and product rules respectively. Their smaller
+sample can be reproduced separately.
 
 ```sh
 python -E -s -S -B -OO RecursiveCatalogPrograms.py sample --rows 11 25 33 59 3
 ```
 
-Removing forty paths from the audited H2 reachability graph drops 105,344
-bytes of old assembled declarations before inserting the new proof.
-Repacking the 52-row catalog and its proof code gives a projected
-H2 source size of 2,565,191 bytes, a decrease of 31,310 bytes from the
-reference candidate. The currently active ordinary dispatcher still uses
-the original branches.
+Repacking the actual checked dependencies with the same standalone
+assembler and Gale table evaluator reduces each candidate by 13,588
+UTF-8 bytes. H2 goes from 2,596,501 to 2,582,913 bytes and the
+four-dimensional parent from 2,639,976 to 2,626,388 bytes. The reference
+H2 SHA-256 is
+`4f86f7793930cd2de1fab7d510a626ee64fedddbdfb692ce565edcb9e92ab65f`.
