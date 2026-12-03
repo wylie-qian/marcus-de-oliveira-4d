@@ -80,7 +80,7 @@ To check the archived hashes and trace the accepted paths to the remaining H2, r
 
 ## Provenance and file integrity
 
-The research directory has Git tree ID `77f0f769fa6ec0927c53873c4b65b0f52c71c7ba`. Its 492 research commits were copied from the original working branch through `73635ac34685fa80f9fdc21ed2a7e29c1e86df7f`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
+The research directory has Git tree ID `e64b14740850822496637b5d1a70be8bc24841cf`. Its 493 research commits were copied from the original working branch through `8e50a3f2d6b8fe36b0bdbe65beb3870ed42f51db`. Their paths, author information, timestamps and messages carry over. The new repository has its own root, so the mapping records the corresponding commit IDs. [Original and published commits](verification/source-commits.tsv)
 
 | Candidate | SHA-256 |
 | --- | --- |
