@@ -1,0 +1,29 @@
+import OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1
+import MDO4.PrincipalFreeBranch
+import MDO4.SevenContactGrowthStep
+import MDO4.RegisteredOnePrincipal
+import MDO4.RegisteredTwoPrincipal
+import MDO4.AllThreePrincipalBranch
+import MDO4.PrincipalFewNoCrossed
+import MDO4.Closure
+
+/-! Compose the principal, crossed-support and section reductions at both original statements. -/
+namespace OMA.MDO4.RegisteredOriginalComposition
+
+private theorem budget : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1.H2 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1.main PrincipalFreeComposition.certified RegisteredOnePrincipal.parent RegisteredTwoPrincipal.parent ThreePrincipalComposition.certified
+
+private theorem finite : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.H2 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1.main CanonicalContactNormalization.normalize budget
+
+private theorem growth : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.H1 := by
+  intro U p w h c f hm hp
+  exact SevenContactGrowthStep.reach U p c f hm hp
+
+theorem remaining : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1.main growth finite
+
+theorem four_dimensional : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.main acceptedProjectionH1 remaining
+
+end OMA.MDO4.RegisteredOriginalComposition

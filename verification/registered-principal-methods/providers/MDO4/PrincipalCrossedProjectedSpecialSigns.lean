@@ -1,0 +1,50 @@
+import MDO4.PrincipalCrossedProjectedCone
+import MDO4.SixSectionData
+import MDO4.SixHarmonicPair
+
+/-! Positive dense sections from finite true-cost cones. -/
+namespace OMA.MDO4.PrincipalCrossedProjectedSpecial
+
+open CompactChamberTable (Certificate constTable)
+open PrincipalCrossedProjectedCone (Guard check positive)
+open SectionFactorBudget (PositiveOnBudget)
+open SixSectionData (axes terms)
+
+set_option Elab.async false
+set_option maxRecDepth 180000
+set_option maxHeartbeats 240000000
+
+private def denominatorTable : List (SectionPolynomial.Term 6) :=
+  [⟨1, ![0,0,0,0,0,0]⟩, ⟨1, ![1,1,0,0,0,0]⟩]
+
+private def atom42_4153 : Guard (axes 42) 1 :=
+  Guard.dcf 0 ⟨![0,2,3], (by decide +kernel)⟩ (by decide +kernel) (by decide +kernel)
+
+private def atom42_8346 : Guard (axes 42) 1 :=
+  Guard.dff false 0 ⟨![0,3,4], (by decide +kernel)⟩ (by decide +kernel) (by decide +kernel)
+
+private def atom42_108346 : Guard (axes 42) 1 :=
+  Guard.dff true 0 ⟨![0,3,4], (by decide +kernel)⟩ (by decide +kernel) (by decide +kernel)
+
+private def guards42 : Fin 6 → Guard (axes 42) 1 :=
+  ![(atom42_4153),(atom42_8346),(atom42_108346),((atom42_4153).mul atom42_8346),((atom42_4153).mul atom42_108346),((atom42_8346).mul atom42_108346)]
+
+private def certificate42 : Certificate 6 6 :=
+  ⟨(terms 42), constTable 16, ![(ProjectiveSection.natTable 16 [269488384,270536960,537989376,539037952,269619456,270668032,268435968,537920000,270533120,536936960,1074856448,539034112,268567040,538051072,270664192,269619201,167776529,940577041,538972433,268505361,1343295761,539037969,269619473,1073742353,1611661841,538968593,1610678801,2148598289,539034129,537002513,538051089,67178514,1140855074,1477447970,270536994,536940834,806424866,1610613282,1611661858,270533154,1610678818,1074856482,268567074,939528499,537923891,268505395,1073742387,537920051,536937011,268439876,268436036]),(ProjectiveSection.natTable 16 [134287376,268505345,269553921,268501505,269550081,100667921,201396753,135336465,134287393,67178785,469766690,135270946,134287906,67178802,268505139,134222387,268505156]),(ProjectiveSection.natTable 16 [268435456,202375168,268500992,336658432,268439552,336596992,268505088,403771392,268435712,268501248,269549824,134287376,67178768,1207959569,470810641,1208025105,1141964817,1207963665,1141903377,1073811473,1209077777,721420561,1275134225,1074856209,167776529,269488401,402723089,537989393,33554961,302055953,202441233,402722849,268505377,234947105,2147483682,68157474,2147549218,1410400290,2147487778,1410338850,1610682402,1209077794,939524386,1812005154,940638498,201330978,135270690,469831970,269553954,335610402,135332386,268505138,134287666,201392690,1879048243,1879113779,739311667,1879052339,739250227,1073811507,403771443,536871219,1140916531,269549875,67113267,201396531,134283827,805306436,805371972,135331908,805310532,135270468,268505156,134218052,268501316,134217813,134283349,134221909]),(ProjectiveSection.natTable 16 [268435712,269484288,268501248,269549824,805306641,672137489,134283537]),(ProjectiveSection.natTable 16 [100663568,201392400,135332112,469762337,135266593,134283553,134218034]),(ProjectiveSection.natTable 16 [67109153,67109170])], (List.replicate 1 denominatorTable),
+    0, ![10,9,3,2,2,2], 20⟩
+
+private theorem checked42 : check 0 9 guards42 certificate42 = true := by
+  decide +kernel
+
+private theorem row42 : PositiveOnBudget (axes 42) (terms 42) :=
+  positive 0 (by decide) (by decide +kernel) (by decide +kernel)
+    9 guards42 certificate42 checked42
+
+def indices0 : Fin 2 → Fin 103 := ![35,42]
+
+theorem signs0 (i : Fin 2) : PositiveOnBudget (axes (indices0 i)) (terms (indices0 i)) := by
+  fin_cases i
+  · exact SixHarmonicPair.evaluate_pos
+  · exact row42
+
+end OMA.MDO4.PrincipalCrossedProjectedSpecial

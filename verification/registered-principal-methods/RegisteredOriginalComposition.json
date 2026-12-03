@@ -1,0 +1,1838 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "exit": 0,
+  "seconds": 26.12,
+  "theorem": null,
+  "lean_type": null,
+  "source_sha256": "cc25522a70cdc631d273d904a94d010ca2584f2479ed774032c0097c0e78596b",
+  "kernel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "inputs": {
+    "ExpandedOriginalComposition.lean": "53e8d338ee9c4ba62ccd581b6a6748a07d0f248cfba18cd1e24582afefd465f2"
+  },
+  "providers": {},
+  "input_paths": {
+    "ExpandedOriginalComposition.lean": "verification/expanded-original-composition/MDO4/ExpandedOriginalComposition.lean"
+  },
+  "module_sources": {
+    "AffineCurveDensity": {
+      "path": "research/MDO4/AffineCurveDensity.lean",
+      "sha256": "cbf0f68c1b23067d2c3ca082f6065480917d10ac9438882d9b7450714c05c973"
+    },
+    "AffinePlaneImage": {
+      "path": "research/MDO4/AffinePlaneImage.lean",
+      "sha256": "b5d5b409ddeb620f02749686f666e503cffa20ef27aec8a1f85f9684a0e90c87"
+    },
+    "AllThreePrincipalBranch": {
+      "path": "verification/expanded-original-composition/MDO4/AllThreePrincipalBranch.lean",
+      "sha256": "2b4fe6d546c5fbfb5671157a6d97907c46300568c2b3d5b8bfb6e47d94653c01"
+    },
+    "BlockGapCoordinates": {
+      "path": "research/MDO4/BlockGapCoordinates.lean",
+      "sha256": "b88e1410af4cc9ea7a87eddafefa786d1a298192675d7fff19ed6c0dc7a80411"
+    },
+    "BlockGapRelabel": {
+      "path": "research/MDO4/BlockGapRelabel.lean",
+      "sha256": "4c0164f97a7bd3df1993d623d06303a73c09ea8352534db5ded80a92c86fbd3b"
+    },
+    "BudgetFiveCycles": {
+      "path": "research/MDO4/BudgetFiveCycles.lean",
+      "sha256": "11fd933b75c973da742268c2f6fd8d4fcd80f8669af74a1135b73fa5181f70f9"
+    },
+    "BudgetPrincipalCross": {
+      "path": "research/MDO4/BudgetPrincipalCross.lean",
+      "sha256": "d21e2671c64c8057f31b29b54501e8774856ccede3d9f41c0ffeb0c7e92f82aa"
+    },
+    "BudgetPrincipalMixed": {
+      "path": "research/MDO4/BudgetPrincipalMixed.lean",
+      "sha256": "81348450138fc4d360d579e83115b65cc71c16d67261fa94485071f360f32bd3"
+    },
+    "BudgetPrincipalPair": {
+      "path": "research/MDO4/BudgetPrincipalPair.lean",
+      "sha256": "72abc99bb3170e1b0fe50a31c9f33175e7b6cabec1e19fad406af18df962fb35"
+    },
+    "BudgetSymmetry": {
+      "path": "research/MDO4/BudgetSymmetry.lean",
+      "sha256": "da670607c57694ba7efbc32a7d839641a9d1de4b7189c336c73ab83ddffcd0d8"
+    },
+    "CFFQuartic": {
+      "path": "research/MDO4/CFFQuartic.lean",
+      "sha256": "a13918b7e3b9d41cbfa293e9dc590312fa3e28b2f5d710cf13361f892968e797"
+    },
+    "CFFScalar": {
+      "path": "research/MDO4/CFFScalar.lean",
+      "sha256": "d5410cb7c26cd2951510cf547dc6751be892b14255deaf7426822a343fe90667"
+    },
+    "CFFSpin": {
+      "path": "research/MDO4/CFFSpin.lean",
+      "sha256": "8d995b1e13880ae23868a043d71647c609fcc0c58bf0200caf2f5c527b6c16f4"
+    },
+    "CanonicalBadRelabel": {
+      "path": "research/MDO4/CanonicalBadRelabel.lean",
+      "sha256": "d8477919319d124fbab23abc737475324b605fa7d048088e1f29ab7c4e5cd788"
+    },
+    "CanonicalCFFBudget": {
+      "path": "research/MDO4/CanonicalCFFBudget.lean",
+      "sha256": "f3e74748dbf1b5c290921ca29afa864e585f92a6bbbcca5fa824b5a21c5ac5a0"
+    },
+    "CanonicalContactNormalization": {
+      "path": "research/MDO4/CanonicalContactNormalization.lean",
+      "sha256": "018e88dff4a32fadb7ed35d830c149cd18c9b991fe407c6c90d77a0bff19f079"
+    },
+    "CanonicalCrossedBudget": {
+      "path": "research/MDO4/CanonicalCrossedBudget.lean",
+      "sha256": "7a14b38fc5ae18d9f3992ec87702364a779418918aee7acda97c95107ea28127"
+    },
+    "CanonicalMatrixBudget": {
+      "path": "research/MDO4/CanonicalMatrixBudget.lean",
+      "sha256": "c74f0b2917cdc13ca2d6dc3d671218be385ae8646862b2a6d12a6223cf3c348f"
+    },
+    "Certificate": {
+      "path": "research/MDO4/Certificate.lean",
+      "sha256": "ea63e4ac0d2747816473e07e93338abc9430ce12bd409188bd337d760bc224c5"
+    },
+    "Closure": {
+      "path": "verification/registered-principal-methods/providers/MDO4/Closure.lean",
+      "sha256": "7a30c28ba5dca30af9fdd34768707d327b7a2f3beb61bacd83378fbf90b94f8e"
+    },
+    "CompactBudgetCosts": {
+      "path": "research/MDO4/CompactBudgetCosts.lean",
+      "sha256": "e488b724106f34d6eb3ad2c0821b464e34097f6a57e6e58b601530ad25c22355"
+    },
+    "CompactChamber76": {
+      "path": "research/MDO4/CompactChamber76.lean",
+      "sha256": "a1e2f69ce59291a37304c76208f954646b27cf421f6848f2da721ae4e556d8a7"
+    },
+    "CompactChamberCertificate": {
+      "path": "research/MDO4/CompactChamberCertificate.lean",
+      "sha256": "e6c9ce90d6a00090659544ece0f0ca66e339f9ebca005fe17abf984a088ba032"
+    },
+    "CompactChamberDFF33": {
+      "path": "research/MDO4/CompactChamberDFF33.lean",
+      "sha256": "ad4e6ee4feba6af1748d6f34dadcd2d5df67335b862572d5e45d1e1be83b9faa"
+    },
+    "CompactChamberDFF37": {
+      "path": "research/MDO4/CompactChamberDFF37.lean",
+      "sha256": "fca716cdc9e26ddeef6a8bf3f53f1d5d1e6a4fa53909684bedbeb961cd7785d1"
+    },
+    "CompactChamberDFF41": {
+      "path": "research/MDO4/CompactChamberDFF41.lean",
+      "sha256": "1d75cdce66b012d6ef74e8bda8ae9beefbe2671f5ea44985b9c53f5e9a3b2162"
+    },
+    "CompactChamberDFF41Low": {
+      "path": "research/MDO4/CompactChamberDFF41Low.lean",
+      "sha256": "4b388bff26e59a1c65815b2094c73dadc6d4c12ce9ff78381c8900911a96c375"
+    },
+    "CompactChamberDFF42": {
+      "path": "research/MDO4/CompactChamberDFF42.lean",
+      "sha256": "3add34afb39e16ef1b3806e412e58ef181a8a0a72bcab822a2c64241b02ad1d2"
+    },
+    "CompactChamberDFFChart": {
+      "path": "research/MDO4/CompactChamberDFFChart.lean",
+      "sha256": "dafd32de3349a4beb93c200afdea8713db06b867ec7058ea9b478f912dd90931"
+    },
+    "CompactChamberExtra61": {
+      "path": "research/MDO4/CompactChamberExtra61.lean",
+      "sha256": "5c1de66b8b73759b5fc5b3826e0d25dcc50602133136b56c920d71fb2491fd1f"
+    },
+    "CompactChamberExtra75": {
+      "path": "research/MDO4/CompactChamberExtra75.lean",
+      "sha256": "f30e1b8fb48d60250c21c545f12bc45099b15a439bd3c61a5ab6b8ce098b84d1"
+    },
+    "CompactChamberFace": {
+      "path": "research/MDO4/CompactChamberFace.lean",
+      "sha256": "72ec953c927ec0acecc4188cd571be143ca7b728f346a3be356b6c86f5244e64"
+    },
+    "CompactChamberFaceDonors": {
+      "path": "research/MDO4/CompactChamberFaceDonors.lean",
+      "sha256": "01393a41b587c43d174312c81e88d41e9a2e232b53d722d5d1c930523681b197"
+    },
+    "CompactChamberOrdered": {
+      "path": "research/MDO4/CompactChamberOrdered.lean",
+      "sha256": "96ebc6cb96ab4479ca69ed310b6bff3c180aedb47b224b152868da261b98aa3d"
+    },
+    "CompactChamberProjected": {
+      "path": "research/MDO4/CompactChamberProjected.lean",
+      "sha256": "20fac2acd1621fd762a0650c0f66a900fbc8a8847b9153ced65440fe1454d5b5"
+    },
+    "CompactChamberSigns": {
+      "path": "research/MDO4/CompactChamberSigns.lean",
+      "sha256": "79a36fc6bde2ebdbe85be1efaa76c84ec47ad59c91d3cac5c736ff072bd4a866"
+    },
+    "CompactChamberSingleton": {
+      "path": "research/MDO4/CompactChamberSingleton.lean",
+      "sha256": "e0562326727d4180dafe81e4fc5ed00573ff16f7a514c0b4f48aa03aa6b35466"
+    },
+    "CompactChamberSingletonMiddle": {
+      "path": "research/MDO4/CompactChamberSingletonMiddle.lean",
+      "sha256": "0c9b9c5e825d85f7755a60c7f145de45f585af56e7dfa2657c8bff9eab32bf6b"
+    },
+    "CompactChamberStraight": {
+      "path": "research/MDO4/CompactChamberStraight.lean",
+      "sha256": "40e29d2ff056c7f33f57a0b47d51941c2b3bb9e3b32f8c7099c440e224de6850"
+    },
+    "CompactChamberTable": {
+      "path": "research/MDO4/CompactChamberTable.lean",
+      "sha256": "eda8a67c85d2de35ceb34330cd939dbe12417aa6e5955370aff9f5ff7a1a5b83"
+    },
+    "CompactCheckedFace0": {
+      "path": "research/MDO4/CompactCheckedFace0.lean",
+      "sha256": "fdd534b9893fe56c865d0d8ac75b63dcdad6eb78f3c0ef8b0974f799f04511bb"
+    },
+    "CompactCheckedFace1": {
+      "path": "research/MDO4/CompactCheckedFace1.lean",
+      "sha256": "4a8958facdb9bc0d81686c3f304c9597f77b7a7fe405e3e4b14567420ba15d11"
+    },
+    "CompactCheckedFace2": {
+      "path": "research/MDO4/CompactCheckedFace2.lean",
+      "sha256": "aac96f254d602922c3e5617af041c232bc72b2065e131e6d42d128fa3970ceff"
+    },
+    "CompactCheckedFace3": {
+      "path": "research/MDO4/CompactCheckedFace3.lean",
+      "sha256": "816b4d2727fea9cb859ad42725ca88746fc94a369304401b90ed7f2cf278e009"
+    },
+    "CompactCheckedFace4": {
+      "path": "research/MDO4/CompactCheckedFace4.lean",
+      "sha256": "4b0ffd0fd3a457bdf205f25688dab37b8787dd16c322e0ff4926238cce967e51"
+    },
+    "CompactCheckedFace5": {
+      "path": "research/MDO4/CompactCheckedFace5.lean",
+      "sha256": "14cd0d4bc5886df2d77f8f65bb3a7de975688d80b9bd80d3b91c1cd8507de19f"
+    },
+    "CompactCheckedGenerators": {
+      "path": "research/MDO4/CompactCheckedGenerators.lean",
+      "sha256": "8eea0e8bc255233c0d4f7a29c460e71d45cc4dc95b53261aae51f364dd068094"
+    },
+    "CompactCheckedProjected0": {
+      "path": "research/MDO4/CompactCheckedProjected0.lean",
+      "sha256": "b25aea39127424bc9dcd3c98d1e619213d0fa87fd28c7d5f7c1653d581879154"
+    },
+    "CompactCheckedProjected1": {
+      "path": "research/MDO4/CompactCheckedProjected1.lean",
+      "sha256": "7a356f7f161d33ced5dad8792a1f366b4373fa8d75d25da23c8667719d720468"
+    },
+    "CompactCheckedProjected2": {
+      "path": "research/MDO4/CompactCheckedProjected2.lean",
+      "sha256": "ebd449c83e27ab506919f4f8ff65c3cf8e013346d226361961bab4d2d10b8eab"
+    },
+    "CompactCheckedStraight0": {
+      "path": "research/MDO4/CompactCheckedStraight0.lean",
+      "sha256": "e66284c6144c684f9f01c7785a62beba0da04e28d696a758d4d07caf86bc2bfa"
+    },
+    "CompactCheckedStraight1": {
+      "path": "research/MDO4/CompactCheckedStraight1.lean",
+      "sha256": "25476edda061333af4f25a242049e3869652c98b4a10906671d693d6c09045de"
+    },
+    "CompactCheckedStraight2": {
+      "path": "research/MDO4/CompactCheckedStraight2.lean",
+      "sha256": "4ade43b75d9c5e649d919b222c2dd31d310a461f8346aec0085d0bddb763f8d7"
+    },
+    "CompactCheckedStraight3": {
+      "path": "research/MDO4/CompactCheckedStraight3.lean",
+      "sha256": "d6cf489417bd9a7fe789112280fa3a1ce73d4589a12d58c7b9376483cccad4d7"
+    },
+    "CompactCoefficientExpressions": {
+      "path": "research/MDO4/CompactCoefficientExpressions.lean",
+      "sha256": "51251888568114af78c00c71ea53699d4c07d3600b5bfac4a1048a504b0bce4d"
+    },
+    "CompactContactCone": {
+      "path": "research/MDO4/CompactContactCone.lean",
+      "sha256": "98e70a955679c5046d427e86316d15dc6758369f7354d813c4eaf63994ffea41"
+    },
+    "CompactContactConeCertificate": {
+      "path": "research/MDO4/CompactContactConeCertificate.lean",
+      "sha256": "0c9c1c17921245bee3554ffef890686b8ffbd66f33dd18469549750a25309d18"
+    },
+    "CompactContactConeChecked": {
+      "path": "research/MDO4/CompactContactConeChecked.lean",
+      "sha256": "f0e679bfaa9223948c14a68ed8f110ddb1273394e87e3c0a1b3a0e21e8c261f5"
+    },
+    "CompactContactConeData": {
+      "path": "research/MDO4/CompactContactConeData.lean",
+      "sha256": "5546c09d05d3453aa39f25cccefeb18d1a0a08f8f56df393becd0cfdd0d29814"
+    },
+    "CompactContactConeSupport": {
+      "path": "research/MDO4/CompactContactConeSupport.lean",
+      "sha256": "e6769767f2a518ec6c59d570a2a5aac64a370675f63463e248fa8684dc052349"
+    },
+    "CompactFiveBase": {
+      "path": "research/MDO4/CompactFiveBase.lean",
+      "sha256": "8c7b873fc6c3e2b686578cfd4a41bea5705d4dd3eb91255346335814354ad45c"
+    },
+    "CompactFiveFractional": {
+      "path": "research/MDO4/CompactFiveFractional.lean",
+      "sha256": "c17d0cef9146dfc08974d56f6eae28fb546282f0bf78c1e83150deca2d42732d"
+    },
+    "CompactFiveProjection": {
+      "path": "research/MDO4/CompactFiveProjection.lean",
+      "sha256": "9837ca8937a645994087c0c32414fb1a6be335458e200b4b794d02d210987837"
+    },
+    "CompactFiveReuse0": {
+      "path": "research/MDO4/CompactFiveReuse0.lean",
+      "sha256": "a82ed9b33e217c8e9aab9e967d99840204ec9d522c1c30442327e42f653fb1ad"
+    },
+    "CompactFiveReuse1": {
+      "path": "research/MDO4/CompactFiveReuse1.lean",
+      "sha256": "ec6e67a2cc2f3d5022cc1cee383d63485bfbf4c468d845d3ecacb6ae28a3362f"
+    },
+    "CompactFiveReuse2": {
+      "path": "research/MDO4/CompactFiveReuse2.lean",
+      "sha256": "e8537e1883770730297b79c405665490a38b7cd9b654279b0080896ddd8c89b6"
+    },
+    "CompactFiveSigns": {
+      "path": "research/MDO4/CompactFiveSigns.lean",
+      "sha256": "2a43b2b2c29442b492cefbf496b17352c31d8a1f200b98d46a8a08e02a1cced7"
+    },
+    "CompactFiveThreshold": {
+      "path": "research/MDO4/CompactFiveThreshold.lean",
+      "sha256": "ed7fe7f4991e35cd1e3c44dde629cad873ede288f71ddf89ea32fa8507f2dcfb"
+    },
+    "CompactGeneratorProducts": {
+      "path": "research/MDO4/CompactGeneratorProducts.lean",
+      "sha256": "7371a4d4858ba539c0b5c37c5db4a313c6b3dbfe007e0f2b129d0193c429ecc3"
+    },
+    "CompactOrdinarySigns": {
+      "path": "research/MDO4/CompactOrdinarySigns.lean",
+      "sha256": "1f70566bebf71a62397b23d3fb60de157dcf1f62329cc85d4d2814b7ca3c6ecf"
+    },
+    "CompactPrincipalSigns": {
+      "path": "research/MDO4/CompactPrincipalSigns.lean",
+      "sha256": "6472d6fca506c11d5b1ffd5bea14c969ca9c276e23261db8ebe346b7730c44ec"
+    },
+    "CompactProductCrossed54": {
+      "path": "research/MDO4/CompactProductCrossed54.lean",
+      "sha256": "4442b79f9a5c22c9d8e47ad8df3d69b4b8421cab17aa349f2dfc4d3888d5c051"
+    },
+    "CompactProductDisjoint57": {
+      "path": "research/MDO4/CompactProductDisjoint57.lean",
+      "sha256": "c4469c0e520a42b42cf43c2561f90261ace5caf2083d7cba9ec519ea79621d33"
+    },
+    "CompactProjectedCosts": {
+      "path": "research/MDO4/CompactProjectedCosts.lean",
+      "sha256": "ac1480ee839615397d666ab35b2463a668bf4f48280552aa7bc97bee414d924d"
+    },
+    "CompactRealMatchingSupport": {
+      "path": "research/MDO4/CompactRealMatchingSupport.lean",
+      "sha256": "eddf75bc6f4f1d771a45f3b54ab90f18cca5b82463d570adaae621162ee7f3d1"
+    },
+    "CompactTail96Metrics": {
+      "path": "research/MDO4/CompactTail96Metrics.lean",
+      "sha256": "bbf1df03e21d7af95e93b3cd7bb58ec46ea8690b24e5fe868b9bce1627865fc0"
+    },
+    "ContactContinuation": {
+      "path": "research/MDO4/ContactContinuation.lean",
+      "sha256": "26027e8c9a73e3f3f8942ee774cb501a0428922cca00abb5c1d5f4fe728f8442"
+    },
+    "ContactCountBudget": {
+      "path": "research/MDO4/ContactCountBudget.lean",
+      "sha256": "bb40727444acf2bcb314c53e2724556ae8c6979b13ce1d635e1758936fb99646"
+    },
+    "ContactFiber": {
+      "path": "research/MDO4/ContactFiber.lean",
+      "sha256": "01e0527e2a09f3b22746411d6330be07263cb153e98a31ee585c65a259e43cf2"
+    },
+    "ContactGrowth": {
+      "path": "research/MDO4/ContactGrowth.lean",
+      "sha256": "ad5ff45dd46fb06862f19ef53d7b030cc18b8e7a21bc0eb22ef5c6fca5a15a74"
+    },
+    "ContactOrbitCover": {
+      "path": "research/MDO4/ContactOrbitCover.lean",
+      "sha256": "d7b94ed7f0459f27ca1efd07fcb8c5701accc3f467598eeb04248f95097a89eb"
+    },
+    "ContactOrbitData": {
+      "path": "research/MDO4/ContactOrbitData.lean",
+      "sha256": "645d768da702330f45beb06557595a84a45e12c644a8fcccff17f1aa484dae2b"
+    },
+    "ContactRectangleBudget": {
+      "path": "research/MDO4/ContactRectangleBudget.lean",
+      "sha256": "9b0fbf63f520329fc7b0555d9f7a4f4d6a0a69e2450b265c7d0c1a333c7afeef"
+    },
+    "ContactRectangleIdentity": {
+      "path": "research/MDO4/ContactRectangleIdentity.lean",
+      "sha256": "5c0ca5e9c3fb4b9e2bca3312c8837baa25aa765fdf1ad1dd6c816057f116b056"
+    },
+    "CrossedChartSign": {
+      "path": "research/MDO4/CrossedChartSign.lean",
+      "sha256": "f36a2c64f73f4a8d4bf5f7c2bae0425e9595ee92af3c0beb2644850ae579bba3"
+    },
+    "CrossedScalePolynomial": {
+      "path": "research/MDO4/CrossedScalePolynomial.lean",
+      "sha256": "e590ae58d6a95f6519e41f2331c32eeab83027f6d53a90a86f4f980db8d5e69f"
+    },
+    "CurveContactGrowth": {
+      "path": "research/MDO4/CurveContactGrowth.lean",
+      "sha256": "aa23d747de0f3fe94453297a30731615a35dd8cce432f79c9a9a3f7f3ab221fc"
+    },
+    "DenseNodes": {
+      "path": "research/MDO4/DenseNodes.lean",
+      "sha256": "28987c6a6cd74bbc61687ac2132bc88fdba4687691b4a2e41ff6abf32873200e"
+    },
+    "DoubleDCFCapLow": {
+      "path": "research/MDO4/DoubleDCFCapLow.lean",
+      "sha256": "7c5c3dd41ec3eb1c84eb22887a419596336fc8f880d94e371c2e0063309683c2"
+    },
+    "DoubleDCFHighParameters": {
+      "path": "research/MDO4/DoubleDCFHighParameters.lean",
+      "sha256": "14b62c469e43ed118c761b560cfb79532805ad06858ff8bd816ac18beb2346fc"
+    },
+    "EliminantAxisDegree": {
+      "path": "research/MDO4/EliminantAxisDegree.lean",
+      "sha256": "f295eacdef89ffbf3edf937a039b4bb3e6c4b37ac7492cf06d375ff1eaf37174"
+    },
+    "ExactDeterminant": {
+      "path": "research/MDO4/ExactDeterminant.lean",
+      "sha256": "0b3ee327a484aed8408eda99b59f2359862b6d1c0ef27e5d08d645c47b10b5ce"
+    },
+    "FiniteBudgetTarget": {
+      "path": "research/MDO4/FiniteBudgetTarget.lean",
+      "sha256": "bfda88298a7ee2dbcfa51c54b472a3cc0cd1d37cfa8632502ed8ed2967c054c5"
+    },
+    "FiveBudgetTable": {
+      "path": "research/MDO4/FiveBudgetTable.lean",
+      "sha256": "200e8df80869e2b06d50e90cbf235fbeb1ae5018ff4d8b882613ac389ed27e8f"
+    },
+    "FiveChamberCertificate": {
+      "path": "research/MDO4/FiveChamberCertificate.lean",
+      "sha256": "8e084e0b9731d709383adc9fb54e40c77f16a7188b6293fe9c2086c9d2670458"
+    },
+    "FiveChamberCoordinates": {
+      "path": "research/MDO4/FiveChamberCoordinates.lean",
+      "sha256": "26836d0d506d68d126fd68fc0084a2c0d13f43ce3175a336a4c98fae2946a571"
+    },
+    "FiveChamberCosts": {
+      "path": "research/MDO4/FiveChamberCosts.lean",
+      "sha256": "1b4f606eb51913201c0cab4e6ac294c769ff27b3c29fa8ead6515910bd1592b1"
+    },
+    "FiveChamberFractional": {
+      "path": "research/MDO4/FiveChamberFractional.lean",
+      "sha256": "5386e99ae6fc5d4b329abf9f2b67e4de25b0d1d0ec077aea6b293f6069d724d9"
+    },
+    "FiveChamberGenerators": {
+      "path": "research/MDO4/FiveChamberGenerators.lean",
+      "sha256": "da82b2d6fe101a357f371819c95157c20f8c2c6c3338574eb2465777e037e1c8"
+    },
+    "FiveChamberOrder": {
+      "path": "research/MDO4/FiveChamberOrder.lean",
+      "sha256": "668602c81d0d0f37e3794ffc0b15f4be48c12c68b181d96e8b8c83c86d753c23"
+    },
+    "FiveChamberStraight": {
+      "path": "research/MDO4/FiveChamberStraight.lean",
+      "sha256": "5eb354fc808d221b691f063a4a1df677c0aed37c35539e735edbe707f1e79e7c"
+    },
+    "FiveChamberUnitInterval": {
+      "path": "research/MDO4/FiveChamberUnitInterval.lean",
+      "sha256": "3806affdaf2d552d16e0e3fef8f6addde9aea8154236c6455cc2b21742603362"
+    },
+    "FiveCompleteSigns": {
+      "path": "research/MDO4/FiveCompleteSigns.lean",
+      "sha256": "e5a98ea22c3a0dbbccc0a0c040b425c6f6f8100ffa5dbe307ab77440d7b28630"
+    },
+    "FiveDFFCosts": {
+      "path": "research/MDO4/FiveDFFCosts.lean",
+      "sha256": "40edad005e83580db23e76465a1d062fc5cfe28a3b16aeaed787274c060651cf"
+    },
+    "FiveDFFGenerators": {
+      "path": "research/MDO4/FiveDFFGenerators.lean",
+      "sha256": "3ebdfbc58f2843e46977ce6f86ce60cc6a9ddbfc3a630ed41977a04097e2034d"
+    },
+    "FiveFactorBudget": {
+      "path": "research/MDO4/FiveFactorBudget.lean",
+      "sha256": "8d24a3d8869b31b49b84512aea783dfd73c6d22babdeb502ea6f9db5e2f5028e"
+    },
+    "FiveFactorData": {
+      "path": "research/MDO4/FiveFactorData.lean",
+      "sha256": "d7e1316ca490e12388a375a66eaa48b9e7b8d7e4b2149e4f31a7a93a277f9302"
+    },
+    "FiveFractionalBudget": {
+      "path": "research/MDO4/FiveFractionalBudget.lean",
+      "sha256": "de5a210e639ad5deec4af854e60fe0249d373f4b13dbd2a83b46c15967322ac8"
+    },
+    "FiveGraphPrincipal": {
+      "path": "research/MDO4/FiveGraphPrincipal.lean",
+      "sha256": "95ae405321208f0f474bcc1a01cec374d7024685ecb46d50feb5aabd6de655a1"
+    },
+    "FivePrincipalBernstein": {
+      "path": "research/MDO4/FivePrincipalBernstein.lean",
+      "sha256": "33948df57ecd31edba900a79d7ae31ccaf14c19b6832caa30ad33e4d93c43904"
+    },
+    "FiveSectionData": {
+      "path": "research/MDO4/FiveSectionData.lean",
+      "sha256": "406cc1eb6740c86ffd8d23b831e5ca6fe39afb130fe301f8809d39dca7037dda"
+    },
+    "FiveSectionDeletion": {
+      "path": "research/MDO4/FiveSectionDeletion.lean",
+      "sha256": "86f1bc6cb2056374184ecb48498f23020125c6f50101772996afd700aaeff4af"
+    },
+    "FiveSectionPositivity": {
+      "path": "research/MDO4/FiveSectionPositivity.lean",
+      "sha256": "f9afda0a29b5e1af0977b51692ced1d7067e436274929697ee9a611ebc5c035d"
+    },
+    "FiveSectionProjection": {
+      "path": "research/MDO4/FiveSectionProjection.lean",
+      "sha256": "96011c2759371a42d195f2a6774327c123b0f74d73c6ced73933131ef14efffd"
+    },
+    "FiveSignCases": {
+      "path": "research/MDO4/FiveSignCases.lean",
+      "sha256": "e93fa339fe3b06119e148da040a56311cbee04ff689797dfe95b3ea3e8d1adc9"
+    },
+    "FiveSubfaceBudget": {
+      "path": "research/MDO4/FiveSubfaceBudget.lean",
+      "sha256": "79f13b1d06ebda15dab6ad2649ff3bdb2b1b55880f38fc11e6a01b7d771dca43"
+    },
+    "FiveSubfaceFirst": {
+      "path": "research/MDO4/FiveSubfaceFirst.lean",
+      "sha256": "52973162571b79bd83523a7538eb0be48ea7a04ee1e598521c841a0be6a30abc"
+    },
+    "FiveSubfaceFourth": {
+      "path": "research/MDO4/FiveSubfaceFourth.lean",
+      "sha256": "857c65cfdbf5ff251a563dada5fda92e92ab7025cc33033f6c0b9c60c83077e8"
+    },
+    "FiveSubfaceSecond": {
+      "path": "research/MDO4/FiveSubfaceSecond.lean",
+      "sha256": "a6149a7c3d32999016a64e0066f13e7af81ea6cd49cdf58623f2842f5a5373f5"
+    },
+    "FiveSubfaceThird": {
+      "path": "research/MDO4/FiveSubfaceThird.lean",
+      "sha256": "117f0cd0be232be5d6e5c2655775aab513e064a6a9b070475c971239f6a29373"
+    },
+    "FourAxisFactors": {
+      "path": "research/MDO4/FourAxisFactors.lean",
+      "sha256": "d4907eb64fc71edf5b76a890a58c7f019829d9053c2c4424a88608ff5c4db8f3"
+    },
+    "FourBudgetTable": {
+      "path": "research/MDO4/FourBudgetTable.lean",
+      "sha256": "290d927d4fef613924443f063d223aafde0bff76a34129f33d0db5c96c14c278"
+    },
+    "FourFactorTables": {
+      "path": "research/MDO4/FourFactorTables.lean",
+      "sha256": "bf1bbfb834730ace1bcbe68fe8ca4382b41fa05440bbd8d6c6b9cd11112efd93"
+    },
+    "FourKroneckerValue": {
+      "path": "research/MDO4/FourKroneckerValue.lean",
+      "sha256": "1893f2973b18a476ccaffb8d7da4bb96775a80e27d7f029a1b1ffa9d61c6dd2a"
+    },
+    "FourPhase": {
+      "path": "research/MDO4/FourPhase.lean",
+      "sha256": "f9d8a46315ca72f36e87abc1b402aa587191dd9e9dc802591256bfeb5f9df9a2"
+    },
+    "FourSectionCertificate": {
+      "path": "research/MDO4/FourSectionCertificate.lean",
+      "sha256": "04658b7ba4fd554b545b6350c2b8929ac0a8d2812d29f77dd816ef28e362d16f"
+    },
+    "FourSectionData": {
+      "path": "research/MDO4/FourSectionData.lean",
+      "sha256": "87f6445fe7a1438fd4be54427ee67f02d587b7f999d509525a7a81c7dd28cb68"
+    },
+    "GaleCanonicalBudget": {
+      "path": "research/MDO4/GaleCanonicalBudget.lean",
+      "sha256": "12167a48d2489eb07a339ea5d8a0b6b335a9257f548c3a6b83ca9b6a42350e33"
+    },
+    "GaleCanonicalMatching": {
+      "path": "research/MDO4/GaleCanonicalMatching.lean",
+      "sha256": "adb2f591debcdfca185d8d8e6787da4d7a6ed19e1522021dbc4d7c47397db627"
+    },
+    "GaleCubicHeight": {
+      "path": "research/MDO4/GaleCubicHeight.lean",
+      "sha256": "51b26a880541128db6b79abc14c728e142029b811adf7d02780642a18b2a4529"
+    },
+    "GaleCubicSum": {
+      "path": "research/MDO4/GaleCubicSum.lean",
+      "sha256": "5326a01a996a18468819d929a07f9edbe63c21690f7cb887660e5c2e896090b3"
+    },
+    "GaleEvaluationCorrect": {
+      "path": "research/MDO4/GaleEvaluationCorrect.lean",
+      "sha256": "3591c63aa812def0c8d4c85b20015abbd0bcf424db55c31c86abee68d7c59d55"
+    },
+    "GaleFastSectionDecode": {
+      "path": "research/MDO4/GaleFastSectionDecode.lean",
+      "sha256": "7300bbdebb612cbb61bee2cd12b491f26bc16a5a53f03fb0f83a23e1729ce540"
+    },
+    "GaleFourierCoordinates": {
+      "path": "research/MDO4/GaleFourierCoordinates.lean",
+      "sha256": "bd55c53e2550538f2380c0104bde14400e94a0deb8790d6cbb336c93ceeca24f"
+    },
+    "GaleFourierHeightTwo": {
+      "path": "research/MDO4/GaleFourierHeightTwo.lean",
+      "sha256": "d7832ec866363db4d093a77fb703779a5b7305cc0d79b2aa9eed2b37f94b3efa"
+    },
+    "GaleFourierPencil": {
+      "path": "research/MDO4/GaleFourierPencil.lean",
+      "sha256": "ceeee56a5549b21b6d8c3ea4022697041a01aab8efd45a4d340faaadb8f1f351"
+    },
+    "GaleFourierQuadratic": {
+      "path": "research/MDO4/GaleFourierQuadratic.lean",
+      "sha256": "fed9c1a6356df8eb7424783463488618f2192a94a24b5e1516f31e2d9b4b520c"
+    },
+    "GaleHeightNumerator": {
+      "path": "research/MDO4/GaleHeightNumerator.lean",
+      "sha256": "87620f81e4818a129ffa40d192349d9d4a79c7f02600739f17315d5704fdbd54"
+    },
+    "GaleIndexedGap": {
+      "path": "research/MDO4/GaleIndexedGap.lean",
+      "sha256": "1ab455f102162272fcc3017b961010dcf8a9e2888c53396e1fd5db9de70eeda6"
+    },
+    "GaleIndexedQuartic": {
+      "path": "research/MDO4/GaleIndexedQuartic.lean",
+      "sha256": "e7d92b57d59d3c6eeced3c4ef459ed5322c59e1348004af6a92503712c606953"
+    },
+    "GaleIntegralHeight": {
+      "path": "research/MDO4/GaleIntegralHeight.lean",
+      "sha256": "ea36a2f61302e50a7954c70ba41388318e6944723a399d2c62780808ee85dc5c"
+    },
+    "GaleMatchingCoordinates": {
+      "path": "research/MDO4/GaleMatchingCoordinates.lean",
+      "sha256": "601d1accbdec5bb22af0ac8999980cc1facbab8d2c5b76d8147ddd89831ff2b3"
+    },
+    "GaleNumeratorBudget": {
+      "path": "research/MDO4/GaleNumeratorBudget.lean",
+      "sha256": "8d76f0b3ed7fd4049d9fcc97baa47d83e8ca71e6eb3448455202cf377c731de3"
+    },
+    "GaleNumeratorSection": {
+      "path": "research/MDO4/GaleNumeratorSection.lean",
+      "sha256": "608ec39e2f00080f4009e6950a316d234c09c2183f6af633f3e112f221f6a413"
+    },
+    "GaleNumeratorSectionBridge": {
+      "path": "research/MDO4/GaleNumeratorSectionBridge.lean",
+      "sha256": "c5a3ce9bb5c959ced1105e1ab6d9e334fbe3a1a7fc9a7e8afa4485f5409ff224"
+    },
+    "GaleNumeratorSectionCheck": {
+      "path": "research/MDO4/GaleNumeratorSectionCheck.lean",
+      "sha256": "b08f052dc9ccdb8dfc3d6fe0c65dcec4b8cdd172cfac97e45f4a888f195bc0fc"
+    },
+    "GaleNumeratorSectionCircuit": {
+      "path": "research/MDO4/GaleNumeratorSectionCircuit.lean",
+      "sha256": "a8acc0915cb156e99f72f2cbee3dd3427c285ceb1bff3c5e92b196aa0af26d46"
+    },
+    "GaleNumeratorSectionFast": {
+      "path": "research/MDO4/GaleNumeratorSectionFast.lean",
+      "sha256": "515973cdcdb3007f6880d359b01cafe143bdde6891e56d506195909feb3b849b"
+    },
+    "GaleNumeratorSectionSix": {
+      "path": "research/MDO4/GaleNumeratorSectionSix.lean",
+      "sha256": "88238ccc9c85da09aba66bbaf644e2a21ba637b3a2c1dfd739e7792f922a0bcb"
+    },
+    "GaleNumeratorSectionSixBounds": {
+      "path": "research/MDO4/GaleNumeratorSectionSixBounds.lean",
+      "sha256": "b02751f3a402e92cd4f8db199b2cc69d44793c81a29cd2f880b778a07e811de0"
+    },
+    "GaleNumeratorSectionSixPeeling": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling.lean",
+      "sha256": "204b962af4dd023892a2e0371f3197e5c51da86be80c6fcde38d50fd558079f5"
+    },
+    "GaleNumeratorSectionSixPeeling0": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling0.lean",
+      "sha256": "61955a3ac50013217743da07c66aef65d5b4bce4edbdd9264212bc875b193cb4"
+    },
+    "GaleNumeratorSectionSixPeeling1": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling1.lean",
+      "sha256": "dd85862336ab4d70bd3c34634e1e6a2dc3c1f06c786abeced44c3452474a42d6"
+    },
+    "GaleNumeratorSectionSixPeeling2": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling2.lean",
+      "sha256": "236643f26788e3b1b487d1fd9b4866f5cdcb70ee0098039e11f90b471656faec"
+    },
+    "GaleNumeratorSectionSixPeeling3": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling3.lean",
+      "sha256": "76515d2f15a00b1203ec171ff9aa7e017de80e80612ea1cbb05568dc8407151c"
+    },
+    "GaleNumeratorSectionSixPeeling4": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling4.lean",
+      "sha256": "6e5bf3f8ac4b496e35065f92a3979941fd9b3edb5e870e14daeeab488c00840d"
+    },
+    "GaleNumeratorSectionSixPeeling5": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling5.lean",
+      "sha256": "3daa6debef4ea61718983e0428267a18c4c4fa5853aac4fd0133fa8abda0e32f"
+    },
+    "GaleNumeratorSectionSixPeeling6": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling6.lean",
+      "sha256": "7fa6ff732bd63b7d609b105441c0e7ea8655d798b51df07d9f489f72fcd93c18"
+    },
+    "GaleNumeratorSectionSixPeeling7": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling7.lean",
+      "sha256": "bef6731673a2cdea947e4c359d5dd16c74927766e7fdf357658ae1db59f7dbf0"
+    },
+    "GaleNumeratorSectionSixPeelingAll": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeelingAll.lean",
+      "sha256": "ba02fde77ae203ef670ff08f4f15c61f7a209df589a09829eae0eafabafd390d"
+    },
+    "GaleNumeratorSectionSixPeelingComparisons": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeelingComparisons.lean",
+      "sha256": "9e672b44f1ca521d54d6207af684affd8100add34ad22314bb8a1ce0d419ca00"
+    },
+    "GaleNumeratorSectionSixPeelingData": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeelingData.lean",
+      "sha256": "5e09959be65f04d3e8711d2e8b3c6f6fbbe89a49c41b35ee6637c54e5f721ec7"
+    },
+    "GaleNumeratorSectionSixVerified": {
+      "path": "research/MDO4/GaleNumeratorSectionSixVerified.lean",
+      "sha256": "705c6c3323b1a14a19d63132c1bfda83d18856878a0b9807fa60aaf08c4bae7d"
+    },
+    "GalePackedHomogeneous": {
+      "path": "research/MDO4/GalePackedHomogeneous.lean",
+      "sha256": "164ca434b5a6143b44bb1c4eaeeafbc2d6361d7027780a2543c5d1949ce888dc"
+    },
+    "GalePeelingCheck": {
+      "path": "research/MDO4/GalePeelingCheck.lean",
+      "sha256": "2726e2a1f89bf67ce1140b1c663024b946f65eb5b97df5fd6a72be720a2d3d11"
+    },
+    "GaleQuadraticPacked": {
+      "path": "research/MDO4/GaleQuadraticPacked.lean",
+      "sha256": "0c26214e5b232888662edcb910aac9a7752632d23916ea77c6b0562975a8ebfa"
+    },
+    "GaleQuarticContinuity": {
+      "path": "research/MDO4/GaleQuarticContinuity.lean",
+      "sha256": "9ee172aea9943d7850a2eb51cafcc5bed9ef539897ad748c004ecff83c17806f"
+    },
+    "GaleQuarticHeight": {
+      "path": "research/MDO4/GaleQuarticHeight.lean",
+      "sha256": "4ba328cf8aa3ff4079ae7640243ed3bc87a469295773e913d133a46e602de6f7"
+    },
+    "GaleScoreRectangle": {
+      "path": "research/MDO4/GaleScoreRectangle.lean",
+      "sha256": "7ed08353ed0e739143da3ff9f6e79693f688b0fff0c7ff9c0bd143314fc19f13"
+    },
+    "GaleSectionValue": {
+      "path": "research/MDO4/GaleSectionValue.lean",
+      "sha256": "03c00c18eb50e942f569e3c443a9ce4e5a825e69899363da1c64e1df49b00d72"
+    },
+    "GaleSectionWeights": {
+      "path": "research/MDO4/GaleSectionWeights.lean",
+      "sha256": "9316145e5a7bca0578fa03bc0bde26f0261ecbe9d151c9a4fa7797e655c27ce1"
+    },
+    "GaleSidon": {
+      "path": "research/MDO4/GaleSidon.lean",
+      "sha256": "6e05a753d161d0b7944e7d722eb9158f08271b7b72ff43855615bd47b0fad1e7"
+    },
+    "GaleSixBudget": {
+      "path": "research/MDO4/GaleSixBudget.lean",
+      "sha256": "a6fce73dc06499742d09b54fa4bbdc10b3f7e07f4bedf328532a13776c3c3909"
+    },
+    "GaleSpectralQuartic": {
+      "path": "research/MDO4/GaleSpectralQuartic.lean",
+      "sha256": "0e721402992a77eecd53d9612296b208981c2545be2b9a05f84395afbce92fe7"
+    },
+    "GaleVolumeQuartic": {
+      "path": "research/MDO4/GaleVolumeQuartic.lean",
+      "sha256": "b27bc5222c54a5bb73dccabeaf537d66ca9125f903da00822df47e99c44a8825"
+    },
+    "GaleWeightCheck": {
+      "path": "research/MDO4/GaleWeightCheck.lean",
+      "sha256": "6eff8b74308692dc0e485b6ab953dd38fa8ae8f9ac4ccbf7f48ca93a8719ce1d"
+    },
+    "GaleWeightCounts": {
+      "path": "research/MDO4/GaleWeightCounts.lean",
+      "sha256": "ae3837e3eae55a52d087c00fd64f6edd4f719412073826c3711902e782c69d4d"
+    },
+    "GaleWeightedRectangles": {
+      "path": "research/MDO4/GaleWeightedRectangles.lean",
+      "sha256": "71ac9eef9931cd3a9dca025681073fcad179d7f3c7cd1585978cf4c8d54e367f"
+    },
+    "HalfPlaneLimit": {
+      "path": "research/MDO4/HalfPlaneLimit.lean",
+      "sha256": "00f1ce270b86c34f50684e3b36d0fe50cee09fe160d304f4edce613595e61b0a"
+    },
+    "HalfPlanePick": {
+      "path": "research/MDO4/HalfPlanePick.lean",
+      "sha256": "6a746281630cf9656c49e5e770f8d9dd8cd69360cabab38acbc53ccd1878ba21"
+    },
+    "HarmonicPrincipalBudget": {
+      "path": "research/MDO4/HarmonicPrincipalBudget.lean",
+      "sha256": "aba31c8cf4f0634a6d6abd58a65d2630ff6f4718a433ca265d21bd9e3662cb53"
+    },
+    "HarmonicSection": {
+      "path": "research/MDO4/HarmonicSection.lean",
+      "sha256": "fa749daeb6fd74b3c1d063dbbb531195fc85034e21d8b5047569304b1c680cef"
+    },
+    "HessianMatchingFamily": {
+      "path": "research/MDO4/HessianMatchingFamily.lean",
+      "sha256": "2cf1621f06f2d86600e6a4709dbe3acffb3cf4e1de63a3ae2988d314881eb38b"
+    },
+    "HessianRadialFamily": {
+      "path": "research/MDO4/HessianRadialFamily.lean",
+      "sha256": "516e99e48fc380d043cc463450b9eb85365705b5cfb19284cff46d6e4c0be117"
+    },
+    "HessianReferenceSigns": {
+      "path": "research/MDO4/HessianReferenceSigns.lean",
+      "sha256": "cfcd3af851dc6950e885ee6352acb8c9246c8e3aa07bb681087c355448e3848c"
+    },
+    "HessianRootTube": {
+      "path": "research/MDO4/HessianRootTube.lean",
+      "sha256": "1095ba250449d655c6104bbee31b62f8f5e0d8da22828823475ddfe864bb86cf"
+    },
+    "HighCapCone": {
+      "path": "research/MDO4/HighCapCone.lean",
+      "sha256": "a115c759434bc099af2ea3af6aa62dad8ffb15d224515a690b9ce1b1e79b0602"
+    },
+    "IsoclinicGlobal": {
+      "path": "research/MDO4/IsoclinicGlobal.lean",
+      "sha256": "0d14f90147769553282111eec01dc73e5d5326653ec4bfba308828888acc7178"
+    },
+    "KroneckerBases": {
+      "path": "research/MDO4/KroneckerBases.lean",
+      "sha256": "d34dfe8d42c2d01b639a0e7a3ba94c59153d20028840a422f15325acd177725a"
+    },
+    "KroneckerCertificate": {
+      "path": "research/MDO4/KroneckerCertificate.lean",
+      "sha256": "662f07bfb6c6bdbba1666aca5246ff4f5b256537b72db8ff4d4bb063c4106ebb"
+    },
+    "KroneckerMixed": {
+      "path": "research/MDO4/KroneckerMixed.lean",
+      "sha256": "c9cea054a24ed260acc0d9843d7295d8d4e77f9237f305b7ab656e587e254f4e"
+    },
+    "KroneckerSlices": {
+      "path": "research/MDO4/KroneckerSlices.lean",
+      "sha256": "70645be305817e2e15cc75be2c1fc403780476627216910e081ca317c053d8da"
+    },
+    "LaurentFastValue": {
+      "path": "research/MDO4/LaurentFastValue.lean",
+      "sha256": "6c2b7ed72a78fc292d9b5dd7017926d07c87fedcf6c15b8a8fe73366992d63e8"
+    },
+    "LaurentSection": {
+      "path": "research/MDO4/LaurentSection.lean",
+      "sha256": "7c39fabb3d3c13a12dc7c980b6458a031b342d4c4fb401d57914f3e2b67909aa"
+    },
+    "LiftedBlocks": {
+      "path": "research/MDO4/LiftedBlocks.lean",
+      "sha256": "90c8282ee7d54f798b03276a5a411ef324d99d6cc4c181796ea8145fd8890f3f"
+    },
+    "ManySingletonClosed": {
+      "path": "research/MDO4/ManySingletonClosed.lean",
+      "sha256": "8aa7ab01ec27cab4c16e1d4a9b4bc142d5e8cd66eef3356e1f2779250a927249"
+    },
+    "ManySingletonNormalize": {
+      "path": "research/MDO4/ManySingletonNormalize.lean",
+      "sha256": "1222ee2a4f42ecf608494d828043fcc95c9d868bf3bea2e58054314e52361817"
+    },
+    "ManySingletonPositive": {
+      "path": "research/MDO4/ManySingletonPositive.lean",
+      "sha256": "837dca63f13df5140cef79ebbf96d09425cf5e4f7d50126e6f3a5437dc2d9072"
+    },
+    "MatchingDetCertificate": {
+      "path": "research/MDO4/MatchingDetCertificate.lean",
+      "sha256": "122706bf455b8d76016fc7f539ca4064013a14be05d33517ac865659f4f2c9f6"
+    },
+    "MergedH1": {
+      "path": "verification/registered-principal-methods/providers/MDO4/MergedH1.lean",
+      "sha256": "a386e1f8203753e68734d511548e5d5ba56766d30d658263cc7cff5e0008d18b"
+    },
+    "MixedCapCosts": {
+      "path": "research/MDO4/MixedCapCosts.lean",
+      "sha256": "32152d962f8b389be09441e5cd02379f5bfa7845a68bbc072f30b6a6d8935466"
+    },
+    "MixedCapHigh": {
+      "path": "research/MDO4/MixedCapHigh.lean",
+      "sha256": "ca080b644d2b61c0259a11f4bdc3c58b096a8481ebf0e597de6fb664f4c1ef0e"
+    },
+    "MixedCapHighGenerators": {
+      "path": "research/MDO4/MixedCapHighGenerators.lean",
+      "sha256": "72818551c63457e849323ce0cad9e298fea7b265dfeab398bb5a2b26fed94219"
+    },
+    "MixedCapLow": {
+      "path": "research/MDO4/MixedCapLow.lean",
+      "sha256": "87864af1da4ee036e37a83c846a16ca26031ec2f669c57de080d2cc6729d9634"
+    },
+    "MixedCapLowGenerators": {
+      "path": "research/MDO4/MixedCapLowGenerators.lean",
+      "sha256": "d97b828353a351a45bc55613190550a3223be8e765acde5fe2d0fa6dd8e7ad23"
+    },
+    "MixedCapLowPart1": {
+      "path": "research/MDO4/MixedCapLowPart1.lean",
+      "sha256": "caccf600ada00ca30fdb687961091da92db07e80222bada9a2cd9a1686358786"
+    },
+    "MixedCapLowPart2": {
+      "path": "research/MDO4/MixedCapLowPart2.lean",
+      "sha256": "011a40d8fb2a53cbedd3138b853b38396546d48592bc92c4e96c4525beff9c23"
+    },
+    "MixedCapParameters": {
+      "path": "research/MDO4/MixedCapParameters.lean",
+      "sha256": "5400eee29f44f1b59051386331d888e76f4750d7e7e7e546d038b06545887f87"
+    },
+    "MixedPairFlags": {
+      "path": "research/MDO4/MixedPairFlags.lean",
+      "sha256": "4ad57c413981ecac1f2848347bf1bb7dd9f0df4dc1a5713ae378cfe9db89a559"
+    },
+    "MixedSingletonPolynomial": {
+      "path": "research/MDO4/MixedSingletonPolynomial.lean",
+      "sha256": "d4cc0cb469e405e5137c0d0e08d0434e12da5ead6ddae6ed3d5cc264ea53b362"
+    },
+    "MixedSingletonValues": {
+      "path": "research/MDO4/MixedSingletonValues.lean",
+      "sha256": "9742c725acb0ababf42b423dc33559a1100e167032b47854d5a7af8762d04d5a"
+    },
+    "NineMaximizers": {
+      "path": "research/MDO4/NineMaximizers.lean",
+      "sha256": "b8c5e9233700c1596d259d75a094fa35149f6f6b341927edf51848d834f95a70"
+    },
+    "OrdinaryPairBudget": {
+      "path": "research/MDO4/OrdinaryPairBudget.lean",
+      "sha256": "e079866d296e3954e43a8c9bacc9aa5406d29d8f01907162e4989f6befbc7fa8"
+    },
+    "PackedSignCertificate": {
+      "path": "research/MDO4/PackedSignCertificate.lean",
+      "sha256": "f0b42a397bbecb80221e14c43ab4cf7a48fdda0faf2b6cb5823a2fe1647f92a1"
+    },
+    "PackedSignSlicing": {
+      "path": "research/MDO4/PackedSignSlicing.lean",
+      "sha256": "4a384cfef2cf07971d4aaa3e8a3e154c1c896cd298d04f4bf0fc195cce663d9b"
+    },
+    "PackedSixHarmonicRow6": {
+      "path": "research/MDO4/PackedSixHarmonicRow6.lean",
+      "sha256": "1e26b5166179b705c4ac6a18339368b98b4a5a9a2a277e2e0050f5e78f2ebffe"
+    },
+    "PairMarginal": {
+      "path": "research/MDO4/PairMarginal.lean",
+      "sha256": "4591a5a1313fe256eadef45259deacbf6ae1e48360b6f5d98ede570330959014"
+    },
+    "Paired96Anchor": {
+      "path": "research/MDO4/Paired96Anchor.lean",
+      "sha256": "4610980c654ea5330d1fb3b04cd29c3ca0ed6a7434cf7523fc8d2b36143c8806"
+    },
+    "Paired96Bounds": {
+      "path": "research/MDO4/Paired96Bounds.lean",
+      "sha256": "5c015815f1469e048ab230bfdb3b45fbfe546f8e55d40055108b306443e40eab"
+    },
+    "Paired96Budget": {
+      "path": "research/MDO4/Paired96Budget.lean",
+      "sha256": "0eb7b6210fec5f8e3561f60580c420aea6191c4231080cfd25f999b5291ca1be"
+    },
+    "Paired96Certified": {
+      "path": "research/MDO4/Paired96Certified.lean",
+      "sha256": "72ec081a9a343d83f5943fece1708ee3c3c8385be3ca55c9361670034e845141"
+    },
+    "Paired96ChartData": {
+      "path": "research/MDO4/Paired96ChartData.lean",
+      "sha256": "b602b4d68f768c7afe061b93ca262b12007bf3c1aacb518f8c614ffa4a1a431d"
+    },
+    "Paired96ChartMeaning": {
+      "path": "research/MDO4/Paired96ChartMeaning.lean",
+      "sha256": "3e4622b3c9440cdd7b37f87ef5e1a442025fdc2a3b8c6c0fe4f6058d64c46c3e"
+    },
+    "Paired96Comparison": {
+      "path": "research/MDO4/Paired96Comparison.lean",
+      "sha256": "98767c1bce524cfd36450f839824a4a20984d8ce03fe4f2076c7cf5b8a7334aa"
+    },
+    "Paired96Grouped": {
+      "path": "research/MDO4/Paired96Grouped.lean",
+      "sha256": "3f575fc76c108b3a710f3bc24ca6df8d53c15900bd00b8470c1b19a3893f8a72"
+    },
+    "Paired96Matching": {
+      "path": "research/MDO4/Paired96Matching.lean",
+      "sha256": "0fe5fe33509425bd5ba2540903db07f1eefcc7285a470337fb5bf0d95420758a"
+    },
+    "Paired96Polynomial": {
+      "path": "research/MDO4/Paired96Polynomial.lean",
+      "sha256": "0f5273a481e4e71eea7d6dba47e99216f614c18c4a779ecb852f791022eeeb4a"
+    },
+    "Paired96Signs": {
+      "path": "research/MDO4/Paired96Signs.lean",
+      "sha256": "da71eaa8358886c6d4c5261e34d910b73812960068963af0cca2f26fcf14b1ed"
+    },
+    "Paired96Simplex": {
+      "path": "research/MDO4/Paired96Simplex.lean",
+      "sha256": "9ca876b6c64a8dc900ea6c9c77ef3e10312b6e83330732698f1481252ff546b8"
+    },
+    "PairedMatchingDiscriminant": {
+      "path": "research/MDO4/PairedMatchingDiscriminant.lean",
+      "sha256": "98c22db748b9cc14c022b38a726c238851f62c6ede85aba99e4261750d0e9050"
+    },
+    "PairedMatchingReference": {
+      "path": "research/MDO4/PairedMatchingReference.lean",
+      "sha256": "7789022a8706da5f84a9035fc6897f2c5e4cff4769b1ce7fc74e558f1eb91da2"
+    },
+    "PairedMixedSingleton": {
+      "path": "research/MDO4/PairedMixedSingleton.lean",
+      "sha256": "c11e63ebcafcdd4a9d9d85f862ef323a6579c17a149fe56f00f3430eb096135c"
+    },
+    "PairedMixedSingletonSigns": {
+      "path": "research/MDO4/PairedMixedSingletonSigns.lean",
+      "sha256": "c214c8b96b2870e96d1aafae30d1441f1c262ef8433746f5e73652216d754b1b"
+    },
+    "PairedPrincipalBudget": {
+      "path": "research/MDO4/PairedPrincipalBudget.lean",
+      "sha256": "8cec07639caaea7926978be70cf62bdea7ae1a00adef20943ad1f3fd0eb5329f"
+    },
+    "PairedPrincipalData": {
+      "path": "research/MDO4/PairedPrincipalData.lean",
+      "sha256": "14bd0b643e5a91c0d4c9e6b95f6a09aea66a615e4baebc7c2d0585a8dc9eb6bb"
+    },
+    "PairedPrincipalSpectral": {
+      "path": "research/MDO4/PairedPrincipalSpectral.lean",
+      "sha256": "1b2b34279e88c9bd420bbe1e5382ccabc90184bc72108492e840cddc443e31e7"
+    },
+    "PairedPureCycles": {
+      "path": "research/MDO4/PairedPureCycles.lean",
+      "sha256": "bcfc0152148f7343f290caf01c4a50b5f738994b07b57da9321817661d5b13fe"
+    },
+    "PhaseMinor": {
+      "path": "research/MDO4/PhaseMinor.lean",
+      "sha256": "25904d82f97bf9569fcf208048c8bedb3f003a683ef5a0a39462075a8ba03c0c"
+    },
+    "PolynomialBounds": {
+      "path": "research/MDO4/PolynomialBounds.lean",
+      "sha256": "456c8f5b321b9ef7b3656e81d74caf5a5be0923ed8ffc64bfed260e825fee51d"
+    },
+    "PrincipalBudget": {
+      "path": "research/MDO4/PrincipalBudget.lean",
+      "sha256": "a07fb860a1eae00f1e54dd88582e1f10b0c2411ee95341486327ca819fad9054"
+    },
+    "PrincipalCharts": {
+      "path": "research/MDO4/PrincipalCharts.lean",
+      "sha256": "ab68d89ec0a682ddb0a9bd9f758742e79e2889c9e8014ff62ed76866cb28ef6a"
+    },
+    "PrincipalClosedDonors": {
+      "path": "research/MDO4/PrincipalClosedDonors.lean",
+      "sha256": "5a94e4654f763c33ed8aff4219c021c3a2b92501e265665c15e499bc2c18202f"
+    },
+    "PrincipalFewNoCrossed": {
+      "path": "research/MDO4/PrincipalFewNoCrossed.lean",
+      "sha256": "5bbe4fddb16bdfe5fc6a408b9fb8e0581b7d34543d2e889a4602d2739034da7b"
+    },
+    "PrincipalFiberRows": {
+      "path": "research/MDO4/PrincipalFiberRows.lean",
+      "sha256": "9eb7d108176cba03155be373f710ca864a3e546b094d9c4d39281619d644faf6"
+    },
+    "PrincipalFiberSigns": {
+      "path": "research/MDO4/PrincipalFiberSigns.lean",
+      "sha256": "d84e4407679ec26a643381c3b9154f1f7007d29a4f2defe33faa26a8859b9770"
+    },
+    "PrincipalFreeBranch": {
+      "path": "verification/original-registry-composition/MDO4/PrincipalFreeBranch.lean",
+      "sha256": "b596f9d1622a5d474868e771897cfb55b43f42f848840b8ec18a91be1f3e5427"
+    },
+    "PrincipalNumerator": {
+      "path": "research/MDO4/PrincipalNumerator.lean",
+      "sha256": "d1977ee6cc19e22f4c18b8b580cdf86b5f0044d7a0af3dc2c7949f535d5633f1"
+    },
+    "PrincipalPairClosed": {
+      "path": "research/MDO4/PrincipalPairClosed.lean",
+      "sha256": "e10a5c206a41d4e67e73082bb5aae8d3e7abf4baee316d93a1c3732ea4efb237"
+    },
+    "PrincipalPairNormalize": {
+      "path": "research/MDO4/PrincipalPairNormalize.lean",
+      "sha256": "72c5d99855a6927f36efff27088abc1969363015802b5c7a1db4f74c2738873e"
+    },
+    "PrincipalPairRegistry": {
+      "path": "verification/principal-pair-composition/MDO4/PrincipalPairRegistry.lean",
+      "sha256": "0218a243eb7628fe4d18d64f6423976145329ea39f543b5a1e0fb9a48d540a00"
+    },
+    "PrincipalRow100Cover": {
+      "path": "research/MDO4/PrincipalRow100Cover.lean",
+      "sha256": "81fcb8745989d401248dc68143a6a7a67398914959b84822c513c49eca96d60c"
+    },
+    "PrincipalRow98Cover": {
+      "path": "research/MDO4/PrincipalRow98Cover.lean",
+      "sha256": "370865f36441c89d77c1ea89acda9702e4f0b609d27c0d97a883dca7a2a4a8b1"
+    },
+    "PrincipalRow99Cover": {
+      "path": "research/MDO4/PrincipalRow99Cover.lean",
+      "sha256": "a54301e6b2ecf8d4e692a14baa30a43ce7c59523836c6963fcc71c0e889465a5"
+    },
+    "PrincipalSectionPositivity": {
+      "path": "research/MDO4/PrincipalSectionPositivity.lean",
+      "sha256": "6698ce7d6cd38578bcf7ed5f446e230be449e56b9593c2f6e6edc08c2dccb327"
+    },
+    "PrincipalSingletonCover": {
+      "path": "research/MDO4/PrincipalSingletonCover.lean",
+      "sha256": "6b8e59e915a806478e34c5bdbbb1b62c7165a8d2432d13591f8d8f669783fac7"
+    },
+    "PrincipalSparseSingleton": {
+      "path": "research/MDO4/PrincipalSparseSingleton.lean",
+      "sha256": "4772e04cb07cc62170af3b124479b3c71f830419e642551aec33affbec6f31f0"
+    },
+    "PrincipalThreeNoCrossed": {
+      "path": "research/MDO4/PrincipalThreeNoCrossed.lean",
+      "sha256": "200423dae5cf961157d91b99e42b704cd6411b25780a775867b03f41a2ad80e4"
+    },
+    "PrincipalTriangleCertificate": {
+      "path": "research/MDO4/PrincipalTriangleCertificate.lean",
+      "sha256": "f90eea239ed2db8150ed327b65d8c5b61a98c6b305f4db431821564956bf089b"
+    },
+    "PrincipalTriangleDomain": {
+      "path": "research/MDO4/PrincipalTriangleDomain.lean",
+      "sha256": "cb4f83238b34a64114d4c418ccddb506604de391a8ed5263ab1847470a0eba72"
+    },
+    "ProductCone": {
+      "path": "research/MDO4/ProductCone.lean",
+      "sha256": "1b45a33d665fa0be3cf7ba52132db6933c14cabc1fb073b53fae0c20e0808bbd"
+    },
+    "ProjectiveSection": {
+      "path": "research/MDO4/ProjectiveSection.lean",
+      "sha256": "fef22ac917321030fa2bb0982f81eb55d9e8beb63981db6ac9bd46f8d2a3bb9c"
+    },
+    "QuaternionCover": {
+      "path": "research/MDO4/QuaternionCover.lean",
+      "sha256": "645a84fb87b1a0427632cd9b6e66c07bee3e32dc888abdfdb47b4839baccc128"
+    },
+    "RankTwoSupport": {
+      "path": "research/MDO4/RankTwoSupport.lean",
+      "sha256": "c919a3c2feb04e27a339e91cb5b006e77ee66da2f2e97ae128d900b7051b5ab7"
+    },
+    "RealEndpoints": {
+      "path": "research/MDO4/RealEndpoints.lean",
+      "sha256": "c196d6f8c8cb24be58239b2b85e46b816a8aca1fc4c514c8e2e8fd636160a2b9"
+    },
+    "RealReduction": {
+      "path": "research/MDO4/RealReduction.lean",
+      "sha256": "efc76d9239bae7596d2e9790dc8d5387170fed338d3dbdeda5c93d0509691152"
+    },
+    "RealSupport": {
+      "path": "research/MDO4/RealSupport.lean",
+      "sha256": "2db5b9421864c1c5bab6bffa3a410ed9ed7f76ce8dfec7a69072e28a050472ce"
+    },
+    "ReducedHeightData": {
+      "path": "research/MDO4/ReducedHeightData.lean",
+      "sha256": "a31b92786df24c1c1054840a99b564e2777ff6b0cd451fe27a64a18e8bab4471"
+    },
+    "ReducedHeightValue": {
+      "path": "research/MDO4/ReducedHeightValue.lean",
+      "sha256": "8d237755a260f99daf2e9805a33c3bf59ec7e495ca4d5e0376c25c2f714fec96"
+    },
+    "RelaxedOrdersData": {
+      "path": "research/MDO4/RelaxedOrdersData.lean",
+      "sha256": "e234839e270abec44707ecb2951be5685977ee991c5a13038e79265795c460a9"
+    },
+    "Repeated": {
+      "path": "research/MDO4/Repeated.lean",
+      "sha256": "5b772a1ffcde41a33da91b4159f29202041ac77f2c122a0715b9f62f7a4dc374"
+    },
+    "RootDensity": {
+      "path": "research/MDO4/RootDensity.lean",
+      "sha256": "7463bbf64c8dfe99b21c7aa9372420f39e85bb9a02c1f6fcac169540ad57ab0f"
+    },
+    "Row2Budget": {
+      "path": "research/MDO4/Row2Budget.lean",
+      "sha256": "415373de882e52ced0d90d3d069e6176322f1036f5e0791f5f797fdf413c2ebd"
+    },
+    "Row2Endpoint": {
+      "path": "research/MDO4/Row2Endpoint.lean",
+      "sha256": "738da7e2332ba46a7d1328c4389c517d2290678cfba927a2b59070f57c9bc6e1"
+    },
+    "Row2EndpointChecks": {
+      "path": "research/MDO4/Row2EndpointChecks.lean",
+      "sha256": "32a4fa5a201c93f3d2d800ea0e414d40490aaaac822fd12ef2dd7a6c49bd0f40"
+    },
+    "Row2EndpointData": {
+      "path": "research/MDO4/Row2EndpointData.lean",
+      "sha256": "40cec3a1a9bf2d4d75d6a74605eb9b5c48e33a735814c8320bfb9cae34f3993d"
+    },
+    "Row2Parts": {
+      "path": "research/MDO4/Row2Parts.lean",
+      "sha256": "529aba3c6bc476d6815ab25bfdc0e2255fe37f80485989290ec067cc6ef39261"
+    },
+    "Row2Quadratic": {
+      "path": "research/MDO4/Row2Quadratic.lean",
+      "sha256": "1964e996bdca35c8b2868976b45c6dde4f784dfa7686bad21ab7d7220261c73f"
+    },
+    "Row2Verified": {
+      "path": "research/MDO4/Row2Verified.lean",
+      "sha256": "f6a357ea4a6a31314dd623b2216dbedc74dd5986c66773f7d8a86e84533b79d8"
+    },
+    "Row2Vertex": {
+      "path": "research/MDO4/Row2Vertex.lean",
+      "sha256": "62f33e01dc10240e4274b812f2badb55225281cbab1284757786be3879f0935e"
+    },
+    "Row2VertexChecks": {
+      "path": "research/MDO4/Row2VertexChecks.lean",
+      "sha256": "a26f980f5a1d9279ee89920cc02e13a63ec1e7de7fadad2b5cb4fdbb74909350"
+    },
+    "Row5Budget": {
+      "path": "research/MDO4/Row5Budget.lean",
+      "sha256": "550a659d63b3f867e63aec66ce555e13aba50dbd8daf338766e4b75aaf60192a"
+    },
+    "Row5Polynomial": {
+      "path": "research/MDO4/Row5Polynomial.lean",
+      "sha256": "54827f4429b2691399ae698bb42b459be0610e3d16b1110ecaecffb691aca442"
+    },
+    "Row5Positivity": {
+      "path": "research/MDO4/Row5Positivity.lean",
+      "sha256": "1baef4bb277c4c1a8f8ee8953f947b1d089898332ccdf0c010f68a4265c5ebba"
+    },
+    "Row96ClosedLeaf": {
+      "path": "verification/principal-free-composition/MDO4/Row96ClosedLeaf.lean",
+      "sha256": "9fa0327384afd5213e1671b1da565b574ee135d6aeb27fc546d19de635132a9e"
+    },
+    "SectionAxisDegrees": {
+      "path": "research/MDO4/SectionAxisDegrees.lean",
+      "sha256": "49a12e873ab3774362921bba997087368b8d7cc392fc86991ace29b878ac9faf"
+    },
+    "SectionBudget": {
+      "path": "research/MDO4/SectionBudget.lean",
+      "sha256": "f7d86726b3b5724beb7340dd2561f1fe93c19720763c630d1f7dd576102637a5"
+    },
+    "SectionCombination": {
+      "path": "research/MDO4/SectionCombination.lean",
+      "sha256": "93e7b472d851feac372f63a81f9881c098375c68047554f6c7a8e559d8cafe11"
+    },
+    "SectionDominance": {
+      "path": "research/MDO4/SectionDominance.lean",
+      "sha256": "0a0c0243d4b3536c6823e1ba9f76aa35a466ee4cb3a01e678e976a621bba949d"
+    },
+    "SectionEmbedding": {
+      "path": "research/MDO4/SectionEmbedding.lean",
+      "sha256": "e0161b20af5e00a216c69fa2bb903d1d6363fdbd7f5906ecb363e68943b0eb27"
+    },
+    "SectionExpression": {
+      "path": "research/MDO4/SectionExpression.lean",
+      "sha256": "250f27f57780d97fac500b42b406e6029f9d8e042e53ebc965958c6777fa2471"
+    },
+    "SectionFactorBudget": {
+      "path": "research/MDO4/SectionFactorBudget.lean",
+      "sha256": "a52c37831e3a66053eb3b78fa23de3e2f330225621fc2b755932df0c344bf6ee"
+    },
+    "SectionFactorization": {
+      "path": "research/MDO4/SectionFactorization.lean",
+      "sha256": "d2d2f6b96eb27b6b238cb019a19efe702d1b430a1eed491a37049925f92164ec"
+    },
+    "SectionPolynomial": {
+      "path": "research/MDO4/SectionPolynomial.lean",
+      "sha256": "ec94ebe287bda83f73762f373e771eee4bc313ccdcd79b87ebbb750b2c542a37"
+    },
+    "SectionSquareCertificate": {
+      "path": "research/MDO4/SectionSquareCertificate.lean",
+      "sha256": "350b5533ee759dbc869e3474cb6cc0dfe9a0821d2c3a52f1e11054888560402a"
+    },
+    "SectionSupportTable": {
+      "path": "research/MDO4/SectionSupportTable.lean",
+      "sha256": "5362c9e5464becb3af1792fff9a85754eca8b9124f414635ce3ea41eeb6caf60"
+    },
+    "SevenContactGrowthStep": {
+      "path": "research/MDO4/SevenContactGrowthStep.lean",
+      "sha256": "b6b991c073d48d8984883d7125275e3525289366cec83c5b018d65cc728454da"
+    },
+    "SevenContactTarget": {
+      "path": "research/MDO4/SevenContactTarget.lean",
+      "sha256": "334e259c2b45efe270d9ed46292232c647a3cd587535788667799de9b66017f5"
+    },
+    "SharpSectionBound": {
+      "path": "research/MDO4/SharpSectionBound.lean",
+      "sha256": "c3b40770c1cec6463f1620c3c62b5fd3a09fd8cfee4c13be23f8ac55fa74cbff"
+    },
+    "SharpSectionBoundData": {
+      "path": "research/MDO4/SharpSectionBoundData.lean",
+      "sha256": "9924d234a7a7e59250c148dc0ca815c810b907ea32720334eb57dd48ceee22b8"
+    },
+    "SignedRadialRoot": {
+      "path": "research/MDO4/SignedRadialRoot.lean",
+      "sha256": "b1833b112b0ad46ede49f952a31379cc067e1319a203aab56b9d8be53487fd9d"
+    },
+    "SixBudgetTable": {
+      "path": "research/MDO4/SixBudgetTable.lean",
+      "sha256": "e5fa9733d4facb0d5bc99d19e1758a90d921f9b031ddb15f0469776dd88e068e"
+    },
+    "SixChamberCompression": {
+      "path": "research/MDO4/SixChamberCompression.lean",
+      "sha256": "d2766e813c31ebc699a0c15e58f331b4d3806a68875d4177ff142881262ccf9c"
+    },
+    "SixChamberCrossedFaces": {
+      "path": "research/MDO4/SixChamberCrossedFaces.lean",
+      "sha256": "76d7ca29024a6283203422f287fdee6861149fdb04a693709384076c0b2a9d02"
+    },
+    "SixChamberDisjointFaces": {
+      "path": "research/MDO4/SixChamberDisjointFaces.lean",
+      "sha256": "39acf14e96cdbd6dcef7dc3429986d76599aaa4ed42dfd8244cc2cb042388aa5"
+    },
+    "SixChamberExtraFaces": {
+      "path": "research/MDO4/SixChamberExtraFaces.lean",
+      "sha256": "c89552ebe92a1f30426ef62d69755755be666b549929f500a5bf64d7b03cb3d1"
+    },
+    "SixChamberFaces": {
+      "path": "research/MDO4/SixChamberFaces.lean",
+      "sha256": "d7d4366d93641ba9a4483fa57cbf53507f5d7b756434091516a802fb3faaec8e"
+    },
+    "SixChamberMergedCosts": {
+      "path": "research/MDO4/SixChamberMergedCosts.lean",
+      "sha256": "3327fcdc85c4c437395b2ebc73e0c522c079a2e7416c8bd667d0bb42fed6a4da"
+    },
+    "SixChamberProjection": {
+      "path": "research/MDO4/SixChamberProjection.lean",
+      "sha256": "37c5485e0cdff46ee8c6340309757ba5e67cbaec0b1c3c1ee2e7dace7fb8aa4b"
+    },
+    "SixChamberSlope": {
+      "path": "research/MDO4/SixChamberSlope.lean",
+      "sha256": "fb1e72a2a7c48f62baa49d5131fab329144a6f2420a7565d286d0f3efc92f671"
+    },
+    "SixChamberStar": {
+      "path": "research/MDO4/SixChamberStar.lean",
+      "sha256": "7f10f062b9f85d950acaa5ddd222f2a8641030423045f429e2ca3749b8e22f37"
+    },
+    "SixCrossedCosts": {
+      "path": "research/MDO4/SixCrossedCosts.lean",
+      "sha256": "47b1f47556479e0e0a489aeaba391669294136513f6064fdff2c934a89d26c0b"
+    },
+    "SixCrossedLarge1": {
+      "path": "research/MDO4/SixCrossedLarge1.lean",
+      "sha256": "077e5d11ab8a59d18a72924971f9b834491d22c05ee2a876f4e378e11677525c"
+    },
+    "SixCrossedLarge2": {
+      "path": "research/MDO4/SixCrossedLarge2.lean",
+      "sha256": "9986df9d40f080b4f3008e53201548f3fa21e714b9ca90e03ef408b2e65441b1"
+    },
+    "SixCrossedRow8": {
+      "path": "research/MDO4/SixCrossedRow8.lean",
+      "sha256": "f0b42eac438bc0577cfaf6754ea1165319be286a4c9d60d1d3668ec80e4ea73e"
+    },
+    "SixCrossedSmall0": {
+      "path": "research/MDO4/SixCrossedSmall0.lean",
+      "sha256": "1c6a274c08a1081d2092e01788003577751e4c04734cdcbfc56d2c35f3cc5a45"
+    },
+    "SixCrossedSmall1": {
+      "path": "research/MDO4/SixCrossedSmall1.lean",
+      "sha256": "f1f657c8dbf2f8639c74be7feefdfde7906b190cb94dd12c7e7285f934068690"
+    },
+    "SixCrossedSmall2": {
+      "path": "research/MDO4/SixCrossedSmall2.lean",
+      "sha256": "2a416982e4be052211f46590ec99892d2397dadfc0ce6946cce979ba6e2926ca"
+    },
+    "SixCrossedSmall3": {
+      "path": "research/MDO4/SixCrossedSmall3.lean",
+      "sha256": "00d36348bb4c8406fbd4f8d4f662f12e404e5782a59345db28004f27ad002e33"
+    },
+    "SixCrossedSmallSign": {
+      "path": "research/MDO4/SixCrossedSmallSign.lean",
+      "sha256": "ae1c46593138c7501a66a40ecae5bed25672a646d3328bfcaa61bb19a28b04dc"
+    },
+    "SixDisjointCosts": {
+      "path": "research/MDO4/SixDisjointCosts.lean",
+      "sha256": "80653e5d0ddb49899ad7517bfdb36cab701d3e4884a13bf52f57a9b970693312"
+    },
+    "SixDoubleCapHigh": {
+      "path": "research/MDO4/SixDoubleCapHigh.lean",
+      "sha256": "9e014f4675182e98ced12dfd63563d9a87c6c8e1cf91e68074216cd6e71d3f0f"
+    },
+    "SixDoubleCapHighCosts": {
+      "path": "research/MDO4/SixDoubleCapHighCosts.lean",
+      "sha256": "aa86766eda20565ef3fd6d333624ddba644de60f1219b706740cfd753c77bdd7"
+    },
+    "SixHarmonic1Slice0": {
+      "path": "research/MDO4/SixHarmonic1Slice0.lean",
+      "sha256": "bce924fa0afe1a199cf1737f1f0a596da4a2a9845382249b6d7ca5c8fbb7fe9f"
+    },
+    "SixHarmonic1Slice1": {
+      "path": "research/MDO4/SixHarmonic1Slice1.lean",
+      "sha256": "ba86341fb79aaf76491a5b310a3837618fc2a1655075d72ef1705d0b7fb7a9e1"
+    },
+    "SixHarmonic1Slice2": {
+      "path": "research/MDO4/SixHarmonic1Slice2.lean",
+      "sha256": "59499a9edb95ea12b1d1796029a7768049f27531e7e671aed2fab8204be8ea78"
+    },
+    "SixHarmonic1Slice3": {
+      "path": "research/MDO4/SixHarmonic1Slice3.lean",
+      "sha256": "f9fdc003a5300ba0d4b9cca2a61ec842ed56b6a2a574e4db98648889408be961"
+    },
+    "SixHarmonicPair": {
+      "path": "research/MDO4/SixHarmonicPair.lean",
+      "sha256": "5cdb81789b7ea748d95d08ab8d8b64837b68cfc54c402fdc063252304ca48ecd"
+    },
+    "SixHarmonicPairScalar": {
+      "path": "research/MDO4/SixHarmonicPairScalar.lean",
+      "sha256": "6f57403e8e2707b5a9b3e5f2f0ba4a4e0bb67269924bf6cab5366ff46f5f7916"
+    },
+    "SixHarmonicPrincipal0": {
+      "path": "research/MDO4/SixHarmonicPrincipal0.lean",
+      "sha256": "0be37f68d998fa59c540618811181d51cfcb9a1435e41b1fcc2d05d515f0ccec"
+    },
+    "SixHarmonicPrincipal1": {
+      "path": "research/MDO4/SixHarmonicPrincipal1.lean",
+      "sha256": "cbc00eb22460dfa221f994fb500179ac1b2eac89adeafbcb4d2d8543c57cc19e"
+    },
+    "SixHarmonicPrincipal10": {
+      "path": "research/MDO4/SixHarmonicPrincipal10.lean",
+      "sha256": "c965f93c46c912290f3b19fced27c57c592c4ae784f56fd388a1656d3a0d919f"
+    },
+    "SixHarmonicPrincipal11": {
+      "path": "research/MDO4/SixHarmonicPrincipal11.lean",
+      "sha256": "08881004a5e2270a733960c025059a694994cb2e71cec9f1a2821c62110e94d1"
+    },
+    "SixHarmonicPrincipal12": {
+      "path": "research/MDO4/SixHarmonicPrincipal12.lean",
+      "sha256": "424be43b480edf523744bf6c27a1154985e491d9dc2da39d3e270e7eb14e2d11"
+    },
+    "SixHarmonicPrincipal13": {
+      "path": "research/MDO4/SixHarmonicPrincipal13.lean",
+      "sha256": "acc54c9762c3c09ee55f42f9f32b7dc05d132fd45c6c37e49bc6dab89bfd22f0"
+    },
+    "SixHarmonicPrincipal14": {
+      "path": "research/MDO4/SixHarmonicPrincipal14.lean",
+      "sha256": "3622c7312d8fbc7f6567b7fc2936dfc887b74b6f136ce9911f2817cd4de269fd"
+    },
+    "SixHarmonicPrincipal15": {
+      "path": "research/MDO4/SixHarmonicPrincipal15.lean",
+      "sha256": "68cb130037223d5b308df89633fbbe6abedb979beb17fd047dc8b1df043da0a1"
+    },
+    "SixHarmonicPrincipal16": {
+      "path": "research/MDO4/SixHarmonicPrincipal16.lean",
+      "sha256": "4c6638cdfebf0a46c8ea9e658ae31de29566d91d46b9031a0215e6232c6138c5"
+    },
+    "SixHarmonicPrincipal17": {
+      "path": "research/MDO4/SixHarmonicPrincipal17.lean",
+      "sha256": "57a4126ca55864ad1515b757c12975aeb968f19f3902fc5caeb633ef1df7a088"
+    },
+    "SixHarmonicPrincipal18": {
+      "path": "research/MDO4/SixHarmonicPrincipal18.lean",
+      "sha256": "5c22f44474e46995047497cfe741f729ee8d1ef64d6b2b0da3ceebab999819fd"
+    },
+    "SixHarmonicPrincipal19": {
+      "path": "research/MDO4/SixHarmonicPrincipal19.lean",
+      "sha256": "3031aecbf7643799730ea4d3fa74b354a6c1c04ed831db1bca8d89afa6a56dbb"
+    },
+    "SixHarmonicPrincipal2": {
+      "path": "research/MDO4/SixHarmonicPrincipal2.lean",
+      "sha256": "581971db22e7631177262ac68809bf04ce8b8c0d633b409574c2c3228aad3bad"
+    },
+    "SixHarmonicPrincipal3": {
+      "path": "research/MDO4/SixHarmonicPrincipal3.lean",
+      "sha256": "8d4bbe0c673950cd99b0ba482545ef3bcb1b00ea7985b4cf2541e212caeb77f9"
+    },
+    "SixHarmonicPrincipal4": {
+      "path": "research/MDO4/SixHarmonicPrincipal4.lean",
+      "sha256": "02ccc028132bee210c856fdf2ac079053e71a6581eba1f3b7181238921094f46"
+    },
+    "SixHarmonicPrincipal5": {
+      "path": "research/MDO4/SixHarmonicPrincipal5.lean",
+      "sha256": "21f024cbb1d006f976969f6fb46d812606cc33964eb33f9f5c60fe8619a76968"
+    },
+    "SixHarmonicPrincipal6": {
+      "path": "research/MDO4/SixHarmonicPrincipal6.lean",
+      "sha256": "5662f46b1da176abfdd5f14e098576a5969a1048b53ec88c5e10e5e41a847f32"
+    },
+    "SixHarmonicPrincipal7": {
+      "path": "research/MDO4/SixHarmonicPrincipal7.lean",
+      "sha256": "459abffce4f449ad52486016044a526b99782fb74c65ef422abbdcf0081a9bcb"
+    },
+    "SixHarmonicPrincipal8": {
+      "path": "research/MDO4/SixHarmonicPrincipal8.lean",
+      "sha256": "b25b5e5c11b2f8e090e9dc752b221f58d781b8a004a85d178dc99ea3557cf51a"
+    },
+    "SixHarmonicPrincipal9": {
+      "path": "research/MDO4/SixHarmonicPrincipal9.lean",
+      "sha256": "7289aee9d8b9ba2c68c271b7d0004f6fdccf9899b9aa8796c883a7480ec780ec"
+    },
+    "SixHarmonicRow1": {
+      "path": "research/MDO4/SixHarmonicRow1.lean",
+      "sha256": "6f75689aee9941a2152f24d5e3e6aa37cf9bc1bd4c0472fa10a243f36fc1262f"
+    },
+    "SixKroneckerBatch0": {
+      "path": "research/MDO4/SixKroneckerBatch0.lean",
+      "sha256": "18e7019794dd978824be798728d39f77d04c40d796e8675ac5a38d4ccc37cb93"
+    },
+    "SixKroneckerBatch1": {
+      "path": "research/MDO4/SixKroneckerBatch1.lean",
+      "sha256": "aa1d58cada6f97cc3c91789493e585c50d331481da62a2c4d0fd96e0b73388f8"
+    },
+    "SixKroneckerBatch102": {
+      "path": "research/MDO4/SixKroneckerBatch102.lean",
+      "sha256": "8d065d5cc02b6aba20584d520ec19adf25e1e94c9261fc394a8c88fa556f80d6"
+    },
+    "SixKroneckerBatch11": {
+      "path": "research/MDO4/SixKroneckerBatch11.lean",
+      "sha256": "676c50823e906a826cffe2bc837d7989c7863e208643e769f57f90a035279d63"
+    },
+    "SixKroneckerBatch12": {
+      "path": "research/MDO4/SixKroneckerBatch12.lean",
+      "sha256": "7cc3a4b0646896094d1717fb5e56441581dbddcbf7689ec5416294de71732006"
+    },
+    "SixKroneckerBatch17": {
+      "path": "research/MDO4/SixKroneckerBatch17.lean",
+      "sha256": "9c821705641fd7f9823032d3da2902992e7c0d929f18bf84d1fde5e3d9713cad"
+    },
+    "SixKroneckerBatch22": {
+      "path": "research/MDO4/SixKroneckerBatch22.lean",
+      "sha256": "5fb8706803ab841a9bd3ca0d8f95f27cd1decf43afbf49f8ed6fb8397ac26ef5"
+    },
+    "SixKroneckerBatch27": {
+      "path": "research/MDO4/SixKroneckerBatch27.lean",
+      "sha256": "3710856e18944479bc74e0be447d5fdfc95250140148793af5d034e210b9f876"
+    },
+    "SixKroneckerBatch32": {
+      "path": "research/MDO4/SixKroneckerBatch32.lean",
+      "sha256": "271081b120d74019330d9d3538c43c5fce649df32505efbf66e6f07e23a5f464"
+    },
+    "SixKroneckerBatch37": {
+      "path": "research/MDO4/SixKroneckerBatch37.lean",
+      "sha256": "39faa2d0a5516e7a4da628f4d88b3cf3d9e0efcd1af8e22655e073a0d51c9a80"
+    },
+    "SixKroneckerBatch4": {
+      "path": "research/MDO4/SixKroneckerBatch4.lean",
+      "sha256": "b980281ebffd787b3b2ce4d2171448c309c72d07f2e9290e6da35954499d62d3"
+    },
+    "SixKroneckerBatch42": {
+      "path": "research/MDO4/SixKroneckerBatch42.lean",
+      "sha256": "7ef2fff1fec35756eb18813d22c51afa427ada5d9cfc7d0afd7a0e21e1f5de98"
+    },
+    "SixKroneckerBatch47": {
+      "path": "research/MDO4/SixKroneckerBatch47.lean",
+      "sha256": "69556a7709db10669ac43ee7ace5367f4e066e36aa62d9724ca8687d01a8eaca"
+    },
+    "SixKroneckerBatch52": {
+      "path": "research/MDO4/SixKroneckerBatch52.lean",
+      "sha256": "b0c8623a4649013ce5829542df087ce0bdef992d1d195a7d1b3995d76a1fd9d7"
+    },
+    "SixKroneckerBatch53": {
+      "path": "research/MDO4/SixKroneckerBatch53.lean",
+      "sha256": "b7ca1ce8dedc159783cef5760dea3885e046a81bd9ab292caffdf5d1861e1a56"
+    },
+    "SixKroneckerBatch54": {
+      "path": "research/MDO4/SixKroneckerBatch54.lean",
+      "sha256": "b1633bf80b1e207f1d3009517bb0a5a5964e99752712220ec2f3a02ad063250c"
+    },
+    "SixKroneckerBatch59": {
+      "path": "research/MDO4/SixKroneckerBatch59.lean",
+      "sha256": "649abf3102cfb73c50d3b2ba06b849ee7f157d73a6869f1c94056c737cc4d475"
+    },
+    "SixKroneckerBatch64": {
+      "path": "research/MDO4/SixKroneckerBatch64.lean",
+      "sha256": "66a41d1470d5549f36b2b9c50249445a895af1723ddec6724a4da851f3ac6e29"
+    },
+    "SixKroneckerBatch69": {
+      "path": "research/MDO4/SixKroneckerBatch69.lean",
+      "sha256": "be21093c05f04cc935d16e9d3472bfd62c9fa7c3dc89b3d2f0519e776faf72a9"
+    },
+    "SixKroneckerBatch7": {
+      "path": "research/MDO4/SixKroneckerBatch7.lean",
+      "sha256": "6f68c12469c5897b26ef068fddce3cad7a6583f3a7363f08d9489d7f78bd0669"
+    },
+    "SixKroneckerBatch74": {
+      "path": "research/MDO4/SixKroneckerBatch74.lean",
+      "sha256": "437285268d4020550a7bdf366da33edfa2512650062f136f7ec6935f0a10127e"
+    },
+    "SixKroneckerBatch79": {
+      "path": "research/MDO4/SixKroneckerBatch79.lean",
+      "sha256": "21fc0b7c61a22140e5828d6a9c3efaf540fdab129a199a79cd58c1176921f39c"
+    },
+    "SixKroneckerBatch84": {
+      "path": "research/MDO4/SixKroneckerBatch84.lean",
+      "sha256": "b90b7997c87078eea02a27e650bd40081b4ca8753817ab95dcc11566aa45b1af"
+    },
+    "SixKroneckerBatch87": {
+      "path": "research/MDO4/SixKroneckerBatch87.lean",
+      "sha256": "fe527ebbb49e110dd83d64af20f5ea4c14f15f1133d82b22b274904013000d22"
+    },
+    "SixKroneckerBatch88": {
+      "path": "research/MDO4/SixKroneckerBatch88.lean",
+      "sha256": "9c054080bdc655394fd9c436ed73222d19202fc94ffcec220ab4f63ebe5acc90"
+    },
+    "SixKroneckerBatch93": {
+      "path": "research/MDO4/SixKroneckerBatch93.lean",
+      "sha256": "7c4d50ec14aa124f1944be7c6e772d78e50d13b6f7ed93005ebacaefa10e5b4b"
+    },
+    "SixKroneckerBatch98": {
+      "path": "research/MDO4/SixKroneckerBatch98.lean",
+      "sha256": "ba29f0f7695988a29f6d2abb613096e2145f15f13de4edc7cfad530f618997fb"
+    },
+    "SixKroneckerKernel": {
+      "path": "research/MDO4/SixKroneckerKernel.lean",
+      "sha256": "3a978ef9e19290da8ca3e006b8db35c62c6d7562b78e6ce1032913bc7b6b2577"
+    },
+    "SixKroneckerSquare": {
+      "path": "research/MDO4/SixKroneckerSquare.lean",
+      "sha256": "d26d1ee0a595e1e48416afca836a6dbb0cca98844fcdd0f1773b5667859ac0c3"
+    },
+    "SixKroneckerValue": {
+      "path": "research/MDO4/SixKroneckerValue.lean",
+      "sha256": "6ffd3aee2b25c00e090978d2e1f4e86ec5d16290d7e37ac062fdd0a3bcfc20e1"
+    },
+    "SixMixedCap": {
+      "path": "research/MDO4/SixMixedCap.lean",
+      "sha256": "6956d245e4abddac625003a0c96a5002394746d89b2b64dc458bbec6cad6494b"
+    },
+    "SixPrincipal0Part0": {
+      "path": "research/MDO4/SixPrincipal0Part0.lean",
+      "sha256": "628ecfe2077aefc9a3d7bb500e53e9ec8cf3ae81271231fae65a72bda3cd83a2"
+    },
+    "SixPrincipal0Part1": {
+      "path": "research/MDO4/SixPrincipal0Part1.lean",
+      "sha256": "a03af80ae0c1a8d5b855a0dc71493dc3973933ed82edf472ba536a8ba102ad00"
+    },
+    "SixPrincipal0Part2": {
+      "path": "research/MDO4/SixPrincipal0Part2.lean",
+      "sha256": "eaa9027303abe4406fed546deb0d6847b9a90f8562caff58f50cb51c2f2baf80"
+    },
+    "SixPrincipal0Part3": {
+      "path": "research/MDO4/SixPrincipal0Part3.lean",
+      "sha256": "92d273056833b533c6d05b03edabb9d86bc2ea8c53e468aa00494751697dab08"
+    },
+    "SixPrincipal0Part4": {
+      "path": "research/MDO4/SixPrincipal0Part4.lean",
+      "sha256": "2f4f2a1d82fec8cd659254d34946678c43b0a244490cecad186d2863fcbf5332"
+    },
+    "SixPrincipal7Part0": {
+      "path": "research/MDO4/SixPrincipal7Part0.lean",
+      "sha256": "9e65907e68eed2e3ce3c11d6a374023311b3053a533a890a5f972141d108d9e0"
+    },
+    "SixPrincipal7Part1": {
+      "path": "research/MDO4/SixPrincipal7Part1.lean",
+      "sha256": "5de31e863b52be78ca832a25945f2709c8cbcc0488b8428075e9fad170fb394a"
+    },
+    "SixPrincipal7Part2": {
+      "path": "research/MDO4/SixPrincipal7Part2.lean",
+      "sha256": "dcaf0193c3c368a71d1b4470b7311f5a82984714fba44c4886b3cffbb4f2e475"
+    },
+    "SixPrincipal7Part3": {
+      "path": "research/MDO4/SixPrincipal7Part3.lean",
+      "sha256": "98079e12c871316a3363e9e3f3456a95e612df015ca59b30ccb4ed081c328c49"
+    },
+    "SixPrincipal7Part4": {
+      "path": "research/MDO4/SixPrincipal7Part4.lean",
+      "sha256": "8e80885e6a0860f4e1beafcb5ce6d5007e1803cef4214602372c4a3b7002aaf2"
+    },
+    "SixPrincipal7Part5": {
+      "path": "research/MDO4/SixPrincipal7Part5.lean",
+      "sha256": "c59b84d48d01268246bea5c267d20b3f5f7abf4a75e6121d6439a624ad039afe"
+    },
+    "SixPrincipal7Part6": {
+      "path": "research/MDO4/SixPrincipal7Part6.lean",
+      "sha256": "8981a1c488f2c140e9a0de076f06fdf4fa86ed40ee78c3158da1e3660266a2f2"
+    },
+    "SixPrincipalDFFCap": {
+      "path": "research/MDO4/SixPrincipalDFFCap.lean",
+      "sha256": "7f0dc5afdc70d80590a1ad12e5167a4b4eb40b85dc2bcee51ad73f2722d7c896"
+    },
+    "SixPrincipalDFFCapChart": {
+      "path": "research/MDO4/SixPrincipalDFFCapChart.lean",
+      "sha256": "8e125aa18d14c08c42fbd05836b725804ae6825f29888c9bc0cb2c188dca3803"
+    },
+    "SixPrincipalDFFCapCone": {
+      "path": "research/MDO4/SixPrincipalDFFCapCone.lean",
+      "sha256": "6910c6be3105ba7a83bcbb8c3935b7008101dbe7502faa7d0abebd645becec61"
+    },
+    "SixPrincipalDFFCapCosts": {
+      "path": "research/MDO4/SixPrincipalDFFCapCosts.lean",
+      "sha256": "96bd6c18f6632b44048ba4fd902a117762193b87ca06380ceca2468ae58da84d"
+    },
+    "SixPrincipalDFFCapData": {
+      "path": "research/MDO4/SixPrincipalDFFCapData.lean",
+      "sha256": "43be11401f84cd8f925ef24b26f301bff1679afbe0972a8c742f5405d3057587"
+    },
+    "SixPrincipalDFFCapLarge": {
+      "path": "research/MDO4/SixPrincipalDFFCapLarge.lean",
+      "sha256": "9fd2683ad0bd783ec36e0ecf1a672240c956a25d8fdce64205b27c599a4bc07c"
+    },
+    "SixPrincipalDFFCapParameters": {
+      "path": "research/MDO4/SixPrincipalDFFCapParameters.lean",
+      "sha256": "d15766d6812988685cad3cd52eb3abe9e9b1d2d4f6a7e4b7fafe36eb4d1406ba"
+    },
+    "SixPrincipalDFFCapSmall": {
+      "path": "research/MDO4/SixPrincipalDFFCapSmall.lean",
+      "sha256": "d1037727eb08073f1f617cf8ad5e4b70dee335e197730dac55d5f388aa0bafa5"
+    },
+    "SixPrincipalRow0": {
+      "path": "research/MDO4/SixPrincipalRow0.lean",
+      "sha256": "ae24356fe50a024d4a0816de4abc06b8984a0b03540c9030e3b3a4f72c13599a"
+    },
+    "SixPrincipalRow7": {
+      "path": "research/MDO4/SixPrincipalRow7.lean",
+      "sha256": "78bfe8800379f6b85495fbc9aca47133bcd4e94af73384f40e447984684698c7"
+    },
+    "SixPrincipalSingletonCosts": {
+      "path": "research/MDO4/SixPrincipalSingletonCosts.lean",
+      "sha256": "17bd0a134e89264cd006be40fcfe0b8438c5365853fb6dde06e7d4f6162e3fc4"
+    },
+    "SixPrincipalSingletonHarmonic": {
+      "path": "research/MDO4/SixPrincipalSingletonHarmonic.lean",
+      "sha256": "b01c4737ef7566165b10324fd5f4fbdbc85731471a8350713b63971cb0a054a5"
+    },
+    "SixPrincipalSingletonHarmonicData": {
+      "path": "research/MDO4/SixPrincipalSingletonHarmonicData.lean",
+      "sha256": "598b401a55fc6138e9bf2ad1e55ed61a29bd4d1e16f9ead289d001f798ffe00a"
+    },
+    "SixRow96ChartGeometry": {
+      "path": "research/MDO4/SixRow96ChartGeometry.lean",
+      "sha256": "ceecdfd2f71f3d08330d30cd2205250618c5726f4c94fa8376c2535194dfde92"
+    },
+    "SixRow96ChartsData": {
+      "path": "research/MDO4/SixRow96ChartsData.lean",
+      "sha256": "b6c32a651879625a2ddb7fd947e4efd239e10c5a928918daa69efa6c7bc8f6f9"
+    },
+    "SixRow96Packed": {
+      "path": "research/MDO4/SixRow96Packed.lean",
+      "sha256": "cde99179dcef1b1d0c20eb2d4ec2218a389c4fc0075ea2be77c756cda5709710"
+    },
+    "SixRow96PackedReuse": {
+      "path": "research/MDO4/SixRow96PackedReuse.lean",
+      "sha256": "00361e7f79753096ecb31f2bc9852ef75feb49d6744f4cf13ae358ce820d8466"
+    },
+    "SixRow96Radial": {
+      "path": "research/MDO4/SixRow96Radial.lean",
+      "sha256": "80716f6ca4e68629f5fa0a22b8399b60e3e63a0b81fc259dcb86e36c85ff2dde"
+    },
+    "SixRow96Scalar": {
+      "path": "research/MDO4/SixRow96Scalar.lean",
+      "sha256": "85aeae59c4cd8c96ee749903cc1e24fdd5203fde9f7b4a878196822dc44dc097"
+    },
+    "SixSectionData": {
+      "path": "research/MDO4/SixSectionData.lean",
+      "sha256": "d8c5b7f9a475497b5c13426ebf1575050180383f6ba7d9d07a3398e4de07641c"
+    },
+    "SixSectionPositivity": {
+      "path": "research/MDO4/SixSectionPositivity.lean",
+      "sha256": "17670cbe95ab893352fbea2b215e5d5ef16e2abe5c12c9e1bda0d70ce0272329"
+    },
+    "SixSlopeScalar": {
+      "path": "research/MDO4/SixSlopeScalar.lean",
+      "sha256": "4028e8d61f5808cff1a63bf369a2412a3b633f6b02a9475edf9ef549bf1d93f3"
+    },
+    "SixTwoSingletonCosts": {
+      "path": "research/MDO4/SixTwoSingletonCosts.lean",
+      "sha256": "10b02f495cd88eaae4f2a69c4934d884a6eb2ab137b6c503787f0a010379a3dd"
+    },
+    "SixTwoSingletonData": {
+      "path": "research/MDO4/SixTwoSingletonData.lean",
+      "sha256": "f81f851e9f44da0a6d21314702eb22061188075197dd02b756ba06766d4e72b1"
+    },
+    "SixTwoSingletonGenerators": {
+      "path": "research/MDO4/SixTwoSingletonGenerators.lean",
+      "sha256": "4a15243dcd6cb795015ed5d9f24900b90628752e86353ca6a6f6e53636216437"
+    },
+    "SpectralBoundary": {
+      "path": "research/MDO4/SpectralBoundary.lean",
+      "sha256": "2bd88c11b9bcf4077a308650e1c313b9b06521490bb1a9b22aca4a8ac3502b84"
+    },
+    "SpectralCoefficientBound": {
+      "path": "research/MDO4/SpectralCoefficientBound.lean",
+      "sha256": "f8b563edc2767ac4614b12fb6192a39af5db18efd5ffe5590a755e12929e948c"
+    },
+    "SpectralContact": {
+      "path": "research/MDO4/SpectralContact.lean",
+      "sha256": "b874170e6f074f306de2437fcde3e9a1c4ded121739186a3d8e30dc02da2c92f"
+    },
+    "SpectralCubic": {
+      "path": "research/MDO4/SpectralCubic.lean",
+      "sha256": "97c6a7fdec9540e889a31d7a2cc2fa55cf431633970aec6f01f677bd6878dad9"
+    },
+    "SpectralEliminant": {
+      "path": "research/MDO4/SpectralEliminant.lean",
+      "sha256": "7dc8c4ea9addef39a9c118cf600933c33a01ff9162ecdbc801d8452abd03a9d2"
+    },
+    "SpectralEliminantContinuity": {
+      "path": "research/MDO4/SpectralEliminantContinuity.lean",
+      "sha256": "42ff44143bb0b0bf296626436e66248fdfc86d816822f90802f3285b7d61c4b9"
+    },
+    "SpectralFace": {
+      "path": "research/MDO4/SpectralFace.lean",
+      "sha256": "e5da63f1497d7b470220b13439d794d34f50f29a8aa21ca5751d423d1a7e569c"
+    },
+    "SpectralFiveCycles": {
+      "path": "research/MDO4/SpectralFiveCycles.lean",
+      "sha256": "cf4b606ab4bb01e0b7cb125e4aa1f7e0867f72d81a108724291cad5000b713e2"
+    },
+    "SpectralGeneric": {
+      "path": "research/MDO4/SpectralGeneric.lean",
+      "sha256": "7a3c496957f408de1d8600f959ef20618c5971f21086de034c359d8b1d2dc5f7"
+    },
+    "SpectralHeight": {
+      "path": "research/MDO4/SpectralHeight.lean",
+      "sha256": "b75d693949c12042a62fd39af96ff3d1bfd0908964622d1c019913ac6332277e"
+    },
+    "SpectralInertia": {
+      "path": "research/MDO4/SpectralInertia.lean",
+      "sha256": "a39c56184a1b6a534889f3ab6b2b932e257db887ec432474a4d4b0d4f0d96d23"
+    },
+    "SpectralMatching": {
+      "path": "research/MDO4/SpectralMatching.lean",
+      "sha256": "6b509c0f849c847bd4fc2bc35afbda1445534061bce960491933a5e1e41a2996"
+    },
+    "SpectralOrbit": {
+      "path": "research/MDO4/SpectralOrbit.lean",
+      "sha256": "8ae21e213172e586a7574077595a87ab45eef7a525574d183af79eca6caba5b4"
+    },
+    "SpectralOrbitScalar": {
+      "path": "research/MDO4/SpectralOrbitScalar.lean",
+      "sha256": "fdd5d5ab673279ec2da589a1e1b7b8d1837843168a45e5bccdb9f64df0665682"
+    },
+    "SpectralRootOrder": {
+      "path": "research/MDO4/SpectralRootOrder.lean",
+      "sha256": "f86b5a93cb64519507f2f5de6b294f2d8dae0fcec0888ada58950fa5b16274cd"
+    },
+    "SpectralTangent": {
+      "path": "research/MDO4/SpectralTangent.lean",
+      "sha256": "3b66ff8ac9e76d412348ce9713d337f242f038019c1aa5e24995710a38858098"
+    },
+    "TenMaximizers": {
+      "path": "research/MDO4/TenMaximizers.lean",
+      "sha256": "7b9007c6082e0d23f24a23c311da77651256fe64ae6e79149a434bb42de47fce"
+    },
+    "ThreeAxisBudget": {
+      "path": "research/MDO4/ThreeAxisBudget.lean",
+      "sha256": "5bc52accf264a9b37b28c4e59272a89466bec4e50a7b3a592ed64f4cefee4961"
+    },
+    "ThreeAxisPositivity": {
+      "path": "research/MDO4/ThreeAxisPositivity.lean",
+      "sha256": "5d2808033b43427f85d23fa3fb4d4edf05249ca3ed4bea849b9bf505b2116cdf"
+    },
+    "ThreePhase": {
+      "path": "research/MDO4/ThreePhase.lean",
+      "sha256": "257a400977257cf9055333bda0045dda72871008601cf7ac8f89921795807f20"
+    },
+    "ThreePrincipalCrossed": {
+      "path": "research/MDO4/ThreePrincipalCrossed.lean",
+      "sha256": "01c392156d9d28b8f531cea3cc885524bb7048e247b7f5ba715789ee61c9fe0b"
+    },
+    "ThreePrincipalOneCrossed": {
+      "path": "research/MDO4/ThreePrincipalOneCrossed.lean",
+      "sha256": "8a3139bfc675dcf021ef0539c2579da8c3aacd9f5b92c0c5276e749e52df8aaa"
+    },
+    "ThreePrincipalOrbit": {
+      "path": "research/MDO4/ThreePrincipalOrbit.lean",
+      "sha256": "55bf5cf3c07a4a35573c48669896f3352208e1a6f5d97876b31097f9105ab8c5"
+    },
+    "ThreePrincipalPairFullSupport": {
+      "path": "research/MDO4/ThreePrincipalPairFullSupport.lean",
+      "sha256": "70d42dabb81158a10bf608bb84babf069dfba9288ef7a9f11b64e31e418d3959"
+    },
+    "ThreePrincipalPairHarmonicSigns": {
+      "path": "research/MDO4/ThreePrincipalPairHarmonicSigns.lean",
+      "sha256": "e6f5e13902d73d2e608148bea2503a67c581e6a71aae5fc9770c7bb543bb7e24"
+    },
+    "ThreePrincipalPairRow5": {
+      "path": "research/MDO4/ThreePrincipalPairRow5.lean",
+      "sha256": "4b9701b8362acf6a6bea09914244fdb092907edd00d6aa34403132f734661b8b"
+    },
+    "ThreePrincipalPairRow6": {
+      "path": "research/MDO4/ThreePrincipalPairRow6.lean",
+      "sha256": "b4a4307b9c6365a497a208aacb66faa7e4ef2b008cf5d666acb00c59911c9b4a"
+    },
+    "ThreePrincipalRow10": {
+      "path": "research/MDO4/ThreePrincipalRow10.lean",
+      "sha256": "b9c607c2d1927b398cfbd3b200b737e0aff6983ca64efd52ee4d556711bcfa1a"
+    },
+    "ThreePrincipalRow8Compact": {
+      "path": "research/MDO4/ThreePrincipalRow8Compact.lean",
+      "sha256": "9913643f8ede733a7903db56cbce7c45955ad77e4aba67ac265a80c10cdb57b1"
+    },
+    "ThreePrincipalRow9": {
+      "path": "research/MDO4/ThreePrincipalRow9.lean",
+      "sha256": "654657255b05cd1ce900f84cec4b77ce6c01e04ee03ea2d0e3038ab107ca0a53"
+    },
+    "ThreePrincipalTwoCrossed": {
+      "path": "research/MDO4/ThreePrincipalTwoCrossed.lean",
+      "sha256": "815a581516b81f8c62022606e988f1117eaf37ce081b7af366beeb1435254de3"
+    },
+    "TripleKroneckerValue": {
+      "path": "research/MDO4/TripleKroneckerValue.lean",
+      "sha256": "0af69f5d9ea886c88af26daeb53790e374700bf17c9f34a2e6774e6e6b0380f6"
+    },
+    "TripleSectionCertificate": {
+      "path": "research/MDO4/TripleSectionCertificate.lean",
+      "sha256": "5e8f64e925ba81dc8c9a7b743ac699aa9fb283e86932b49fd96b7f00bfb891b3"
+    },
+    "TripleSectionData": {
+      "path": "research/MDO4/TripleSectionData.lean",
+      "sha256": "eb4cf8d651f9a91fbe2306181be99e3ca72ad55c5cf88b90e027cf1814ac244b"
+    },
+    "UnitIntervalCone": {
+      "path": "research/MDO4/UnitIntervalCone.lean",
+      "sha256": "6af1bdc6d929e900570350c9f3e785eb495115742528f024d47bf6a556f70b21"
+    },
+    "Weights": {
+      "path": "research/MDO4/Weights.lean",
+      "sha256": "a696b0d913660f040a0e4ada886935d6839a6efb154756074ed9cff595259beb"
+    },
+    "RegisteredOnePrincipal": {
+      "path": "verification/registered-principal-methods/MDO4/RegisteredOnePrincipal.lean",
+      "sha256": "3f78a9a4a018bbd60af020785ba667d487e8e92177cd4c92a42b816acd2e4044"
+    },
+    "RegisteredTwoPrincipal": {
+      "path": "verification/registered-principal-methods/MDO4/RegisteredTwoPrincipal.lean",
+      "sha256": "6939a5f0a7643413bd2c6418183302209910dc61e2c1ca9eae2e5290bcf44abd"
+    }
+  }
+}

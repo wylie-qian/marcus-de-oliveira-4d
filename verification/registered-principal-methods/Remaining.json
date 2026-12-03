@@ -1,0 +1,22 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "exit": 0,
+  "seconds": 26.59,
+  "theorem": "OMA.solution",
+  "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2",
+  "source_sha256": "6e58fd4a68e9cafbd4d8342b75eeffcf871ce608168501cff821aca05522272e",
+  "kernel_sha256": "22b12d5b347f35a283dac64cea74fd7239dfb512ece511e1e4ba01bd8d01d5fc",
+  "inputs": {
+    "Remaining.lean": "91a830df79dd7593a204da040f0b99f015862d79dc43352726d7427c88446e3c"
+  },
+  "providers": {},
+  "input_paths": {
+    "Remaining.lean": "verification/expanded-original-composition/Remaining.lean"
+  },
+  "module_sources": {
+    "RegisteredOriginalComposition": {
+      "path": "verification/registered-principal-methods/MDO4/RegisteredOriginalComposition.lean",
+      "sha256": "cc25522a70cdc631d273d904a94d010ca2584f2479ed774032c0097c0e78596b"
+    }
+  }
+}

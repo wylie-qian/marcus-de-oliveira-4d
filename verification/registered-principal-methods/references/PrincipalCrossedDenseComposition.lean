@@ -1,0 +1,21 @@
+import OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1
+import OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1_H2_R1
+import MDO4.PrincipalCrossedMatching2
+import MDO4.PrincipalCrossedDenseElementary
+import MDO4.PrincipalCrossedDenseFaceBudget
+import MDO4.PrincipalCrossedProjectedCFFBudget
+import MDO4.PrincipalCrossedProjectedMixedBudget
+import MDO4.PrincipalCrossedProjectedSpecialBudget
+
+/-! Compose the exact two-principal dense hypothesis from its catalog and two other methods. -/
+private theorem denseCatalog : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1.H2 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1_H2_R1.main
+    OMA.MDO4.PrincipalCrossedDenseElementary.budget OMA.MDO4.PrincipalCrossedDenseFaceBudget.budget
+    OMA.MDO4.PrincipalCrossedProjectedCFFBudget.budget OMA.MDO4.PrincipalCrossedProjectedMixedBudget.budget
+
+theorem OMA.solution : _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1.H4 :=
+  _root_.OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1.main
+    OMA.MDO4.PrincipalCrossedMatching2.budget denseCatalog OMA.MDO4.PrincipalCrossedProjectedSpecialBudget.budget
+
+#check _root_.OMA.solution
+#print axioms _root_.OMA.solution
