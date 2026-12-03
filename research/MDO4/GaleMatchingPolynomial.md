@@ -191,7 +191,12 @@ On ten axes this coefficient vanishes identically. On axes 1, 11 and 12
 it is minus twelve times the displayed square. The thirteen physical
 directions and the constant direction form a change-of-basis matrix of
 determinant three. The exact checker tests these statements with four
-independent polynomial variables after the full matrix comparison. [Axis profiles](GaleAxisProfiles.py)
+independent polynomial variables after the full matrix comparison.
+Lean checks the 6,370 entries of the thirteen slope factorizations and
+a unit minor for each of them. Its theorem `heightCoefficient_ordinary`
+gives the displayed coefficient at every base score over any commutative
+ring. The real sign and the ten vanishing cases follow in the same file.
+The fixed build took 92.47 seconds. [Coefficient and sign theorems](GaleAxisLeading.lean) · [Axis profiles](GaleAxisProfiles.py)
 
 ## Reproduction
 
@@ -209,7 +214,7 @@ public dependencies, use the repository-pinned Lean toolchain and run
 ```sh
 python -B research/MDO4/verify.py --lean-only GaleCanonicalMatching GaleQuarticContinuity
 python -B research/MDO4/verify.py --lean-only GaleSectionValueChecks GaleCanonicalBudget
-python -B research/MDO4/verify.py --lean-only GaleAxisDegree
+python -B research/MDO4/verify.py --lean-only GaleAxisLeading
 ```
 
 The ordered coefficient lists for all 276 sections have SHA-256
