@@ -1,0 +1,3 @@
+Typed composition start 00:44:03, 24222812KiB free commit
+OMA.MDO4.SparseSectionSplitTyped.parent : OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H3_R1.H3
+'OMA.MDO4.SparseSectionSplitTyped.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
