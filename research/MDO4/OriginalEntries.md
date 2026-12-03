@@ -199,3 +199,14 @@ python -B research/MDO4/AssembleCandidate.py --conditional-budget ../mdo4-build 
 ```
 
 The official submission must import its designated reduction first and may then import Mathlib modules. Both modular entries import `MDO4.FourDimensional`. Each standalone candidate uses the required import and exact sparse coefficients. Each candidate pair stopped at the 512 KiB limit before compilation. The contact-growth part alone, assembled directly against the designated H2 reduction and Mathlib, compiled in 177.3 seconds as a 303,685-byte file (SHA-256 `cc13eb10fac99fa2af6cb53ed622053543a3cadde5f875509b08f0ea1b8e32c8`). Each standalone source must fit 512 KiB and compile within 30 minutes. [Import and size rules](../../tools/lint.py) · [Project checker](../../tools/check.sh)
+
+## Section-boundary and curve-parameter build
+
+Five-axis rows 3 and 18 use restrictions of six-axis row 4. Contact growth uses the finite injective parameter returned by curve selection. The two original modular entries resolve all 10,309 and 10,360 local constants in 410 and 413 modules. Both exact type guards pass and both `OMA.solution` axiom reports contain `propext`, `Classical.choice` and `Quot.sound`. [Face transfers](CompactFiveBase.lean) · [Curve argument](CurveContactGrowth.lean)
+
+| Original source | UTF-8 bytes | SHA-256 |
+| --- | ---: | --- |
+| Remaining H2 | 2,089,367 | `c521213abd68b5b603924474ad8312d392b8e92cde21e65bd45b2462c18696b2` |
+| Four-dimensional parent | 2,132,842 | `256988a54aff63322bd7b474c4497741b9c629bccda02d639df323d52f9c15fa` |
+
+The unmodified registry checker and submission client at `5e4a62190f81` stopped both of these files at the 512 KiB size check. A separate single-file diagnostic based on the preceding 2,104,294-byte H2 exposed failing proofs at the seven charts for principal-fiber row 0 under a local memory limit of 6,500 MB. Each recovered chart in that run had `sorryAx` in its axiom report. The independent certificate for the same row passed on its own. The complete standalone run in the site's time limit remains open. [Registry checks](../../tools/check.sh) · [Original H2](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2)
