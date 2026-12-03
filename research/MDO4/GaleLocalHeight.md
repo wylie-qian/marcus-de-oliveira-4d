@@ -88,6 +88,15 @@ coefficient-mass bound took 48.37 seconds, the all-real identity 25.61 seconds,
 and the budget and transport module 28.97 seconds, each on the pinned kernel
 with compiled imports. [Six-variable identity](GaleNumeratorSectionRow34.lean) · [Transfer from a signed section](GaleNumeratorBudget.lean) · [Budget for the section](GaleRow34Budget.lean) · [Existing projected sign](CompactCheckedProjected1.lean)
 
+Ten of the 103 residual six-axis tables have positive coefficients and
+constant one. Each of the other 93 takes a strictly negative value at one of
+eight explicit points with all six coordinates positive. All 103 have value
+one at the origin, so each of the 93 has a root on such an open ray. In
+particular, row 34 at \((4,16,4,1,16,1)\) gives \(-1{,}864{,}512\);
+its projected strict unitary budget excludes that point. These exact signs
+locate the limitation of trying to certify positivity over the entire
+orthant. [Integer checks on the original tables](GaleOrthantWitnesses.py)
+
 From the repository root, using its pinned Lean installation and Python with
 `python-flint==0.9.0`, run
 
@@ -98,5 +107,6 @@ python -B research/MDO4/verify.py --lean-only GaleOneAxis
 python -B research/MDO4/verify.py --lean-only GaleSectionWeights
 python -B research/MDO4/verify.py --lean-only GaleRow34Budget
 python -B -OO research/MDO4/GaleSectionWeights.py
+python -B -OO research/MDO4/GaleOrthantWitnesses.py
 python -B -OO research/MDO4/GaleLocalHeight.py
 ```
