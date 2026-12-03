@@ -264,6 +264,63 @@ private theorem component_value (x : Coordinates) (k : Fin 5) :
     value x (CrossedScalePolynomial.slice moving terms k.val) = (component k).value x :=
   SectionExpression.value_eq_of_check 3 _ _ (component_checked k) x
 
+private theorem face_coefficient_powers : ∀ (j : Fin 3) (t : Term 6), t ∈ coefficients 0 j →
+    t.powers 3 = 0 ∧ t.powers 5 = 0 := by decide +kernel
+
+private def faceTable : List (Term 6) := terms.filter fun t => decide (t.powers 3 = 0)
+
+private def faceExpr : Expr 6 :=
+  .add (.add (rc 0 0) (.mul (FiveChamberCertificate.coordinate 5) (rc 0 1)))
+    (.mul (FiveChamberCoordinates.power (FiveChamberCertificate.coordinate 5) 2) (rc 0 2))
+
+private theorem face_checked : SectionExpression.check 3 (.table faceTable) faceExpr = true := by decide +kernel
+
+private theorem eval_faceTable (x : Coordinates) (hx : x 3 = 0) (l : List (Term 6)) :
+    value x l = value x (l.filter fun t => decide (t.powers 3 = 0)) := by
+  induction l with
+  | nil => rfl
+  | cons t l ih =>
+    by_cases h : t.powers 3 = 0
+    · simp only [List.filter_cons,decide_eq_true h,if_true,value,ih]
+    · have hz : ∏ i, x i ^ t.powers i = 0 :=
+        Finset.prod_eq_zero (Finset.mem_univ (3 : Fin 6)) (by rw [hx,zero_pow h])
+      simp only [List.filter_cons,decide_eq_false h,Bool.false_eq_true,if_false,value,hz,mul_zero,zero_add,ih]
+
+/-- The face with the first outer crossed coordinate zero stays positive on the projected budget. -/
+theorem left_face_pos (a b c e f : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (he : 0 < e) (hf : 0 ≤ f) (h : Admissible a b c e) : 0 < value ![a,b,c,0,e,f] terms := by
+  let x : Coordinates := ![a,b,c,0,e,f]
+  let y : Coordinates := ![a,b,c,1,e,1]
+  have hy : ∀ i, 0 < y i := by
+    intro i
+    fin_cases i <;> first | exact ha | exact hb | exact hc | exact he | exact zero_lt_one
+  have hyCost : Admissible (y 0) (y 1) (y 2) (y 4) := h
+  have same (j : Fin 3) : (rc 0 j).value x = (rc 0 j).value y := by
+    change value x (coefficients 0 j) = value y (coefficients 0 j)
+    have aux (l : List (Term 6)) (hn : ∀ t ∈ l, t.powers 3 = 0 ∧ t.powers 5 = 0) :
+        value x l = value y l := by
+      induction l with
+      | nil => rfl
+      | cons t l ih =>
+        obtain ⟨h₃,h₅⟩ := hn t List.mem_cons_self
+        simp only [value, ih (fun u hu => hn u (List.mem_cons_of_mem _ hu))]
+        congr 2
+        apply Finset.prod_congr rfl
+        intro i _
+        fin_cases i <;> first | rfl | simp [h₃,h₅]
+    exact aux _ (face_coefficient_powers j)
+  have heq : value x terms = (rc 0 0).value y + f*(rc 0 1).value y + f^2*(rc 0 2).value y := by
+    have hface := SectionExpression.value_eq_of_check 3 _ _ face_checked x
+    change value x faceTable = faceExpr.value x at hface
+    rw [eval_faceTable x rfl terms]
+    change value x faceTable = _
+    rw [hface]
+    simp only [faceExpr,Expr.value,power_value,coordinate_value,show x 5 = f by rfl,same]
+  change 0 < value x terms
+  rw [heq]
+  exact add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg (q00_pos y hy hyCost)
+    (mul_nonneg hf (q01_nonneg y hy hyCost))) (mul_nonneg (sq_nonneg f) (q02_nonneg y hy hyCost))
+
 private theorem rc22_value (x : Coordinates) : (rc 2 2).value x = leading (x 0) (x 1) (x 2) (x 4) := by
   have h := SectionExpression.value_eq_of_check 2 _ _ leading_checked x
   simpa only [l_val,coordinate_value] using h
