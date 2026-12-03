@@ -1,0 +1,180 @@
+import MDO4.GaleHeightNumerator
+import MDO4.GalePackedHomogeneous
+
+/-! A degree-ten expression for the height numerator, given linear matching scores. -/
+namespace OMA.MDO4.GaleNumeratorSection
+
+open scoped BigOperators Matrix
+open GalePackedHomogeneous (Expr)
+open GaleCubicHeight (heightCoefficient slopes κ)
+open GaleFourierChart (chart actualSlope S T)
+open GaleHeightNumerator (chartNumerator halfQuadratic height chartCoefficient middle leading matchingFactor)
+open GaleIndexedQuartic (rectangleValues cells termSign termIndices)
+open GaleMatchingCoordinates (extend)
+
+variable {n d : ℕ} {R : Type*} [CommRing R]
+
+def sumCode {m : ℕ} (f : Fin m → Expr n d) : Expr n d := ((List.finRange m).map f).sum
+
+theorem eval_sumCode {m : ℕ} (f : Fin m → Expr n d) (x : Fin n → R) :
+    (sumCode f).eval x = ∑ i, (f i).eval x := by
+  simp only [sumCode, Expr.eval_listSum, List.map_map, Function.comp_apply,
+    ← List.sum_toFinset _ (List.nodup_finRange _), List.toFinset_finRange]
+
+private def rectangleCode (g : Fin 105 → Expr n 1) (j : Fin 35) : Expr n 2 :=
+  let w i := g (cells j i)
+  (w 1).mul (w 2) - (w 0).mul (w 3)
+
+private def active (j : Fin 35) : Bool :=
+  (9 ≤ j.val && j.val ≤ 14) || (19 ≤ j.val && j.val ≤ 30)
+
+private def slopeCode (g : Fin 105 → Expr n 1) (j : Fin 35) : Expr n 1 :=
+  if active j then g (cells j 0) else 0
+
+private theorem eval_rectangle (g : Fin 105 → Expr n 1) (x : Fin n → R)
+    (w : Fin 14 → R) (hg : ∀ j, (g j).eval x = extend w j) (j : Fin 35) :
+    (rectangleCode g j).eval x = rectangleValues w j := by
+  simp only [rectangleCode, rectangleValues, Expr.eval_mul, Expr.eval_sub, hg]
+
+private theorem eval_slope (g : Fin 105 → Expr n 1) (x : Fin n → R)
+    (w : Fin 14 → R) (hg : ∀ j, (g j).eval x = extend w j) (j : Fin 35) :
+    (slopeCode g j).eval x = actualSlope w j := by
+  change (if active j then g (cells j 0) else 0).eval x =
+    (if active j then extend w (cells j 0) else 0)
+  split <;> simp [hg]
+
+private def term0 (u : Fin 6 → Expr n 2) : Expr n 8 :=
+  let a := (u 0).mul (u 1)
+  let b := (u 2).mul (u 3)
+  let c := (u 4).mul (u 5)
+  let t := a-b-c
+  t.mul t - (4:ℤ) • (b.mul c)
+
+private def term1 (u : Fin 6 → Expr n 2) (v : Fin 6 → Expr n 1) : Expr n 7 :=
+  let a := (u 0).mul (u 1)
+  let b := (u 2).mul (u 3)
+  let c := (u 4).mul (u 5)
+  let m i j := (u i).mul (v j) + (v i).mul (u j)
+  (2:ℤ) • ((a-b-c).mul (m 0 1-m 2 3-m 4 5)) -
+    (4:ℤ) • ((b.mul (m 4 5)) + (m 2 3).mul c)
+
+private def coefficient0 (u : Fin 35 → Expr n 2) : Expr n 8 :=
+  sumCode fun j => termSign j • term0 (u ∘ termIndices j)
+
+private def coefficient1 (u : Fin 35 → Expr n 2) (v : Fin 35 → Expr n 1) : Expr n 7 :=
+  sumCode fun j => termSign j • term1 (u ∘ termIndices j) (v ∘ termIndices j)
+
+private theorem eval_coefficient0 (u : Fin 35 → Expr n 2) (v : Fin 35 → R) (x : Fin n → R) :
+    (coefficient0 u).eval x = heightCoefficient (fun j => (u j).eval x) v 0 := by
+  let w := fun j => (u j).eval x
+  change _ = ∑ j, (termSign j : R)*(((w (termIndices j 0)*w (termIndices j 1)-
+    w (termIndices j 2)*w (termIndices j 3)-w (termIndices j 4)*w (termIndices j 5))^2)-
+      4*(w (termIndices j 2)*w (termIndices j 3))*(w (termIndices j 4)*w (termIndices j 5)))
+  rw [coefficient0, eval_sumCode]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [term0, Expr.eval_scale, Expr.eval_mul, Expr.eval_sub, Function.comp_apply, w,
+    Int.cast_ofNat]
+  ring
+
+private theorem eval_coefficient1 (u : Fin 35 → Expr n 2) (v : Fin 35 → Expr n 1) (x : Fin n → R) :
+    (coefficient1 u v).eval x = heightCoefficient (fun j => (u j).eval x) (fun j => (v j).eval x) 1 := by
+  let c j a b := GaleQuarticHeight.pairCoefficients ((u (termIndices j a)).eval x)
+      ((v (termIndices j a)).eval x) ((u (termIndices j b)).eval x) ((v (termIndices j b)).eval x)
+  change _ = ∑ j, (termSign j : R)*GaleQuarticHeight.discriminantCoefficients (c j 0 1) (c j 2 3) (c j 4 5) 1
+  rw [coefficient1, eval_sumCode]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [term1, Expr.eval_scale, Expr.eval_mul, Expr.eval_add, Expr.eval_sub, Function.comp_apply,
+    c, GaleQuarticHeight.pairCoefficients, GaleQuarticHeight.discriminantCoefficients,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Int.cast_ofNat]
+  ring
+
+private def κCode (u : Fin 13 → Expr n 1) : Expr n 2 :=
+  (u 0).mul (u 0)+(u 0).mul (u 1)+(u 1).mul (u 1)-
+    (u 2).mul (u 2)-(u 2).mul (u 3)-(u 3).mul (u 3)
+
+private def kCode (u : Fin 13 → Expr n 1) : Expr n 2 := (4:ℤ) • κCode u
+
+private def matchingFactorCode (u : Fin 13 → Expr n 1) : Expr n 1 := (-2:ℤ) • (u 0+u 1+u 2)
+
+private def sCode (u : Fin 13 → Expr n 1) : Expr n 2 :=
+  κCode u + (3:ℤ) • ((u 0).mul (u 1)+(u 3).mul (u 2+u 3))+
+    (u 4).mul (u 4)-(u 6).mul (u 6)-(u 7).mul (u 7)+(u 9).mul (u 9)
+
+private def h₀Code (u : Fin 13 → Expr n 1) : Expr n 3 :=
+  (((u 0+u 1).mul (u 0)).mul (u 1))-(((u 2).mul (u 3)).mul (u 2+u 3))
+
+private def tCode (u : Fin 13 → Expr n 1) : Expr n 3 :=
+  let a := u 0
+  let b := u 1
+  let c := u 2
+  let d := u 3
+  let term (p : Expr n 1) (i : Fin 13) := p.mul ((u i).mul (u i))
+  (3:ℤ) • h₀Code u + term (a-c) 4 + term (b-d) 5 + term ((-1:ℤ) • a-b+c+d) 6 +
+    term ((-1:ℤ) • a-b-d) 7 + term (a+c+d) 8 + term (b-c) 9 + term (b+c+d) 10 +
+    term ((-1:ℤ) • a-b-c) 11 + term (a-d) 12
+
+private def hCode (u : Fin 13 → Expr n 1) : Expr n 3 :=
+  let det := (u 4).mul ((u 8).mul (u 12)-(u 9).mul (u 11))-
+    (u 5).mul ((u 7).mul (u 12)-(u 9).mul (u 10))+(u 6).mul ((u 7).mul (u 11)-(u 8).mul (u 10))
+  (4:ℤ) • det + (4:ℤ) • h₀Code u - (2:ℤ) • tCode u
+
+private def dCode (u : Fin 13 → Expr n 1) : Expr n 4 :=
+  (24:ℤ) • ((kCode u).mul (sCode u)) - (48:ℤ) • ((matchingFactorCode u).mul (tCode u))
+
+private def eCode (u : Fin 13 → Expr n 1) : Expr n 1 := (-24:ℤ) • matchingFactorCode u
+
+private theorem eval_kCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (kCode u).eval x = halfQuadratic (fun i => (u i).eval x) := by
+  simp only [kCode, κCode, halfQuadratic, κ, Expr.eval_scale, Expr.eval_mul, Expr.eval_add,
+    Expr.eval_sub, Int.cast_ofNat, pow_two]
+
+private theorem eval_matchingFactorCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (matchingFactorCode u).eval x = matchingFactor (fun i => (u i).eval x) := by
+  simp [matchingFactorCode, matchingFactor]
+
+private theorem eval_sCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (sCode u).eval x = S (fun i => (u i).eval x) := by
+  simp only [sCode, κCode, S, κ, Expr.eval_scale, Expr.eval_mul, Expr.eval_add, Expr.eval_sub,
+    Int.cast_ofNat, pow_two]
+
+private theorem eval_tCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (tCode u).eval x = T (fun i => (u i).eval x) := by
+  simp [tCode, h₀Code, T, pow_two]
+
+private theorem eval_hCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (hCode u).eval x = height (fun i => (u i).eval x) := by
+  simp [hCode, h₀Code, height, eval_tCode]
+
+private theorem eval_dCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (dCode u).eval x = middle (fun i => (u i).eval x) := by
+  simp only [dCode, middle, Expr.eval_scale, Expr.eval_mul, Expr.eval_sub, Int.cast_ofNat,
+    eval_kCode, eval_matchingFactorCode, eval_sCode, eval_tCode]
+  ring
+
+private theorem eval_eCode (u : Fin 13 → Expr n 1) (x : Fin n → R) :
+    (eCode u).eval x = leading (fun i => (u i).eval x) := by
+  simp [eCode, leading, eval_matchingFactorCode]
+
+/-- The numerator circuit uses linear Fourier parameters and their extended matching scores. -/
+def numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) : Expr n 10 :=
+  let a := coefficient0 (rectangleCode m)
+  let b := coefficient1 (rectangleCode m) (slopeCode m)
+  let h := hCode u
+  let h₂ := h.mul h
+  (kCode u).mul a + h.mul b + h₂.mul (dCode u) + (h₂.mul h).mul (eCode u)
+
+theorem eval_numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) (x : Fin n → R)
+    (hm : ∀ j, (m j).eval x = extend (chart (fun i => (u i).eval x)) j) :
+    (numeratorCode u m).eval x = chartNumerator (fun i => (u i).eval x) := by
+  let v := fun i => (u i).eval x
+  have hv : (fun j => (slopeCode m j).eval x) = slopes (v 0) (v 1) (v 2) (v 3) := by
+    funext j
+    rw [eval_slope m x (chart v) hm, GaleFourierChart.actualSlope_chart]
+  simp only [numeratorCode, Expr.eval_add, Expr.eval_mul, eval_kCode, eval_hCode, eval_dCode,
+    eval_eCode, eval_coefficient0 (rectangleCode m) (slopes (v 0) (v 1) (v 2) (v 3)) x,
+    eval_coefficient1, funext (eval_rectangle m x (chart v) hm), hv, v, chartNumerator,
+    chartCoefficient, pow_succ, pow_zero, one_mul]
+
+end OMA.MDO4.GaleNumeratorSection
