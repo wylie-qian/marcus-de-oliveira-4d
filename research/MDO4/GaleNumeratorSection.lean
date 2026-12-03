@@ -89,13 +89,35 @@ private theorem extend_cast (g : Fin 14 → ℤ) (m : Fin 105) :
     ((extend g m : ℤ) : R) = extend (fun i => (g i : R)) m := by
   simp [extend, Int.cast_sum, Int.cast_mul]
 
+-- Each nibble records a Fourier coefficient increased by eight.
+private def parameterRows : Array ℕ := #[
+  0x86666668888ccc, 0xecccccc8888666, 0x8cc666688886c6, 0x86666cc8888c66,
+  0xe888888bbbb8e8, 0x888882eb55b888, 0x888888855bb888, 0x8888888b55b888,
+  0xe888888bbbb88e, 0x82e88885b5b888, 0x8882e8855bb888, 0x88888885b5b888,
+  0xe888888bbbbe88]
+
+private def parameterCoefficient (j : Fin 13) (a : Fin 14) : ℤ :=
+  (((parameterRows[j.val]! >>> (4*a.val)) % 16 : ℕ) : ℤ)-8
+
+private theorem parameterCoefficient_eq (j : Fin 13) (a : Fin 14) :
+    parameterCoefficient j a = parametersTimesTwelve (basis a) j := by
+  revert a
+  fin_cases j <;> decide +kernel
+
+private def constantRow : Fin 14 → ℤ :=
+  open scoped Matrix in ![2,2,2,3,3,3,3,2,2,2,2,2,2,6]
+
+private theorem constantRow_eq (a : Fin 14) : constantRow a = constantTimesTwelve (basis a) := by
+  revert a
+  decide +kernel
+
 def parameterCode (axes : Fin s → Fin 13) (j : Fin 13) : Expr (s+1) 1 :=
-  affineCode axes (fun a => parametersTimesTwelve (basis a) j)
+  affineCode axes (parameterCoefficient j)
 
 theorem eval_parameterCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (j : Fin 13) :
     (parameterCode axes j).eval x = parametersTimesTwelve (homogeneousGap axes x) j :=
   eval_affineCode axes _ x ((LinearMap.proj j).comp parametersLinear)
-    (fun _ => parameters_cast _ _)
+    (fun a => by rw [parameterCoefficient_eq]; exact parameters_cast (basis a) j)
 
 private def sourceCoefficient (m : Fin 105) (a : Fin 14) : ℤ :=
   let r := cachedRows[m.val]!
@@ -120,7 +142,7 @@ private theorem sourceCoefficient_eq (m : Fin 105) (a : Fin 14) :
       GaleEvaluationCorrect.ordinary_matching j m
 
 private def centeredCoefficient (m : Fin 105) (a : Fin 14) : ℤ :=
-  12 * sourceCoefficient m a - constantTimesTwelve (basis a) * rowHeight cachedRows[m.val]!
+  12 * sourceCoefficient m a - constantRow a * rowHeight cachedRows[m.val]!
 
 private theorem centeredCoefficient_eq (m : Fin 105) (a : Fin 14) :
     centeredCoefficient m a = extend (chart (parametersTimesTwelve (basis a))) m := by
@@ -129,7 +151,7 @@ private theorem centeredCoefficient_eq (m : Fin 105) (a : Fin 14) :
     funext j
     simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ones, mul_one]
     linarith only [GaleFourierChart.recover_timesTwelve g j]
-  rw [centeredCoefficient, sourceCoefficient_eq, (source_header m).2]
+  rw [centeredCoefficient, sourceCoefficient_eq, constantRow_eq, (source_header m).2]
   change _ = extend (chart (parametersTimesTwelve g)) m
   rw [he]
   change _ = extendLinear m ((12:ℤ) • g-constantTimesTwelve g • ones)
