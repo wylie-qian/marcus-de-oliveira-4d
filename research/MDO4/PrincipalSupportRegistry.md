@@ -58,3 +58,17 @@ On closed section 61, projecting onto coordinates with labels 0, 3, 4, 9 and 10 
 Section 48 uses four face factors on four or five coordinates. The two longer factors have 43 and 224 terms. Their certificates multiply each factor by a polynomial with positive constant and nonnegative coefficients. Expanding the products leaves 27 and 363 positive coefficients, respectively, after subtracting the signed unitary inequalities. Each of the two shorter factors follows from one projected crossed-block inequality. The section 48 identity combines the four factors, squares and merged singleton costs. At scale 96 its remainder has 706 positive coefficients. This proves the closed budget on all subsets of its six axes. [Lower-dimensional identities](OnePrincipalClosedLowerFactors.lean) · [Section 48](OnePrincipalClosedFaces48.lean)
 
 Section 57 combines 28 projected factors, squares and unitary cost inequalities into 45 terms. Every term uses one factor or a product of two, weighted by a polynomial with nonnegative coefficients. Scaling the signed polynomial by 9,500,969,520,000 leaves 485 positive coefficients after subtracting those terms. The five-coordinate factor shared with section 61 is the only five-coordinate face factor needed here. The resulting strict sign proves the budget on every face of section 57. [Section 57 identity and budget](OnePrincipalClosedDisjoint57.lean)
+
+## Elementary cost certificates for sections 43 and 75
+
+Write $a,b,c,d,e$ for the coordinates on the axes $(0,3,5,9,10)$. On the strict unitary budget, the two quantities
+
+\[
+L=b+d-abd,\qquad R=c+e-ace
+\]
+
+are nonnegative, and $G=(1+d)(1+e)+a(1-de)$ is positive. The first two inequalities are the two relabelings of `dcf_nonneg`, and the third is `dff_pos`. The five variables are coordinates for a four-dimensional unitary matrix. [Unitary cost bounds](FiveChamberGenerators.lean)
+
+For the signed section polynomial $q_{43}$, the certificate expresses $2q_{43}$ as nonnegative polynomial multiples of $(d-e)^2,L,R,G,LG,RG$, plus a remainder with 134 positive coefficients. The multiplier of $G$ has constant term 2. This gives the strict sign of $q_{43}$ on the entire nonnegative orthant satisfying the unitary budget, including its boundary. [Section 43](PrincipalFiveElementary43.lean)
+
+On the axes $(0,3,5,9,10,11)$ of section 75, write $z$ for the last coordinate. For $a\ge z$ substitute $a=(a-z)+z$. The certificate for $4q_{75}$ uses squared differences and elementary unitary inequalities, including products of two such inequalities. Its remainder has 424 positive coefficients. For $z\ge a$ substitute $z=(z-a)+a$. On this order the certificate for $2q_{75}$ has 413 positive remainder coefficients and uses only single generators. Both comparisons cover equality. The checked numerator identity then gives the original full-support inequality for code 4750. [Section 75](PrincipalMiddleElementary75.lean)
