@@ -9,15 +9,18 @@ structure Level where
   width : ℕ
   chunks : Array ℕ
 
-private def child (level : Level) (node digit : ℕ) : ℕ :=
+/-- Read one of the four child pointers of a packed internal node. -/
+def child (level : Level) (node digit : ℕ) : ℕ :=
   let index := 4 * (node - 1) + digit
   let chunk := level.chunks[index / 32]?.getD 0
   (chunk >>> (level.width * (index % 32))) % (2 ^ level.width)
 
-private def coefficient (node : ℕ) : ℤ :=
+/-- Read a signed coefficient from a leaf pointer. -/
+def coefficient (node : ℕ) : ℤ :=
   if node % 2 = 0 then (node / 2 : ℕ) else -((node / 2 : ℕ) : ℤ)
 
-private def collect {s : ℕ} (levels : Array Level) :
+/-- Decode a subtree at the supplied exponent address and prepend its terms to the tail. -/
+def collect {s : ℕ} (levels : Array Level) :
     ℕ → ℕ → ℕ → List (Term s) → List (Term s)
   | 0, node, address, tail =>
     if node = 0 then tail else
