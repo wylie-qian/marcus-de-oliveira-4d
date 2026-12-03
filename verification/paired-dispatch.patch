@@ -1,0 +1,28 @@
+--- a/research/MDO4/SixVerifiedBudgets.lean
++++ b/research/MDO4/SixVerifiedBudgets.lean
+@@ -1,8 +1,8 @@
+ import MDO4.EightMaximizers
+ import MDO4.RectangleBudgetCover
+-import MDO4.MixedSingleton
++import MDO4.PairedMixedSingleton
+ import MDO4.MixedPrincipal
+-import MDO4.PureSixCycles
++import MDO4.PairedPureCycles
+ import MDO4.TwoPrincipalCycles
+ import MDO4.PairedPrincipalBudget
+ import MDO4.TwoPrincipalTriangle
+@@ -61,10 +61,10 @@
+     exact he ▸ MixedPrincipal.budgetOn
+   · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
+     exact he ▸ CompactTail96.budgetOn
+-  · have he : activeSet (axes 101) = MixedSingleton.support := by decide +kernel
+-    exact he ▸ MixedSingleton.budgetOn
+-  · have he : activeSet (axes 102) = PureSixCycles.support := by decide +kernel
+-    exact he ▸ PureSixCycles.budgetOn
++  · have he : activeSet (axes 101) = PairedMixedSingleton.support := by decide +kernel
++    exact he ▸ PairedMixedSingleton.budgetOn
++  · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
++    exact he ▸ PairedPureCycles.budgetOn
+ 
+ def cases : Finset (Fin 103) := SixMixedBudget.cases ∪ regularRows ∪ interiorRows ∪ spectralRows
+ 

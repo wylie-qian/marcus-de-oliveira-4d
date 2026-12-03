@@ -1,0 +1,4 @@
+oma: no lease file for DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1; sending the pull request anyway
+REJECTED: lint: file larger than 512 KiB
+
+oma: check does not pass; fix the file first (or release the problem)
