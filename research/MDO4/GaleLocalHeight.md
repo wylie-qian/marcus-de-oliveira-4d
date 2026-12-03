@@ -60,6 +60,21 @@ nonnegative vector with at most one positive coordinate. Checking all thirteen
 identities in the pinned Lean kernel took 123.1 seconds with the dependencies
 already built. [All-axis proof](GaleOneAxis.lean)
 
+For six physical coordinates and one homogenizing coordinate, four integer
+weight rows isolate all 8,008 degree-ten monomials. A monomial is isolated in
+a row when its weighted exponent differs from that of every other monomial.
+The numbers still needing a row are 1,223, 158, 16 and 0 after the four
+successive projections. The largest weight is 2,500, and each row gives the
+homogenizing variable weight zero. Lean computes both the occupied exponents
+and the exponents attained more than once. Adding a variable of weight
+\(v\) at degree \(d\) joins the previous degree-\(d\) set with the
+current degree-\((d-1)\) set shifted by \(v\); their intersection contributes
+to the repeated exponents. The fixed kernel checked the counting theorem in
+25.62 seconds and all four weight rows together in 32.22 seconds. Comparing
+two degree-ten expressions at these four encoded points, with the checked
+coefficient-mass bound, proves equality at every real point. Each particular
+section still needs those integer comparisons. [Counting proof](GaleWeightCounts.lean) · [Four weight rows](GaleSectionWeights.lean) · [Independent count](GaleSectionWeights.py)
+
 From the repository root, using its pinned Lean installation and Python with
 `python-flint==0.9.0`, run
 
@@ -67,5 +82,7 @@ From the repository root, using its pinned Lean installation and Python with
 python -B research/MDO4/verify.py --lean-only GaleLocalHeight
 python -B research/MDO4/verify.py --lean-only GaleSectionCircuit
 python -B research/MDO4/verify.py --lean-only GaleOneAxis
+python -B research/MDO4/verify.py --lean-only GaleSectionWeights
+python -B -OO research/MDO4/GaleSectionWeights.py
 python -B -OO research/MDO4/GaleLocalHeight.py
 ```
