@@ -113,6 +113,11 @@ theorem eval_eq_of_shifted_family {m n d : ℕ} {R : Type*} [CommRing R]
     (h : ∀ j, checkShifted (w j) bits p q = true) (x : Fin n → R) : p.eval x = q.eval x :=
   eval_eq_of_isolating_checks hs _ _ _ (fun j => check_of_shifted _ _ _ _ (h j)) x
 
+theorem eval_eq_of_shifted_subset_checks {m n d : ℕ} {R : Type*} [CommRing R]
+    {w : Fin m → Fin n → ℕ} (hs : SeparatesSubsets w d) (bits : ℕ) (p q : Expr n d)
+    (h : ∀ j, checkShifted (w j) bits p q = true) (x : Fin n → R) : p.eval x = q.eval x :=
+  eval_eq_of_subset_checks hs _ _ _ (fun j => check_of_shifted _ _ _ _ (h j)) x
+
 private def repeatedKeys (seen repeated : ℕ) : List ℕ → ℕ
   | [] => repeated
   | k :: ks => repeatedKeys (seen ||| (1 <<< k))
@@ -147,6 +152,18 @@ private theorem unique_preimage {α : Type*} (f : α → ℕ) (l : List α) (a c
 
 def repeatedAt {n : ℕ} (w : Fin n → ℕ) (d : ℕ) : ℕ :=
   repeatedKeys 0 0 ((sortedWords n d).map (wordIndex w))
+
+/-- The set bits mark keys that occur at least twice in the given list. -/
+def listRepeated (xs : List ℕ) : ℕ := repeatedKeys 0 0 xs
+
+theorem listRepeated_of_collision {α : Type*} (key : α → ℕ) (xs : List α) {a b : α}
+    (ha : a ∈ xs) (hb : b ∈ xs) (hne : b ≠ a) (he : key b = key a) :
+    (listRepeated (xs.map key)).testBit (key a) = true := by
+  cases hbit : (listRepeated (xs.map key)).testBit (key a) with
+  | true => rfl
+  | false =>
+    have hc := (clear_key _ _ _ _ hbit).2
+    exact False.elim (hne (unique_preimage key xs a b ha hb he (by simpa using hc)))
 
 /-- Each sorted monomial has an isolated key under one of the supplied projections. -/
 def coversWith {m n : ℕ} (w : Fin m → Fin n → ℕ) (d : ℕ) (masks : Fin m → ℕ) : Bool :=

@@ -342,4 +342,73 @@ theorem eval_eq_of_isolating_checks {m : ℕ} {w : Fin m → Fin n → ℕ}
   rw [← coeff_isolated (w j) t.word p hj, ← coeff_isolated (w j) t.word q hj,
     poly_eq_of_check _ b _ _ (h j)]
 
+/-- Equal projected exponents give singleton buckets on every nonempty monomial subset. -/
+def SeparatesSubsets {m : ℕ} (w : Fin m → Fin n → ℕ) (d : ℕ) : Prop :=
+  ∀ S : Finset (Multiset (Fin n)), (∀ l ∈ S, l.card=d) → S.Nonempty →
+    ∃ l ∈ S, ∃ j, ∀ u ∈ S, (u.map (w j)).sum = (l.map (w j)).sum → u=l
+
+private theorem weighted_buckets (f : Multiset (Fin n) → ℤ) (s : Finset (Multiset (Fin n)))
+    (ts : List (Term n)) (hs : ∀ t ∈ ts, (t.word : Multiset (Fin n)) ∈ s) :
+    sumTerms (fun t => t.coefficient*f t.word) ts = ∑ l ∈ s, bucket l ts*f l := by
+  classical
+  induction ts with
+  | nil => simp [bucket, sumTerms]
+  | cons t ts ih =>
+    have ht := hs t List.mem_cons_self
+    have hrest := ih (fun u hu => hs u (List.mem_cons_of_mem _ hu))
+    simp only [bucket, sumTerms, List.map_cons, List.sum_cons, add_mul, Finset.sum_add_distrib] at hrest ⊢
+    rw [← hrest]
+    simp [ite_mul, ht]
+
+private theorem coeff_buckets (w : Fin n → ℕ) (e : Expr n d) (k : ℕ) (s : Finset (Multiset (Fin n)))
+    (hs : ∀ t ∈ terms e, (t.word : Multiset (Fin n)) ∈ s) :
+    (poly w e).coeff k =
+      ∑ l ∈ s, bucket l (terms e)*(if (l.map w).sum=k then 1 else 0) := by
+  rw [coeff_poly, ← weighted_buckets _ s _ hs]
+  apply congrArg (fun f : Term n → ℤ => sumTerms f (terms e))
+  funext t
+  change (if wordIndex w t.word=k then t.coefficient else 0) =
+    t.coefficient*(if wordIndex w t.word=k then 1 else 0)
+  by_cases hk : wordIndex w t.word=k <;> simp [hk]
+
+/-- Comparisons at projected powers also suffice when collisions disappear successively. -/
+theorem eval_eq_of_subset_checks {m : ℕ} {w : Fin m → Fin n → ℕ}
+    (hs : SeparatesSubsets w d) (b : ℤ) (p q : Expr n d)
+    (h : ∀ j, check (w j) b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
+  classical
+  let s := ((terms p ++ terms q).map fun t => (t.word : Multiset (Fin n))).toFinset
+  have hp (t : Term n) (ht : t ∈ terms p) : (t.word : Multiset (Fin n)) ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_left _ ht,rfl⟩)
+  have hq (t : Term n) (ht : t ∈ terms q) : (t.word : Multiset (Fin n)) ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_right _ ht,rfl⟩)
+  let diff (l : Multiset (Fin n)) := bucket l (terms p)-bucket l (terms q)
+  have cz (j : Fin m) (k : ℕ) :
+      (∑ l ∈ s, diff l*(if (l.map (w j)).sum=k then 1 else 0)) = 0 := by
+    simp only [diff, sub_mul, Finset.sum_sub_distrib, ← coeff_buckets _ _ _ s hp,
+      ← coeff_buckets _ _ _ s hq, poly_eq_of_check _ b _ _ (h j), sub_self]
+  have eq (l : Multiset (Fin n)) (hl : l ∈ s) : diff l = 0 := by
+    by_contra ne
+    let bad := s.filter fun u => diff u ≠ 0
+    have hd (u : Multiset (Fin n)) (hu : u ∈ bad) : u.card=d := by
+      have hm := (Finset.mem_filter.mp hu).1
+      obtain ⟨t,ht,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hm)
+      exact (List.mem_append.mp ht).elim (word_length p t) (word_length q t)
+    obtain ⟨v,hv,j,hiso⟩ := hs bad hd ⟨l,Finset.mem_filter.mpr ⟨hl,ne⟩⟩
+    have hv' := Finset.mem_filter.mp hv
+    have z := cz j (v.map (w j)).sum
+    rw [Finset.sum_eq_single v] at z
+    · exact hv'.2 (by simpa only [if_true, mul_one] using z)
+    · intro u hu hne
+      by_cases hb : diff u = 0
+      · simp [hb]
+      · have hk : (u.map (w j)).sum ≠ (v.map (w j)).sum :=
+          fun hkey => hne (hiso u (Finset.mem_filter.mpr ⟨hu,hb⟩) hkey)
+        simp [hk]
+    · exact fun hn => False.elim (hn hv'.1)
+  rw [← eval_terms, ← eval_terms, eval_buckets x s _ hp, eval_buckets x s _ hq]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [show bucket l (terms p) = bucket l (terms q) from sub_eq_zero.mp (eq l hl)]
+
+
 end OMA.MDO4.GalePackedHomogeneous
