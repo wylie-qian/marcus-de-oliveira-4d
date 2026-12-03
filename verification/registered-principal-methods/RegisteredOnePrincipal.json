@@ -1,0 +1,456 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "exit": 0,
+  "seconds": 27.92,
+  "theorem": "OMA.MDO4.RegisteredOnePrincipal.parent",
+  "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1.H2",
+  "source_sha256": "3f78a9a4a018bbd60af020785ba667d487e8e92177cd4c92a42b816acd2e4044",
+  "kernel_sha256": "967d2268922f5b1067d892f93331259ec9aa00920ebee523ce8096634dcb7946",
+  "inputs": {
+    "RegistryOneClosed": "db7467e2e4042dfa0344a672b634a4796f6fed24ea97164940c87ce72becce79",
+    "RegistryOneMiddle": "d11c78029be6c4833a02eda0a905e5247dc4931941f19d0bd5563d6d9e96a576",
+    "RegistryOneDense": "de1d70aed6bc3be9dc7d7b9f78735e6a54a91efb0c6d0fd82032d0d5a6456ca6",
+    "ExpandedOriginalComposition.lean": "53e8d338ee9c4ba62ccd581b6a6748a07d0f248cfba18cd1e24582afefd465f2"
+  },
+  "providers": {},
+  "input_paths": {
+    "RegistryOneClosed": "verification/registered-principal-methods/MDO4/RegistryOneClosed.lean",
+    "RegistryOneMiddle": "verification/registered-principal-methods/MDO4/RegistryOneMiddle.lean",
+    "RegistryOneDense": "verification/registered-principal-methods/MDO4/RegistryOneDense.lean",
+    "ExpandedOriginalComposition.lean": "verification/expanded-original-composition/MDO4/ExpandedOriginalComposition.lean"
+  },
+  "module_sources": {
+    "AffineCurveDensity": {
+      "path": "research/MDO4/AffineCurveDensity.lean",
+      "sha256": "cbf0f68c1b23067d2c3ca082f6065480917d10ac9438882d9b7450714c05c973"
+    },
+    "AffinePlaneImage": {
+      "path": "research/MDO4/AffinePlaneImage.lean",
+      "sha256": "b5d5b409ddeb620f02749686f666e503cffa20ef27aec8a1f85f9684a0e90c87"
+    },
+    "BlockGapCoordinates": {
+      "path": "research/MDO4/BlockGapCoordinates.lean",
+      "sha256": "b88e1410af4cc9ea7a87eddafefa786d1a298192675d7fff19ed6c0dc7a80411"
+    },
+    "BlockGapRelabel": {
+      "path": "research/MDO4/BlockGapRelabel.lean",
+      "sha256": "4c0164f97a7bd3df1993d623d06303a73c09ea8352534db5ded80a92c86fbd3b"
+    },
+    "BudgetSymmetry": {
+      "path": "research/MDO4/BudgetSymmetry.lean",
+      "sha256": "da670607c57694ba7efbc32a7d839641a9d1de4b7189c336c73ab83ddffcd0d8"
+    },
+    "CanonicalContactNormalization": {
+      "path": "research/MDO4/CanonicalContactNormalization.lean",
+      "sha256": "018e88dff4a32fadb7ed35d830c149cd18c9b991fe407c6c90d77a0bff19f079"
+    },
+    "CanonicalMatrixBudget": {
+      "path": "research/MDO4/CanonicalMatrixBudget.lean",
+      "sha256": "c74f0b2917cdc13ca2d6dc3d671218be385ae8646862b2a6d12a6223cf3c348f"
+    },
+    "Certificate": {
+      "path": "research/MDO4/Certificate.lean",
+      "sha256": "ea63e4ac0d2747816473e07e93338abc9430ce12bd409188bd337d760bc224c5"
+    },
+    "Closure": {
+      "path": "verification/registered-principal-methods/providers/MDO4/Closure.lean",
+      "sha256": "7a30c28ba5dca30af9fdd34768707d327b7a2f3beb61bacd83378fbf90b94f8e"
+    },
+    "CompactContactCone": {
+      "path": "research/MDO4/CompactContactCone.lean",
+      "sha256": "98e70a955679c5046d427e86316d15dc6758369f7354d813c4eaf63994ffea41"
+    },
+    "CompactContactConeCertificate": {
+      "path": "research/MDO4/CompactContactConeCertificate.lean",
+      "sha256": "0c9c1c17921245bee3554ffef890686b8ffbd66f33dd18469549750a25309d18"
+    },
+    "CompactContactConeChecked": {
+      "path": "research/MDO4/CompactContactConeChecked.lean",
+      "sha256": "f0e679bfaa9223948c14a68ed8f110ddb1273394e87e3c0a1b3a0e21e8c261f5"
+    },
+    "CompactContactConeData": {
+      "path": "research/MDO4/CompactContactConeData.lean",
+      "sha256": "5546c09d05d3453aa39f25cccefeb18d1a0a08f8f56df393becd0cfdd0d29814"
+    },
+    "CompactContactConeSupport": {
+      "path": "research/MDO4/CompactContactConeSupport.lean",
+      "sha256": "e6769767f2a518ec6c59d570a2a5aac64a370675f63463e248fa8684dc052349"
+    },
+    "CompactRealMatchingSupport": {
+      "path": "research/MDO4/CompactRealMatchingSupport.lean",
+      "sha256": "eddf75bc6f4f1d771a45f3b54ab90f18cca5b82463d570adaae621162ee7f3d1"
+    },
+    "ContactContinuation": {
+      "path": "research/MDO4/ContactContinuation.lean",
+      "sha256": "26027e8c9a73e3f3f8942ee774cb501a0428922cca00abb5c1d5f4fe728f8442"
+    },
+    "ContactFiber": {
+      "path": "research/MDO4/ContactFiber.lean",
+      "sha256": "01e0527e2a09f3b22746411d6330be07263cb153e98a31ee585c65a259e43cf2"
+    },
+    "ContactGrowth": {
+      "path": "research/MDO4/ContactGrowth.lean",
+      "sha256": "ad5ff45dd46fb06862f19ef53d7b030cc18b8e7a21bc0eb22ef5c6fca5a15a74"
+    },
+    "ContactOrbitData": {
+      "path": "research/MDO4/ContactOrbitData.lean",
+      "sha256": "645d768da702330f45beb06557595a84a45e12c644a8fcccff17f1aa484dae2b"
+    },
+    "CurveContactGrowth": {
+      "path": "research/MDO4/CurveContactGrowth.lean",
+      "sha256": "aa23d747de0f3fe94453297a30731615a35dd8cce432f79c9a9a3f7f3ab221fc"
+    },
+    "DenseNodes": {
+      "path": "research/MDO4/DenseNodes.lean",
+      "sha256": "28987c6a6cd74bbc61687ac2132bc88fdba4687691b4a2e41ff6abf32873200e"
+    },
+    "FourPhase": {
+      "path": "research/MDO4/FourPhase.lean",
+      "sha256": "f9d8a46315ca72f36e87abc1b402aa587191dd9e9dc802591256bfeb5f9df9a2"
+    },
+    "FourSectionData": {
+      "path": "research/MDO4/FourSectionData.lean",
+      "sha256": "87f6445fe7a1438fd4be54427ee67f02d587b7f999d509525a7a81c7dd28cb68"
+    },
+    "GaleCanonicalBudget": {
+      "path": "research/MDO4/GaleCanonicalBudget.lean",
+      "sha256": "12167a48d2489eb07a339ea5d8a0b6b335a9257f548c3a6b83ca9b6a42350e33"
+    },
+    "GaleCanonicalMatching": {
+      "path": "research/MDO4/GaleCanonicalMatching.lean",
+      "sha256": "adb2f591debcdfca185d8d8e6787da4d7a6ed19e1522021dbc4d7c47397db627"
+    },
+    "GaleCubicHeight": {
+      "path": "research/MDO4/GaleCubicHeight.lean",
+      "sha256": "51b26a880541128db6b79abc14c728e142029b811adf7d02780642a18b2a4529"
+    },
+    "GaleCubicSum": {
+      "path": "research/MDO4/GaleCubicSum.lean",
+      "sha256": "5326a01a996a18468819d929a07f9edbe63c21690f7cb887660e5c2e896090b3"
+    },
+    "GaleEvaluationCorrect": {
+      "path": "research/MDO4/GaleEvaluationCorrect.lean",
+      "sha256": "3591c63aa812def0c8d4c85b20015abbd0bcf424db55c31c86abee68d7c59d55"
+    },
+    "GaleFourierCoordinates": {
+      "path": "research/MDO4/GaleFourierCoordinates.lean",
+      "sha256": "bd55c53e2550538f2380c0104bde14400e94a0deb8790d6cbb336c93ceeca24f"
+    },
+    "GaleFourierHeightTwo": {
+      "path": "research/MDO4/GaleFourierHeightTwo.lean",
+      "sha256": "d7832ec866363db4d093a77fb703779a5b7305cc0d79b2aa9eed2b37f94b3efa"
+    },
+    "GaleFourierPencil": {
+      "path": "research/MDO4/GaleFourierPencil.lean",
+      "sha256": "ceeee56a5549b21b6d8c3ea4022697041a01aab8efd45a4d340faaadb8f1f351"
+    },
+    "GaleFourierQuadratic": {
+      "path": "research/MDO4/GaleFourierQuadratic.lean",
+      "sha256": "fed9c1a6356df8eb7424783463488618f2192a94a24b5e1516f31e2d9b4b520c"
+    },
+    "GaleHeightNumerator": {
+      "path": "research/MDO4/GaleHeightNumerator.lean",
+      "sha256": "87620f81e4818a129ffa40d192349d9d4a79c7f02600739f17315d5704fdbd54"
+    },
+    "GaleIndexedGap": {
+      "path": "research/MDO4/GaleIndexedGap.lean",
+      "sha256": "1ab455f102162272fcc3017b961010dcf8a9e2888c53396e1fd5db9de70eeda6"
+    },
+    "GaleIndexedQuartic": {
+      "path": "research/MDO4/GaleIndexedQuartic.lean",
+      "sha256": "e7d92b57d59d3c6eeced3c4ef459ed5322c59e1348004af6a92503712c606953"
+    },
+    "GaleIntegralHeight": {
+      "path": "research/MDO4/GaleIntegralHeight.lean",
+      "sha256": "ea36a2f61302e50a7954c70ba41388318e6944723a399d2c62780808ee85dc5c"
+    },
+    "GaleMatchingCoordinates": {
+      "path": "research/MDO4/GaleMatchingCoordinates.lean",
+      "sha256": "601d1accbdec5bb22af0ac8999980cc1facbab8d2c5b76d8147ddd89831ff2b3"
+    },
+    "GaleNumeratorBudget": {
+      "path": "research/MDO4/GaleNumeratorBudget.lean",
+      "sha256": "8d76f0b3ed7fd4049d9fcc97baa47d83e8ca71e6eb3448455202cf377c731de3"
+    },
+    "GaleNumeratorSection": {
+      "path": "research/MDO4/GaleNumeratorSection.lean",
+      "sha256": "608ec39e2f00080f4009e6950a316d234c09c2183f6af633f3e112f221f6a413"
+    },
+    "GaleNumeratorSectionBridge": {
+      "path": "research/MDO4/GaleNumeratorSectionBridge.lean",
+      "sha256": "c5a3ce9bb5c959ced1105e1ab6d9e334fbe3a1a7fc9a7e8afa4485f5409ff224"
+    },
+    "GaleNumeratorSectionCheck": {
+      "path": "research/MDO4/GaleNumeratorSectionCheck.lean",
+      "sha256": "b08f052dc9ccdb8dfc3d6fe0c65dcec4b8cdd172cfac97e45f4a888f195bc0fc"
+    },
+    "GaleNumeratorSectionCircuit": {
+      "path": "research/MDO4/GaleNumeratorSectionCircuit.lean",
+      "sha256": "a8acc0915cb156e99f72f2cbee3dd3427c285ceb1bff3c5e92b196aa0af26d46"
+    },
+    "GaleNumeratorSectionFast": {
+      "path": "research/MDO4/GaleNumeratorSectionFast.lean",
+      "sha256": "515973cdcdb3007f6880d359b01cafe143bdde6891e56d506195909feb3b849b"
+    },
+    "GaleNumeratorSectionSix": {
+      "path": "research/MDO4/GaleNumeratorSectionSix.lean",
+      "sha256": "88238ccc9c85da09aba66bbaf644e2a21ba637b3a2c1dfd739e7792f922a0bcb"
+    },
+    "GaleNumeratorSectionSixPeeling": {
+      "path": "research/MDO4/GaleNumeratorSectionSixPeeling.lean",
+      "sha256": "204b962af4dd023892a2e0371f3197e5c51da86be80c6fcde38d50fd558079f5"
+    },
+    "GalePackedHomogeneous": {
+      "path": "research/MDO4/GalePackedHomogeneous.lean",
+      "sha256": "164ca434b5a6143b44bb1c4eaeeafbc2d6361d7027780a2543c5d1949ce888dc"
+    },
+    "GalePeelingCheck": {
+      "path": "research/MDO4/GalePeelingCheck.lean",
+      "sha256": "2726e2a1f89bf67ce1140b1c663024b946f65eb5b97df5fd6a72be720a2d3d11"
+    },
+    "GaleQuadraticPacked": {
+      "path": "research/MDO4/GaleQuadraticPacked.lean",
+      "sha256": "0c26214e5b232888662edcb910aac9a7752632d23916ea77c6b0562975a8ebfa"
+    },
+    "GaleQuarticContinuity": {
+      "path": "research/MDO4/GaleQuarticContinuity.lean",
+      "sha256": "9ee172aea9943d7850a2eb51cafcc5bed9ef539897ad748c004ecff83c17806f"
+    },
+    "GaleQuarticHeight": {
+      "path": "research/MDO4/GaleQuarticHeight.lean",
+      "sha256": "4ba328cf8aa3ff4079ae7640243ed3bc87a469295773e913d133a46e602de6f7"
+    },
+    "GaleScoreRectangle": {
+      "path": "research/MDO4/GaleScoreRectangle.lean",
+      "sha256": "7ed08353ed0e739143da3ff9f6e79693f688b0fff0c7ff9c0bd143314fc19f13"
+    },
+    "GaleSectionValue": {
+      "path": "research/MDO4/GaleSectionValue.lean",
+      "sha256": "03c00c18eb50e942f569e3c443a9ce4e5a825e69899363da1c64e1df49b00d72"
+    },
+    "GaleSectionWeights": {
+      "path": "research/MDO4/GaleSectionWeights.lean",
+      "sha256": "9316145e5a7bca0578fa03bc0bde26f0261ecbe9d151c9a4fa7797e655c27ce1"
+    },
+    "GaleSidon": {
+      "path": "research/MDO4/GaleSidon.lean",
+      "sha256": "6e05a753d161d0b7944e7d722eb9158f08271b7b72ff43855615bd47b0fad1e7"
+    },
+    "GaleSpectralQuartic": {
+      "path": "research/MDO4/GaleSpectralQuartic.lean",
+      "sha256": "0e721402992a77eecd53d9612296b208981c2545be2b9a05f84395afbce92fe7"
+    },
+    "GaleVolumeQuartic": {
+      "path": "research/MDO4/GaleVolumeQuartic.lean",
+      "sha256": "b27bc5222c54a5bb73dccabeaf537d66ca9125f903da00822df47e99c44a8825"
+    },
+    "GaleWeightCheck": {
+      "path": "research/MDO4/GaleWeightCheck.lean",
+      "sha256": "6eff8b74308692dc0e485b6ab953dd38fa8ae8f9ac4ccbf7f48ca93a8719ce1d"
+    },
+    "GaleWeightCounts": {
+      "path": "research/MDO4/GaleWeightCounts.lean",
+      "sha256": "ae3837e3eae55a52d087c00fd64f6edd4f719412073826c3711902e782c69d4d"
+    },
+    "GaleWeightedRectangles": {
+      "path": "research/MDO4/GaleWeightedRectangles.lean",
+      "sha256": "71ac9eef9931cd3a9dca025681073fcad179d7f3c7cd1585978cf4c8d54e367f"
+    },
+    "HalfPlaneLimit": {
+      "path": "research/MDO4/HalfPlaneLimit.lean",
+      "sha256": "00f1ce270b86c34f50684e3b36d0fe50cee09fe160d304f4edce613595e61b0a"
+    },
+    "HalfPlanePick": {
+      "path": "research/MDO4/HalfPlanePick.lean",
+      "sha256": "6a746281630cf9656c49e5e770f8d9dd8cd69360cabab38acbc53ccd1878ba21"
+    },
+    "IsoclinicGlobal": {
+      "path": "research/MDO4/IsoclinicGlobal.lean",
+      "sha256": "0d14f90147769553282111eec01dc73e5d5326653ec4bfba308828888acc7178"
+    },
+    "KroneckerCertificate": {
+      "path": "research/MDO4/KroneckerCertificate.lean",
+      "sha256": "662f07bfb6c6bdbba1666aca5246ff4f5b256537b72db8ff4d4bb063c4106ebb"
+    },
+    "LiftedBlocks": {
+      "path": "research/MDO4/LiftedBlocks.lean",
+      "sha256": "90c8282ee7d54f798b03276a5a411ef324d99d6cc4c181796ea8145fd8890f3f"
+    },
+    "MatchingDetCertificate": {
+      "path": "research/MDO4/MatchingDetCertificate.lean",
+      "sha256": "122706bf455b8d76016fc7f539ca4064013a14be05d33517ac865659f4f2c9f6"
+    },
+    "MergedH1": {
+      "path": "verification/registered-principal-methods/providers/MDO4/MergedH1.lean",
+      "sha256": "a386e1f8203753e68734d511548e5d5ba56766d30d658263cc7cff5e0008d18b"
+    },
+    "PairMarginal": {
+      "path": "research/MDO4/PairMarginal.lean",
+      "sha256": "4591a5a1313fe256eadef45259deacbf6ae1e48360b6f5d98ede570330959014"
+    },
+    "PairedMatchingDiscriminant": {
+      "path": "research/MDO4/PairedMatchingDiscriminant.lean",
+      "sha256": "98c22db748b9cc14c022b38a726c238851f62c6ede85aba99e4261750d0e9050"
+    },
+    "PhaseMinor": {
+      "path": "research/MDO4/PhaseMinor.lean",
+      "sha256": "25904d82f97bf9569fcf208048c8bedb3f003a683ef5a0a39462075a8ba03c0c"
+    },
+    "PolynomialBounds": {
+      "path": "research/MDO4/PolynomialBounds.lean",
+      "sha256": "456c8f5b321b9ef7b3656e81d74caf5a5be0923ed8ffc64bfed260e825fee51d"
+    },
+    "PrincipalBudget": {
+      "path": "research/MDO4/PrincipalBudget.lean",
+      "sha256": "a07fb860a1eae00f1e54dd88582e1f10b0c2411ee95341486327ca819fad9054"
+    },
+    "PrincipalCrossed1": {
+      "path": "research/MDO4/PrincipalCrossed1.lean",
+      "sha256": "746d8065f12547c6500d15fa5b36877a7f5295d2e584303da00e42d189689336"
+    },
+    "PrincipalCrossedCover": {
+      "path": "research/MDO4/PrincipalCrossedCover.lean",
+      "sha256": "90defa29772972e525bfba83affe6f70332a427ad4dfd15ebbf70fd5c0681e0d"
+    },
+    "PrincipalFewNoCrossed": {
+      "path": "research/MDO4/PrincipalFewNoCrossed.lean",
+      "sha256": "5bbe4fddb16bdfe5fc6a408b9fb8e0581b7d34543d2e889a4602d2739034da7b"
+    },
+    "PrincipalPairClosed": {
+      "path": "research/MDO4/PrincipalPairClosed.lean",
+      "sha256": "e10a5c206a41d4e67e73082bb5aae8d3e7abf4baee316d93a1c3732ea4efb237"
+    },
+    "PrincipalSectionPositivity": {
+      "path": "research/MDO4/PrincipalSectionPositivity.lean",
+      "sha256": "6698ce7d6cd38578bcf7ed5f446e230be449e56b9593c2f6e6edc08c2dccb327"
+    },
+    "ProductCone": {
+      "path": "research/MDO4/ProductCone.lean",
+      "sha256": "1b45a33d665fa0be3cf7ba52132db6933c14cabc1fb073b53fae0c20e0808bbd"
+    },
+    "QuaternionCover": {
+      "path": "research/MDO4/QuaternionCover.lean",
+      "sha256": "645a84fb87b1a0427632cd9b6e66c07bee3e32dc888abdfdb47b4839baccc128"
+    },
+    "RankTwoSupport": {
+      "path": "research/MDO4/RankTwoSupport.lean",
+      "sha256": "c919a3c2feb04e27a339e91cb5b006e77ee66da2f2e97ae128d900b7051b5ab7"
+    },
+    "RealEndpoints": {
+      "path": "research/MDO4/RealEndpoints.lean",
+      "sha256": "c196d6f8c8cb24be58239b2b85e46b816a8aca1fc4c514c8e2e8fd636160a2b9"
+    },
+    "RealReduction": {
+      "path": "research/MDO4/RealReduction.lean",
+      "sha256": "efc76d9239bae7596d2e9790dc8d5387170fed338d3dbdeda5c93d0509691152"
+    },
+    "RealSupport": {
+      "path": "research/MDO4/RealSupport.lean",
+      "sha256": "2db5b9421864c1c5bab6bffa3a410ed9ed7f76ce8dfec7a69072e28a050472ce"
+    },
+    "RelaxedOrdersData": {
+      "path": "research/MDO4/RelaxedOrdersData.lean",
+      "sha256": "e234839e270abec44707ecb2951be5685977ee991c5a13038e79265795c460a9"
+    },
+    "Repeated": {
+      "path": "research/MDO4/Repeated.lean",
+      "sha256": "5b772a1ffcde41a33da91b4159f29202041ac77f2c122a0715b9f62f7a4dc374"
+    },
+    "RootDensity": {
+      "path": "research/MDO4/RootDensity.lean",
+      "sha256": "7463bbf64c8dfe99b21c7aa9372420f39e85bb9a02c1f6fcac169540ad57ab0f"
+    },
+    "SectionBudget": {
+      "path": "research/MDO4/SectionBudget.lean",
+      "sha256": "f7d86726b3b5724beb7340dd2561f1fe93c19720763c630d1f7dd576102637a5"
+    },
+    "SectionFactorBudget": {
+      "path": "research/MDO4/SectionFactorBudget.lean",
+      "sha256": "a52c37831e3a66053eb3b78fa23de3e2f330225621fc2b755932df0c344bf6ee"
+    },
+    "SectionFactorization": {
+      "path": "research/MDO4/SectionFactorization.lean",
+      "sha256": "d2d2f6b96eb27b6b238cb019a19efe702d1b430a1eed491a37049925f92164ec"
+    },
+    "SectionPolynomial": {
+      "path": "research/MDO4/SectionPolynomial.lean",
+      "sha256": "ec94ebe287bda83f73762f373e771eee4bc313ccdcd79b87ebbb750b2c542a37"
+    },
+    "SevenContactTarget": {
+      "path": "research/MDO4/SevenContactTarget.lean",
+      "sha256": "334e259c2b45efe270d9ed46292232c647a3cd587535788667799de9b66017f5"
+    },
+    "SixSectionData": {
+      "path": "research/MDO4/SixSectionData.lean",
+      "sha256": "d8c5b7f9a475497b5c13426ebf1575050180383f6ba7d9d07a3398e4de07641c"
+    },
+    "SpectralBoundary": {
+      "path": "research/MDO4/SpectralBoundary.lean",
+      "sha256": "2bd88c11b9bcf4077a308650e1c313b9b06521490bb1a9b22aca4a8ac3502b84"
+    },
+    "SpectralCoefficientBound": {
+      "path": "research/MDO4/SpectralCoefficientBound.lean",
+      "sha256": "f8b563edc2767ac4614b12fb6192a39af5db18efd5ffe5590a755e12929e948c"
+    },
+    "SpectralContact": {
+      "path": "research/MDO4/SpectralContact.lean",
+      "sha256": "b874170e6f074f306de2437fcde3e9a1c4ded121739186a3d8e30dc02da2c92f"
+    },
+    "SpectralCubic": {
+      "path": "research/MDO4/SpectralCubic.lean",
+      "sha256": "97c6a7fdec9540e889a31d7a2cc2fa55cf431633970aec6f01f677bd6878dad9"
+    },
+    "SpectralEliminant": {
+      "path": "research/MDO4/SpectralEliminant.lean",
+      "sha256": "7dc8c4ea9addef39a9c118cf600933c33a01ff9162ecdbc801d8452abd03a9d2"
+    },
+    "SpectralEliminantContinuity": {
+      "path": "research/MDO4/SpectralEliminantContinuity.lean",
+      "sha256": "42ff44143bb0b0bf296626436e66248fdfc86d816822f90802f3285b7d61c4b9"
+    },
+    "SpectralFace": {
+      "path": "research/MDO4/SpectralFace.lean",
+      "sha256": "e5da63f1497d7b470220b13439d794d34f50f29a8aa21ca5751d423d1a7e569c"
+    },
+    "SpectralGeneric": {
+      "path": "research/MDO4/SpectralGeneric.lean",
+      "sha256": "7a3c496957f408de1d8600f959ef20618c5971f21086de034c359d8b1d2dc5f7"
+    },
+    "SpectralHeight": {
+      "path": "research/MDO4/SpectralHeight.lean",
+      "sha256": "b75d693949c12042a62fd39af96ff3d1bfd0908964622d1c019913ac6332277e"
+    },
+    "SpectralMatching": {
+      "path": "research/MDO4/SpectralMatching.lean",
+      "sha256": "6b509c0f849c847bd4fc2bc35afbda1445534061bce960491933a5e1e41a2996"
+    },
+    "SpectralOrbit": {
+      "path": "research/MDO4/SpectralOrbit.lean",
+      "sha256": "8ae21e213172e586a7574077595a87ab45eef7a525574d183af79eca6caba5b4"
+    },
+    "SpectralOrbitScalar": {
+      "path": "research/MDO4/SpectralOrbitScalar.lean",
+      "sha256": "fdd5d5ab673279ec2da589a1e1b7b8d1837843168a45e5bccdb9f64df0665682"
+    },
+    "ThreePhase": {
+      "path": "research/MDO4/ThreePhase.lean",
+      "sha256": "257a400977257cf9055333bda0045dda72871008601cf7ac8f89921795807f20"
+    },
+    "Weights": {
+      "path": "research/MDO4/Weights.lean",
+      "sha256": "a696b0d913660f040a0e4ada886935d6839a6efb154756074ed9cff595259beb"
+    },
+    "RegistryOneClosed": {
+      "path": "verification/registered-principal-methods/MDO4/RegistryOneClosed.lean",
+      "sha256": "db7467e2e4042dfa0344a672b634a4796f6fed24ea97164940c87ce72becce79"
+    },
+    "RegistryOneMiddle": {
+      "path": "verification/registered-principal-methods/MDO4/RegistryOneMiddle.lean",
+      "sha256": "d11c78029be6c4833a02eda0a905e5247dc4931941f19d0bd5563d6d9e96a576"
+    },
+    "RegistryOneDense": {
+      "path": "verification/registered-principal-methods/MDO4/RegistryOneDense.lean",
+      "sha256": "de1d70aed6bc3be9dc7d7b9f78735e6a54a91efb0c6d0fd82032d0d5a6456ca6"
+    }
+  }
+}

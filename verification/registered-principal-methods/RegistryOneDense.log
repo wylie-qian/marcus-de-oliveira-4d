@@ -1,0 +1,3 @@
+OMA.MDO4.RegistryOneDense.parent :
+  OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H4
+'OMA.MDO4.RegistryOneDense.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
