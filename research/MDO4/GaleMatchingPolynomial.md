@@ -200,12 +200,49 @@ The fixed build took 92.47 seconds. [Coefficient and sign theorems](GaleAxisLead
 
 ## Reproduction
 
+### Projecting the height restriction onto sixteen characters
+
+The four row and column translation bits fix the four intercepts and the height.
+They act on entry \(z_{ij}\), for \(1\leq i,j\leq3\), by the character with
+index \(4i+j\). Over the integer polynomial ring in all fourteen chart and
+height variables, this permutes the 35 rectangles up to sign. The three
+rectangle products in each discriminant acquire the same sign. The resulting
+action on all 48 signed discriminants has four orbits of size four and four
+of size eight. [Integer action and orbit verification](GaleHeightCharacters.py)
+
+For each representative let \(X,Y,Z\) be its three rectangle products. A
+subscript \(\chi\) selects the monomials with that character. Orthogonality
+gives the contribution of an orbit of size \(m\) and sign \(e\) as
+
+\[
+m e \sum_{\chi}\big((X_\chi-Y_\chi-Z_\chi)^2-4Y_\chi Z_\chi\big).
+\]
+
+The Lean theorem `indexedQuartic_components` proves the equivalent
+denominator-cleared identity for the original indexed quartic over every
+commutative ring. Its components are unnormalized Walsh sums of the actual
+rectangle products. The coefficient on the left is 256. The proof checks the
+term signs, their multiplicities and the scalar-product identity. Both public
+theorems passed the three-axiom audit. [Lean definitions and proof](GaleCharacterQuartic.lean)
+
+On \(a=-b-c\), the exact Python replay derives all 128 Lean samples and
+identifies their normalized components with these character projections.
+After forming the paired rectangles, the number of monomial pairs in the
+last products drops from 7,294,512 to 131,330. Their sum is
+\((h-kt)(U-24tkS)\), with 1,742 constant terms, 398 linear terms in the
+height and 58 quadratic terms. This last comparison has an integer-polynomial
+certificate in Python. Its lift to a Lean identity at all chart coordinates
+is still required by this route. [Exact replay](GaleHeightCharacters.py) · [Height factors](GaleHeightFactors.py)
+
+### Commands
+
 From the repository root with `python-flint==0.9.0`, run
 
 ```
 python -B -OO research/MDO4/GaleMatchingPolynomial.py
 python -B -OO research/MDO4/GaleMatchingOrbits.py
 python -B -OO research/MDO4/GaleAxisProfiles.py
+python -B -OO research/MDO4/GaleHeightCharacters.py
 ```
 
 To compile the spectral and canonical theorems from source and audit their
@@ -215,6 +252,7 @@ public dependencies, use the repository-pinned Lean toolchain and run
 python -B research/MDO4/verify.py --lean-only GaleCanonicalMatching GaleQuarticContinuity
 python -B research/MDO4/verify.py --lean-only GaleSectionValueChecks GaleCanonicalBudget
 python -B research/MDO4/verify.py --lean-only GaleAxisLeading
+python -B research/MDO4/verify.py --lean-only GaleCharacterQuartic
 ```
 
 The ordered coefficient lists for all 276 sections have SHA-256
