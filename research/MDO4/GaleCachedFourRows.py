@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 
 from GaleStandaloneSections import once
-from SectionTree import read_sections
+from SectionTree import read_sections, render_data, shared_trees
+from standalone.tables import inline
 
 
 def four_radices():
@@ -47,7 +48,7 @@ def cache_four(source):
     return source.replace(old, "FourSectionData.sectionRadix (factorIndex t)")
 
 
-def use_factored_rows(source):
+def use_factored_rows(source, cache_other=False):
     """Use the known polynomial formulas directly on their fourteen four-axis rows."""
     formulas = "namespace OMA.MDO4.FourAxisFactors\n"
     start = source.index("section Formulas\n", source.index(formulas))
@@ -70,12 +71,26 @@ def use_factored_rows(source):
     checked = Path(__file__).with_name("FourFactoredTable.lean").read_text(encoding="utf8")
     if lookup_source not in checked:
         raise ValueError("The formula selection differs from the kernel-checked lookup")
+    fallback = "GaleFastSectionDecode.table (axes j)"
+    if cache_other:
+        rows = [(axes, [] if j in ids else terms) for j,(axes,terms) in enumerate(read_sections()[4])]
+        nodes, roots = shared_trees({4:rows})
+        tree = render_data(nodes, roots).replace("SectionTreeData","FourCoefficientData")
+        tree = once(tree, "#[l1,l2,l3,l4,l5,l6]", "#[l1,l2,l3,l4]")
+        tree = inline(tree)
+        verified = Path(__file__).with_name("FourFactoredTableCover.lean").read_text(encoding="utf8")
+        if tree.strip() not in verified:
+            raise ValueError("The four-axis subtrees differ from the kernel-checked data")
+        if "namespace OMA.MDO4.SectionTree\n" not in source:
+            tree = inline(Path(__file__).with_name("SectionTree.lean").read_text(encoding="utf8")) + tree
+        source = once(source, data, tree+data)
+        fallback = "SectionTree.terms 4 FourCoefficientData.levels (FourCoefficientData.roots4 j)"
     header = "def terms : Fin 40 → List (SectionPolynomial.Term 4) :=\n"
     source = once(source, header+"  fun j => OMA.MDO4.GaleFastSectionDecode.table (axes j)",
                   lookup_source+"\n\n"+header+
                   "  fun j => match factorFor j with\n"
                   "    | some t => GaleFastSectionDecode.fromRadix 4 (FourAxisFactors.sectionRadix t)\n"
-                  "    | none => GaleFastSectionDecode.table (axes j)")
+                  "    | none => "+fallback)
     start = source.index("private def factorRadix (t : Fin 14)")
     finish = source.index("set_option maxRecDepth 24000 in\nset_option maxHeartbeats 16000000 in\n"
                           "theorem value_eq_factoredPolynomial", start)
@@ -93,13 +108,15 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("sources", type=Path, nargs="+")
     parser.add_argument("--factored",action="store_true",help="use the existing fourteen factor formulas")
+    parser.add_argument("--tree",action="store_true",help="use the fourteen formulas and a tree for the other sections")
     args = parser.parse_args()
     args.output.mkdir(exist_ok=True, parents=True)
     for path in args.sources:
         dest = args.output/path.name
         if dest.resolve() == path.resolve():
             raise ValueError("The candidate output directory must be separate")
-        encode = use_factored_rows if args.factored else cache_four
-        data = encode(path.read_text(encoding="utf8")).encode("utf8")
+        source = path.read_text(encoding="utf8")
+        source = use_factored_rows(source, args.tree) if args.factored or args.tree else cache_four(source)
+        data = source.encode("utf8")
         dest.write_bytes(data)
         print(path.name, len(data), sha256(data).hexdigest())

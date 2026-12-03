@@ -26,13 +26,14 @@ theorem factor_table_eq (t : Fin 14) :
     terms (factorIndex t) = GaleFastSectionDecode.fromRadix 4 (sectionRadix t) := by
   simp only [terms, factorFor_index]
 
-private def equalTerms {s : ℕ} : List (Term s) → List (Term s) → Bool
+/-- Compare ordered sparse terms, including the exponent at each coordinate. -/
+def equalTerms {s : ℕ} : List (Term s) → List (Term s) → Bool
   | [], [] => true
   | a::l,b::r => decide (a.coefficient=b.coefficient) &&
     (decide (∀ i, a.powers i=b.powers i) && equalTerms l r)
   | _,_ => false
 
-private theorem equal_of_check {s : ℕ} (l r : List (Term s)) (h : equalTerms l r = true) : l=r := by
+theorem equal_of_check {s : ℕ} (l r : List (Term s)) (h : equalTerms l r = true) : l=r := by
   induction l generalizing r with
   | nil => cases r <;> simp_all [equalTerms]
   | cons a l ih =>
