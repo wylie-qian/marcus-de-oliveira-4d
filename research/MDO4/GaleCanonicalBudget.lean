@@ -43,16 +43,35 @@ theorem zero_on_canonical_gap (q : (Fin 14 → ℝ) → ℝ) (hq : Continuous q)
     B hB _ _ hscore
   exact (mul_eq_zero.mp h).resolve_left (GaleCanonicalMatching.canonical_neg x hx).ne
 
-/-- Nonvanishing on the strict unitary budget suffices for the original canonical inequality.
-Only gaps with at most six positive ordinary coefficients enter the sign test. -/
+/-- A case can use either its signed polynomial or a separate exclusion of rank-two realization. -/
+theorem canonical_budget_of_sign_or_exclusion (q : (Fin 14 → ℝ) → ℝ) (hq : Continuous q)
+    (hdiv : ClearedIdentity q)
+    (cases : ∀ (U : Unitary4) (x : Fin 13 → ℝ), (∀ i, 0 ≤ x i) →
+      (positiveSupport x).card ≤ 6 → expectation (weight U) exceptional < 0 →
+      (∑ i, x i * ordinaryCost (weight U) i) < -expectation (weight U) exceptional →
+      q (normalizedScores x) ≠ 0 ∨
+        ¬ ∃ (B : Mat) (t : ℝ), B.rank ≤ 2 ∧
+          (fun i => (coordinates B i).re) = t • ones - normalizedScores x) :
+    CanonicalBudgetSupport := by
+  intro U A M μ x hA hμ hx hgap hs he
+  apply le_of_not_gt
+  intro hlt
+  rcases cases U x hx hs he hlt with hn | h
+  · exact hn (zero_on_canonical_gap q hq hdiv A hA M μ hμ x hx hgap)
+  · have hg (j : Fin 14) : M - (coordinates A j).re = μ * normalizedScores x j :=
+      hgap (basisIndex j)
+    obtain ⟨B,hB,hscore⟩ := GaleIndexedGap.exists_normalized A hA M μ hμ.ne' _ hg
+    exact h ⟨B,M/μ,hB,hscore⟩
+
+/-- Nonvanishing on each strict unitary budget with at most six positive ordinary
+coefficients suffices for the canonical inequality. -/
 theorem canonical_budget_of_nonzero (q : (Fin 14 → ℝ) → ℝ) (hq : Continuous q)
     (hdiv : ClearedIdentity q)
     (hn : ∀ (U : Unitary4) (x : Fin 13 → ℝ), (∀ i, 0 ≤ x i) →
       (positiveSupport x).card ≤ 6 → expectation (weight U) exceptional < 0 →
       (∑ i, x i * ordinaryCost (weight U) i) < -expectation (weight U) exceptional →
       q (normalizedScores x) ≠ 0) : CanonicalBudgetSupport := by
-  intro U A M μ x hA hμ hx hgap hs he
-  exact le_of_not_gt fun hlt =>
-    hn U x hx hs he hlt (zero_on_canonical_gap q hq hdiv A hA M μ hμ x hx hgap)
+  exact canonical_budget_of_sign_or_exclusion q hq hdiv fun U x hx hs he hlt =>
+    Or.inl (hn U x hx hs he hlt)
 
 end OMA.MDO4.GaleCanonicalBudget

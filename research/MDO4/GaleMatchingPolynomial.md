@@ -122,15 +122,16 @@ checks that these two explicit hypotheses imply \(F(g)=0\) on every
 rank-two gap by density of the nonzero quadratic locus. The proposed
 factor for this comparison is \(F=\ell q\). [Orientation on the canonical cone](GaleCanonicalMatching.lean) · [Scaled spectral identity](GaleSpectralQuartic.lean) · [Extension at zero quadratic height](GaleQuarticContinuity.lean)
 
-The theorem `GaleCanonicalBudget.canonical_budget_of_nonzero` applies
+The theorem `GaleCanonicalBudget.canonical_budget_of_sign_or_exclusion` applies
 this identity to the exact canonical budget used by the original H2.
 It normalizes the rank-two realization by its positive exceptional
 coefficient and cancels the strictly negative selected matching. Its
-remaining sign premise concerns genuine unitary weights and at most six
-positive ordinary coefficients. Both the global identity for the supplied
-continuous function and this sign premise are explicit arguments.
-Fixed Lean compiled the bridge in 27.11 seconds and audited its two
-theorems with `propext`, `Classical.choice` and `Quot.sound`. [Canonical budget bridge](GaleCanonicalBudget.lean) · [Canonical budget statement](SevenContactTarget.lean)
+case premise concerns genuine unitary weights and at most six positive
+ordinary coefficients. Each case can establish a nonzero sign or exclude
+a rank-two realization of the gap. The global identity for the supplied
+continuous function and the case premise are explicit arguments. Fixed
+Lean compiled the bridge in 27.30 seconds and audited its three theorems
+with `propext`, `Classical.choice` and `Quot.sound`. [Canonical budget bridge](GaleCanonicalBudget.lean) · [Canonical budget statement](SevenContactTarget.lean)
 
 ## Recovering signed coefficients in the kernel
 
@@ -155,6 +156,16 @@ on the entire integer lattice. As an orientation check, the original
 geometric formula gives \(-2{,}052{,}864\) at \((1,2,3,4,5,6)\) in six-axis
 row 88. [Evaluator comparison](GaleEvaluationCorrect.lean) · [Integral heights](GaleIntegralHeight.lean) · [Signed row 88](GaleIndexedGap.lean)
 
+Lean checked all 216 stored sections against this geometric evaluator.
+For each row the public theorem gives the exact ordered list recovered
+from the radix point and the equality of the geometric numerator to its
+nonzero denominator times the packed list. Together these cover 76,509
+signed coefficients. The fixed single-thread run took 793.33 seconds
+with the dependencies already compiled. A fresh import audited all
+three theorems in 23.13 seconds with the three axioms listed above.
+The all-point polynomial comparisons use the separate exact multivariate
+calculation. [All 216 section certificates](GaleSectionValueChecks.lean)
+
 ## Reproduction
 
 From the repository root with `python-flint==0.9.0`, run
@@ -169,6 +180,7 @@ public dependencies, use the repository-pinned Lean toolchain and run
 
 ```sh
 python -B research/MDO4/verify.py --lean-only GaleCanonicalMatching GaleQuarticContinuity
+python -B research/MDO4/verify.py --lean-only GaleSectionValueChecks GaleCanonicalBudget
 ```
 
 The ordered coefficient lists for all 276 sections have SHA-256
