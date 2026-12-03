@@ -2,6 +2,16 @@
 
 The proof commits `dd1981ceff` (the last six-axis case) and `3d8e98f3c7` (the two original types) close the four-dimensional branch in modular Lean. The two commands defining `OMA.solution` live in independent files. They elaborate against the original named propositions, each followed by the project-style root-qualified type guard. [H2](entries/RemainingH2.lean) · [Four-dimensional parent](entries/FourDimensionalParent.lean) · [Composition](FourDimensional.lean)
 
+The December 3 build using the shared catalog, the new elimination order for section 75
+and the paired tests on sections 87, 88, 101 and 102 yields 2,418,315 bytes for H2 and
+2,461,790 bytes for its four-dimensional parent. The two original modular entries pass
+the type and axiom checks. Their proof terms respectively reach 11,979 local constants
+in 467 modules and 12,030 in 470. The unmodified checker at `5e4a62190f81` returned
+`lint: file larger than 512 KiB` for both files before compiling them. The H2 and parent
+SHA-256 digests are `a70f026ea985313fe66d0c59af8ccf83442faddd9d5d515a56f6aa8e8c57c1ad`
+and `d30f72b544436ba0e6ed55643f8ba81372b58f52316dec84a1b057cedf991dab`.
+[Shared signs](RecursiveCatalog.md) · [Section 75](RecursiveCatalogOrder75.md) · [Section 87](PairedPrincipalCycle.lean) · [Section 88](PairedRow88Cycle.md) · [Source-size rule](../../tools/lint.py)
+
 | Check | H2 | Four-dimensional parent |
 | --- | --- | --- |
 | `lake env lean` with the local proof modules | exit 0 | exit 0 |

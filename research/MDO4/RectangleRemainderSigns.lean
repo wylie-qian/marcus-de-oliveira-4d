@@ -1,3 +1,4 @@
+import MDO4.RecursiveCatalogSigns75
 import MDO4.RecursiveCatalogSigns0
 import MDO4.RecursiveCatalogSigns1
 import MDO4.RecursiveCatalogSigns2
@@ -116,7 +117,7 @@ private theorem group3_pos (j : Fin 103) (hj : j ∈ group3) : PositiveOnBudget 
   · exact RecursiveCatalogData.signs5 5
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.SixChamberSlope.evaluate_pos
   · exact RecursiveCatalogData.signs6 0
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberExtra75.row75_pos
+  · exact RecursiveCatalogData.row75_pos
   · exact RecursiveCatalogData.signs6 1
   · exact RecursiveCatalogData.signs6 2
   · exact RecursiveCatalogData.signs6 3

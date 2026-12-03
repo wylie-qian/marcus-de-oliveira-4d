@@ -1,8 +1,8 @@
 import MDO4.EightMaximizers
 import MDO4.RectangleBudgetCover
-import MDO4.MixedSingleton
-import MDO4.MixedPrincipal
-import MDO4.PureSixCycles
+import MDO4.PairedMixedSingleton
+import MDO4.PairedPrincipalCycle
+import MDO4.PairedPureCycles
 import MDO4.TwoPrincipalCycles
 import MDO4.PairedPrincipalBudget
 import MDO4.TwoPrincipalTriangle
@@ -58,13 +58,13 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
   · have he : activeSet (axes 63) = ({0,3,4,7,9,12} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ PairedSingletonBudget.budgetOn
   · have he : activeSet (axes 87) = ({0,7,8,9,10,11} : Finset (Fin 13)) := by decide +kernel
-    exact he ▸ MixedPrincipal.budgetOn
+    exact he ▸ PairedPrincipalCycle.budgetOn
   · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ CompactTail96.budgetOn
-  · have he : activeSet (axes 101) = MixedSingleton.support := by decide +kernel
-    exact he ▸ MixedSingleton.budgetOn
-  · have he : activeSet (axes 102) = PureSixCycles.support := by decide +kernel
-    exact he ▸ PureSixCycles.budgetOn
+  · have he : activeSet (axes 101) = PairedMixedSingleton.support := by decide +kernel
+    exact he ▸ PairedMixedSingleton.budgetOn
+  · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
+    exact he ▸ PairedPureCycles.budgetOn
 
 def cases : Finset (Fin 103) := SixMixedBudget.cases ∪ regularRows ∪ interiorRows ∪ spectralRows
 
