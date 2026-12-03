@@ -85,6 +85,24 @@ The next full H2 frontend run reached line 24,450 in 1,613.39 seconds before exi
 
 Sharing the eight finite-index signs in each of the 27 section-5 charts at `8a2e8561be60` saves 38,772 bytes per original standalone candidate. Fixed Lean checked the two emitted groups of charts 0–2 and 24–26 in 159.52 and 143.04 seconds. The H2 and parent files have SHA-256 `385c8cd687a13c51307598733933efc96f65802815f1d9f00e3fcd668c25d15c` and `71fabfad0d548d947dfb276fa8db54ab82db4d13f7935824af1ebd344b8e12a5`. The unmodified public checkers at `fbf04ffa0be6058cdd2a45d71f04295585539e03` and `f87ebdc9e5082dd6127d63e0dfc9ca5434a2d398` both reject each candidate at the 512 KiB size gate and accept the merged 30,789-byte sibling with the three permitted axioms. [Chart proof generator](standalone/proof_syntax.py) · [Checker](../../tools/check.sh)
 
+The same two candidates received the same size-only verdict at public main
+`f5b8921bf814c7f3902476efd714683455b02929` on December 3. The original H2
+file measured 2,642,729 bytes and the parent 2,686,204 bytes. The merged
+sibling passed its kernel and axiom check. The registry tree contained
+both reductions and the sibling, and neither target proof path. Exact-name
+searches for open pull requests returned zero results on both target IDs.
+A source-matched audit of the local modular entries again checked the two
+original propositions and their three axioms, resolving all 12,255 and
+12,306 reachable local constants respectively. [Original entries](FourDimensional.lean) · [Registry snapshot](https://github.com/lefttosolve2/open-math-agents/tree/f5b8921bf814c7f3902476efd714683455b02929)
+
+The new quartic representation at `07580153ec05` reconstructs all 216
+stored section tables in the kernel, including every signed coefficient
+and an exact geometric cross-product at the radix point. A separate exact
+rational checker at `335c38aa769` replays 77 of the 106 six-axis signs
+from 71,767 data bytes and eight five-axis inputs. These counts describe
+the new certificates. The size verdict above uses the complete original
+proof. [Quartic certificates](GaleMatchingPolynomial.md) · [Recursive signs](RecursiveSectionSigns.md)
+
 Supplying the single explicit hypothesis `SevenContactTarget.CanonicalBudgetSupport` gives standalone conditional proofs of the original H2 and its parent from their respective designated reduction and Mathlib. They include the fixed-order contact-growth argument. The parent also includes the merged sibling and the composition. The H2 source takes 213,594 bytes, and the parent source takes 257,208 bytes. With the exact type and axiom queries appended, fixed Lean checked them in 157.33 and 156.04 seconds respectively. Each reports the same three axioms. The parent leaves 267,080 bytes for a short proof of the canonical inequality and its supporting lemmas under this construction. The unconditional proof currently supplies that inequality by the longer finite classification. [Canonical budget](SevenContactTarget.lean) · [Contact growth](CurveContactGrowth.lean) · [Composition](Closure.lean)
 
 To reproduce the conditional checks, supply the source-matched build prepared by `OriginalEntries.py --build`. The assembler writes `ConditionalBudgetH2.lean` and `ConditionalBudgetParent.lean` and audits the implications without a research import path. A separate run of this command reproduced both files byte for byte and checked them in 166.55 and 158.45 seconds. Their SHA-256 digests are `1210d301d046358362f5c4b00262c19820c65087e69a8d43dc1126f045999006` and `4f0f7fdc280b8e5aff8e80ee1848da4c8eb4e556b6b61ff9fb17c4a01ea311c3`. Their declarations retain the explicit budget argument. [Assembler](AssembleCandidate.py) · [Dependency inventory](OriginalDependencies.lean)
