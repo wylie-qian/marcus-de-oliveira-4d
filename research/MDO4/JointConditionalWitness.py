@@ -8,7 +8,8 @@ tests follow from W^T diag(B_i)^(-1) W <= B[k,c] diag(B_j).
 
 The weights also have nonnegative assignment variance, so every test
 with two varying rows and two constant rows holds by JointTwoRowTests.
-The unrestricted four-row inequality fails at an explicit integer test.
+Three unrestricted varying rows already violate the bound for each possible
+constant row. An independent four-row integer test also violates the bound.
 The same weights violate relative facets in all 24 row orders.
 """
 
@@ -83,11 +84,30 @@ def assignment_variance_minors(weights, B):
     return leading_minors(covariance)
 
 
-def unrestricted_test(weights, B):
-    test = ((4, -2, 4, -3), (-2, 4, 3, -4), (1, 2, -5, 1), (-2, -1, 1, -5))
+def row_test(weights, B, test):
     signed_value = sum(weight * prod(test[i - 1][p[i - 1] - 1] for i in ROWS)
                        for p, weight in weights.items())
     energies = tuple(sum(B[i, j] * test[i - 1][j - 1]**2 for j in ROWS) for i in ROWS)
+    return signed_value, energies
+
+
+def three_row_tests(weights, B):
+    test = ((1, 1, 1, 1), (9, 34, -35, -45), (-11, 14, 83, 10), (-63, 9, 13, 49))
+    energy_numerators = (100_000, 33_665_880, 15_348_820, 63_448_080)
+    for k in range(4):
+        shifted = tuple(tuple(test[i ^ k][j ^ k] for j in range(4)) for i in range(4))
+        check(shifted[k] == (1, 1, 1, 1), "The specified row must be constant")
+        value, energies = row_test(weights, B, shifted)
+        check(value == Fraction(572_589_603, DENOMINATOR), "Incorrect three-row value")
+        check(energies == tuple(Fraction(energy_numerators[i ^ k], DENOMINATOR)
+                                for i in range(4)), "Incorrect three-row energies")
+        gap = (value**2 - prod(energies)) * DENOMINATOR**4
+        check(gap == 26_174_891_318_317_200_000_000 > 0, "Missing three-row violation")
+
+
+def unrestricted_test(weights, B):
+    test = ((4, -2, 4, -3), (-2, 4, 3, -4), (1, 2, -5, 1), (-2, -1, 1, -5))
+    signed_value, energies = row_test(weights, B, test)
     check(signed_value == Fraction(807578, DENOMINATOR), "Incorrect test value")
     check(energies == tuple(Fraction(n, 10_000) for n in (53623, 53623, 15049, 15049)),
           "Incorrect test energies")
@@ -114,9 +134,10 @@ def verify():
           "A conditional operator bound fails")
     variance = assignment_variance_minors(weights, B)
     check(len(variance) == 9 and min(variance) > 0, "Assignment variance must be nonnegative")
+    three_row_tests(weights, B)
     unrestricted_test(weights, B)
     print(f"48 conditional contractions and all assignment variances hold. "
-          f"The unrestricted four-row test fails. Facet ratio {MEAN / SMALL_MAXIMUM}.")
+          f"Unrestricted three-row tests fail for each constant row. Facet ratio {MEAN / SMALL_MAXIMUM}.")
     verify_all_orders(nodes, weights)
 
 

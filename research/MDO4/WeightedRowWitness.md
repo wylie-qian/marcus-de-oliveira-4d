@@ -26,8 +26,11 @@ The test can use only three retained rows. In one-based indexing take the first 
 
 Every test with only two varying rows holds for this same law, for arbitrary real multipliers on the two rows. Write the two row values as random variables in the signed assignment sum. Nonnegativity of every squared real linear combination gives Cauchy–Schwarz for these two variables. The exact assignment-square certificate proves the premise for this law. Three is therefore the least number of varying rows that detects it. [Two-row implication and its specialization](JointTwoRowTests.lean) · [Assignment-square certificate](AssignmentVarianceWitness.lean)
 
+A second law with denominator 100,000 satisfies all 48 tests with one row fixed to a single prescribed column, one constant row and arbitrary multipliers in the other two rows. Each of the 48 associated rational matrices is positive definite by its three leading principal minors. All assignment variances are nonnegative, and all 24 row orders have a relative facet violation. At the displayed spectrum in the checker, the ratio of the signed mean to the facet maximum is \(260205396187/260001200000>1\). Allowing three unrestricted rows detects this law for every constant row. With the first row constant, the other rows are \((9,34,-35,-45),(-11,14,83,10),(-63,9,13,49)\). The cleared squared gap is \(26\,174\,891\,318\,317\,200\,000\,000\). This certificate uses exact rational arithmetic. [Conditional tests and all row orders](JointConditionalWitness.py)
+
 The standard-library checker reconstructs the moments and the weighted sums directly from all 24 permutations.
 
 ```sh
 python -E -s -B -OO research/MDO4/WeightedRowWitness.py
+python -E -s -S -B -OO research/MDO4/JointConditionalWitness.py
 ```
