@@ -1,0 +1,118 @@
+# A complementary-minor formula for the signed matching polynomial
+
+One quartic in 35 complementary minor products recovers the oriented polynomial
+\(q\) on all 276 canonical supports with at most six ordinary axes. Its
+normalization is \(q(e)=1\), so the factor denoted by \(Q\) in the classification
+is \(4q\). The formula uses 48 discriminants and no Hessian determinant.
+An independent integer polynomial computation agrees with all 76,509 terms in
+the stored Lean tables for four, five and six axes. [Exact checker](GaleMatchingPolynomial.py) · [Independent determinant calculation](EliminantSections.md)
+
+## The quartic
+
+Number eight binary vectors from 0 to 7. For a perfect matching \(m\), let
+\(L_m\) be its integer linear form in the fourteen standard bipartite matching
+scores. On a complex configuration this form applied to the real coordinates
+is the real part of the product of the four brackets. For a sorted
+four-subset \(I=(i,j,k,l)\), write \(p_I=(ij)(kl)\), \(r_I=(ik)(jl)\), and
+write \(J=I^c\). Set
+
+\[
+ Y_I=L_{p_Ir_J}L_{r_Ip_J}-L_{p_Ip_J}L_{r_Ir_J}.
+\]
+
+There are 35 values since \(Y_I=Y_J\). On a configuration they equal
+\(\nu_I\nu_J\), where \(\nu_I\) is the imaginary part of the product of
+the \(p_I\) bracket monomial and the conjugate of the \(r_I\) monomial.
+The \(\nu_I\) have a common nonzero scalar multiple equal to the oriented
+four-vector minors of the columns \(P_i\otimes\overline{P_i}\).
+The Lean straightening proof realizes all 105 forms on one common array
+of eight vectors for each rank-at-most-two matrix. [Matching coordinates](GaleMatchingCoordinates.lean) · [Rectangle and tensor identities](PairedMatchingDiscriminant.lean)
+
+Choose disjoint pairs \(ab,cd\), and let \(s,t,u,v\) be the remaining
+four labels in increasing order. Define
+
+\[
+ X=Y_{abst}Y_{abuv},\quad Y=Y_{absu}Y_{abtv},\quad
+ Z=Y_{absv}Y_{abtu},\qquad \Delta_{ab|cd}=(X-Y-Z)^2-4YZ .
+\]
+
+Sort each four-subset in this formula. Fix
+\(m_*=\{01,23,47,56\}\). For every choice of one endpoint per edge,
+sort the four chosen labels as \(a,b,c,d\), and let \(n\) count the
+second endpoints chosen. The quartic is
+
+\[
+ R=\sum_{\rm choices}(-1)^n
+   (\Delta_{ab|cd}+\Delta_{ac|bd}+\Delta_{ad|bc}).
+\]
+
+For eight arbitrary four-vectors, substitution of
+\(Y_I=[I][I^c]\) gives \(R=0\). The exact checker takes the first four
+columns to be the identity and the other four to have sixteen independent
+entries. It expands the determinants over the integers and verifies the
+zero polynomial. For invertible first block \(B\), multiplication of all
+columns by \(B^{-1}\) scales \(R\) by \((\det B)^{-8}\). For singular
+\(B\), replacing it by \(B+tI\) gives a polynomial in \(t\) that vanishes
+away from finitely many points and hence also at zero. This proves the
+identity for all real or complex columns. The identity applies to every
+complex binary configuration by the preceding tensor formula.
+
+## Eliminating the common height
+
+For a gap \(g\) let \(k=K(g)/2\), \(h=C(g)/6\) in the spectral cubic
+conventions, and \(\ell=L_{m_*}(g)\). If \(x=t\mathbf1-g\), every
+rectangle is affine in \(t\) since \(Y_I(\mathbf1)=0\). Consequently
+five exact evaluations determine \(R(t\mathbf1-g)\). The checker obtains
+the polynomial identities
+
+\[
+ \begin{aligned}
+ R(t\mathbf1-g)&=A+tB+t^2 kD+t^3 k^2E, &E&=-24\ell,\\
+ -12\ell\,q(g)&=kA+hB+h^2D+h^3E .
+ \end{aligned}
+\]
+
+The divisions defining \(D,E,q\) have zero remainder as multivariate
+polynomial divisions. The calculation uses thirteen independent coordinates
+for the block space modulo constants. It interpolates all 24 scores and
+checks full rank after adjoining \(\mathbf1\). Adding \(z\mathbf1\) to
+\(g\) preserves \(k,\ell\), replaces \(h\) by \(h+zk\), and replaces
+\(t\) in the old quartic by \(t-z\). Thus \(kR((h/k)\mathbf1-g)\)
+is translation invariant wherever \(k\ne0\), and the polynomial identity
+extends this invariance to \(k=0\).
+
+On a genuine gap with common height \(t\), the rank-two spectral cubic
+gives \(h=kt\). Substitution gives \(-12\ell q=kR(t\mathbf1-g)=0\),
+including at \(k=0\). On the normalized cone the selected matching has
+\(\ell=-1-x_1-x_{11}-x_{12}<0\) in the zero-based ordinary-axis
+numbering. In particular \(q\) vanishes on every normalized genuine gap.
+Lean proves the height relation, the coefficient expansion of an individual
+discriminant and the elimination implication under its explicit quartic and
+coefficient identities. The global divisions and section comparisons here
+use exact computer algebra. [Lean height and elimination lemmas](GaleQuarticHeight.lean) · [Rank-two cubic](SpectralCubic.lean)
+
+## Reproduction
+
+From the repository root with `python-flint==0.9.0`, run
+
+```
+python -B -OO research/MDO4/GaleMatchingPolynomial.py
+python -B -OO research/MDO4/GaleMatchingOrbits.py
+```
+
+The ordered coefficient lists for all 276 sections have SHA-256
+`1501f220efc17b2e1b5720acd596f22f7db01b6572f3187364e75af352ec002e`.
+The comparison with the stored tables checks 3,197 terms in 40 four-axis
+rows, 15,621 terms in 73 five-axis rows and 57,691 terms in 103 six-axis rows.
+
+In the rational Fourier coordinates of the affine action of
+\(\mathbb F_2^2\rtimes S_3\), \(q\) has 7,784 terms, each of total degree
+nine. Changing the two triples of intercepts to cyclic Fourier coordinates
+over the Eisenstein integers gives 10,924 terms. Independent permutations
+of the three row and column characters, together with transposition, give
+231 signed orbits. The second script verifies that the orbits reconstruct
+every coefficient. The optional `--write FILE` emits a 9,579-byte JSON
+list with SHA-256 `b5b65477560f75acde5b454cd949e7b7299994f280b993d170b6aa6f57f422a8`.
+This measures the coefficient data alone. The full standalone proof also
+needs the rank-two vanishing theorem, the signs on the strict unitary
+budget, and the composition with the original reductions. [Orbit checker](GaleMatchingOrbits.py) · [Official entry checks](OriginalEntries.md)
