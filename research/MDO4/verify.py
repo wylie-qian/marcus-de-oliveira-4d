@@ -85,7 +85,7 @@ def public_theorems(path):
     return names
 
 
-def dependency_order(roots):
+def dependency_order(roots, source_directory=None):
     """Include every local module imported by the selected proof entry points."""
     ordered = []
     seen = set()
@@ -94,7 +94,10 @@ def dependency_order(roots):
         if module in seen:
             return
         seen.add(module)
-        source = H1 if module == 'MergedH1' else HERE / (module + '.lean')
+        if source_directory is None:
+            source = H1 if module == 'MergedH1' else HERE / (module + '.lean')
+        else:
+            source = source_directory / (module + '.lean')
         for imported in re.findall(r'^import MDO4\.(\w+)', source.read_text(encoding='utf8'), re.M):
             add(imported)
         ordered.append(module)

@@ -1,10 +1,13 @@
 """Check the two original solution names independently in the pinned OMA environment."""
 from argparse import ArgumentParser
+from collections import defaultdict
+from hashlib import sha256
 import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
 
 from verify import ALLOWED, FC, H1, HERE, check_pins, dependency_order
 
@@ -41,8 +44,10 @@ def compile_dependencies(build, env):
         )
 
 
-def check_entries(build, existing=False):
+def check_entries(build, existing=False, inventory_dir=None):
     env = {**os.environ, "LEAN_PATH": str(build)}
+    if inventory_dir is not None:
+        env["MDO4_INVENTORY_DIR"] = str(inventory_dir)
     if not existing:
         compile_dependencies(build, env)
     for name, target in TARGETS:
@@ -70,14 +75,55 @@ def check_entries(build, existing=False):
                    cwd=FC, env=env, check=True)
 
 
+def replay_manifest(build, parent_inventory):
+    """Group the parent's reachable constants by the import order of the audited build."""
+    wanted = defaultdict(set)
+    for line in parent_inventory.read_text(encoding="utf8").splitlines():
+        module, name, _ = line.split("\t")
+        wanted[module].add(name)
+    roots = {"OMA.MDO4.FourDimensional.remaining_H2", "OMA.MDO4.FourDimensional.four_dimensional"}
+    if not roots <= wanted["MDO4.FourDimensional"]:
+        raise ValueError("The parent inventory must include both original proof terms")
+    child = "OMAReductions.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1"
+    order = [child]
+    for name in dependency_order(("FourDimensional",), source_directory=build / "MDO4"):
+        module = "MDO4." + name
+        if module in wanted:
+            order.append(module)
+    if set(order) != set(wanted):
+        raise ValueError(f"Replay import order differs from the inventory: {set(order) ^ set(wanted)}")
+    return "\n\n".join("\n".join([module, *sorted(wanted[module])]) for module in order)
+
+
+def replay_entries(build):
+    """Recheck all reachable project proof terms over the official parent reduction and Mathlib."""
+    with tempfile.TemporaryDirectory(prefix="mdo4-kernel-replay-") as directory:
+        staging = Path(directory)
+        check_entries(build, existing=True, inventory_dir=staging)
+        manifest = staging / "replay.txt"
+        data = replay_manifest(build, staging / "parent.tsv").encode("utf8")
+        manifest.write_bytes(data)
+        print(f"Kernel replay manifest SHA-256 {sha256(data).hexdigest()}", flush=True)
+        started = time.monotonic()
+        subprocess.run(
+            ["lake", "env", "lean", "--threads=1", "--memory=15000", "--run",
+             str(HERE / "audit" / "ReplayOriginalTerms.lean"), str(manifest)],
+            cwd=FC, env={**os.environ, "LEAN_PATH": str(build)}, check=True,
+        )
+        print(f"Fresh kernel replay passed in {time.monotonic() - started:.2f} seconds.", flush=True)
+
+
 if __name__ == "__main__":
     args = ArgumentParser(description=__doc__)
     mode = args.add_mutually_exclusive_group()
     mode.add_argument("--checked-build", type=Path, help="audit an existing build with the renamed sibling")
+    mode.add_argument("--replay-build", type=Path, help="audit an existing build and replay both proof terms in a fresh kernel")
     mode.add_argument("--build", type=Path, help="keep a fresh build and audit both entries")
     parsed = args.parse_args()
     check_pins()
-    if parsed.checked_build:
+    if parsed.replay_build:
+        replay_entries(parsed.replay_build.resolve())
+    elif parsed.checked_build:
         check_entries(parsed.checked_build.resolve(), existing=True)
     elif parsed.build:
         build = parsed.build.resolve()
