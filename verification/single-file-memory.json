@@ -1,0 +1,26 @@
+{
+  "original": {
+    "sha256": "5c7837086b2f7739e0a21584b80214f336452061d510ddbfe3c06891cff60ac7",
+    "candidate_bytes": 2412333,
+    "exit": 4294967295,
+    "seconds": 621.38,
+    "threads": 1,
+    "memory_mb": 6500,
+    "timeout_seconds": 1800,
+    "diagnosis": "Lean interpreter memory limit",
+    "source_location": "FourFactorTables.factor_radix_eq",
+    "stopped_after_diagnostic": true
+  },
+  "formula": {
+    "sha256": "8e5e48378fd6d88840a36619f04502deea8791358470b2fd63aef3d6c485c8f9",
+    "candidate_bytes": 2412547,
+    "exit": 3221226505,
+    "seconds": 323.7,
+    "threads": 1,
+    "memory_mb": 6500,
+    "timeout_seconds": 1800,
+    "diagnosis": "Lean interpreter memory limit",
+    "source_location": null,
+    "stopped_after_diagnostic": false
+  }
+}
