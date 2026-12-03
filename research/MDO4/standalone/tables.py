@@ -79,10 +79,10 @@ def pack(modules, principals, tree):
             modules[name] = proof
             if name+"~late" in modules:
                 modules[name+"~late"] = ""
-    modules["ProjectiveSection"] = (inline((HERE / "ProjectiveSection.lean").read_text(encoding="utf8")) +
-                                    inline((HERE / "CompactPrincipalSigns.lean").read_text(encoding="utf8")))
-    if "ProjectiveSection~late" in modules:
-        modules["ProjectiveSection~late"] = ""
+    modules["ProjectiveSection"] += inline((HERE / "CompactPrincipalSigns.lean").read_text(encoding="utf8"))
+    for name in ("CompactPrincipalSigns", "CompactPrincipalSigns~late"):
+        if name in modules:
+            modules[name] = ""
     if tree:
         modules["SectionPolynomial"] += (inline((HERE / "SectionTree.lean").read_text(encoding="utf8")) +
                                          inline(tree))

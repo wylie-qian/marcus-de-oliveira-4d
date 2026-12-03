@@ -15,6 +15,7 @@ ASSEMBLY_PREFIX = "OMA.MDO4.CompactOrdinarySigns.assembly."
 ENTRY_MODULE = "MDO4.CompactOrdinarySigns"
 SCRIPT_SUPPORT = {
     "MDO4.ThreeAxisBudget": ("vector_three_two",),
+    "MDO4.CompactBudgetCosts": ("embedded_apply",),
     "MDO4.MixedCapHighGenerators": ("sixth",),
 }
 
@@ -55,7 +56,7 @@ def script_support(rows, source_dirs):
             continue
         source = source_path(module, source_dirs).read_text(encoding="utf8")
         for label in labels:
-            match = re.search(rf"^private theorem {label}\b.*?(?:\n\n|\Z)", source, re.M | re.S)
+            match = re.search(rf"^(?:@\[[^\]\n]+\][ \t]+)*private theorem {label}\b.*?(?:\n\n|\Z)", source, re.M | re.S)
             if match is None:
                 raise ValueError(f"Missing scripted proof support {label} in {module}")
             first = source.count("\n", 0, match.start()) + 1

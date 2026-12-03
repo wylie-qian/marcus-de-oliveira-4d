@@ -14,7 +14,32 @@ EXPANSIONS = {
 }
 
 
+def normalize_packed_powers(body):
+    if "namespace OMA.MDO4.PackedProofTables\n" not in body:
+        return body
+    marker = "private theorem vector_three_two "
+    powers = """private theorem powers_three_bases (a b c : ℕ) :
+    let f : Fin 3 → ℕ := Fin.cons a (Fin.cons b (Fin.cons c (Fin.elim0 : Fin 0 → ℕ)))
+    f 0 = a ∧ f 1 = b ∧ f 2 = c := ⟨rfl, rfl, rfl⟩
+
+"""
+    body = body.replace(marker, powers + marker)
+    body = body.replace("    norm_num [terms, value, Fin.prod_univ_three,",
+                        "    conv_lhs =>\n      arg 2\n      arg 2\n      cbv\n"
+                        "    norm_num [value, Fin.prod_univ_three, powers_three_bases,")
+    body = body.replace("norm_num [value, Fin.prod_univ_",
+                        "norm_num [Int.toNat, Nat.shiftRight_eq_div_pow, value, Fin.prod_univ_")
+    body = body.replace("norm_num [base, tailWeight, delta, joint, psi,",
+                        "norm_num [Int.toNat, base, tailWeight, delta, joint, psi,")
+    body = body.replace("exact mul_pos (by have := hx 5; positivity) hpos",
+                        "exact mul_pos (add_pos_of_pos_of_nonneg zero_lt_one (hx 5)) hpos")
+    return body.replace("private theorem bernstein_pos {a c d f u : ℝ}",
+                        "set_option maxRecDepth 24000 in\nset_option maxHeartbeats 2000000 in\n"
+                        "private theorem bernstein_pos {a c d f u : ℝ}")
+
+
 def standard(body):
+    body = normalize_packed_powers(body)
     has_cost_syntax = 'local infixl:65 " -ₑ "' in body
     body = re.sub(r'^(?:local )?macro "(?:unfold_four_axis_factors|simplify_factors)" : tactic =>\n'
                   r'  `\(tactic\| simp \[.*?\]\)\n', '', body, flags=re.M|re.S)
