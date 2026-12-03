@@ -1,0 +1,85 @@
+{
+  "status": "Complete locally through the accepted reduction tree",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+  "source_cap_bytes": 524288,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_module_sources_verified": 596,
+  "registry_imports": [
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H1_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H2_R1_H2_R1",
+    "R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H4_R1_H2_R1_H3_R1"
+  ],
+  "original_checker_outputs": {
+    "count": 107,
+    "path": "verification/registered-principal-methods/standalone-verdicts.json",
+    "sha256": "8f3bcd0bff0f3c26e7b4b062754e2a3293a506841f483ba1236993066f99524b"
+  },
+  "registry_check": "tools/check.sh <registry-destination> verdict.json",
+  "trace": "python3 verification/check_reduction_tree.py four --files",
+  "replay": "python3 verification/check_reduction_tree.py four --replay /path/to/pinned-verifier",
+  "modular_lean_flags": [
+    "-j1",
+    "--memory=6500",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "upstream": {
+    "reduction_pr": 44345,
+    "sibling_H1_pr": 48275
+  },
+  "entries": {
+    "Remaining": {
+      "theorem": "OMA.solution",
+      "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1.H2",
+      "seconds": 26.59,
+      "source": "verification/registered-principal-methods/Remaining.lean",
+      "audit": "verification/registered-principal-methods/Remaining.log",
+      "registry_tree": {
+        "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2",
+        "locally_closed": true,
+        "accepted_proofs": 70,
+        "accepted_reductions": 35,
+        "proof_bytes": 28433946,
+        "all_files_bytes": 28638366,
+        "largest_file_bytes": 524031,
+        "pending_steps": []
+      },
+      "replayed_after_full_tree_seconds": 27.11
+    },
+    "FourDimensional": {
+      "theorem": "OMA.solution",
+      "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1.H1",
+      "seconds": 27.33,
+      "source": "verification/registered-principal-methods/FourDimensional.lean",
+      "audit": "verification/registered-principal-methods/FourDimensional.log",
+      "registry_tree": {
+        "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1",
+        "locally_closed": true,
+        "accepted_proofs": 71,
+        "accepted_reductions": 36,
+        "proof_bytes": 28464735,
+        "all_files_bytes": 28682866,
+        "largest_file_bytes": 524031,
+        "pending_steps": []
+      },
+      "replayed_after_full_tree_seconds": 27.47
+    }
+  }
+}
