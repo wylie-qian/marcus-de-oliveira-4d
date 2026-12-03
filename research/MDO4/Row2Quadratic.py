@@ -1,4 +1,4 @@
-"""Check the quadratic endpoint proof for the small first principal coefficient of section 2."""
+"""Check the quadratic endpoint proof for section 2."""
 
 from collections import Counter
 from fractions import Fraction
@@ -48,10 +48,14 @@ def radial(coeff):
             'The final coefficient has the claimed radial powers')
 
 
-def chart_check(raw, strict=False):
-    degree = max(sum(w[:3]) for w in raw)
+def principal_charts():
     vertices = opposite_facets(3)
-    for chart in (vertices[0],vertices[1],vertices[3],1):
+    return vertices[0],vertices[1],vertices[3],1,0
+
+
+def chart_check(raw, charts, strict=False):
+    degree = max(sum(w[:3]) for w in raw)
+    for chart in charts:
         result = Counter()
         for w,coeff in raw.items():
             numerators = (large_monomial(w[:3],degree,chart) if isinstance(chart,int) else
@@ -108,19 +112,21 @@ def witness(q):
 def verify():
     q, (q0,q1,q2) = coefficients()
     radial(q2)
-    chart_check(q0, strict=True)
+    charts = principal_charts()
+    chart_check(q0, charts, strict=True)
     vertex = add(multiply(add(polys('1 aa'),scale(polys('a'),-1)),q1),
                  scale(multiply(polys('d e de'),q2),-1),
                  scale(multiply(multiply(add(polys('aa'),scale(polys('aaa'),-1)),polys('de')),
                                 add(polys('dd ee'),scale(polys('de'),-2))),-2))
-    chart_check(vertex)
+    chart_check(vertex, charts[:4])
+    chart_check(add(q1,scale(multiply(polys('d e de'),q2),-1)), charts[4:])
     h = add(polys('ad de'),scale(polys('1'),-1))
     head = multiply(polys('1 d'),polys('1 e a'))
     endpoint = add(multiply(power(h,2),q0),multiply(multiply(h,head),q1),multiply(power(head,2),q2))
     for high in (False,True):
-        chart_check(endpoint_chart(endpoint,high))
+        chart_check(endpoint_chart(endpoint,high), charts)
     witness(q)
-    print('Verified section 2 radial identity, 16 chart signs, and the averaged cost witness.')
+    print('Verified section 2 radial identity, 20 chart signs, and the averaged cost witness.')
 
 
 if __name__ == '__main__':

@@ -1,8 +1,7 @@
-# An endpoint proof for the small-principal part of section 2
+# An endpoint proof for section 2
 
 Write the original row-2 factor in coordinates $(a,b,c,d,e,f)$ on
-axes `(0,1,2,3,4,9)` as $q=Q_0+fQ_1+f^2Q_2$. The algebra below treats
-$0<a<1$. The merged harmonic proof covers $a\ge1$.
+axes `(0,1,2,3,4,9)` as $q=Q_0+fQ_1+f^2Q_2$.
 [Exact integer checker](Row2Quadratic.py)
 
 The budget gives the shifted CCF bound at $(d,e,f)/u$, where
@@ -18,14 +17,16 @@ the budget gives both CCF orientations. Order $b\ge c$, $d\ge e$, and
 put $A=(1+d)(1+e+a)$ and $h=d(e+a)-1$. The original bound is
 $A-hf>0$.
 
-The checker verifies $Q_0>0$ and
+The checker verifies $Q_0>0$ throughout the principal budget and,
+when $a<1$,
 \[
 (1-a+a^2)Q_1-(d+e+de)Q_2\ \ge\
 2a^2(1-a)de(d-e)^2.
 \]
-These checks use the usual four principal charts under $a<1$ and
-$b\ge c$. The fourth charts the region $b\ge1$. The other three
-use the simplices selected by the principal budget. Clearing their
+For $a\ge1$, it verifies the simpler bound
+$Q_1-(d+e+de)Q_2\ge0$. These checks use the five principal charts
+under $b\ge c$. They consist of three simplices selected by the
+principal budget and one chart each for $a\ge1$ and $b\ge1$. Clearing their
 positive common denominators gives nonnegative integer coefficients
 and, for $Q_0$, a positive constant in each chart.
 
@@ -35,7 +36,7 @@ N=h^2Q_0+hA Q_1+A^2Q_2\ge0\qquad(h\ge0).
 \]
 For $e<1$, set $e=z/(1+z)$ and $d=(1+h)/(e+a)$ and clear powers
 of $1+z$ and $a(1+z)+z$. For $e\ge1$, set $e=1+z$ and $d=e+x$.
-Both changes give nonnegative integer coefficients across the four
+Both changes give nonnegative integer coefficients across the five
 principal charts. The first explicitly includes $h=0$. In the
 second, $d\ge e\ge1$ and $a>0$ give $h>0$.
 
