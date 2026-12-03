@@ -26,6 +26,8 @@ private theorem nonconstant_pullback {Q : Ideal Poly} [Q.IsPrime] (f : Poly)
   exact hd ((injective_iff_map_eq_zero _).mp (injective_parameter_of_nonconstant Q f hf) _ hmk)
 
 private theorem nearby_good_point {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDim (Poly ⧸ Q) = 1)
+    (parameter : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q))
+    (param_inj : Function.Injective parameter) (param_fin : parameter.Finite)
     {U : unitary Mat} {p : Perm} {x : Params} (hx : x ∈ zeroLocus ℂ Q)
     (hmax : ∀ s, height p s x ≤ 0) (hpos : 0 < (aeval x (excess U p)).re)
     (g : Poly) (hg : g ∉ Q) :
@@ -41,10 +43,13 @@ private theorem nearby_good_point {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDi
   have hxW : x ∈ W := ⟨hpos, mem_iInter.mpr fun s =>
     lt_of_le_of_ne (hmax s.val) (fun h => s.property ((mem_contacts _ _ _).mpr h))⟩
   obtain ⟨y, ⟨hyW, hyQ, hyg⟩⟩ :=
-    mem_closure_iff.mp (AffineCurveDensity.good_points_dense_curve Q hQ g hg x hx) W hW hxW
+    mem_closure_iff.mp (AffineCurveDensity.good_points_dense_curve_of_parameter Q hQ
+      parameter param_inj param_fin g hg x hx) W hW hxW
   exact ⟨y, hyQ, hyg, hyW.1, fun s hs => mem_iInter.mp hyW.2 ⟨s, hs⟩⟩
 
 private theorem gain_on_curve {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDim (Poly ⧸ Q) = 1)
+    (parameter : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q))
+    (param_inj : Function.Injective parameter) (param_fin : parameter.Finite)
     (U : unitary Mat) (p : Perm) (x : Params) (hx : x ∈ zeroLocus ℂ Q)
     (hmax : ∀ s, height p s x ≤ 0) (hpos : 0 < (aeval x (excess U p)).re)
     (hfixed : ∀ y ∈ zeroLocus ℂ Q, ∀ s ∈ contacts p x, height p s y = 0)
@@ -91,7 +96,7 @@ private theorem gain_on_curve {Q : Ideal Poly} [Q.IsPrime] (hQ : ringKrullDim (P
       ((d.continuous.comp (continuous_fst.comp continuous_subtype_val)).continuousOn)
       (fun e he => (hgood he).1)
   have hDbad : Polynomial.aeval f D ∉ Q := nonconstant_pullback f hf D hD
-  obtain ⟨y, hy, hyD, hypos, hyneg⟩ := nearby_good_point hQ hx hmax hpos _ hDbad
+  obtain ⟨y, hy, hyD, hypos, hyneg⟩ := nearby_good_point hQ parameter param_inj param_fin hx hmax hpos _ hDbad
   have hyt : aeval y f ∈ V := by
     constructor
     · by_cases h : f = excess U p
@@ -235,7 +240,7 @@ theorem grow_below_seven (U : unitary Mat) (p : Perm) (x : Params)
     omega
   obtain ⟨P, hP, hPx⟩ := exists_minimal_prime_lt_point F x hsize
   have : P.IsPrime := hP.isPrime
-  obtain ⟨Q, hQprime, hPQ, hQx, hQ, _⟩ := exists_curve_prime_lt_point P x hPx
+  obtain ⟨Q, hQprime, hPQ, hQx, hQ, parameter, param_inj, param_fin⟩ := exists_curve_prime_lt_point P x hPx
   have hx : x ∈ zeroLocus ℂ Q := fun g hg => (mem_vanishingIdeal_singleton_iff x g).mp (hQx.le hg)
   have hfix (y : Params) (hy : y ∈ zeroLocus ℂ Q) (s : Perm) (hs : s ∈ contacts p x) :
       height p s y = 0 := by
@@ -261,9 +266,9 @@ theorem grow_below_seven (U : unitary Mat) (p : Perm) (x : Params)
       have hv (y : Params) (hy : y ∈ zeroLocus ℂ Q) : aeval y (centered p s) = t :=
         sub_eq_zero.mp (by simpa only [map_sub, aeval_C, Algebra.algebraMap_self_apply] using hy _ ht)
       exact hs ((hv x hx).trans (hv yc hyc).symm)
-    exact gain_on_curve hQ U p x hx hmax hpos hfix (centered p s) hf
+    exact gain_on_curve hQ parameter param_inj param_fin U p x hx hmax hpos hfix (centered p s) hf
       (.inr ⟨s, rfl, fun y hy => (hval y hy).trans (hval x hx).symm⟩)
-  · exact gain_on_curve hQ U p x hx hmax hpos hfix (excess U p)
+  · exact gain_on_curve hQ parameter param_inj param_fin U p x hx hmax hpos hfix (excess U p)
       (fun t ht => hL ⟨t, ht⟩) (.inl rfl)
 
 /-- Every strict violation yields one with at least seven contacts. -/

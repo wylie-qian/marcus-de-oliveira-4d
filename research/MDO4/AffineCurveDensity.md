@@ -5,7 +5,9 @@ curve, and let \(f\notin Q\). Every point of \(V(Q)\), including a
 singular point, lies in the Euclidean closure of the points where
 \(f\ne0\). The theorem is `good_points_dense_curve`. [Lean proof](AffineCurveDensity.lean)
 
-1. Noether normalization gives a finite injective parameter \(t\). Each
+1. The curve-selection theorem supplies a finite injective parameter \(t\).
+   `good_points_dense_curve_of_parameter` uses it directly in the contact-growth proof.
+   For an independently given curve, `good_points_dense_curve` obtains such a parameter by Noether normalization. Each
    coordinate is integral over \(\mathbb C[t]\), so it satisfies a
    monic polynomial. The root projections of these polynomials are
    proper. Their compact preimages bound all affine coordinates above

@@ -62,16 +62,16 @@ private theorem exists_noether_parameter (Q : Ideal (Poly (n := n))) [Q.IsPrime]
   exact ⟨g.comp e.toAlgHom,hginj.comp e.injective,
     hgfin.comp (RingHom.Finite.of_surjective e.toRingHom e.surjective)⟩
 
-/-- Every point of an affine complex curve is an ordinary topological
-limit of points where a nonzero element of its coordinate ring stays nonzero. -/
-theorem good_points_dense_curve (Q : Ideal (Poly (n := n))) [Q.IsPrime]
-    (hQ : ringKrullDim (Poly ⧸ Q) = 1) (f : Poly) (hf : f ∉ Q)
+/-- Density along a supplied finite injective parameter on the affine curve. -/
+theorem good_points_dense_curve_of_parameter (Q : Ideal (Poly (n := n))) [Q.IsPrime]
+    (hQ : ringKrullDim (Poly ⧸ Q) = 1)
+    (g : Polynomial ℂ →ₐ[ℂ] (Poly ⧸ Q)) (hginj : Function.Injective g) (hgfin : g.Finite)
+    (f : Poly) (hf : f ∉ Q)
     (p : Fin n → ℂ) (hp : p ∈ zeroLocus ℂ Q) :
     p ∈ closure {x ∈ zeroLocus ℂ Q | aeval x f ≠ 0} := by
   classical
   let A := Poly ⧸ Q
   let π := Ideal.Quotient.mk Q
-  obtain ⟨g,hginj,hgfin⟩ := exists_noether_parameter Q hQ
   obtain ⟨T,hT⟩ := (Ideal.Quotient.mk_surjective (I := Q)) (g Polynomial.X)
   let V := zeroLocus ℂ Q
   let t (x : Fin n → ℂ) := aeval x T
@@ -117,5 +117,14 @@ theorem good_points_dense_curve (Q : Ideal (Poly (n := n))) [Q.IsPrime]
     have he' := DFunLike.congr_fun he b
     exact hx (he'.symm.trans hz)
   exact (closure_mono hgood) (mem_closure_image continuous_subtype_val.continuousAt hnear)
+
+/-- Every point of an affine complex curve is an ordinary topological
+limit of points where a nonzero element of its coordinate ring stays nonzero. -/
+theorem good_points_dense_curve (Q : Ideal (Poly (n := n))) [Q.IsPrime]
+    (hQ : ringKrullDim (Poly ⧸ Q) = 1) (f : Poly) (hf : f ∉ Q)
+    (p : Fin n → ℂ) (hp : p ∈ zeroLocus ℂ Q) :
+    p ∈ closure {x ∈ zeroLocus ℂ Q | aeval x f ≠ 0} := by
+  obtain ⟨g,hginj,hgfin⟩ := exists_noether_parameter Q hQ
+  exact good_points_dense_curve_of_parameter Q hQ g hginj hgfin f hf p hp
 
 end OMA.MDO4.AffineCurveDensity
