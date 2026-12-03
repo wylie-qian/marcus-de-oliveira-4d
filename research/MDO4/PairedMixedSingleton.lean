@@ -90,6 +90,21 @@ def support : Finset (Fin 13) := {3,7,8,9,10,11}
 
 private theorem support_eq : support = Finset.univ.map axes := by decide +kernel
 
+/-- The one-singleton pairing excludes a signed zero on the entire closed section. -/
+theorem no_matching_of_zero (B : Mat) (hB : B.rank ≤ 2) (m : ℝ) (y : Fin 6 → ℝ)
+    (hy : ∀ i, 0 ≤ y i)
+    (h : ∀ p, (products B p).re = m-(exceptional p+∑ i, y i*ordinary (axes i) p))
+    (hz : SectionPolynomial.value y terms = 0) : False := by
+  have hv : (![y 0,y 1,y 2,y 3,y 4,y 5] : Fin 6 → ℝ) = y := by funext i; fin_cases i <;> rfl
+  have hs (p : Fin 24) : (products B p).re = score m ![y 0,y 1,y 2,y 3,y 4,y 5] p := by
+    simpa only [score,gap,hv] using h p
+  have hp := PairedMatchingReference.nonneg_of_rank_two B hB
+  rw [funext hs,score_delta _ _ _ _ _ _ _ (height B hB _ _ _ _ _ _ _ hs)] at hp
+  have hpos := PairedMixedSingletonSigns.factor_pos (y 0) (y 1) (y 2) (y 3) (y 4) (y 5)
+    (by simpa only [hv] using hy) hp
+  rw [hv] at hpos
+  exact hpos.ne' hz
+
 /-- The fixed paired sign rules out every matching root on this six-axis support. -/
 theorem budgetOn : BudgetOn support := by
   intro U A M μ x hr hμ hx hgap hs hEx
@@ -136,13 +151,7 @@ theorem budgetOn : BudgetOn support := by
     simp only [hscale,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,score,huVec]
     field_simp [hμ.ne']
     linarith only [hh p,mul_comm μ (gap y p)]
-  have hp := PairedMatchingReference.nonneg_of_rank_two B hB
-  rw [funext hscore,score_delta _ _ _ _ _ _ _ (height B hB _ _ _ _ _ _ _ hscore)] at hp
-  have hx' (i : Fin 6) : 0 ≤ (![y 0,y 1,y 2,y 3,y 4,y 5] : Fin 6 → ℝ) i := by
-    rw [huVec]
-    exact (hy i).le
-  have hpos := PairedMixedSingletonSigns.factor_pos _ _ _ _ _ _ hx' hp
-  rw [huVec] at hpos
-  exact False.elim (hpos.ne' hz)
+  exact False.elim (no_matching_of_zero B hB (M/μ) y (fun i => (hy i).le)
+    (by simpa only [score,gap,huVec] using hscore) hz)
 
 end OMA.MDO4.PairedMixedSingleton

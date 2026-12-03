@@ -31,6 +31,17 @@ Their modular proof inventories contain 11,776 and 11,827 local constants, and
 each original declaration passes the three-axiom audit. The registry size check
 rejects both. [Paired inequalities and their true unitary domains](GaleTwoPrincipalBudget.md) · [Original-entry dispatch](PairedTwoPrincipalSquare.lean)
 
+The section-88 paired factor is the actual degree-two-in-each-variable sparse section
+polynomial. A single exact integer comparison verifies that identity. Its paired
+positivity needs only coordinates 0 and 3 to be strictly positive. On section 101
+the paired positivity covers the whole nonnegative orthant. These two results let
+both cases use the common normalized root without their dedicated square checks.
+H2 now takes 2,315,835 bytes (SHA-256 `33a386e22d0911a7093917f9498b665688c42e24aff99059f9b95589ecaaa044`).
+The parent takes 2,359,310 bytes (`344700387866cd7576dddfeac729effa6917dd780c611e8fe38f72c6bcddcad2`).
+The two original modular declarations again passed with three axioms and with
+11,664 and 11,715 reachable local constants. Both complete files were rejected
+by the official 512 KiB preflight. [Factor identity](PairedPrincipalCrossFactor.lean) · [Covered faces](PairedCrossSectionBudget.lean)
+
 | Check | H2 | Four-dimensional parent |
 | --- | --- | --- |
 | `lake env lean` with the local proof modules | exit 0 | exit 0 |

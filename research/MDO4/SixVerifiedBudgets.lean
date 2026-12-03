@@ -57,8 +57,7 @@ theorem budgetOn_spectral (j : Fin 103) (hj : j ∈ spectralRows) : BudgetOn (ac
   · exact PairedSectionBudget.cycle
   · have he : activeSet (axes 96) = ({3,4,5,8,9,11} : Finset (Fin 13)) := by decide +kernel
     exact he ▸ CompactTail96.budgetOn
-  · have he : activeSet (axes 101) = PairedMixedSingleton.support := by decide +kernel
-    exact he ▸ PairedMixedSingleton.budgetOn
+  · exact PairedCrossSectionBudget.singleton (Finset.Subset.refl _)
   · have he : activeSet (axes 102) = PairedPureCycles.support := by decide +kernel
     exact he ▸ PairedPureCycles.budgetOn
 
