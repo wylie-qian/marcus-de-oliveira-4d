@@ -1,0 +1,50 @@
+import MDO4.ThreePrincipalPairHarmonicSigns
+import MDO4.SixSectionData
+import MDO4.SectionCombination
+
+/-! Assemble all spectator coefficients on the actual interior of the six-axis unitary support. -/
+
+namespace OMA.MDO4.PackedSixHarmonicRow6
+
+open SectionPolynomial (Term value)
+open SixSectionData (terms axes)
+
+set_option maxRecDepth 32000
+set_option maxHeartbeats 12000000
+
+private def keep : Fin 5 ↪ Fin 6 := ⟨![0, 1, 2, 3, 4],by decide +kernel⟩
+private def low : Fin 3 → List (Term 5) := ![PackedSixHarmonic6Slice0.p, PackedSixHarmonic6Slice1.p, PackedSixHarmonic6Slice2.p]
+private def high (i : Fin 3) := SectionEmbedding.liftTable keep (low i)
+private def pieces : List (Term 6 × Fin 3) := [(⟨1, ![0, 0, 0, 0, 0, 1]⟩,1), (⟨1, ![0, 0, 0, 0, 0, 2]⟩,2)]
+
+private theorem identity_checked : SectionCombination.check 3 1 1 (terms 6) high 0 [] pieces = true := by
+  decide +kernel
+
+theorem evaluate_pos (U : SpectralOrbit.Unitary4) (x : Fin 6 → ℝ) (hx : ∀ i, 0 < x i)
+    (hc : (∑ i, x i * BlockGapCoordinates.ordinaryCost (weight U) (axes 6 i)) <
+      -BlockGapCoordinates.expectation (weight U) BlockGapCoordinates.exceptional) :
+    0 < SectionBudget.evaluate x (SectionPolynomial.polynomial (terms 6)) := by
+  have hcost := SectionEmbedding.restrict_budget U 0 HarmonicPrincipalBudget.axes (axes 6) keep
+    (by decide +kernel) x (fun i => (hx i).le) hc
+  let V := BudgetSymmetry.stabilizerUnitary 0 U
+  let y := x ∘ keep
+  have hy (i) : 0 < y i := hx (keep i)
+  obtain ⟨z,hz⟩ := HarmonicSection.exists_parameters y hy (HarmonicPrincipalBudget.reserve V y hy hcost)
+  have hcost₃ := SectionEmbedding.restrict_budget V 0 PrincipalCharts.firstThree HarmonicPrincipalBudget.axes
+    HarmonicSection.first (by decide +kernel) y (fun i => (hy i).le) hcost
+  have cover := PrincipalCharts.unitary_three (BudgetSymmetry.stabilizerUnitary 0 V) (y ∘ HarmonicSection.first)
+    (fun i => (hy _).le) hcost₃
+  rw [show y ∘ HarmonicSection.first = z ∘ HarmonicSection.first from funext hz.principal] at cover
+  have hpos : 0 < value y (low 0) := PackedSixHarmonic6Slice0.sign y z hz cover
+  have hn (i : Fin 3) : 0 ≤ value y (low i) := by
+    fin_cases i
+    · exact hpos.le
+    · exact PackedSixHarmonic6Slice1.sign y z hz cover
+    · exact PackedSixHarmonic6Slice2.sign y z hz cover
+  rw [SectionBudget.evaluate,SectionPolynomial.eval₂_polynomial]
+  apply SectionCombination.value_pos_of_check 3 1 1 (terms 6) high 0 [] pieces identity_checked x (fun i => (hx i).le)
+  · simpa only [high,SectionEmbedding.value_lift keep keep.injective] using hpos
+  · intro p _
+    simpa only [high,SectionEmbedding.value_lift keep keep.injective] using hn p.2
+
+end OMA.MDO4.PackedSixHarmonicRow6
