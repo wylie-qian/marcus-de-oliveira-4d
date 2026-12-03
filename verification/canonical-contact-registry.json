@@ -1716,6 +1716,43 @@
           }
         }
       }
+    },
+    "one_principal_closed_supports": {
+      "target": "DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "locally_closed": true,
+      "accepted_proofs": 5,
+      "accepted_reductions": 2,
+      "proof_bytes": 2112798,
+      "all_files_bytes": 2124181,
+      "largest_file_bytes": 524031,
+      "pending_steps": [],
+      "composed_entry": {
+        "lean_type": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+        "theorem": "OMA.solution",
+        "seconds": 27.95,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "files": {
+          "ClosedParent.lean": {
+            "archived": "verification/one-principal-closed-composition/ClosedParent.lean",
+            "bytes": 13801,
+            "sha256": "f23e27f0ee5dbe172a4b4ffe7e74a423b10b4fe8d05a363781fd26f86e6ad84b"
+          },
+          "lean.log": {
+            "archived": "verification/one-principal-closed-composition/lean.log",
+            "bytes": 192,
+            "sha256": "a974531d54d2c3cf8cbedebf15d64fccfa45298066b0f05260ce410e73e2610b"
+          },
+          "audit.json": {
+            "archived": "verification/one-principal-closed-composition/audit.json",
+            "bytes": 2882,
+            "sha256": "91623de80bba518868907147c4d7edce3aed36266711463ec9b5a8a66b338c90"
+          }
+        }
+      }
     }
   }
 }

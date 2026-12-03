@@ -1,0 +1,2 @@
+OMA.MDO4.PrincipalFiveElementary43.row43_pos: 632 local constants in 36 modules. All referenced constants resolve.
+'OMA.MDO4.PrincipalFiveElementary43.row43_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

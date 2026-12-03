@@ -1,0 +1,2 @@
+OMA.MDO4.PrincipalMiddleElementary75.budget: 2405 local constants in 79 modules. All referenced constants resolve.
+'OMA.MDO4.PrincipalMiddleElementary75.budget' depends on axioms: [propext, Classical.choice, Quot.sound]

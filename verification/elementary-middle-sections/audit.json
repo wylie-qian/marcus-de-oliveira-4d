@@ -1,0 +1,43 @@
+{
+  "checker_commit": "5e4a62190f817d5a05693e94978d8e48d6aeda7c",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "PrincipalFiveElementary43": {
+      "theorem": "OMA.MDO4.PrincipalFiveElementary43.row43_pos",
+      "source": "research/MDO4/PrincipalFiveElementary43.lean",
+      "bytes": 3218,
+      "sha256": "54f495b5f937cf7c13a3e57ebba9a6cafc00f403c550206e8b6efda7f06510a7",
+      "kernel": "verification/elementary-middle-sections/PrincipalFiveElementary43.log",
+      "kernel_sha256": "e9431b74d596ea71026a5089ebd53447e6636337925251f193fc2e7fa04ebcec",
+      "certificates": [
+        {
+          "constant_multiplier": 2,
+          "nonzero_generator_weights": 50,
+          "positive_residual_coefficients": 134
+        }
+      ]
+    },
+    "PrincipalMiddleElementary75": {
+      "theorem": "OMA.MDO4.PrincipalMiddleElementary75.budget",
+      "source": "research/MDO4/PrincipalMiddleElementary75.lean",
+      "bytes": 7783,
+      "sha256": "13b8c8e3f6ced5fbc4e21400e3c047454e273c37369d7470f3d58bc9894382f9",
+      "kernel": "verification/elementary-middle-sections/PrincipalMiddleElementary75.log",
+      "kernel_sha256": "960adbd1b98c5ec25bac39152019da472fac868235e1af7eb27e27cb7bc9f685",
+      "certificates": [
+        {
+          "constant_multiplier": 4,
+          "nonzero_generator_weights": 79,
+          "positive_residual_coefficients": 424
+        },
+        {
+          "constant_multiplier": 2,
+          "nonzero_generator_weights": 70,
+          "positive_residual_coefficients": 413
+        }
+      ]
+    }
+  }
+}
