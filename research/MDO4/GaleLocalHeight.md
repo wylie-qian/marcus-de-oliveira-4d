@@ -75,6 +75,19 @@ two degree-ten expressions at these four encoded points, with the checked
 coefficient-mass bound, proves equality at every real point. Each particular
 section still needs those integer comparisons. [Counting proof](GaleWeightCounts.lean) · [Four weight rows](GaleSectionWeights.lean) · [Independent count](GaleSectionWeights.py)
 
+For row 34, with axis order \((0,1,3,7,9,11)\), the four integer checks
+establish \(F=-12\cdot12^{10}\ell q\) at all six real coordinates; \(q\)
+is the original 363-term table. Every genuine normalized rank-two gap has
+\(F=0\), and its selected matching \(\ell\) is strictly negative throughout
+the nonnegative orthant. A realized gap would therefore have \(q=0\).
+The existing projected sign certificate gives \(q>0\) throughout the strict
+unitary budget, including its supported faces. The new `budgetOn` theorem
+combines these facts. Its `budgetOn_relabel` corollary transports the result
+by any of the 24 physical stabilizer elements. The four checks and the
+coefficient-mass bound took 48.37 seconds, the all-real identity 25.61 seconds,
+and the budget and transport module 28.97 seconds, each on the pinned kernel
+with compiled imports. [Six-variable identity](GaleNumeratorSectionRow34.lean) · [Transfer from a signed section](GaleNumeratorBudget.lean) · [Budget for the section](GaleRow34Budget.lean) · [Existing projected sign](CompactCheckedProjected1.lean)
+
 From the repository root, using its pinned Lean installation and Python with
 `python-flint==0.9.0`, run
 
@@ -83,6 +96,7 @@ python -B research/MDO4/verify.py --lean-only GaleLocalHeight
 python -B research/MDO4/verify.py --lean-only GaleSectionCircuit
 python -B research/MDO4/verify.py --lean-only GaleOneAxis
 python -B research/MDO4/verify.py --lean-only GaleSectionWeights
+python -B research/MDO4/verify.py --lean-only GaleRow34Budget
 python -B -OO research/MDO4/GaleSectionWeights.py
 python -B -OO research/MDO4/GaleLocalHeight.py
 ```
