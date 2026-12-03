@@ -14,6 +14,40 @@ EXPANSIONS = {
                          "Matrix.cons_val_three, Matrix.cons_val_four]"),
 }
 
+CHART_SCOPE = re.compile(r"^namespace (OMA\.MDO4\.CompactShared\d\d)\n.*?^end \1$",
+                         re.M | re.S)
+CHART_LIMIT = r"set_option (?:maxRecDepth|maxHeartbeats) \d+ in\n"
+CHART_TESTS = re.compile(
+    rf"^(?:{CHART_LIMIT})*private def test \(k : Fin 8\) := signTest a \.(?P<branch>low|middle|high) k\n\n"
+    rf"(?P<checks>.*?)(?=^(?:{CHART_LIMIT})*theorem signs\b)",
+    re.M | re.S,
+)
+
+
+def share_chart_checks(body):
+    """Prove the eight coefficient signs with one finite-index proof per chart."""
+    dispatch = "  · intro k\n    fin_cases k\n" + "".join(f"    · exact h{k}\n" for k in range(8))
+
+    def rewrite(scope):
+        source = scope[0]
+        tests = CHART_TESTS.search(source)
+        if tests is None or source.count(dispatch) != 1:
+            return source
+        branch = tests["branch"]
+        checker = "horner_checked" if branch == "middle" else "plain_checked"
+        expected = "".join(
+            f"private theorem h{k} : test {k} = true := by\n"
+            f"  apply {checker} a .{branch} {k} <;> decide +kernel\n\n"
+            for k in range(8)
+        )
+        if re.sub("^" + CHART_LIMIT, "", tests["checks"], flags=re.M) != expected:
+            return source
+        proof = f"  · intro k\n    fin_cases k <;> apply {checker} a .{branch} <;> decide +kernel\n"
+        shared = (source[:tests.start()] + source[tests.end():]).replace(dispatch, proof)
+        return source if re.search(r"\b(?:test|h[0-7])\b", shared) else shared
+
+    return CHART_SCOPE.sub(rewrite, body)
+
 
 def normalize_packed_powers(body):
     if "namespace OMA.MDO4.PackedProofTables\n" not in body:
@@ -51,7 +85,7 @@ def normalize_packed_powers(body):
 
 
 def standard(body):
-    body = normalize_packed_powers(body)
+    body = share_chart_checks(normalize_packed_powers(body))
     has_cost_syntax = 'local infixl:65 " -ₑ "' in body
     body = re.sub(r'^(?:local )?macro "(?:unfold_four_axis_factors|simplify_factors)" : tactic =>\n'
                   r'  `\(tactic\| simp \[.*?\]\)\n', '', body, flags=re.M|re.S)
