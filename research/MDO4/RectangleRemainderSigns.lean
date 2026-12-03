@@ -83,9 +83,9 @@ private theorem group2_pos (j : Fin 103) (hj : j ∈ group2) : PositiveOnBudget 
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace0.Row48.row48_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected2.row50_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedFace3.Row51.row51_pos
-  · exact CompactChamberCrossed54.row54_pos
+  · exact CompactProductCrossed54.row54_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactCheckedStraight0.row55_pos
-  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberDisjoint57.row57_pos
+  · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactProductDisjoint57.row57_pos
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberProjected2.row58_pos
   · exact from_coefficients 59 (by decide +kernel)
   · exact CompactOrdinarySigns.assembly.OMA.MDO4.CompactChamberExtra61.row61_pos

@@ -4,8 +4,8 @@ import MDO4.CompactChamberProjected
 import MDO4.CompactChamberFace
 import MDO4.CompactChamberExtra61
 import MDO4.CompactChamberExtra75
-import MDO4.CompactChamberCrossed54
-import MDO4.CompactChamberDisjoint57
+import MDO4.CompactProductCrossed54
+import MDO4.CompactProductDisjoint57
 import MDO4.CompactChamberDFF33
 import MDO4.CompactChamberDFF37
 import MDO4.CompactChamberDFF41
@@ -54,8 +54,8 @@ theorem evaluate_pos (j : Fin 103) (hj : j ∈ cases) : PositiveOnBudget (axes j
   · exact CompactChamberDFF37.evaluate_pos
   · exact CompactChamberDFF41.evaluate_pos
   · exact CompactChamberDFF42.evaluate_pos
-  · exact CompactChamberCrossed54.row54_pos
-  · exact CompactChamberDisjoint57.row57_pos
+  · exact CompactProductCrossed54.row54_pos
+  · exact CompactProductDisjoint57.row57_pos
   · exact CompactChamberExtra61.row61_pos
   · exact SixChamberSlope.evaluate_pos
   · exact CompactChamberExtra75.row75_pos
