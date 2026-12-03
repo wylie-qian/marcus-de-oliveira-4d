@@ -23,6 +23,7 @@ The proof commits `dd1981ceff` (the last six-axis case) and `3d8e98f3c7` (the tw
 | Public `tools/check.sh` at `94aed823b34a`, with distinct private aliases | `rejected` at 2,681,088 bytes | `rejected` at 2,724,563 bytes |
 | Public `tools/check.sh` at `00a73c6c94dc`, with direct Bernstein signs and distinct local simplification lemmas | `rejected` at 2,681,501 bytes | `rejected` at 2,724,976 bytes |
 | Public `tools/check.sh` at `fbf04ffa0be6`, with shared finite-index proofs on the 27 section-5 charts | `rejected` at 2,642,729 bytes | `rejected` at 2,686,204 bytes |
+| Public `tools/check.sh` at `f5b8921bf814`, with the signed quartic generating the 216 section tables | `rejected` at 2,596,501 bytes | `rejected` at 2,639,976 bytes |
 | `tools/check.sh` with two-base recovery on the independent section-38 baseline | `rejected` at 2,907,791 bytes | `rejected` at 2,951,266 bytes |
 
 The source-matched audit at commit `3d8e98f3c75183cbab14a4ad39bc48ac1697f396` checks all 1,773 public declarations in the 514 modules selected by the research verifier. Their union has the same three axioms. Following only the final H2 proof terms reaches 16,151 local constants in 472 modules. Including the parent and its deeper merged reduction reaches 16,202 constants in 475 modules. Every referenced constant resolves in the source-matched build. The referenced source ranges total 9,727,565 and 9,771,325 UTF-8 bytes respectively, with LF line endings. These counts include private, automatically generated and non-theorem declarations. They measure the current source representation. [Audit script](verify.py) · [Declaration inventory](OriginalDependencies.lean)
@@ -102,6 +103,16 @@ rational checker at `335c38aa769` replays 77 of the 106 six-axis signs
 from 71,767 data bytes and eight five-axis inputs. These counts describe
 the new certificates. The size verdict above uses the complete original
 proof. [Quartic certificates](GaleMatchingPolynomial.md) · [Recursive signs](RecursiveSectionSigns.md)
+
+Replacing the 216-row coefficient tree by direct evaluation of the signed
+quartic at `9653f27f528c` saves 46,228 bytes in each full source. A
+separate invocation of the generator reproduced both sources byte for
+byte. The H2 candidate SHA-256 is
+`4f86f7793930cd2de1fab7d510a626ee64fedddbdfb692ce565edcb9e92ab65f`
+and the parent SHA-256 is
+`e48e20b59274ee56b94afe498654e7a0a7a15b5d6ac88a6cea80f87c4fd6021e`.
+The checker at `f5b8921bf814` reports only the size error on both files
+and stops before single-file Lean elaboration. [Standalone section reconstruction](GaleStandaloneSections.md)
 
 Supplying the single explicit hypothesis `SevenContactTarget.CanonicalBudgetSupport` gives standalone conditional proofs of the original H2 and its parent from their respective designated reduction and Mathlib. They include the fixed-order contact-growth argument. The parent also includes the merged sibling and the composition. The H2 source takes 213,594 bytes, and the parent source takes 257,208 bytes. With the exact type and axiom queries appended, fixed Lean checked them in 157.33 and 156.04 seconds respectively. Each reports the same three axioms. The parent leaves 267,080 bytes for a short proof of the canonical inequality and its supporting lemmas under this construction. The unconditional proof currently supplies that inequality by the longer finite classification. [Canonical budget](SevenContactTarget.lean) · [Contact growth](CurveContactGrowth.lean) · [Composition](Closure.lean)
 
