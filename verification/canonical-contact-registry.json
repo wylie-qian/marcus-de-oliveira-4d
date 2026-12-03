@@ -1234,6 +1234,58 @@
       "seconds": 342.41,
       "sha256": "8d090b6b5f1a6aa2321ee231f97afcc8cacc4ce8860b4fc70f57eb1b4380b047",
       "git_blob": "2c57fd3f8af369f50db7264a879455bcf7420854"
+    },
+    "one_principal_closed_projected_61": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H3_R1.H3",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.lean",
+      "bytes": 493666,
+      "seconds": 335.38,
+      "sha256": "24d30e91a307c7ec64beb66c84d717f6e6b798ced678f48d21e7d0848703a708",
+      "git_blob": "a18ed4651b95a9720fdeda624478ca715b58fe3e"
+    },
+    "two_principal_sparse_catalog_12_16": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H3_R1_H2_R1_H3_R1_H2_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+      "bytes": 369483,
+      "seconds": 342.52,
+      "sha256": "59f2adf746cc2e5ce8871ee5e4bb51ce3704c37a60a2c4ba50086d87aa2955e0",
+      "git_blob": "60b9609985b5c5d8ef8a7b64d09a8edc5a91d171"
+    },
+    "one_principal_middle_crossed_54": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H3_R1_H3_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.lean",
+      "bytes": 510520,
+      "seconds": 323.75,
+      "sha256": "56358868b8ee11d114ed0bfede2a320015f1649fd6bac96661c2249893d5d866",
+      "git_blob": "9f6e2cbf2567fd65f77a7a1197016cebcee80bd3"
+    },
+    "one_principal_closed_faces_48": {
+      "file": "proofs/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.lean",
+      "target": "OMA.R_DeterminantalConjecture_determinantal_conjecture_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H3_R1.H1",
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "archived": "candidates/canonical-contact/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.lean",
+      "bytes": 515386,
+      "seconds": 324.92,
+      "sha256": "a3e7dc557016b0522b0965eb4a5e84badfce1f568c8f0a0adf575a04ba43f3e9",
+      "git_blob": "e7a9279bdfe7e880b7d3e18c993caa7f6742e4e1"
     }
   },
   "completed_subtrees": {
