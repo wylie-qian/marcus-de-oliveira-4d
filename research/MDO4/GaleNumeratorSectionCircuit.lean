@@ -177,4 +177,36 @@ theorem eval_numeratorCode (u : Fin 13 → Expr n 1) (m : Fin 105 → Expr n 1) 
     eval_coefficient1, funext (eval_rectangle m x (chart v) hm), hv, v, chartNumerator,
     chartCoefficient, pow_succ, pow_zero, one_mul]
 
+private theorem mass_add (a b : Expr n d) : (a+b).mass = a.mass+b.mass := rfl
+
+private theorem mass_sub (a b : Expr n d) : (a-b).mass = a.mass+b.mass := by
+  change a.mass+1*b.mass = a.mass+b.mass
+  rw [one_mul]
+
+private theorem mass_scale (z : ℤ) (a : Expr n d) : (z • a).mass = z.natAbs*a.mass := rfl
+
+private theorem mass_mul {e : ℕ} (a : Expr n d) (b : Expr n e) :
+    (a.mul b).mass = a.mass*b.mass := rfl
+
+private theorem mass_list (l : List (Expr n d)) : l.sum.mass = (l.map Expr.mass).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => simp only [List.map_cons, List.sum_cons, mass_add, ih]
+
+private theorem mass_sumCode {k : ℕ} (f : Fin k → Expr n d) :
+    (sumCode f).mass = ((List.finRange k).map fun i => (f i).mass).sum := by
+  simp only [sumCode, mass_list, List.map_map, Function.comp_def]
+
+/-- Only the masses of the linear inputs affect the coefficient mass of the numerator circuit. -/
+theorem numeratorCode_mass_congr {n' : ℕ} (u : Fin 13 → Expr n 1) (u' : Fin 13 → Expr n' 1)
+    (m : Fin 105 → Expr n 1) (m' : Fin 105 → Expr n' 1)
+    (hu : ∀ i, (u i).mass = (u' i).mass) (hm : ∀ i, (m i).mass = (m' i).mass) :
+    (numeratorCode u m).mass = (numeratorCode u' m').mass := by
+  have hs (i : Fin 35) : (slopeCode m i).mass = (slopeCode m' i).mass := by
+    unfold slopeCode
+    split <;> simp [hm, Expr.mass]
+  simp only [numeratorCode, coefficient0, coefficient1, term0, term1, rectangleCode, kCode, κCode,
+    sCode, tCode, h₀Code, hCode, dCode, eCode, matchingFactorCode, mass_add, mass_sub, mass_scale,
+    mass_mul, mass_sumCode, Function.comp_apply, hs, hu, hm]
+
 end OMA.MDO4.GaleNumeratorSection

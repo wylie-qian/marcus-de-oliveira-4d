@@ -89,10 +89,10 @@ private theorem extend_cast (g : Fin 14 → ℤ) (m : Fin 105) :
     ((extend g m : ℤ) : R) = extend (fun i => (g i : R)) m := by
   simp [extend, Int.cast_sum, Int.cast_mul]
 
-private def parameterCode (axes : Fin s → Fin 13) (j : Fin 13) : Expr (s+1) 1 :=
+def parameterCode (axes : Fin s → Fin 13) (j : Fin 13) : Expr (s+1) 1 :=
   affineCode axes (fun a => parametersTimesTwelve (basis a) j)
 
-private theorem eval_parameterCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (j : Fin 13) :
+theorem eval_parameterCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (j : Fin 13) :
     (parameterCode axes j).eval x = parametersTimesTwelve (homogeneousGap axes x) j :=
   eval_affineCode axes _ x ((LinearMap.proj j).comp parametersLinear)
     (fun _ => parameters_cast _ _)
@@ -136,10 +136,10 @@ private theorem centeredCoefficient_eq (m : Fin 105) (a : Fin 14) :
   simp only [map_sub, map_smul, smul_eq_mul]
   rfl
 
-private def centeredCode (axes : Fin s → Fin 13) (m : Fin 105) : Expr (s+1) 1 :=
+def centeredCode (axes : Fin s → Fin 13) (m : Fin 105) : Expr (s+1) 1 :=
   affineCode axes (centeredCoefficient m)
 
-private theorem eval_centeredCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (m : Fin 105) :
+theorem eval_centeredCode (axes : Fin s → Fin 13) (x : Fin (s+1) → R) (m : Fin 105) :
     (centeredCode axes m).eval x = extend (chart (parametersTimesTwelve (homogeneousGap axes x))) m := by
   apply eval_affineCode axes _ x ((extendLinear m).comp (chartLinear.comp parametersLinear))
   intro a
