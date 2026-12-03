@@ -27,7 +27,23 @@
       "created_at": "2026-12-03T12:15:15Z",
       "merged_at": null,
       "merge_commit": null,
-      "labels": []
+      "labels": [],
+      "official_fallback_at_base": {
+        "base": "edd79ae9dd30e3c69495cb8f5d6612d9fce54d86",
+        "head": "0517f64950db3804d0597743a59db635ce3ae8b1",
+        "merge_base": "a555270621450d266dd63f9fe755c893deb66f4d",
+        "graph_depth": 20000,
+        "diff_three_dot": [
+          {
+            "filename": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+            "status": "added"
+          }
+        ],
+        "batch_heads_blob": "57028d761839e3a4005f60e0cd3d97feae538fc2",
+        "batch_heads_sha256": "a15002c7c55c1f643f07b4fd96ba6a784fc20f6b6d45d7e36848599a06753d60",
+        "classification": "added file",
+        "verification": "local replay of upstream files and describe modes"
+      }
     }
   }
 }
