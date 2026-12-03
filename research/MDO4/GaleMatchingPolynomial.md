@@ -115,6 +115,13 @@ python -B -OO research/MDO4/GaleMatchingPolynomial.py
 python -B -OO research/MDO4/GaleMatchingOrbits.py
 ```
 
+To compile the spectral and canonical theorems from source and audit their
+public dependencies, use the repository-pinned Lean toolchain and run
+
+```sh
+python -B research/MDO4/verify.py --lean-only GaleCanonicalMatching GaleQuarticContinuity
+```
+
 The ordered coefficient lists for all 276 sections have SHA-256
 `1501f220efc17b2e1b5720acd596f22f7db01b6572f3187364e75af352ec002e`.
 The comparison with the stored tables checks 3,197 terms in 40 four-axis

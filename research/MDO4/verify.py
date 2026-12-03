@@ -1,4 +1,5 @@
 """Compile and audit the local results after running the project checker on the merged H1."""
+from argparse import ArgumentParser
 import json
 import os
 from pathlib import Path
@@ -112,12 +113,12 @@ MODULES = dependency_order((*MODULES, 'SixVerifiedBudgets', 'FourDimensional', '
                             'HeightPositiveIndex'))
 
 
-def verify_lean(build):
+def verify_lean(build, modules=MODULES):
     package = build / "MDO4"
     package.mkdir()
     env = {**os.environ, "LEAN_PATH": str(build)}
     names = []
-    for module in MODULES:
+    for module in modules:
         source = H1 if module == "MergedH1" else HERE / f"{module}.lean"
         copy = package / f"{module}.lean"
         shutil.copyfile(source, copy)
@@ -126,7 +127,7 @@ def verify_lean(build):
                         str(copy)], cwd=FC, env=env, check=True)
         names.extend(["OMA.solution"] if module == "MergedH1" else public_theorems(source))
     audit = build / "Audit.lean"
-    lines = [f"import MDO4.{module}" for module in MODULES]
+    lines = [f"import MDO4.{module}" for module in modules]
     lines.append("/-! Audit the exported local proof statements. -/")
     lines.extend(f"#print axioms {name}" for name in names)
     audit.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -139,12 +140,20 @@ def verify_lean(build):
         found[name] = set()
     if set(names) != set(found) or any(axioms - ALLOWED for axioms in found.values()):
         raise ValueError(f"Incomplete or unexpected axiom report\n{log}")
-    print(f"Lean accepted {len(names)} public theorems including the conditional closure. "
+    print(f"Lean accepted {len(names)} public theorems. "
           f"Axioms used: {', '.join(sorted(set().union(*found.values())))}.")
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--lean-only", nargs="+", metavar="MODULE",
+                        help="compile these local entry modules and their dependencies, then audit their theorems")
+    options = parser.parse_args()
     check_pins()
+    if options.lean_only:
+        with tempfile.TemporaryDirectory(prefix="mdo4-lean-") as directory:
+            verify_lean(Path(directory), dependency_order(options.lean_only))
+        sys.exit(0)
     for script in ("Certificate.py", "Coupling.py", "TermCone.py", "FacetCertificate.py",
                    "Neighborhood.py", "RealSigns.py", "BlockCone.py", "CayleyGap.py",
                    "SevenFacet.py", "RelaxedWitness.py", "AssignmentVarianceWitness.py", "WeightedRowWitness.py",
