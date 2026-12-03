@@ -11,6 +11,10 @@ The weighted sum is the real part of \(\det(T\circ U)\overline{\det U}\), with \
 
 For complex entries write \(D(T)=\det(T\circ U)\overline{\det U}\). The weighted sum of the complex permutation products is \((D(T)+\overline{D(\overline T)})/2\). Both terms satisfy the same Hadamard bound. Thus the squared modulus of the weighted sum is at most \(\prod_i\sum_j B_{ij}|t_{ij}|^2\). Multiplying column \(j\) by \(d_j\) multiplies every permutation product by \(\prod_jd_j\), so the estimate holds for all column amplitudes as well. The lifted products in H2 use the four rows \(c,\ 1+c,\ \alpha+\beta c,\ 1\), where \(\alpha,\beta\) represent its real-linear functional. This gives a direct bound on their complex weighted mean. [Complex test and column scaling](WeightedRowBound.lean)
 
+In dimension four this gives a bound using only the 24 matching moduli. If \(p_\sigma=\prod_i A_{i,\sigma(i)}\), then \(\big|\sum_\sigma w_\sigma p_\sigma\big|\le \max_\sigma|p_\sigma|\), for every complex matrix \(A\). After dividing a row by the maximum modulus, the bounded-representative theorem realizes the same normalized products with all entries of modulus at most one. Each row then has weighted squared norm at most one. The zero array is handled separately. If \(p_\sigma-z\) is itself a matching array with moduli at most \(R\), the resulting support bound is \(\sum w_\sigma\Re p_\sigma\le\Re z+R\). [Disk and translated support theorems](MatchingDisk.lean) · [Bounded representatives](ProductCone.lean)
+
+An arbitrary translation need not preserve the matching array, even for actual lifted nodes. Take \(c=(1,2,3,5)\) and \(f(P,Q)=\Re(P+Q)\). The matchings given by the identity, \((12)\), \((34)\) and \((12)(34)\) have products \(12,16,18,24\), respectively. Every matching array satisfies the rectangle identity between these four entries. After translation its two sides differ by \((12-z)(24-z)-(16-z)(18-z)=-2z\). Only the original center works for this rectangle. [Rectangle identity and translation obstruction](MatchingDisk.lean)
+
 For the all-orders relaxed law with denominator \(D=10000\), take
 
 \[
