@@ -265,22 +265,81 @@ def check (w : Fin n → ℕ) (b : ℤ) (p q : Expr n d) : Bool :=
   decide (0 < b) && decide ((p.mass : ℤ)+(q.mass : ℤ) < b) &&
     decide (p.eval (fun i => b^w i) = q.eval (fun i => b^w i))
 
-/-- A checked comparison proves the identity over every commutative ring. -/
-theorem eval_eq_of_check (hs : Separates w d) (b : ℤ) (p q : Expr n d)
-    (h : check w b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
+private theorem poly_eq_of_check (w : Fin n → ℕ) (b : ℤ) (p q : Expr n d)
+    (h : check w b p q = true) : poly w p = poly w q := by
   simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨hb, hm⟩, hv⟩ := h
-  have hzero : poly w p - poly w q = 0 :=
-    KroneckerCertificate.polynomial_eq_zero_of_eval_zero _ hb
+  apply sub_eq_zero.mp
+  exact KroneckerCertificate.polynomial_eq_zero_of_eval_zero _ hb
       (fun k => by
         rw [Polynomial.coeff_sub]
         exact ((abs_sub _ _).trans (add_le_add (mass_bound w p k) (mass_bound w q k))).trans_lt hm)
       (by simpa only [Polynomial.eval_sub, eval_poly] using sub_eq_zero.mpr hv)
+
+/-- A checked comparison proves the identity over every commutative ring. -/
+theorem eval_eq_of_check (hs : Separates w d) (b : ℤ) (p q : Expr n d)
+    (h : check w b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
   let s := ((terms p ++ terms q).map fun t => wordIndex w t.word).toFinset
   have hs₀ (t : Term n) (ht : t ∈ terms p) : wordIndex w t.word ∈ s :=
     List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_left _ ht,rfl⟩)
   have hs₁ (t : Term n) (ht : t ∈ terms q) : wordIndex w t.word ∈ s :=
     List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_right _ ht,rfl⟩)
-  rw [← decode_poly hs x p s hs₀, ← decode_poly hs x q s hs₁, sub_eq_zero.mp hzero]
+  rw [← decode_poly hs x p s hs₀, ← decode_poly hs x q s hs₁, poly_eq_of_check w b p q h]
+
+/-- Each monomial is alone at its encoded exponent for at least one weight vector. -/
+def IsolatingFamily {m : ℕ} (w : Fin m → Fin n → ℕ) (d : ℕ) : Prop :=
+  ∀ l : List (Fin n), l.length = d → ∃ j : Fin m, ∀ u : List (Fin n), u.length = d →
+    wordIndex (w j) u = wordIndex (w j) l → u.Perm l
+
+private def bucket (l : Multiset (Fin n)) (ts : List (Term n)) : ℤ :=
+  sumTerms (fun t => if (t.word : Multiset (Fin n)) = l then t.coefficient else 0) ts
+
+private theorem eval_buckets (x : Fin n → R) (s : Finset (Multiset (Fin n))) (ts : List (Term n))
+    (hs : ∀ t ∈ ts, (t.word : Multiset (Fin n)) ∈ s) :
+    sumTerms (termValue x) ts = ∑ l ∈ s, (bucket l ts : R)*(l.map x).prod := by
+  classical
+  induction ts with
+  | nil => simp [bucket, sumTerms]
+  | cons t ts ih =>
+    have ht := hs t List.mem_cons_self
+    have hrest := ih (fun u hu => hs u (List.mem_cons_of_mem _ hu))
+    simp only [bucket, sumTerms, List.map_cons, List.sum_cons, Int.cast_add, add_mul,
+      Finset.sum_add_distrib] at hrest ⊢
+    rw [← hrest]
+    simp [apply_ite Int.cast, ite_mul, ht, termValue]
+
+private theorem coeff_isolated (w : Fin n → ℕ) (l : List (Fin n)) (e : Expr n d)
+    (hi : ∀ u : List (Fin n), u.length=d → wordIndex w u = wordIndex w l → u.Perm l) :
+    (poly w e).coeff (wordIndex w l) = bucket l (terms e) := by
+  rw [coeff_poly]
+  unfold bucket sumTerms
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro t ht
+  have iff : wordIndex w t.word = wordIndex w l ↔
+      (t.word : Multiset (Fin n)) = (l : Multiset (Fin n)) := by
+    rw [Multiset.coe_eq_coe]
+    exact ⟨hi t.word (word_length e t ht), fun hp => (hp.map w).sum_eq⟩
+  simp only [iff]
+
+/-- Several shorter integer computations suffice when each coefficient is isolated
+in at least one of their exponent projections. -/
+theorem eval_eq_of_isolating_checks {m : ℕ} {w : Fin m → Fin n → ℕ}
+    (hs : IsolatingFamily w d) (b : ℤ) (p q : Expr n d)
+    (h : ∀ j, check (w j) b p q = true) (x : Fin n → R) : p.eval x = q.eval x := by
+  classical
+  let s := ((terms p ++ terms q).map fun t => (t.word : Multiset (Fin n))).toFinset
+  have hp (t : Term n) (ht : t ∈ terms p) : (t.word : Multiset (Fin n)) ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_left _ ht,rfl⟩)
+  have hq (t : Term n) (ht : t ∈ terms q) : (t.word : Multiset (Fin n)) ∈ s :=
+    List.mem_toFinset.mpr (List.mem_map.mpr ⟨t,List.mem_append_right _ ht,rfl⟩)
+  rw [← eval_terms, ← eval_terms, eval_buckets x s _ hp, eval_buckets x s _ hq]
+  apply Finset.sum_congr rfl
+  intro l hl
+  obtain ⟨t,ht,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hl)
+  have hd : t.word.length=d := (List.mem_append.mp ht).elim (word_length p t) (word_length q t)
+  obtain ⟨j,hj⟩ := hs t.word hd
+  rw [← coeff_isolated (w j) t.word p hj, ← coeff_isolated (w j) t.word q hj,
+    poly_eq_of_check _ b _ _ (h j)]
 
 end OMA.MDO4.GalePackedHomogeneous
