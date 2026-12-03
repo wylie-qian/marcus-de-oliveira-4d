@@ -1,4 +1,5 @@
 """Express the few research abbreviations with ordinary Lean tactics and operations."""
+from itertools import count
 import re
 
 
@@ -35,6 +36,15 @@ def normalize_packed_powers(body):
                         "norm_num [Int.toNat, base, tailWeight, delta, joint, psi,")
     body = body.replace("exact mul_pos (by have := hx 5; positivity) hpos",
                         "exact mul_pos (add_pos_of_pos_of_nonneg zero_lt_one (hx 5)) hpos")
+    # Use the four checked remainder signs directly. Unfolding their packed
+    # tables during positivity search exhausts the single-file frontend.
+    body = body.replace("  fin_cases j <;> simp only [bernsteinRow] <;> positivity", """  fin_cases j <;> simp only [bernsteinRow]
+  · exact hR₀
+  · exact add_nonneg hR₁ (mul_nonneg (by positivity) hΨ)
+  · exact add_nonneg (add_nonneg hR₂ (mul_nonneg (by positivity) hΔ)) (mul_nonneg (by positivity) hΨ)
+  · exact add_nonneg (add_nonneg (add_nonneg (add_nonneg hR₃ (mul_nonneg (by positivity) hΔ))
+      (mul_nonneg (by positivity) hJ)) (mul_nonneg (by positivity) hΨ)) (by positivity)
+  · exact mul_nonneg (by positivity) hbase""")
     return body.replace("private theorem bernstein_pos {a c d f u : ℝ}",
                         "set_option maxRecDepth 24000 in\nset_option maxHeartbeats 2000000 in\n"
                         "private theorem bernstein_pos {a c d f u : ℝ}")
@@ -94,7 +104,8 @@ def standard(body):
             part = re.sub(tag, r"set_option maxRecDepth 12000 in\nset_option maxHeartbeats 2000000 in\n\1",
                           body[start:stop], flags=re.M)
             body = body[:start] + part + body[stop:]
+    simp_aliases = count()
     def simp_lemmas(match):
-        return "\n".join(f"@[local simp] private theorem {name.split('.')[-1]}_in_chart : "
+        return "\n".join(f"@[local simp] private theorem {name.split('.')[-1]}_in_chart_{next(simp_aliases)} : "
                          f"type_of% @{name} := @{name}" for name in match[1].split())
     return re.sub(r"^attribute \[local simp\] (.+)$", simp_lemmas, body, flags=re.M)
