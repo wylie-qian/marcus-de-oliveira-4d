@@ -99,7 +99,7 @@ private def certificate : Certificate 5 22 :=
 
 private theorem checked : check generators strict certificate = true := by decide +kernel
 
-/-- The degree-two factor is strictly positive under the actual five-coordinate unitary budget. -/
+/-- The common factor is strictly positive under the actual five-coordinate unitary budget. -/
 theorem factor_pos : PositiveOnBudget (FiveSectionData.axes 37) factor := by
   intro U x hx hc
   have h0 : 0 ≤ atom0.value x :=
