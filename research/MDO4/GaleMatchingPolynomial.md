@@ -106,6 +106,21 @@ checks that these two explicit hypotheses imply \(F(g)=0\) on every
 rank-two gap by density of the nonzero quadratic locus. The proposed
 factor for this comparison is \(F=\ell q\). [Orientation on the canonical cone](GaleCanonicalMatching.lean) · [Scaled spectral identity](GaleSpectralQuartic.lean) · [Extension at zero quadratic height](GaleQuarticContinuity.lean)
 
+## Recovering signed coefficients in the kernel
+
+For \(y=h\mathbf1-kg\), homogeneity in the matching scores gives
+\[
+ R(y)=12k^6 L_{m_*}(y)q(g).
+\]
+At the radix point \(x_i=256^{4^{s-1-i}}\), the exponent tuple
+\(\alpha\) has address \(\sum_i\alpha_i4^{s-1-i}\). A stored coefficient
+\(c\) contributes \(c\) times 256 to the power of that address. The
+kernel checks the sparse list for strictly increasing in-range addresses,
+recoverable exponents and nonzero coefficients between \(-128\) and 127.
+The generic reconstruction theorem proves that equality after multiplying
+by the nonzero denominator gives the complete ordered list of signed
+terms. It skips each run of zero digits at once. [Integer quartic](GaleSectionValue.lean) · [Sparse reconstruction and exact division](GalePackedNumber.lean)
+
 ## Reproduction
 
 From the repository root with `python-flint==0.9.0`, run
