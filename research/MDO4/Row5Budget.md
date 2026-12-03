@@ -72,3 +72,5 @@ any commutative ring.
 combines it with the same section square used by the original budget
 dispatcher. This gives a single proof for the shared-singleton section
 in place of the 27 rational charts.
+
+Using this result on section 5 reduced the full H2 source from 2,203,480 to 2,130,866 bytes and the four-dimensional parent from 2,246,955 to 2,174,341 bytes. Each saves 72,614 bytes. The H2 proof now reaches 9,888 declarations across 416 modules. The parent reaches 9,939 across 419. Fixed Lean checked both modular declarations at their original types with `propext`, `Classical.choice` and `Quot.sound`. The unmodified registry checker at `5e4a62190f81` still rejects both standalone sources at its 512 KiB size limit. The SHA-256 digests are `677bbfd33f8a242898d65be9dd90d69652cb840ef602336abb5a92c6e2241264` and `2f3758b32b5f3af2b151c75d174192e9fbd7501eaf80a8a10d50c4c438c0f69e`. [Original section dispatch](SixVerifiedBudgets.lean)

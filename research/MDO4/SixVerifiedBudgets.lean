@@ -7,7 +7,7 @@ import MDO4.PairedPureCycles
 import MDO4.PairedSectionBudget
 import MDO4.PairedSingletonBudget
 import MDO4.Paired96Certified
-import MDO4.CompactSharedSection
+import MDO4.Row5Budget
 import MDO4.SixPrincipalSingleton
 import MDO4.SixHarmonicRow1
 import MDO4.SixHarmonicRow6
@@ -35,7 +35,7 @@ theorem budgetOn_interior (j : Fin 103) (hj : j ∈ interiorRows) : BudgetOn (ac
   · exact SectionBudget.budgetOn_of_interior_square (axes 1) _
       (SixKroneckerValue.square_of_mem 1 (by decide +kernel)) SixHarmonicRow1.evaluate_pos
   · exact SixPrincipalSingleton.budgetOn
-  · exact CompactSharedSection.budgetOn
+  · exact Row5Budget.budgetOn
   · exact SectionBudget.budgetOn_of_interior_square (axes 6) _
       (SixKroneckerValue.square_of_mem 6 (by decide +kernel)) SixHarmonicRow6.evaluate_pos
   · exact SectionBudget.budgetOn_of_interior_square (axes 24) _
