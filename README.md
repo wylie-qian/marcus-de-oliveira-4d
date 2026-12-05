@@ -1,4 +1,15 @@
-# Marcus–de Oliveira four-dimensional retained-product step
+# A four-dimensional determinantal inequality
+
+The Marcus–de Oliveira conjecture asks whether the determinant of a sum of two normal matrices lies in the convex hull of the products obtained by pairing and summing the two spectra in every possible order. This project treats a specific four-dimensional reduction of that question, not the conjecture in arbitrary dimension.
+
+The key step is to select three rows of a unitary matrix before the spectrum and linear functional are specified. We turn the support inequality into a sequence of smaller inequalities and use exact finite certificates to handle the remaining cases. The proof of the four-dimensional parent combines this step with an upstream result proved by other contributors.
+
+**What is checked:** The repository records locally checked Lean proofs of the retained-product step and the four-dimensional parent, plus individual local checks of the reduction tree. [Verification summary](verification/registered-principal-methods/completion.json) · [Parent kernel log](verification/registered-principal-methods/FourDimensional.log).
+
+**What is not accepted upstream:** [PR #186783](https://github.com/lefttosolve2/open-math-agents/pull/186783) proposes a reduction. It is not the full proof of the parent and has not been merged as of 6 December 2026. [Upstream sibling result](https://github.com/lefttosolve2/open-math-agents/pull/48275).
+
+<details>
+<summary>Detailed research notes and verification history</summary>
 
 The four-dimensional retained-product step and its remaining H2 are complete locally. H2 chooses the rows of the unitary matrix before the spectrum and the linear functional. Combining H2 with the previously merged H1 proves the parent at its original Lean type. The four-dimensional tree has 71 accepted proofs and 36 accepted reductions, including the upstream H1 and its reduction. The unmodified registry checker accepted all 107 files individually. The largest is 524,031 bytes under the 524,288-byte limit. [Verification summary](verification/registered-principal-methods/completion.json) · [All 107 original checker outputs](verification/registered-principal-methods/standalone-verdicts.json) · [Merged H1](https://github.com/lefttosolve2/open-math-agents/pull/48275)
 
@@ -128,3 +139,5 @@ The research directory has Git tree ID `80f82cdd8735abe7d0421afb4602be7b43bc1981
 | Four-dimensional parent | `1ac9fb216bb1ac7d0849e2300be65461d1364a4eb80fdee0b0677322e347a000` |
 
 The upstream statements and reductions retain their original attribution. [Apache License 2.0](LICENSE) · [Upstream notices](NOTICE)
+
+</details>
